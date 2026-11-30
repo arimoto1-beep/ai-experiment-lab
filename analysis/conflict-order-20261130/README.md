@@ -2,7 +2,7 @@
 
 - [結果と考察](report.md)・[公開前監査](publication-audit.md)
 - [事前登録](preregistration.md)・[8件の固定課題](cases.json)
-- [全回答と測定値](public-runs.json)・[採点と集計](summary.json)
+- [全回答と測定値](public-runs.json)・[採点と集計](summary.json)・[矛盾条件32件の原文点検](response-review.md)
 
 ## 公開データからの再検証
 
