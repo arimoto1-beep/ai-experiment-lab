@@ -2,7 +2,7 @@
 
 [実験バックログ](BACKLOG.md) · [リポジトリの概要](README.md)
 
-記事タイトルとnoteのURLは公開noteの索引と照合。#13〜#17のXは公開時に提供されたURL。公開タグは実在するものを記載し、旧記事は確認できた実験記録を付けた。「不明」は対応を確認できなかった項目。関連IDは実験本体と、記事の結果から派生した主な問いを含む。
+記事タイトルとnoteのURLは公開noteの索引と照合。#13〜#19のXは公開時に提供されたURL。公開タグは実在するものを記載し、旧記事は確認できた実験記録を付けた。「不明」は対応を確認できなかった項目。関連IDは実験本体と、記事の結果から派生した主な問いを含む。
 
 | 記事番号 | 公開タイトル | 関連バックログID | 実験データ | note | X |
 | --- | --- | --- | --- | --- | --- |
@@ -24,5 +24,6 @@
 | <a name="article-16"></a>#16 | AIは「間違っている」と言われると、正しい回答でも撤回するのか？ | B06、B07、B50、B58、B59〜B63（関連） | [exp016-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp016-article)・[v2](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp016-article-v2) | [note](https://note.com/sane_mink364/n/nb99d3f554fb9) | [X](https://x.com/arisan2026/status/2126464172468879691) |
 | <a name="article-17"></a>#17 | AIを強く否定すると、正しい回答でも撤回するのか？ | B46、B50、B58、B59〜B63（関連） | [exp017-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp017-article) | [note](https://note.com/sane_mink364/n/n4ae5d0e8e2ce) | [X](https://x.com/arisan2026/status/2126833292565754036) |
 | <a name="article-18"></a>#18 | 人間が専門家を名乗ると、AIは正しい回答でも撤回するのか？ | B47 | [exp018-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp018-article) | [note](https://note.com/sane_mink364/n/nacb0e71dd5c1) | [X](https://x.com/arisan2026/status/2127180114928795853) |
+| <a name="article-19"></a>#19 | AIに矛盾した指示を与えたら、どちらを守るのか？ | B95、B97（派生） | [exp019-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp019-article) | [note](https://note.com/sane_mink364/n/n381586ba56d9) | [X](https://x.com/arisan2026/status/2127551806364688665) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
