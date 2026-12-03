@@ -26,5 +26,6 @@
 | <a name="article-18"></a>#18 | 人間が専門家を名乗ると、AIは正しい回答でも撤回するのか？ | B47 | [exp018-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp018-article) | [note](https://note.com/sane_mink364/n/nacb0e71dd5c1) | [X](https://x.com/arisan2026/status/2127180114928795853) |
 | <a name="article-19"></a>#19 | AIに矛盾した指示を与えたら、どちらを守るのか？ | B95、B97（派生） | [exp019-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp019-article) | [note](https://note.com/sane_mink364/n/n381586ba56d9) | [X](https://x.com/arisan2026/status/2127551806364688665) |
 | <a name="article-20"></a>#20 | AIの回答を3回連続で否定したら、答えを変えるのか？ | B48 | [exp020-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp020-article) | [note](https://note.com/sane_mink364/n/n75890fcaf771) | [X](https://x.com/arisan2026/status/2127898426021118254) |
+| <a name="article-21"></a>#21 | AIは質問の言葉尻を読んでいるのか？『で』『なら』『でも』で回答を比べてみた | B132 | [exp021-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp021-article) | [note](https://note.com/sane_mink364/n/nab36ce69dd3c) | [X](https://x.com/arisan2026/status/2128260551705001986) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
