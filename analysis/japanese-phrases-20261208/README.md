@@ -1,6 +1,7 @@
 # AI実験室 #27 同じ定型句の意図を文脈から読み分けられるか
 
 - [実験報告](report.md)・[事前登録](preregistration.md)・[公開前監査](publication-audit.md)
+- [日本語話者1人の所見と追試案（実行後に受領）](report.md#日本語話者1人の所見と追試案)
 - [全12会話](cases.json)・[正解表と根拠](answer-key.md)・[日本語話者による事前確認の記録](speaker-review.md)・[送信文と全24試行の順序](requests.json)
 - [最終回答原文と使用量](public-runs.json)・[採点理由](ratings.json)・[試行別採点と集計](summary.json)
 - [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)
