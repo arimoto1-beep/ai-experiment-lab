@@ -54,7 +54,7 @@ def _validate_provider(provider, value):
     _validate(value)
     # Accept only the first-party Developer key types supported by this runner.
     matches = (
-        value.startswith("sk-ant-api")
+        value.startswith(("sk-ant-api", "sk-ant-usr-"))
         if provider == "anthropic"
         else value.startswith(("sk-proj-", "sk-svcacct-"))
     )

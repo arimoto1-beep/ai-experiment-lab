@@ -194,10 +194,11 @@ class TransportTests(unittest.TestCase):
     def test_cross_provider_credentials_blocked_at_registration_and_read(self):
         anthropic = "sk-ant-api-dummy-offline"
         openai = "sk-proj-dummy-offline"
+        oauth = "sk-ant-oat01-dummy-offline"
         self.assertEqual(_validate_provider("anthropic", anthropic), anthropic)
         self.assertEqual(_validate_provider("openai", openai), openai)
         vault = WindowsCredentials.__new__(WindowsCredentials)
-        for provider, wrong in (("anthropic", openai), ("openai", anthropic)):
+        for provider, wrong in (("anthropic", openai), ("anthropic", oauth), ("openai", anthropic)):
             with patch.object(vault, "_put") as write, patch.object(vault, "_get", return_value=wrong):
                 with self.assertRaisesRegex(CredentialError, "^credential_does_not_match_provider$"):
                     vault.put(provider, wrong)

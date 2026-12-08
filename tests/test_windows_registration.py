@@ -75,7 +75,7 @@ class RegistrationWindowTests(unittest.TestCase):
         self.assertEqual(self.entry.get(), "")
         self.assertTrue(self.window.winfo_viewable())
 
-    def test_save_real_dummy_and_keep_success_open_until_acknowledgment(self):
+    def check_real_dummy_registration(self, dummy_key):
         target = f"ai-experiment-lab-test/registration-{uuid4()}"
         with patch.dict(TARGETS, {"anthropic": target}):
             store = WindowsCredentials()
@@ -83,12 +83,12 @@ class RegistrationWindowTests(unittest.TestCase):
                 store.get("anthropic")
             try:
                 self.open_window()
-                self.entry.insert(0, DUMMY_KEY)
+                self.entry.insert(0, dummy_key)
                 self.save.invoke()
                 self.window.update()
                 self.assertIn("登録を確認しました", self.status.cget("text"))
                 self.assertTrue(self.window.winfo_viewable())
-                self.assertEqual(WindowsCredentials().get("anthropic"), DUMMY_KEY)
+                self.assertEqual(WindowsCredentials().get("anthropic"), dummy_key)
                 self.assertTrue(self.save.instate(["disabled"]))
                 self.assertEqual(self.close.cget("text"), "確認して閉じる")
 
@@ -100,7 +100,7 @@ class RegistrationWindowTests(unittest.TestCase):
                     client.complete("claude-haiku-5-5", [{"role": "user", "content": "Fictional."}], 32)
                 self.assertEqual(http.call_count, 2)
                 for call in http.call_args_list:
-                    self.assertEqual(call.args[:2], ("anthropic", DUMMY_KEY))
+                    self.assertEqual(call.args[:2], ("anthropic", dummy_key))
 
                 self.window.tk.call(self.window.protocol("WM_DELETE_WINDOW"))
                 self.close.focus_force()
@@ -116,3 +116,9 @@ class RegistrationWindowTests(unittest.TestCase):
                     self.assertEqual(ctypes.get_last_error(), NOT_FOUND)
             with self.assertRaises(CredentialMissing):
                 store.get("anthropic")
+
+    def test_save_legacy_console_key_and_wait_for_acknowledgment(self):
+        self.check_real_dummy_registration(DUMMY_KEY)
+
+    def test_save_personal_console_key_and_wait_for_acknowledgment(self):
+        self.check_real_dummy_registration("sk-ant-usr-dummy-offline-registration")
