@@ -105,3 +105,14 @@ Haiku 5.5とOpus 5.5は、公式のAnthropic Messages APIで `thinking: {"type":
 プロジェクトのSDKを更新せずに確認できるよう、公式ホストへAPI版 `2026-10-21` を指定する一時プログラムをGit管理外に用意した。利用可能なモデルをModels APIで確認し、無料の入力トークン計数で4,096以下と確認できた場合に、各モデル1回、出力上限2,048、effort medium、再試行なしで実行する設計。入力は各16,384トークン分を保守的に予算化し、2モデルの出力上限と合わせて0.1091584 USDを予約する。1回45秒、総作業時間30分以内で、使用量の欠測や予約を超える費用を検出した場合は追加呼び出しを止める。 [API版](https://platform.claude.com/docs/en/api/versioning)・[モデル照会](https://platform.claude.com/docs/en/api/cli/models/retrieve)・[入力トークン計数](https://platform.claude.com/docs/en/build-with-claude/token-counting)・[公式単価](https://platform.claude.com/docs/en/about-claude/pricing)
 
 既存の個人用APIキーを実行環境で確認できず、**今回のAPI呼び出し、モデル使用量、API費用はいずれも0**。架空のSSEイベントを使った通信なしの確認では、要約用ブロック、回答用ブロック、最終Thinking内訳を同じメッセージに対応付けられた。実際の推論要約の取得、入力解釈や複数案への言及、受信時間は未検証。恒久実装では既存CLIの集計を維持し、個人契約を確認したAPI経路だけを明示選択できる形にする。既存の顧客環境、顧客データ、勤務先の認証情報は今回の実行材料に含まれていない。
+
+
+## Windowsの個人用API認証
+
+2026-12-08 JSTに、個人用APIを実験時に明示選択する小規模なランナーを作成した。従来のClaude Codeのサブスクリプション認証、Docker、既存実験のログ形式と集計は従来どおり。新しい経路の適用範囲は、現在単価を定義したモデルへの短いテキストのAPI呼び出し。
+
+- Windows資格情報マネージャーの汎用資格情報に、現在のWindowsユーザー専用の項目 `ai-experiment-lab/anthropic` と `ai-experiment-lab/openai` を設ける。`CRED_PERSIST_LOCAL_MACHINE` は同じ端末の同じユーザーの後続ログオンで利用できる。実行時は、登録したユーザーと同じWindowsユーザーでランナーを起動する。この環境ではツールの既定サンドボックスと登録ユーザーが異なるため、実測時は承認付きで起動する。 [Windows資格情報のスコープ](https://learn.microsoft.com/windows/win32/api/wincred/ns-wincred-credentialw)
+- AIが `pyw -3 -E -s -B -m ai_lab.windows_credentials --register anthropic` または `--register openai` で登録画面を開く。利用者は該当する個人用キーをマスク付き入力欄に入れて「登録・更新」を押す。再発行時も同じ画面で置き換える。登録・読み出しの両方でプロバイダーに合うキー形式を確認する。失効や期限切れはAPIの401で認証拒否として検出し、未登録、形式不一致、権限拒否の403、通信失敗とは別に扱う。401だけから失効と期限切れの内訳は特定できない。 [AnthropicのAPIキー](https://platform.claude.com/docs/en/manage-claude/api-keys)・[APIエラー](https://platform.claude.com/docs/en/api/errors)
+- [ランナー](../ai_lab/personal_api.py)は選択したプロバイダーのキーだけをプロセス内で読み出し、`api.anthropic.com` または `api.openai.com` の固定ホストにTLSで送る。ソース、Git、ログ、コマンド引数、環境変数にキーを転記しない。TLS証明書とホスト名を検証し、リダイレクトは拒否する。OpenAI経路はResponses APIの非ストリーミング、標準料金、`store: false` を用いる。今回の実API検証はAnthropicだけを対象とした。 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)・[Anthropic API](https://platform.claude.com/docs/en/api/overview)
+- 実験の呼び出し回数・米ドル・経過秒を `Limits` で指定し、同じ `PersonalApi` インスタンスで逐次実行する。計数エンドポイントの入力見積もりが4,096トークン以下のとき、入力16,384トークンと指定した最大出力を費用として予約してから生成する。単価は標準料金で、ツール、キャッシュ、追加料金のある処理を使わない。SDKは導入せず、自動再試行は0回。中断や欠測で使用量を確定できない場合は予約を保持して次を停止する。今回の[検証スクリプト](../ai_lab/api_summary_probe.py)は別プロセスで総時間を制限し、生成前に試行記録を書き込む。新たな実験も同じインスタンスで予算を共有し、時間上限を強制する場合はワーカーを外側から終了できる形で起動する。 [Anthropic料金](https://platform.claude.com/docs/en/about-claude/pricing)・[OpenAIモデル料金](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
+- Windowsのダミー項目で保存・読み出し・削除を確認した。最初の実測前の計数では、登録時のプロバイダー検査の漏れにより異なるプロバイダー形式の値をAnthropicに1回送ってしまい、HTTP 401で停止した。生成0回、計数無料。プロバイダー検査を登録時と読み出し時に追加し、誤りを通信前に止めるテストを追加した。
