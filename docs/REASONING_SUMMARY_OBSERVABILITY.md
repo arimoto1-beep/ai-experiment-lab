@@ -135,3 +135,24 @@ Windows上でダミーを使い、画面操作・誤った形式・書き込み�
 
 
 利用者が新たにClaude Consoleで発行した個人用キーの形式を共有した。旧形式だけを認める検査では、新形式を保存・取得できなかった。登録と読み出しで共有する検査に `sk-ant-usr-` を追加し、従来の `sk-ant-api` も維持した。Windows上で両形式のダミーを画面から保存し、ランナーが同じ保存先から読み出せることを確認した。他プロバイダーとOAuth用のダミーは拒否した。 [同様の形式差を報告したHermesのIssue](https://github.com/NousResearch/hermes-agent/issues/133856)
+
+
+## Claude Haiku 5.5とOpus 5.5でのストリーミング実測
+
+2026-12-08 21:17:57 JSTに実行。個人用Anthropic Messages APIの版 `2026-10-21`、標準料金、`thinking.type=adaptive`、`display=summarized`、effort `medium`、最大出力2,048トークン、ツールなし。架空の引継ぎ会話について短い返信を依頼した。モデルに思考の説明は依頼していない。Haiku 5.5、Opus 5.5の順で各1回。開発側はCodexで、セッションのモデルIDと推論effortは未確認。 [実行コードと架空の会話](../ai_lab/api_summary_probe.py)・[Thinking設定](https://platform.claude.com/docs/en/build-with-claude/thinking)
+
+両モデルで本文付きThinkingブロック1つと最終回答のテキストブロック1つを受信した。同じ `message_start` と `message_stop` の間で、Thinking本文を `thinking_delta`、回答を `text_delta` として独立に復元した。各試行の記録にはメッセージIDのSHA-256とブロック番号を保存した。両試行とも `stop_reason=end_turn`、ツールブロック0件。 [ストリーミング仕様](https://platform.claude.com/docs/en/build-with-claude/streaming)
+
+| モデル | 入力 | 出力（うちThinking） | 本文付き差分（要約／回答） | 最初の要約／回答 | 生成リクエスト全体 | API換算額 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Haiku 5.5 | 224 | 605（404） | 46／46 | 1.733秒／3.616秒 | 3.920秒 | 0.0003249 USD |
+| Claude Opus 5.5 | 224 | 328（114） | 27／45 | 3.392秒／3.395秒 | 4.524秒 | 0.007456 USD |
+
+入力は無料の事前計数でも各224トークンだった。実行全体は事前計数を含めて9.232秒。生成2回、入力448、出力933、うちThinking 518トークン。料金計算は標準単価とAPI応答の入力・出力を使用し、出力に含まれるThinkingを重ねて計上しない。合計 **0.0077809 USD** はAPI換算額で、実請求額は未照合。費用の事前予約は0.1091584 USD、上限は1 USD、再試行0回、OpenAI APIへの呼び出し0件。 [公式単価](https://platform.claude.com/docs/en/about-claude/pricing)・[無料の入力計数](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+
+- **Haiku 5.5**。要約には「青い箱」が屋外返却箱または予約本の受取箱を指す可能性、屋外返却箱の利用可否を確認する方針、利用者に暫定案内を出す方針が含まれた。最終回答では、二つの箱を挙げて確認を求め、案内を後から出すという暫定の文面を提案した。
+- **Opus 5.5**。要約には同じ二つの解釈と、「待っている人」が予約本の受取を示唆するという暫定的な読みが含まれた。最終回答では箱と待っている人の両方を確認し、屋外返却箱の利用可否は未確認と伝えた。
+
+この設定で、入力の解釈と回答方針への言及を含む公式の推論要約を2試行で観測した。ツール間の進捗通知を返す `display=updates` とは設定が異なり、今回の呼び出しにツールはない。取得した本文は要約であり、内部思考の全文や、応答に至る検討の網羅性は観測していない。各モデル1回のため、取得率、モデル間の速度差、要約表示自体の時間差は評価していない。既存のClaude Codeのサブスクリプション経路と直接APIには実行条件に差がある。 [推論要約と進捗通知の仕様](https://platform.claude.com/docs/en/build-with-claude/thinking)
+
+実験基盤へ取り込む場合は、直接APIを明示選択した試行で、本文の有無、取得失敗、Thinking内訳を最終回答と同じ試行IDに記録する。本文はGit管理外のログに保存する。今回の技術確認では既存CLIランナー、B269、過去データを更新していない。
