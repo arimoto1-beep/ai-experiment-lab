@@ -153,7 +153,7 @@ def run(output):
         calls_before = client.budget.calls
         try:
             result, estimate = client.complete(
-                model, MESSAGES, MAX_OUTPUT,
+                model, MESSAGES, MAX_OUTPUT, include_reasoning_summary=True,
                 stream_parser=analyze_stream, before_dispatch=log_attempt,
             )
             phase = "generation"

@@ -30,7 +30,7 @@ class BudgetTests(unittest.TestCase):
         self.client = api.PersonalApi("anthropic", api.Limits(1, Decimal("1"), 60))
 
     def test_anthropic_route_and_limits(self):
-        result, cost = self.client.complete(HAIKU, MESSAGES, 32)
+        result, cost = self.client.complete(HAIKU, MESSAGES, 32, include_reasoning_summary=True)
         self.assertEqual(result, USAGE)
         self.assertEqual(cost, Decimal("0.0000118"))
         self.assertEqual(self.client.budget.calls, 1)
@@ -45,8 +45,16 @@ class BudgetTests(unittest.TestCase):
             self.client.complete(HAIKU, MESSAGES, 32)
         self.assertEqual(self.http.call_count, 2)
 
+    def test_summary_display_is_opt_in(self):
+        self.client.complete(HAIKU, MESSAGES, 32)
+        self.assertEqual(self.http.call_args.args[3]["thinking"]["display"], "omitted")
+
     def test_openai_route_and_isolation_from_environment(self):
         client = api.PersonalApi("openai", api.Limits(1, Decimal("1"), 60))
+        with self.assertRaisesRegex(api.ApiError, "^reasoning_summary_not_supported_by_runner$"):
+            client.complete(TERRA, MESSAGES, 32, include_reasoning_summary=True)
+        self.credentials.assert_not_called()
+        self.http.assert_not_called()
         with patch.dict(os.environ, {"OPENAI_API_KEY": "ignored", "OPENAI_BASE_URL": "ignored"}):
             client.complete(TERRA, MESSAGES, 32)
         self.credentials.return_value.get.assert_called_once_with("openai")

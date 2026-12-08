@@ -185,7 +185,10 @@ class PersonalApi:
         self.provider = provider
         self.budget = Budget(limits)
 
-    def complete(self, model, messages, max_output, *, stream_parser=None, before_dispatch=None):
+    def complete(
+        self, model, messages, max_output, *, include_reasoning_summary=False,
+        stream_parser=None, before_dispatch=None,
+    ):
         provider = self.provider
         if model not in RATES[provider]:
             raise ApiError("model_not_priced_for_provider")
@@ -206,6 +209,8 @@ class PersonalApi:
         self.budget.admit(reserve)
         if provider == "openai" and stream_parser is not None:
             raise ApiError("openai_stream_not_supported_by_runner")
+        if provider == "openai" and include_reasoning_summary:
+            raise ApiError("reasoning_summary_not_supported_by_runner")
         key = WindowsCredentials().get(provider)
         if any(key in item["content"] for item in messages):
             raise ApiError("credential_in_prompt")
@@ -214,7 +219,10 @@ class PersonalApi:
             count_path, call_path = "/v1/messages/count_tokens", "/v1/messages"
             payload = {
                 **base,
-                "thinking": {"type": "adaptive", "display": "summarized"},
+                "thinking": {
+                    "type": "adaptive",
+                    "display": "summarized" if include_reasoning_summary else "omitted",
+                },
                 "output_config": {"effort": "medium"},
                 "max_tokens": max_output, "service_tier": "standard_only",
                 "stream": stream_parser is not None,
