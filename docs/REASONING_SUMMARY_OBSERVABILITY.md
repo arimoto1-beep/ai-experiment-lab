@@ -116,3 +116,10 @@ Haiku 5.5とOpus 5.5は、公式のAnthropic Messages APIで `thinking: {"type":
 - [ランナー](../ai_lab/personal_api.py)は選択したプロバイダーのキーだけをプロセス内で読み出し、`api.anthropic.com` または `api.openai.com` の固定ホストにTLSで送る。ソース、Git、ログ、コマンド引数、環境変数にキーを転記しない。TLS証明書とホスト名を検証し、リダイレクトは拒否する。OpenAI経路はResponses APIの非ストリーミング、標準料金、`store: false` を用いる。今回の実API検証はAnthropicだけを対象とした。 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)・[Anthropic API](https://platform.claude.com/docs/en/api/overview)
 - 実験の呼び出し回数・米ドル・経過秒を `Limits` で指定し、同じ `PersonalApi` インスタンスで逐次実行する。計数エンドポイントの入力見積もりが4,096トークン以下のとき、入力16,384トークンと指定した最大出力を費用として予約してから生成する。単価は標準料金で、ツール、キャッシュ、追加料金のある処理を使わない。SDKは導入せず、自動再試行は0回。中断や欠測で使用量を確定できない場合は予約を保持して次を停止する。今回の[検証スクリプト](../ai_lab/api_summary_probe.py)は別プロセスで総時間を制限し、生成前に試行記録を書き込む。新たな実験も同じインスタンスで予算を共有し、時間上限を強制する場合はワーカーを外側から終了できる形で起動する。 [Anthropic料金](https://platform.claude.com/docs/en/about-claude/pricing)・[OpenAIモデル料金](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
 - Windowsのダミー項目で保存・読み出し・削除を確認した。最初の実測前の計数では、登録時のプロバイダー検査の漏れにより異なるプロバイダー形式の値をAnthropicに1回送ってしまい、HTTP 401で停止した。生成0回、計数無料。プロバイダー検査を登録時と読み出し時に追加し、誤りを通信前に止めるテストを追加した。
+
+
+## Anthropic個人用APIでの再実行
+
+2026-12-08 JST。準備済みのスクリプトで、Haiku 5.5とOpus 5.5を各1回、合計1 USD、30分以内で確認する手順を再開した。最初のHaiku 5.5の事前確認で、Windows資格情報マネージャーの所定の項目に保存されていた値が、ランナーのAnthropic用形式検査を通らなかった。保存先の更新時刻と形式判定を確認し、API通信を始める前に停止した。キーの発行元や有効性は、このローカル検査からは特定できない。
+
+この再実行で、AnthropicとOpenAIへのAPIリクエストは各0件。モデル生成0回、観測0件、使用トークン0、費用0 USD。ワーカーの停止までの記録は0.014秒。推論要約の有無、本文、生成に要した時間は未観測のため、両モデルとも未実施として扱う。実測に使う保存先へ個人用のAnthropic Consoleキーが登録された後、同じ試行条件で再開できる。
