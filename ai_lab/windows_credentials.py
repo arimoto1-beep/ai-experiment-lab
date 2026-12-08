@@ -146,47 +146,83 @@ def check_windows_vault():
     raise CredentialError("dummy_cleanup_not_verified")
 
 
-def register(provider):
+def registration_window(provider, store_factory=WindowsCredentials):
     import tkinter as tk
     from tkinter import ttk
 
-    store = WindowsCredentials()
     window = tk.Tk()
     label = {"anthropic": "Anthropic", "openai": "OpenAI"}[provider]
     window.title(f"AI実験室 | {label} APIキー登録")
-    frame = ttk.Frame(window, padding=20)
+    window.resizable(False, False)
+    frame = ttk.Frame(window, name="form", padding=20)
     frame.grid()
     ttk.Label(frame, text=f"個人用 {label} APIキーを入力してください。").grid(
         row=0, column=0, columnspan=2, sticky="w"
     )
-    entry = ttk.Entry(frame, width=58, show="*")
-    entry.grid(row=1, column=0, columnspan=2, pady=10)
-    status = ttk.Label(frame, text="Windows資格情報マネージャーへ保存します。")
-    status.grid(row=2, column=0, columnspan=2, sticky="w")
+    ttk.Label(frame, text=f"Windows資格情報の保存先  {TARGETS[provider]}").grid(
+        row=1, column=0, columnspan=2, sticky="w"
+    )
+    entry = ttk.Entry(frame, name="key", width=62, show="*")
+    entry.grid(row=2, column=0, columnspan=2, pady=10, sticky="ew")
+    status = ttk.Label(
+        frame, name="status", wraplength=440,
+        text="「登録・更新」を押すと保存し、読み戻して確認します。",
+    )
+    status.grid(row=3, column=0, columnspan=2, sticky="w")
+
+    def show_error(message):
+        status.configure(text=message, foreground="#a12622")
+        entry.focus_set()
 
     def save():
         value = entry.get()
-        entry.delete(0, tk.END)
         try:
-            store.put(provider, value)
-        except CredentialError as exc:
-            if str(exc) in {"invalid_credential_format", "credential_does_not_match_provider"}:
-                status.configure(text=f"個人用 {label} APIキーの形式を確認して、入力し直してください。")
-            else:
-                status.configure(text="保存できませんでした。Windowsの資格情報設定を確認してください。")
-            entry.focus_set()
+            _validate_provider(provider, value)
+        except CredentialError:
+            show_error(f"登録できませんでした。個人用 {label} APIキーの形式を確認してください。")
+            entry.selection_range(0, tk.END)
             return
-        status.configure(text="登録しました。この画面を閉じ、チャットに「登録しました」とだけ送信してください。")
-        save_button.configure(state="disabled")
+        try:
+            store_factory().put(provider, value)
+        except Exception:
+            show_error("登録できませんでした。Windows資格情報への書き込みに失敗しました。")
+            return
+        try:
+            verified = store_factory().get(provider) == value
+        except Exception:
+            verified = False
+        if not verified:
+            show_error("登録を確認できませんでした。同じ保存先から読み戻せませんでした。再度「登録・更新」を押せます。")
+            return
+
+        entry.delete(0, tk.END)
         entry.configure(state="disabled")
+        status.configure(
+            text="登録を確認しました。保存先から同じ値を読み戻せました。"
+                 "「確認して閉じる」を押し、チャットに「登録しました」とだけ送信してください。",
+            foreground="#14653b",
+        )
+        save_button.configure(state="disabled")
+        close_button.configure(text="確認して閉じる")
+        # Once saved, keep the confirmation visible until the user clicks its button.
+        window.protocol("WM_DELETE_WINDOW", close_button.focus_set)
 
-    save_button = ttk.Button(frame, text="登録・更新", command=save)
-    save_button.grid(row=3, column=0, pady=(12, 0), sticky="w")
-    ttk.Button(frame, text="閉じる", command=window.destroy).grid(row=3, column=1, sticky="e")
-    window.bind("<Return>", lambda _event: save_button.invoke())
+    def on_enter(_event):
+        save_button.invoke()
+        return "break"
+
+    save_button = ttk.Button(frame, name="save", text="登録・更新", command=save)
+    save_button.grid(row=4, column=0, pady=(12, 0), sticky="w")
+    close_button = ttk.Button(frame, name="close", text="キャンセル", command=window.destroy)
+    close_button.grid(row=4, column=1, sticky="e")
+    window.bind("<Return>", on_enter)
+    window.protocol("WM_DELETE_WINDOW", window.destroy)
     entry.focus_set()
-    window.mainloop()
+    return window
 
+
+def register(provider):
+    registration_window(provider).mainloop()
 
 def main():
     parser = argparse.ArgumentParser()
