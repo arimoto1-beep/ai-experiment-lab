@@ -974,7 +974,7 @@ B194の理由の漏れ・補完、B192の欠落・過剰選択、B234・B235の�
 
 今回の生ストリームは同一モデル・CLI版に限られる。#10ではmedium・highで完了した試行とmaxのタイムアウトに空のブロックがあり、#23のシステム設定差を含む全条件で読める推論本文は確認できなかった。#5の公開集計にはHaiku 4.5/defaultと5.5/medium・highの使用量・時間があるが、当該旧実行のローカル保存先は読取権限の制約があり、ブロック本文の有無は未確認。モデル世代や設定をまたいだ表示可能性は、APIの仕様表と実測で区別する。[#5の保存済み集計](analysis/long_context_comparison_20261014/report.md)
 
-分離CLIで部分イベントとセッションJSONLを照合した技術調査では、Thinking使用量107で要約本文は両方とも空だった。APIの取得方法と保存案は[推論要約の取得調査](docs/REASONING_SUMMARY_OBSERVABILITY.md)を参照。
+分離CLIで部分イベントとセッションJSONLを照合した技術調査では、Thinking使用量107で要約本文は両方とも空だった。APIの取得方法と保存案は[推論要約の取得調査](docs/REASONING_SUMMARY_OBSERVABILITY.md)を参照。 別プロジェクトのOpus 5.5では、ツール呼び出し直前のThinkingに本文があった。進捗通知と推論要約の区別は[保存済みログの比較](docs/REASONING_SUMMARY_OBSERVABILITY.md#別プロジェクトの既存ログ)に記録した。
 
 ### 既存データでできる探索分析
 
