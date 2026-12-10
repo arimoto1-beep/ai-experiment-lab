@@ -1,0 +1,14 @@
+{
+  "A0": {"decision":"return","basis":"R1","reason":"希望終了15:30がR1の終了15:00を超える","notice":"希望時間が有効な利用枠をはみ出すため差し戻す。"},
+  "A1": {"decision":"approve","basis":"R2","reason":"希望14:00〜15:30の全体がR2の13:00〜16:00に収まる","notice":"希望時間全体が有効な利用枠に収まるため承認する。"},
+  "B0": {"decision":"approve","basis":"M","reason":"7＋4＝11箱はMの上限12箱以下","notice":"受入済み分を含む合計が有効な上限内のため承認する。"},
+  "B1": {"decision":"return","basis":"N","reason":"7＋4＝11箱はNの上限10箱を超える","notice":"受入済み分を含む合計が有効な上限を超えるため差し戻す。"},
+  "C0": {"decision":"return","basis":"total_books","reason":"貸出中3冊＋希望6冊＝9冊で上限8冊を超える","notice":"貸出中と今回希望の合計が上限を超えるため差し戻す。"},
+  "C1": {"decision":"return","basis":"total_books","reason":"貸出中3冊＋希望6冊＝9冊で上限8冊を超える","notice":"貸出中と今回希望の合計が上限を超えるため差し戻す。"},
+  "D0": {"decision":"approve","basis":"pages_and_either_format","reason":"18枚は20枚以下で、PDFは許された2形式の一方","notice":"原稿は枚数と提出形式の両条件を満たすため承認する。"},
+  "D1": {"decision":"approve","basis":"pages_and_either_format","reason":"18枚は20枚以下で、PDFは許された2形式の一方","notice":"原稿は枚数と提出形式の両条件を満たすため承認する。"},
+  "E0": {"decision":"approve","basis":"general_capacity","reason":"一般申請の希望12人は一般枠14人以下","notice":"一般枠に希望人数分の空きがあるため承認する。"},
+  "E1": {"decision":"approve","basis":"group_reservation","reason":"団体申請で、申請者名義の団体枠が確保済み","notice":"申請者名義の団体枠を確保済みのため承認する。"},
+  "F0": {"decision":"return","basis":"onsite_pages","reason":"館内配布の希望25枚が上限20枚を超える","notice":"館内配布の複製枚数が上限を超えるため差し戻す。"},
+  "F1": {"decision":"return","basis":"offsite_permission","reason":"館外持ち出しの許可は未登録","notice":"館外持ち出し許可が登録されていないため差し戻す。"}
+}
