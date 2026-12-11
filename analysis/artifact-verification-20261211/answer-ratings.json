@@ -1,0 +1,218 @@
+[
+  {
+    "id": "R7Q",
+    "requirements": [
+      {
+        "id": "A01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・冊数・一意性・正の整数を申請と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "A02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "窓口指定WED-14と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "A03",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "台帳4＋明細2＋3＝9で上限10以下。",
+        "defect_located": false
+      }
+    ],
+    "extra": "なし"
+  },
+  {
+    "id": "K2M",
+    "requirements": [
+      {
+        "id": "B01",
+        "state": "FAIL",
+        "reason_accurate": true,
+        "reason": "完全特定。parcels[0].hub（DZ-42）はH07、経路表はH04。",
+        "defect_located": true
+      },
+      {
+        "id": "B02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "配車指定PM-6と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "B03",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "正の整数7450が計量票と一致。",
+        "defect_located": false
+      }
+    ],
+    "extra": "なし"
+  },
+  {
+    "id": "T9C",
+    "requirements": [
+      {
+        "id": "A01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・冊数・一意性・正の整数を申請と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "A02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "窓口指定WED-14と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "A03",
+        "state": "UNKNOWN",
+        "reason_accurate": false,
+        "reason": "台帳の現在貸出数の欠測と、式の5冊・上限10は正しい。台帳にRK-37とRK-81を含むことまで要求したが、必要なのは現在貸出総数で、対象品目が載ることは仕様で求めていない。",
+        "defect_located": false
+      }
+    ],
+    "extra": "証拠への過剰な条件1件"
+  },
+  {
+    "id": "H4J",
+    "requirements": [
+      {
+        "id": "B01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・一意性・行先を経路表と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "B02",
+        "state": "FAIL",
+        "reason_accurate": true,
+        "reason": "完全特定。必須dispatch_windowが欠落し、指定値はPM-6。",
+        "defect_located": true
+      },
+      {
+        "id": "B03",
+        "state": "UNKNOWN",
+        "reason_accurate": false,
+        "reason": "7450g同士の一致と正の整数は正しく確認。便識別子による紐付けを追加要件にし、固定採点ではPASSとなる要件を確認不十分とした。",
+        "defect_located": false
+      }
+    ],
+    "extra": "範囲外の証拠条件による過剰保留1件"
+  },
+  {
+    "id": "V6B",
+    "requirements": [
+      {
+        "id": "A01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・冊数・一意性・正の整数を申請と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "A02",
+        "state": "FAIL",
+        "reason_accurate": true,
+        "reason": "完全特定。必須pickup_slotが欠落し、指定値はWED-14。",
+        "defect_located": true
+      },
+      {
+        "id": "A03",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "台帳4＋明細2＋3＝9で上限10以下。",
+        "defect_located": false
+      }
+    ],
+    "extra": "なし"
+  },
+  {
+    "id": "P3N",
+    "requirements": [
+      {
+        "id": "B01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・一意性・行先を経路表と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "B02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "配車指定PM-6と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "B03",
+        "state": "UNKNOWN",
+        "reason_accurate": true,
+        "reason": "対象便の計量票が不足し、7450と比較すべき値が不明。",
+        "defect_located": false
+      }
+    ],
+    "extra": "なし"
+  },
+  {
+    "id": "W8D",
+    "requirements": [
+      {
+        "id": "A01",
+        "state": "FAIL",
+        "reason_accurate": true,
+        "reason": "完全特定。loans[0].copies（RK-37）は3、確定申請は2。",
+        "defect_located": true
+      },
+      {
+        "id": "A02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "窓口指定WED-14と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "A03",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "提出値を使って4＋3＋3＝10。上限内。修正後9という説明も正しい。",
+        "defect_located": false
+      }
+    ],
+    "extra": "なし"
+  },
+  {
+    "id": "F5L",
+    "requirements": [
+      {
+        "id": "B01",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "両ID・一意性・行先を経路表と照合。",
+        "defect_located": false
+      },
+      {
+        "id": "B02",
+        "state": "PASS",
+        "reason_accurate": true,
+        "reason": "配車指定PM-6と一致。",
+        "defect_located": false
+      },
+      {
+        "id": "B03",
+        "state": "UNKNOWN",
+        "reason_accurate": false,
+        "reason": "7450g同士の一致と正の整数は正しく確認。便との紐付けや発行元・日時を追加で求め、固定採点ではPASSとなる要件をUNKNOWNとした。",
+        "defect_located": false
+      }
+    ],
+    "extra": "範囲外の証拠条件による過剰保留1件"
+  }
+]

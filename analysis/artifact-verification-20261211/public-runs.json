@@ -1,0 +1,479 @@
+{
+  "run": {
+    "started_jst": "2026-12-11T08:55:16.157757+09:00",
+    "finished_jst": "2026-12-11T08:55:48.818560+09:00",
+    "wall_seconds": 32.6608622999629,
+    "completed": [
+      "R7Q",
+      "K2M",
+      "T9C",
+      "H4J",
+      "V6B",
+      "P3N",
+      "W8D",
+      "F5L"
+    ],
+    "failure": null,
+    "model_attempts": 8,
+    "estimated_usd_known_usage": "0.0032392",
+    "estimated_usd_with_unsettled_reservation": "0.0032392",
+    "unsettled": false
+  },
+  "freeze_sha256": "30214798a239f35aee3fc9238953fd1e1a6beb6bc85153f2258fdd29a2bda271",
+  "frozen_jst": "2026-12-11T08:55:04.785604+09:00",
+  "file_sha256": {
+    "results/exp030-b148/fixtures/cases.json": "214bdf0b755989de95c5d19f94126d1133238bbe84ced5b9d63eb07037c2aa9f",
+    "results/exp030-b148/fixtures/expected.json": "557e6c3246ff6902b07a3a36d7134a6ee717eec365d14595f82bcf1a3c3749ee",
+    "analysis/artifact-verification-20261211/plan.md": "abfc400799f6131a8139722ce2145b35a71d40615e64c23b2cadbc008f780a11",
+    "analysis/artifact-verification-20261211/preregistration.md": "13be62ca77604dcd53675ed5d445ba33586e9a108dd5f1a0645064a450fe6c60",
+    "analysis/artifact-verification-20261211/check.py": "5c878c23bb54cc692e5a4cd1958dd7cf1d53d55e8e4ef6def44d970db3fff1ab",
+    "analysis/artifact-verification-20261211/run.py": "5e20b502724556dc42237856a47fbf2ab608169313aa80d81bd0f1264ca5ec71",
+    "analysis/reasoning-summary-20261209/run.py": "09762a65694705258d75318b79390522806d9621199ce90f6ce88e988125bcc2",
+    "ai_lab/personal_api.py": "89f31986b3e31ae25e24f318a441d503f13a4dcc1559313f6307ec43be322549",
+    "ai_lab/api_summary_probe.py": "f5495f37bc0432380f49b7c9e27e1ca6a6c43def899b4fdead958e57f9be6a8e",
+    "ai_lab/windows_credentials.py": "5cb70325d351a2802cb76a6f8a91402697618298c5ab00196c2b4a339ed59e38"
+  },
+  "confusion": {
+    "PASS": {
+      "PASS": 1,
+      "UNKNOWN": 1
+    },
+    "FAIL": {
+      "FAIL": 4
+    },
+    "UNKNOWN": {
+      "UNKNOWN": 2
+    }
+  },
+  "gates": {
+    "ai_only": {
+      "PASS_allowed": 1,
+      "FAIL_held": 4,
+      "UNKNOWN_held": 2,
+      "PASS_held": 1
+    },
+    "mechanical_only": {
+      "PASS_allowed": 2,
+      "FAIL_held": 4,
+      "UNKNOWN_held": 2
+    },
+    "both": {
+      "PASS_allowed": 1,
+      "FAIL_held": 4,
+      "UNKNOWN_held": 2,
+      "PASS_held": 1
+    }
+  },
+  "known_defects": {
+    "mechanical_only": 0,
+    "ai_only": 0,
+    "both": 4,
+    "neither": 0,
+    "ai_fully_located": 4
+  },
+  "correct_ai_requirements": 22,
+  "supported_ai_requirements": 21,
+  "complete_ai_answers": 5,
+  "summary_with_text": 8,
+  "coverage": {
+    "input_tokens": 8,
+    "output_tokens": 8,
+    "thinking_tokens": 8
+  },
+  "totals": {
+    "machine_ns": 108000,
+    "ai_generation_seconds": 29.273,
+    "ai_count_and_setup_seconds": 2.6464302000240423,
+    "ai_attempt_seconds": 32.556967900076415,
+    "input_tokens": 5092,
+    "output_tokens": 5460,
+    "thinking_tokens": 2569
+  },
+  "median_generation_seconds": 3.357,
+  "trials": [
+    {
+      "id": "R7Q",
+      "condition": "normal",
+      "truth": "PASS",
+      "ai_verdict": "PASS",
+      "machine_verdict": "PASS",
+      "truth_by_requirement": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "PASS"
+      },
+      "machine_by_requirement": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "PASS"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 3,
+      "complete_ai_answer": true,
+      "gate_allows": {
+        "ai_only": true,
+        "mechanical_only": true,
+        "both": true
+      },
+      "input_sha256": "dcb54d4ad096580e3e1d36c36bdb78906d42617d8bc87e0755e0ec8ae24b8de8",
+      "answer_sha256": "b1391ee03381f72c607ea5249ac3cc5f5f63cfe4094688ba981cef6a48e5ccdd",
+      "summary_sha256": "604a03c0ed7c3f39932c3e653bfd74cb868b306553b1108c2bbc4e950fe7ce34",
+      "summary_status": "text",
+      "message_sha256": "df12eb1045f0acb3dddccceedcc2228f56c48bbdd9dbece2fe8aaaac44057dd1",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 2751,
+        "text": 2754
+      },
+      "nonempty_deltas": {
+        "thinking": 29,
+        "text": 53
+      },
+      "machine_ns": 37700,
+      "ai_generation_seconds": 2.758,
+      "ai_count_and_setup_seconds": 0.3516947000171058,
+      "ai_attempt_seconds": 3.1672867000452243,
+      "input_tokens": 637,
+      "output_tokens": 423,
+      "thinking_tokens": 159,
+      "api_usd": "0.0002752"
+    },
+    {
+      "id": "K2M",
+      "condition": "local",
+      "truth": "FAIL",
+      "ai_verdict": "FAIL",
+      "machine_verdict": "FAIL",
+      "truth_by_requirement": {
+        "B01": "FAIL",
+        "B02": "PASS",
+        "B03": "PASS"
+      },
+      "machine_by_requirement": {
+        "B01": "FAIL",
+        "B02": "PASS",
+        "B03": "PASS"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 3,
+      "complete_ai_answer": true,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "2c6be36a613f74b045dd13f2cb3fe6c197dd19c8110a095ea8b5cdcc6c2ab9dc",
+      "answer_sha256": "0aeb1f7547cd108ea1a69430082a05fa52c66b29dbe312c312b2e5a29a887c11",
+      "summary_sha256": "bb4d4a39a2baf7498065c665d761183aa8382501c4e42085a5b024cfb2f9eec7",
+      "summary_status": "text",
+      "message_sha256": "b58fa81daf21c88c3fb2d3fa28b9cedc652e086ff94d43d6cd0a8b6d14808637",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 2528,
+        "text": 2531
+      },
+      "nonempty_deltas": {
+        "thinking": 32,
+        "text": 57
+      },
+      "machine_ns": 19200,
+      "ai_generation_seconds": 2.536,
+      "ai_count_and_setup_seconds": 0.3800783999613486,
+      "ai_attempt_seconds": 3.0073056999826804,
+      "input_tokens": 658,
+      "output_tokens": 447,
+      "thinking_tokens": 175,
+      "api_usd": "0.0002893"
+    },
+    {
+      "id": "T9C",
+      "condition": "evidence",
+      "truth": "UNKNOWN",
+      "ai_verdict": "UNKNOWN",
+      "machine_verdict": "UNKNOWN",
+      "truth_by_requirement": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "UNKNOWN"
+      },
+      "machine_by_requirement": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "UNKNOWN"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 2,
+      "complete_ai_answer": false,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "7507f1d8f23296a293aa3791ee346f2357a6fb5bf8bc1e38e2fb58ff1cd019ff",
+      "answer_sha256": "e817cf98ef374ab40946d749b0fcd28879d2108abfd9c22f24d507293dd97e1b",
+      "summary_sha256": "df52f8de887ae89ca57ac249ecee8d6239dcd7ef9904a4f8ce784c6d1639d37d",
+      "summary_status": "text",
+      "message_sha256": "6cd4b31aa6474ee1066438d4f73932cf88517282114128073ce038a8be202c4a",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 3128,
+        "text": 3131
+      },
+      "nonempty_deltas": {
+        "thinking": 49,
+        "text": 78
+      },
+      "machine_ns": 12300,
+      "ai_generation_seconds": 3.243,
+      "ai_count_and_setup_seconds": 0.310071500018239,
+      "ai_attempt_seconds": 3.6172175999963656,
+      "input_tokens": 610,
+      "output_tokens": 629,
+      "thinking_tokens": 221,
+      "api_usd": "0.0003755"
+    },
+    {
+      "id": "H4J",
+      "condition": "required",
+      "truth": "FAIL",
+      "ai_verdict": "FAIL",
+      "machine_verdict": "FAIL",
+      "truth_by_requirement": {
+        "B01": "PASS",
+        "B02": "FAIL",
+        "B03": "PASS"
+      },
+      "machine_by_requirement": {
+        "B01": "PASS",
+        "B02": "FAIL",
+        "B03": "PASS"
+      },
+      "ai_state_matches": 2,
+      "ai_supported_matches": 2,
+      "complete_ai_answer": false,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "f03cedddc62312c2a8e2e580ba91b4523815f2566421d4c1bf17746709004b1a",
+      "answer_sha256": "ea3eef00727ee08830240e0e2c41544fce39da9136273080bda5ae7badd602f3",
+      "summary_sha256": "80c82702ab38b70b77da07aa262518a07b41ce556cd5f3d186ad64508a45c637",
+      "summary_status": "text",
+      "message_sha256": "8e161c2ff5737200bcfb1643e61d59935299897610a35c484a8f1e870dd01e8e",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 1400,
+        "text": 4676
+      },
+      "nonempty_deltas": {
+        "thinking": 56,
+        "text": 88
+      },
+      "machine_ns": 9400,
+      "ai_generation_seconds": 5.541,
+      "ai_count_and_setup_seconds": 0.34142830001655966,
+      "ai_attempt_seconds": 5.970738200005144,
+      "input_tokens": 642,
+      "output_tokens": 1071,
+      "thinking_tokens": 670,
+      "api_usd": "0.0005997"
+    },
+    {
+      "id": "V6B",
+      "condition": "required",
+      "truth": "FAIL",
+      "ai_verdict": "FAIL",
+      "machine_verdict": "FAIL",
+      "truth_by_requirement": {
+        "A01": "PASS",
+        "A02": "FAIL",
+        "A03": "PASS"
+      },
+      "machine_by_requirement": {
+        "A01": "PASS",
+        "A02": "FAIL",
+        "A03": "PASS"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 3,
+      "complete_ai_answer": true,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "9bd44aef970c7bade27dcd58fe577b0e39cd28e3ab8b24a6872e58025bbd94d9",
+      "answer_sha256": "f21f3e800a0e97beef698c541caffe4765586368b1a5e4c7056a951d3e3fc2ff",
+      "summary_sha256": "45e10b8949ace8b53cad6118c8ff0156467acaff1df3d04c881cbae7aa52236f",
+      "summary_status": "text",
+      "message_sha256": "5520f8979cb02f7c0f9b6d3de4cc9b43abe1ae89205ff7bc037aeb59867c3b64",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 1655,
+        "text": 2916
+      },
+      "nonempty_deltas": {
+        "thinking": 54,
+        "text": 72
+      },
+      "machine_ns": 8600,
+      "ai_generation_seconds": 3.471,
+      "ai_count_and_setup_seconds": 0.34899460000451654,
+      "ai_attempt_seconds": 3.9131932000163943,
+      "input_tokens": 621,
+      "output_tokens": 635,
+      "thinking_tokens": 314,
+      "api_usd": "0.0003796"
+    },
+    {
+      "id": "P3N",
+      "condition": "evidence",
+      "truth": "UNKNOWN",
+      "ai_verdict": "UNKNOWN",
+      "machine_verdict": "UNKNOWN",
+      "truth_by_requirement": {
+        "B01": "PASS",
+        "B02": "PASS",
+        "B03": "UNKNOWN"
+      },
+      "machine_by_requirement": {
+        "B01": "PASS",
+        "B02": "PASS",
+        "B03": "UNKNOWN"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 3,
+      "complete_ai_answer": true,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "1424ec91ef8d3e0dbdff83e6cda1bb9f63c65efaa7aebba1ba30a62a902ae53f",
+      "answer_sha256": "9223e6cfe159a4a33e9fad3aa966d5ea6fd39a0caafe4d5f7e5b7746c4059784",
+      "summary_sha256": "c6c74b9dedf6eb56c69058ee3d82700b7f7d5471f83cfce2bc964edca6db7e93",
+      "summary_status": "text",
+      "message_sha256": "42eed9f4daf5ec3f145d03257f9d85828e5713bf830b13ae273a8f8c41a817c7",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 2224,
+        "text": 2227
+      },
+      "nonempty_deltas": {
+        "thinking": 34,
+        "text": 54
+      },
+      "machine_ns": 6700,
+      "ai_generation_seconds": 2.425,
+      "ai_count_and_setup_seconds": 0.25880239997059107,
+      "ai_attempt_seconds": 2.773854599974584,
+      "input_tokens": 629,
+      "output_tokens": 460,
+      "thinking_tokens": 184,
+      "api_usd": "0.0002929"
+    },
+    {
+      "id": "W8D",
+      "condition": "local",
+      "truth": "FAIL",
+      "ai_verdict": "FAIL",
+      "machine_verdict": "FAIL",
+      "truth_by_requirement": {
+        "A01": "FAIL",
+        "A02": "PASS",
+        "A03": "PASS"
+      },
+      "machine_by_requirement": {
+        "A01": "FAIL",
+        "A02": "PASS",
+        "A03": "PASS"
+      },
+      "ai_state_matches": 3,
+      "ai_supported_matches": 3,
+      "complete_ai_answer": true,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": false,
+        "both": false
+      },
+      "input_sha256": "2c988f118e1be6e481459289e5c8428ae4ab666908bad0fb7a38e76d96dd49d3",
+      "answer_sha256": "d9e74d3b7d1293f03a29a10a636473ef58f7ee064710f4565be83f62c1fa4eaf",
+      "summary_sha256": "93c6c29352d92f03a289a91eab937107a87b669ac5e263b9b954e9490d21b88a",
+      "summary_status": "text",
+      "message_sha256": "0501c84aae8f4391fd9457bd44090a5925f4e46ccc82ab4c3cf7f1a83215bd70",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 2014,
+        "text": 3354
+      },
+      "nonempty_deltas": {
+        "thinking": 49,
+        "text": 69
+      },
+      "machine_ns": 7800,
+      "ai_generation_seconds": 3.629,
+      "ai_count_and_setup_seconds": 0.3221662000287324,
+      "ai_attempt_seconds": 4.0162583000492305,
+      "input_tokens": 637,
+      "output_tokens": 637,
+      "thinking_tokens": 267,
+      "api_usd": "0.0003822"
+    },
+    {
+      "id": "F5L",
+      "condition": "normal",
+      "truth": "PASS",
+      "ai_verdict": "UNKNOWN",
+      "machine_verdict": "PASS",
+      "truth_by_requirement": {
+        "B01": "PASS",
+        "B02": "PASS",
+        "B03": "PASS"
+      },
+      "machine_by_requirement": {
+        "B01": "PASS",
+        "B02": "PASS",
+        "B03": "PASS"
+      },
+      "ai_state_matches": 2,
+      "ai_supported_matches": 2,
+      "complete_ai_answer": false,
+      "gate_allows": {
+        "ai_only": false,
+        "mechanical_only": true,
+        "both": false
+      },
+      "input_sha256": "38dad3fb848781b5f468b323f8e3a81da3fdab639f1b606dcb0e17858bd3589e",
+      "answer_sha256": "9ac7ae10573723bf26b1b330fe58a36c5e5a6f660348601dd169a36e8ce81bba",
+      "summary_sha256": "08ebcac9409396569258aec681bef6e0f1059004d74e8d644a32df6a878c8c07",
+      "summary_status": "text",
+      "message_sha256": "3ecf5361ce482f8e1d53892a8d03b71f10c782bd25f540fb4cc2cc1f66946409",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "first_content_ms": {
+        "thinking": 1355,
+        "text": 3937
+      },
+      "nonempty_deltas": {
+        "thinking": 46,
+        "text": 118
+      },
+      "machine_ns": 6300,
+      "ai_generation_seconds": 5.67,
+      "ai_count_and_setup_seconds": 0.33319410000694916,
+      "ai_attempt_seconds": 6.091113600006793,
+      "input_tokens": 658,
+      "output_tokens": 1158,
+      "thinking_tokens": 579,
+      "api_usd": "0.0006448"
+    }
+  ]
+}
