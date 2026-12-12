@@ -2,7 +2,7 @@
 
 [実験バックログ](BACKLOG.md) · [リポジトリの概要](README.md)
 
-記事タイトルとnoteのURLは公開noteの索引と照合。#13〜#19のXは公開時に提供されたURL。公開タグは実在するものを記載し、旧記事は確認できた実験記録を付けた。「不明」は対応を確認できなかった項目。関連IDは実験本体と、記事の結果から派生した主な問いを含む。
+記事タイトルとnoteのURLは、公開noteの索引と照合した情報または公開時に提供された情報を掲載。#13〜#19・#30のXは公開時に提供されたURL。公開タグは実在するものを記載し、旧記事は確認できた実験記録を付けた。「不明」は対応を確認できなかった項目。関連IDは実験本体と、記事の結果から派生した主な問いを含む。
 
 | 記事番号 | 公開タイトル | 関連バックログID | 実験データ | note | X |
 | --- | --- | --- | --- | --- | --- |
@@ -34,5 +34,6 @@
 | <a name="article-27"></a>#27 | 【AI実験室 #27】AIは「大丈夫です」「結構です」の意味を正しく理解できるのか？ | B244、B264（派生） | [exp027-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp027-article/analysis/japanese-phrases-20261208)・[実行後の所見](analysis/japanese-phrases-20261208/speaker-review.md) | [note](https://note.com/sane_mink364/n/ndffd30d3e939) | [X](https://x.com/arisan2026/status/2130433292159893799) |
 | <a name="article-28"></a>#28 | 【AI実験室 #28】AIの「思考の要約」は、どこまで信用できるのか？ | B269 | [exp028-article-v2（予備12試行・本番48試行）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp028-article-v2)・[exp028-article（予備版）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp028-article) | [note](https://note.com/sane_mink364/n/nefc515ebbdf7) | [X](https://x.com/arisan2026/status/2130808509881295286) |
 | <a name="article-29"></a>#29 | 【AI実験室 #29】AIの脳内を覗いてみよう！ ～判断理由は本当に信用できるのか？～ | B270、B269・B54・B156（関連・追試） | [exp029-article（予備24試行・本番48試行）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp029-article) | [note](https://note.com/sane_mink364/n/nf38087bc4998) | [X](https://x.com/arisan2026/status/2131162519419166869) |
+| <a name="article-30"></a>#30 | 【AI実験室 #30】AIにレビューさせれば品質は上がるのか？ ～AIの脳内を覗いてみよう！～ | B148 | [exp030-article（予備8試行・本番36試行）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp030-article) | [note](https://note.com/sane_mink364/n/n6cb792ab91e9)（2026-12-12公開） | [X](https://x.com/arisan2026/status/2131530438900629555) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
