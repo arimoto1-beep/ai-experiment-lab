@@ -6,7 +6,7 @@ AIの能力・判断・協調・自律性を実験で検証するプロジェク
 
 ## 第32回実験　AIの脳内を覗いてみよう！ 推論要約はいつ取れるのか
 
-Claude Codeのサブスクリプション認証とMessages APIで推論要約の取得を調べ、入力長・配置・effort・課題で報告上のThinkingがどう変わるかを比較しました。主要1,130件と技術確認12件を収録した[実験記録と公開準備資料](analysis/adaptive-thinking-20261213/README.md)です。記事タイトルは仮題です。
+Claude Codeのサブスクリプション認証とMessages APIで推論要約の取得を調べ、入力長・配置・effort・課題で報告上のThinkingがどう変わるかを比較しました。主要1,130件と技術確認12件を収録した[実験記録](analysis/adaptive-thinking-20261213/README.md)です。noteとXで記事を公開し、図6枚もXで追いポストしました。 [記事・公開タグ](ARTICLES.md#article-32)
 
 ## 第20回実験　何度も否定し続けると、AIは正答を撤回するのか？
 
