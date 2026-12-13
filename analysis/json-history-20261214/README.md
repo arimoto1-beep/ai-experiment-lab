@@ -1,6 +1,8 @@
 # B130 JSON生成失敗の横断調査
 
-[調査報告](report.md) · [試行別CSV](trials.csv) · [全33実験の確認範囲](coverage.md) · [週刊AI実験室 #2 向けメモ](weekly-brief.md)
+[調査報告](report.md) · [試行別CSV](trials.csv) · [全33実験の確認範囲](coverage.md) · [週刊AI実験室 #2 向けメモ](weekly-brief.md) · [公開前監査](publication-audit.md)
+
+[図1　295試行の読取結果](figures/figure-01-reading.png) · [図2　フェンス除去後の内容評価](figures/figure-02-fence-content.png) · [図3　観測方法の変遷](figures/figure-03-timeline.png)
 
 ## 再検査
 
@@ -23,3 +25,11 @@ python -B -m analysis.json-history-20261214.recheck --output results/b130-rechec
 - `summary_format_note` は公式要約の参照観測。JSON語の検出、代表例の原文との照合、打ち切りを区別する。要約を合否の根拠にしない。
 
 Git管理するのはこの調査で得たメタデータと集計、再検査コード、既公開資料への参照。完全な再検査は、初期ログ、CLIログ、試行別の保存応答、#31・#33の非公開記録を所持する環境で行う。
+
+## 公開データからの図の再生成
+
+Pillow 12.2.0と日本語TrueTypeフォントを使う。図1・図2は公開CSVを集計し、図3の注記は確認済みの時系列に基づく。非公開記録は不要。
+
+```powershell
+python -B -m analysis.json-history-20261214.article_figures --font C:/Windows/Fonts/YuGothM.ttc --output results/b130-figures
+```
