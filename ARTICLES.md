@@ -2,6 +2,8 @@
 
 [実験バックログ](BACKLOG.md) · [リポジトリの概要](README.md)
 
+## 日刊AI実験室
+
 記事タイトルとnoteのURLは、公開noteの索引と照合した情報または公開時に提供された情報を掲載。#13〜#19・#30のXは公開時に提供されたURL。公開タグは実在するものを記載し、旧記事は確認できた実験記録を付けた。「不明」は対応を確認できなかった項目。関連IDは実験本体と、記事の結果から派生した主な問いを含む。
 
 | 記事番号 | 公開タイトル | 関連バックログID | 実験データ | note | X |
@@ -39,3 +41,13 @@
 | <a name="article-33"></a>#33 | 【AI実験室 #33】AIは分けた仕事を正しく組み上げられるのか？ ～内容は全件合格、それでも全件不合格～ | B273 | [exp033-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp033-article/analysis/artifact-integration-20261213) | [note](https://note.com/sane_mink364/n/nce75b68c6331)（2026-12-14公開） | [X](https://x.com/arisan2026/status/2132252712846909685) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
+
+## 週刊AI実験室
+
+| 号数 | 公開タイトル | 公開日（JST） | note | X | 調査資料 |
+| --- | --- | --- | --- | --- | --- |
+| <a name="weekly-01"></a>#1 | 【週刊AI実験室 #1】32回の実験を終えて、疑問は295件に増えました ～創刊特別号～ | 2026-12-13 | [note](https://note.com/sane_mink364/n/n4c95ede03515) | [X](https://x.com/arisan2026/status/2132086945887273242)（本文画像3枚の追いポストも公開済み） | [創刊号の調査資料](docs/weekly/WEEKLY_AI_LAB_01_RESEARCH.md) |
+
+週刊の号数は独立した連番。集計では日刊の実験番号数、公開記事数、モデル実行回数を別々に記録する。
+
+次号は前号の基準日・資料版と集計範囲を引き継ぎ、同じ定義で今回の累計から前号の累計を引く。過去分の遡及追加・訂正や集計範囲の変更は、期間内の増減と区別して記録する。創刊号の基準日は2026-12-13 JST（資料版 ee8a81f）。実験番号32、noteのURL確認済みの日刊記事30本、モデル実行2,363回、バックログ295件。使用量・費用・状態別件数も同じ資料の第2節を基準にする。 [創刊号の集計表](docs/weekly/WEEKLY_AI_LAB_01_RESEARCH.md#2-数字で振り返るai実験室)
