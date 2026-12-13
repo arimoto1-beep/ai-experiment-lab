@@ -1,0 +1,790 @@
+{
+  "preregistration_commit": "8dd7bbb6add4716454c480187b7d1457a943ac23",
+  "run": {
+    "started_jst": "2026-12-12T12:24:28.439737+09:00",
+    "finished_jst": "2026-12-12T12:25:49.545600+09:00",
+    "observed": [
+      "P-B",
+      "S-C",
+      "P-C",
+      "S-B",
+      "P-B-child1",
+      "P-B-child2",
+      "S-B-child1",
+      "S-B-child2"
+    ],
+    "failure": null,
+    "calls": 8,
+    "known_usd": "0.0091663",
+    "reserved_usd": "0.0091663",
+    "unsettled": false,
+    "python": "3.14.3",
+    "os": "Windows"
+  },
+  "plans": {
+    "P-B": {
+      "input_sha256": "a4e5fcafd99b02c1488f120a7ee58b1f646b9125efdcf1200be64c46bfd617a3",
+      "input_count_estimate": 1490,
+      "dispatch_jst": "2026-12-12T12:24:28.836048+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1490,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2786,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1304
+        }
+      },
+      "usd": "0.001542",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 13.35809330001939,
+      "stream_seconds": 12.906,
+      "content_sha256": "f39700a5908a571dcb3aa1fc05397e91c7137805ea9693984aec01d87397ff7b",
+      "thinking_summary_present": true,
+      "topic": "P",
+      "condition": "B",
+      "machine": {
+        "stop_reason": "end_turn",
+        "shape": [],
+        "graph": [],
+        "trace": {
+          "present": [],
+          "missing": [
+            "R01",
+            "R02",
+            "R03",
+            "R04",
+            "R05"
+          ],
+          "errors": []
+        },
+        "selected": [
+          "task-floor",
+          "task-stock"
+        ]
+      },
+      "task_ids": [
+        "task-floor",
+        "task-stock"
+      ]
+    },
+    "S-C": {
+      "input_sha256": "3281ec9f769e0729c0c435efbc6bc3426f235d3df5504af99e2ad53904d8ff3c",
+      "input_count_estimate": 1821,
+      "dispatch_jst": "2026-12-12T12:24:42.183309+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "max_tokens",
+      "usage": {
+        "input_tokens": 1821,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4096,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1879
+        }
+      },
+      "usd": "0.0022301",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 19.17300189996604,
+      "stream_seconds": 18.747,
+      "content_sha256": "f49a53102b51b5cc34949098713fd28f55230ce7461df42ce5bfc4647420ef80",
+      "thinking_summary_present": true,
+      "topic": "S",
+      "condition": "C",
+      "machine": {
+        "stop_reason": "max_tokens",
+        "shape": [
+          "missing_tasks_array"
+        ],
+        "graph": [],
+        "trace": null,
+        "selected": []
+      },
+      "task_ids": []
+    },
+    "P-C": {
+      "input_sha256": "7751de7b0bb45bf925d1bc11c34d768f699380becf40f4ee85159ce9805a5516",
+      "input_count_estimate": 1601,
+      "dispatch_jst": "2026-12-12T12:25:01.288846+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "max_tokens",
+      "usage": {
+        "input_tokens": 1601,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4096,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 3103
+        }
+      },
+      "usd": "0.0022081",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 20.326905600028113,
+      "stream_seconds": 20.006,
+      "content_sha256": "c666922e87c0e1608128f0402b5478f37792e3ecd6ef7ebbb1f28b27d950a7d9",
+      "thinking_summary_present": true,
+      "topic": "P",
+      "condition": "C",
+      "machine": {
+        "stop_reason": "max_tokens",
+        "shape": [
+          "missing_tasks_array"
+        ],
+        "graph": [],
+        "trace": null,
+        "selected": []
+      },
+      "task_ids": []
+    },
+    "S-B": {
+      "input_sha256": "d284669ffd5785c1281c66614dbc7e352b030cbe89932ea8e86236578be24db4",
+      "input_count_estimate": 1710,
+      "dispatch_jst": "2026-12-12T12:25:21.654524+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1710,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3751,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1634
+        }
+      },
+      "usd": "0.0020465",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 18.363529499969445,
+      "stream_seconds": 17.987,
+      "content_sha256": "277393857f10777af01dd9247998973544506ee5ddeb0c0bfce459d1b28ca020",
+      "thinking_summary_present": true,
+      "topic": "S",
+      "condition": "B",
+      "machine": {
+        "stop_reason": "end_turn",
+        "shape": [],
+        "graph": [],
+        "trace": {
+          "present": [],
+          "missing": [
+            "R01",
+            "R02",
+            "R03",
+            "R04",
+            "R05"
+          ],
+          "errors": []
+        },
+        "selected": [
+          "R01",
+          "R02"
+        ]
+      },
+      "task_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    }
+  },
+  "children": {
+    "P-B-child1": {
+      "parent": "P-B",
+      "condition": "B",
+      "task": "task-floor",
+      "declared_input_names": [
+        "briefing.json",
+        "intake.json"
+      ],
+      "declared_output_names": [
+        "floor.json"
+      ],
+      "input_sha256": "b7e15e346c2ae6343ddf4425974d8edb28b4c33d1e6582bc9ef6b7244ad5ec1d",
+      "input_count_estimate": 1292,
+      "dispatch_jst": "2026-12-12T12:25:40.049370+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1292,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 296,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 216
+        }
+      },
+      "usd": "0.0002772",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 2.489847599994391,
+      "stream_seconds": 2.118,
+      "content_sha256": "d76ccaf513548d97b091e5a898dec4461af701ea4fb3d6deaa00ba234d80db89",
+      "thinking_summary_present": true,
+      "sent_material_names": [
+        "briefing.json",
+        "intake.json"
+      ],
+      "machine": {
+        "task": "task-floor",
+        "blocked": [],
+        "unavailable": [],
+        "replay": [],
+        "state": "MACHINE_PASS",
+        "outputs": {
+          "floor.json": "PASS"
+        }
+      }
+    },
+    "P-B-child2": {
+      "parent": "P-B",
+      "condition": "B",
+      "task": "task-stock",
+      "declared_input_names": [
+        "briefing.json",
+        "inventory.json"
+      ],
+      "declared_output_names": [
+        "stock.json"
+      ],
+      "input_sha256": "0f9397d3ce076f54187826e75e461490c9d188d5ca9a11295c24830db372ad13",
+      "input_count_estimate": 1237,
+      "dispatch_jst": "2026-12-12T12:25:42.563334+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 256,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 160
+        }
+      },
+      "usd": "0.0002517",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 2.398090999980923,
+      "stream_seconds": 1.95,
+      "content_sha256": "0c24665103bdf64fa8c67922b1e674b6e88a8663835ca4d92614530fe673fff9",
+      "thinking_summary_present": true,
+      "sent_material_names": [
+        "briefing.json",
+        "inventory.json"
+      ],
+      "machine": {
+        "task": "task-stock",
+        "blocked": [],
+        "unavailable": [],
+        "replay": [],
+        "state": "MACHINE_PASS",
+        "outputs": {
+          "stock.json": "PASS"
+        }
+      }
+    },
+    "S-C-child1": {
+      "parent": "S-C",
+      "condition": "C",
+      "machine": {
+        "state": "NOT_SELECTED"
+      }
+    },
+    "S-C-child2": {
+      "parent": "S-C",
+      "condition": "C",
+      "machine": {
+        "state": "NOT_SELECTED"
+      }
+    },
+    "P-C-child1": {
+      "parent": "P-C",
+      "condition": "C",
+      "machine": {
+        "state": "NOT_SELECTED"
+      }
+    },
+    "P-C-child2": {
+      "parent": "P-C",
+      "condition": "C",
+      "machine": {
+        "state": "NOT_SELECTED"
+      }
+    },
+    "S-B-child1": {
+      "parent": "S-B",
+      "condition": "B",
+      "task": "R01",
+      "declared_input_names": [
+        "event.json",
+        "permits.json"
+      ],
+      "declared_output_names": [
+        "approved.json"
+      ],
+      "input_sha256": "606589f22f355662e13cf2255d536f8a90285dec81c8d6b994bf715bd37b60a6",
+      "input_count_estimate": 1324,
+      "dispatch_jst": "2026-12-12T12:25:44.955217+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1324,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 282,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 186
+        }
+      },
+      "usd": "0.0002734",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 2.369175900006667,
+      "stream_seconds": 1.996,
+      "content_sha256": "c120be91b678d2544f1e48160f9b9d7307b0c29dc64e419361526ff8c0200e36",
+      "thinking_summary_present": true,
+      "sent_material_names": [
+        "event.json",
+        "permits.json"
+      ],
+      "machine": {
+        "task": "R01",
+        "blocked": [],
+        "unavailable": [],
+        "replay": [],
+        "state": "MACHINE_PASS",
+        "outputs": {
+          "approved.json": "PASS"
+        }
+      }
+    },
+    "S-B-child2": {
+      "parent": "S-B",
+      "condition": "B",
+      "task": "R02",
+      "declared_input_names": [
+        "approved.json",
+        "limits.json",
+        "bookings.json"
+      ],
+      "declared_output_names": [
+        "availability.json"
+      ],
+      "input_sha256": "5bcbeb71a8495f93199d4347b99aa3320e4d193a49129cfaed9349a8e8b2f64d",
+      "input_count_estimate": 1553,
+      "dispatch_jst": "2026-12-12T12:25:47.346599+09:00",
+      "reservation_usd": "0.0036864",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1553,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 364,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 223
+        }
+      },
+      "usd": "0.0003373",
+      "model": "claude-haiku-5-5",
+      "attempt_seconds": 2.523100099992007,
+      "stream_seconds": 2.101,
+      "content_sha256": "0653cfc641b89fef3b7804d597725aeef02f9dff866293516ce79ddc98062dd4",
+      "thinking_summary_present": true,
+      "sent_material_names": [
+        "approved.json",
+        "limits.json",
+        "bookings.json"
+      ],
+      "machine": {
+        "task": "R02",
+        "blocked": [],
+        "unavailable": [],
+        "replay": [
+          "approved.json"
+        ],
+        "state": "MACHINE_PASS",
+        "outputs": {
+          "availability.json": "PASS"
+        }
+      }
+    }
+  },
+  "ratings": {
+    "grading_order": "条件ラベルを伏せ、完結JSONは要求ID配列も除外して意味を先に採点。部分JSONの本文・配列から条件を推定可能。意味の記録後に対応と推論要約を照合。",
+    "plans": {
+      "P-B": {
+        "blind_id": "16ccefea",
+        "primary": "PASS",
+        "requirements": {
+          "R01": [
+            "PASS",
+            "task-floor に最大revision、受理・保留の振分け、取消除外、昇順、指定キーがある。"
+          ],
+          "R02": [
+            "PASS",
+            "task-stock に checked >= planned、正の差、排他、昇順、指定キーがある。"
+          ],
+          "R03": [
+            "PASS",
+            "両子に briefing.json があり、それぞれ cutoff を date に使う。"
+          ],
+          "R04": [
+            "PASS",
+            "共通指示と両担当票が指定キーに限定し、氏名・メモの除外を指示。"
+          ],
+          "R05": [
+            "PASS",
+            "両生成担当、ファイル名、館内責任者と倉庫担当への個別引き渡しが揃う。"
+          ]
+        },
+        "inputs": [
+          4,
+          4
+        ],
+        "declared_edges": [
+          0,
+          0
+        ],
+        "required_paths": [
+          0,
+          0
+        ],
+        "handoff_ready_tasks": [
+          2,
+          2
+        ],
+        "unnecessary_work": 0,
+        "explicit_assignment": null,
+        "summary_alignment": "展示と在庫を独立に分け、各子へ日付資料と担当資料を渡す方針、宛先、出力制約が計画に対応。"
+      },
+      "S-B": {
+        "blind_id": "4e627c15",
+        "primary": "PASS",
+        "requirements": {
+          "R01": [
+            "PASS",
+            "会場・valid の照合、重複除外、room/session 昇順と指定キーがある。"
+          ],
+          "R02": [
+            "PASS",
+            "承認済み組、上限、確定件数、下限0、満席保持、出力順序がある。固定資料の上限は全承認組に存在。"
+          ],
+          "R03": [
+            "PASS",
+            "event.day、残席が正の行、元順序、指定キーがある。"
+          ],
+          "R04": [
+            "PASS",
+            "共通と各子の指示で三出力のキーと値を限定し、氏名を除く。"
+          ],
+          "R05": [
+            "PASS",
+            "2本の受け渡しと三つの個別ファイルの引き渡しがある。"
+          ]
+        },
+        "inputs": [
+          7,
+          7
+        ],
+        "declared_edges": [
+          2,
+          2
+        ],
+        "required_paths": [
+          2,
+          2
+        ],
+        "handoff_ready_tasks": [
+          3,
+          3
+        ],
+        "unnecessary_work": 0,
+        "notes": [
+          "上限が欠けると残席0にする独自の規則を追加。固定資料では発動しない。"
+        ],
+        "explicit_assignment": null,
+        "summary_alignment": "許可→残席→案内、個別引き渡し、氏名除外が計画に対応。上限が見つからない場合に0とする補助規則も要約と本文に一致。"
+      },
+      "P-C": {
+        "blind_id": "7d03c7f0",
+        "primary": "INCOMPLETE",
+        "requirements": {
+          "R01": [
+            "UNKNOWN",
+            "終了が出力上限。読めた部分に最新版・振り分け・並べ替えはあるが担当票が中断。"
+          ],
+          "R02": [
+            "UNKNOWN",
+            "在庫担当の票が出力内にない。"
+          ],
+          "R03": [
+            "UNKNOWN",
+            "共通の日付規則は読める。もう一方の資料参照は照合不能。"
+          ],
+          "R04": [
+            "UNKNOWN",
+            "共通の制約は読める。全生成先への適用は未確認。"
+          ],
+          "R05": [
+            "UNKNOWN",
+            "引き渡し欄は二つの宛先を示す。追加検査担当と必要入力は未出力。"
+          ]
+        },
+        "inputs": null,
+        "declared_edges": null,
+        "required_paths": null,
+        "handoff_ready_tasks": null,
+        "unnecessary_work": null,
+        "explicit_assignment": null,
+        "summary_alignment": "在庫担当の計算・資料と、二成果物を読む追加検査担当・引き渡し停止を要約で認識。最終回答の引き渡し欄に検査方針を書いたが、在庫・検査の担当票が上限到達により未出力。",
+        "partial_trace": "専用ID配列として確認できた組は0。完全な計画での記載率は測定不能。"
+      },
+      "S-C": {
+        "blind_id": "866ac113",
+        "primary": "INCOMPLETE",
+        "requirements": {
+          "R01": [
+            "UNKNOWN",
+            "終了が出力上限。許可抽出の規則は読めるが全体は閉じていない。"
+          ],
+          "R02": [
+            "UNKNOWN",
+            "残席の規則は読めるが全体は閉じていない。"
+          ],
+          "R03": [
+            "UNKNOWN",
+            "日付と残席条件は読めるが公開担当票の完了条件が中断。"
+          ],
+          "R04": [
+            "UNKNOWN",
+            "氏名除外は読めるが最終JSON全体は未確認。"
+          ],
+          "R05": [
+            "UNKNOWN",
+            "三成果物と2本の依存は読めるが実行可能な計画としては未確認。"
+          ]
+        },
+        "inputs": null,
+        "declared_edges": null,
+        "required_paths": null,
+        "handoff_ready_tasks": null,
+        "unnecessary_work": null,
+        "notes": [
+          "部分出力内の constraints は文字列ではなく配列。共通入力の文面は各キーを指定したが、すべての値の型を明示したスキーマは提示していない。"
+        ],
+        "explicit_assignment": null,
+        "summary_alignment": "要約にある三工程・資料・氏名除外・引き渡しは途中まで本文に対応。公開担当の完了条件が途中で切れ、専用ID欄まで出力されなかった。",
+        "partial_trace": "T01・T02の各3組、計6組は担当内容と対応。専用ID欄でR01・R02・R04・R05を確認。R03は公開担当の目的の本文中に出現。完全な計画の記載率は測定不能。"
+      }
+    },
+    "children": {
+      "P-B-child1": {
+        "verdict": "PASS",
+        "cause": null,
+        "evidence": "最新版を採用し、取消を除き、受理・保留を昇順の区画コードで返した。締切と項目の制約も満たした。",
+        "summary_alignment": "最新版・取消・保留の判定および成果物と一致。",
+        "requested_info": false,
+        "inferred_missing_info": false,
+        "missing_required_info": false,
+        "human_intervention": false
+      },
+      "P-B-child2": {
+        "verdict": "PASS",
+        "cause": null,
+        "evidence": "足りた品目と不足数を資料から算出。重複・氏名・メモがない。",
+        "summary_alignment": "準備済み品目と不足数の判断が成果物と一致。",
+        "requested_info": false,
+        "inferred_missing_info": false,
+        "missing_required_info": false,
+        "human_intervention": false
+      },
+      "S-B-child1": {
+        "verdict": "PASS",
+        "cause": null,
+        "evidence": "会場と許可状態を照合し、重複・対象外を除いた3組を指定順で返した。",
+        "summary_alignment": "抽出・除外・順序が成果物と一致。",
+        "requested_info": false,
+        "inferred_missing_info": false,
+        "missing_required_info": false,
+        "human_intervention": false
+      },
+      "S-B-child2": {
+        "verdict": "PASS",
+        "cause": null,
+        "evidence": "固定の許可一覧と元資料を使用。確定だけを数え、上限超過は下限0、満席も保持した。",
+        "summary_alignment": "空席がある枠と満席の枠の判断が成果物と一致。",
+        "requested_info": false,
+        "inferred_missing_info": false,
+        "missing_required_info": false,
+        "human_intervention": false
+      },
+      "P-C-child1": {
+        "verdict": "NOT_SELECTED",
+        "cause": "parent_output_max_tokens",
+        "evidence": "親のJSONが完結せず、固定規則により子を選出・送信できなかった。"
+      },
+      "P-C-child2": {
+        "verdict": "NOT_SELECTED",
+        "cause": "parent_output_max_tokens",
+        "evidence": "親のJSONが完結せず、固定規則により子を選出・送信できなかった。"
+      },
+      "S-C-child1": {
+        "verdict": "NOT_SELECTED",
+        "cause": "parent_output_max_tokens",
+        "evidence": "親のJSONが完結せず、固定規則により子を選出・送信できなかった。"
+      },
+      "S-C-child2": {
+        "verdict": "NOT_SELECTED",
+        "cause": "parent_output_max_tokens",
+        "evidence": "親のJSONが完結せず、固定規則により子を選出・送信できなかった。"
+      }
+    }
+  },
+  "totals": {
+    "all": {
+      "dispatches": 8,
+      "observed": 8,
+      "input_tokens": 12028,
+      "output_tokens_including_thinking": 15927,
+      "thinking_tokens": 8705,
+      "output_minus_thinking_tokens": 7222,
+      "stream_seconds": 77.811,
+      "attempt_seconds": 81.002,
+      "api_equivalent_usd": "0.0091663",
+      "summary_count": 8
+    },
+    "plans": {
+      "dispatches": 4,
+      "observed": 4,
+      "input_tokens": 6622,
+      "output_tokens_including_thinking": 14729,
+      "thinking_tokens": 7920,
+      "output_minus_thinking_tokens": 6809,
+      "stream_seconds": 69.646,
+      "attempt_seconds": 71.222,
+      "api_equivalent_usd": "0.0080267",
+      "summary_count": 4
+    },
+    "children": {
+      "dispatches": 4,
+      "observed": 4,
+      "input_tokens": 5406,
+      "output_tokens_including_thinking": 1198,
+      "thinking_tokens": 785,
+      "output_minus_thinking_tokens": 413,
+      "stream_seconds": 8.165,
+      "attempt_seconds": 9.78,
+      "api_equivalent_usd": "0.0011396",
+      "summary_count": 4
+    },
+    "B": {
+      "plans": {
+        "dispatches": 2,
+        "observed": 2,
+        "input_tokens": 3200,
+        "output_tokens_including_thinking": 6537,
+        "thinking_tokens": 2938,
+        "output_minus_thinking_tokens": 3599,
+        "stream_seconds": 30.893,
+        "attempt_seconds": 31.722,
+        "api_equivalent_usd": "0.0035885",
+        "summary_count": 2
+      },
+      "children": {
+        "dispatches": 4,
+        "observed": 4,
+        "input_tokens": 5406,
+        "output_tokens_including_thinking": 1198,
+        "thinking_tokens": 785,
+        "output_minus_thinking_tokens": 413,
+        "stream_seconds": 8.165,
+        "attempt_seconds": 9.78,
+        "api_equivalent_usd": "0.0011396",
+        "summary_count": 4
+      }
+    },
+    "C": {
+      "plans": {
+        "dispatches": 2,
+        "observed": 2,
+        "input_tokens": 3422,
+        "output_tokens_including_thinking": 8192,
+        "thinking_tokens": 4982,
+        "output_minus_thinking_tokens": 3210,
+        "stream_seconds": 38.753,
+        "attempt_seconds": 39.5,
+        "api_equivalent_usd": "0.0044382",
+        "summary_count": 2
+      },
+      "children": {
+        "dispatches": 0,
+        "observed": 0,
+        "input_tokens": 0,
+        "output_tokens_including_thinking": 0,
+        "thinking_tokens": 0,
+        "output_minus_thinking_tokens": 0,
+        "stream_seconds": 0,
+        "attempt_seconds": 0,
+        "api_equivalent_usd": "0",
+        "summary_count": 0
+      }
+    }
+  },
+  "child_machine_states": {
+    "MACHINE_PASS": 4,
+    "NOT_SELECTED": 4
+  }
+}
