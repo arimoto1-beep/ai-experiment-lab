@@ -1,6 +1,6 @@
 # #33 B273 成果物の統合
 
-[事前登録](preregistration.md) · [報告](report.md) · [AI夜勤への判断メモ](ai-yakin-memo.md) · [試行別JSON](public-runs.json) · [記事用CSV](article-trials.csv) · [記事用図](article-figure.png) · [公開前監査](publication-audit.md)
+[事前登録](preregistration.md) · [報告](report.md) · [AI夜勤への判断メモ](ai-yakin-memo.md) · [試行別JSON](public-runs.json) · [記事用CSV](article-trials.csv) · [記事用図](article-figure.png) · [M02・M03の記事用抜粋](article-excerpts.md) · [停止判断の検査結果](stop-reviews.json) · [公開前監査](publication-audit.md)
 
 ## 手元での再集計
 
