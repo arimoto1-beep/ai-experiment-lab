@@ -4,6 +4,8 @@
 
 [図1　295試行の読取結果](figures/figure-01-reading.png) · [図2　フェンス除去後の内容評価](figures/figure-02-fence-content.png) · [図3　観測方法の変遷](figures/figure-03-timeline.png)
 
+2026-12-15 JSTにAI実験室 #34として公開。 [公開記録](report.md) · [note](https://note.com/sane_mink364/n/n5377fac6e35c) · [X](https://x.com/arisan2026/status/2132601502527299740) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp034-article)
+
 ## 再検査
 
 Python 3.14.3。リポジトリルートで実施。モデル、CLI、APIへの通信は発生しない。保存済みの原本を読み取るため、元の非公開データを持つ環境と、初期の保存ディレクトリに対する読取権限が必要。調査結果の出力先は新規ファイルを指定する。

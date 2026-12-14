@@ -39,6 +39,7 @@
 | <a name="article-30"></a>#30 | 【AI実験室 #30】AIにレビューさせれば品質は上がるのか？ ～AIの脳内を覗いてみよう！～ | B148 | [exp030-article（予備8試行・本番36試行）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp030-article) | [note](https://note.com/sane_mink364/n/n6cb792ab91e9)（2026-12-12公開） | [X](https://x.com/arisan2026/status/2131530438900629555) |
 | <a name="article-32"></a>#32 | 【AI実験室 #32】AIの脳内を覗いてみよう！ 推論要約はいつ取れるのか（成果物の表題。記事の正式題は未確認） | B295 | [exp032-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp032-article/analysis/adaptive-thinking-20261213) | [note](https://note.com/sane_mink364/n/nc90de4d86118) | [X](https://x.com/arisan2026/status/2132039435671802048)（図6枚の追いポストも公開済み） |
 | <a name="article-33"></a>#33 | 【AI実験室 #33】AIは分けた仕事を正しく組み上げられるのか？ ～内容は全件合格、それでも全件不合格～ | B273 | [exp033-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp033-article/analysis/artifact-integration-20261213) | [note](https://note.com/sane_mink364/n/nce75b68c6331)（2026-12-14公開） | [X](https://x.com/arisan2026/status/2132252712846909685) |
+| <a name="article-34"></a>#34 | 【AI実験室 #34】AIは本当にJSON生成が苦手なのか？ ～過去295試行を調べ直してみた～ | B130 | [exp034-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp034-article/analysis/json-history-20261214) | [note](https://note.com/sane_mink364/n/n5377fac6e35c)（2026-12-15公開） | [X](https://x.com/arisan2026/status/2132601502527299740) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
