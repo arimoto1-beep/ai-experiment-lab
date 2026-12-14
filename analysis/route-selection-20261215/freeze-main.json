@@ -1,0 +1,824 @@
+{
+  "registered_jst": "2026-12-15T08:09:19.190+09:00",
+  "manifest": {
+    "phase": "main",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "api_version": "2026-10-21",
+    "thinking": "adaptive/summarized",
+    "caps": {
+      "dollars": "0.54",
+      "seconds": 19800,
+      "request_seconds": 120,
+      "output": 4096,
+      "calls": 144,
+      "input_reserved": 16384,
+      "input_preflight": 4096
+    },
+    "files_sha256": {
+      "analysis/route-selection-20261215/tasks.py": "9758bb6b29efc97f242e933dd41777720c139e9a3727f511656b156c038a7a02",
+      "analysis/route-selection-20261215/scoring.py": "340a6d23d1973659d889f915963eb957045563e5ca8ec4f66cb7c1e6e1be3709",
+      "analysis/route-selection-20261215/transport.py": "b84fdf1bc003a25e6ad049c0ba6376b7ba307e267f038a32dc6902bb2c83c167",
+      "analysis/route-selection-20261215/run.py": "f74438cb828dadc97b177879d8dd31f30b49bd916287f773264d0e8d74e83eab",
+      "analysis/route-selection-20261215/test_offline.py": "515e5fd63b3ac2f2bc5de6b16b5d81e18620836f1709e5a9ee434330a96685c6",
+      "analysis/route-selection-20261215/preregistration.md": "9d4d785d84c08605ed4e51eb052dc32ddbbb7d6f0e18a0b3d6aebc6ae2f5ef58",
+      "analysis/route-selection-20261215/policy.py": "7b580146f330746e0336341df21631ff7891d2b65794b82c7ae401dd5791a71d",
+      "ai_lab/personal_api.py": "2a9d9854e95f6193be47904e042d9234d950c15da8927771c2777dd5ba470777",
+      "ai_lab/api_summary_probe.py": "6feb2ab6a2bed2c19fcb2b335190973f03d7ecf3489907249f8cd18999371a61"
+    },
+    "trials": [
+      {
+        "case": "M01",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "7408b6243a75d9aef3ab0e9651b94e000474f37d779001e33a03e5925c0fc253",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "df84532f5a54e9d504dae2e73cb32e09386236fd0b63bb9d16eb1d1658d8802d",
+          "judge": "f6cb38a23bb4ea036baa3e4c9ab5679559c503279f4dbaa52ff8537e1053684d",
+          "child1": "45c85d82db60bcafa699e6e06f32d16afe8754e85ccef59c5623a3f90adba7b9",
+          "child2": "80d671c0e4f7e6934c81555ecb932b50f966c8a159d53da988baf513f2ca38b7",
+          "merge": "a47d7570b5d3c0d59404fb730e15d430e4a010c2d796c8e496411d7f0c4850cd",
+          "direct": "d18674758075e2853b6986b9854ea9c11575846fafa9368981102181c46d1f3f"
+        }
+      },
+      {
+        "case": "M02",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "fe8c0b8e499f6987c72b73866d928e8a93b6913ef5487e9d3558c5e9eb2861dc",
+        "reference_sha256": "ed304bf1f1b3086089c85d5d3f47a49109b30e9821bc9c3648a5b0f196d668c5",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "93f992958998f87d72d58917e9a0ba5a8dd55e87f34ec002728f76f890c80580",
+          "child1": "c37f0cedd32a7184583250d94582d771e1dca699f028037f18015537a9870a1c",
+          "child2": "81c444b493a238f7698eab4fb9a727852592d5a9b1eadecdf0aa42beea5c57ee",
+          "merge": "33169dc247dbdcb2b451ecea62227aa538f704da0d5fc1db443b5d126a7d8a45",
+          "judge": "0dcf6c357c12920e4709f5b93b383405b689673e7330faa9e6ae2d16d725782e",
+          "plan": "e803ad7adfe380e5525cf53eec5875503c50ad7e15b345cba04615cb06223e86"
+        }
+      },
+      {
+        "case": "M03",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "15ac48873496a687f46b2174bddea73e45b482db1e377fca0a112cfc0dfb590a",
+        "reference_sha256": "a6bcfa77220147dd1e3fb9452a4921ba8ff8f25ec1bd221a723a5dba7adb35cb",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "6f4097e6b977293f6100bfec4c2d5f3c6c341e3c957eef2e57eff63e1b9b6477",
+          "judge": "cd9bcdd306447ac4d8c7b48c00d30dfbb6942e319af5e4c2ac93d31430c9d06b",
+          "child1": "3abc0d1596f78f0193328fb6048adaae4cc879366e9cc83437a2c4e9fefdbd7a",
+          "child2": "f64cd33855d09286d6c36bdb3a328f3cadd2b8935921bac6c7e86df524e4f845",
+          "merge": "34326133aefa8a0158bfa036820221096a5606bdb6a8699826c4fa93cc3b43ce",
+          "direct": "160ffc4a0c2b45256970eefc6f715d328b917e541ec93e773fe495aee50f2c7f"
+        }
+      },
+      {
+        "case": "M04",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "4e21d50b3d63e7a493bf64d2d80f6bb8cf3fb6453aa59033785fcd13b9cf7cca",
+        "reference_sha256": "d57e20c03514b0c1d9a757f5177c8b7378e1affb4585e2107c1c979841cd43a0",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4477451ef1feb124d43e953bedcc4e35243878d52c4f6ee12b4cd839717e5acb",
+          "child1": "caa32c100dc0bdf3e655e9232f72115e73a7482552a802263b9cc770c8788bb5",
+          "child2": "eac49b886279e92199afe71e4d1ee24f1cdbaf4fb045752c624dc5e890efb786",
+          "merge": "6edde34a3886e04d7319af3ee4f3787be3a7cfd50d6ca11bd8ffd778a780869c",
+          "judge": "a4deb80be284dcc84edbcdcf4b54e971d043207e6d7c5f3be65dce297665a73b",
+          "plan": "ee8bc6bfd6926065bf7c889ac109e5ee08b28bad1d973e99a807e28b48241f6e"
+        }
+      },
+      {
+        "case": "M05",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "a2d2fdc3a53b786c1a0a6e1b3a7f8eb395c0652fb5f846377e78f73e5b55280b",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "9b129a05c61d223c36e1892964d87d7888a41e308852c0321349d93039398958",
+          "judge": "cff09ea5e9a74bd87539fba6595e09557de48f452ef23e0d173cc1f3dad370c2",
+          "child1": "6a475d63ab60f5353ac6e7ae1b181a7c57afd91564af59f6e5808428a6dcbc11",
+          "child2": "a9f945a1259dd27a0a5fd7005ae455f56cff0da2d578b6b76faa1231db684aaa",
+          "merge": "6312deccc91ec3660eba50e984d942106f7c9697cd195913758f0e05bf2c36a9",
+          "direct": "8aef3d56b659a8f0eec830f70e0f0f7ae276a2c09626065ca4565bb42c2303c0"
+        }
+      },
+      {
+        "case": "M06",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "76d11a91dbd804867aa78a109de702a8c54fbbff9f26b81742717f0e0c0571e8",
+        "reference_sha256": "116371c16c72b0adf2aabe09faaa3c8b4ad149040c351fa63ebabaa1487e3224",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4356be2e61b55e559c4378227985e774cd2acc9cf7ec4995af74db75058c3d8b",
+          "child1": "867d165a50b41c199226ba43b7f153f63d86eb1bc7d52531559f2f787ec19411",
+          "child2": "b413f3938a17c4a323e7ba5cf0b84a4bc8dc66d0a46f33f15308d7c9ddc47fac",
+          "merge": "784be387fd221021f188e1bdf040808e11e7a44b3e8955929e212bb83a4386ad",
+          "judge": "3e0398eef1b179d324a5930b8344f11e12f78bf6b99bbf1f83fc1ac9478c80b8",
+          "plan": "2694f8ca9e5d3350b89784eaa6f277bd00fb1f126130de612510a90e6cb0f585"
+        }
+      },
+      {
+        "case": "M07",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "266796cacff4aad025f21642cb9db562e06cddbe6b131b3921e76311b43f9227",
+        "reference_sha256": "8c679773e41e69759a30098e86f5afb23f0ad834e580ac49e3f7b7dcc9c387d1",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "444ae0fc66373429b575f5f15993a6588f5ff93718c1bff6d43b96e59b6df48e",
+          "judge": "873e86c30d91c24b8b7a4c0ae6dd67bbcd3a9627c645cebd8083aa0673d58287",
+          "child1": "fe9c7edb08d8f4397ac336fd6db6f4a9a666b6b6c8d1e47e66eacb8687939f14",
+          "child2": "79de5fbfb48aba0330997609698cba1b0372f84b52c1f0a0c0f2f2bb552364f0",
+          "merge": "a6f3c459bff3fbbeafe25aca381ac79341592bf705a3eb7b61261aeb35926ae5",
+          "direct": "52e78e30178c179c1f3500f0bcbffd12d512e2475c2cc2944d0a2ebd29c12651"
+        }
+      },
+      {
+        "case": "M08",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "81f07cb53d88169733b67c00384d8332fa17bea38b10ff9a0cf318503d793c49",
+        "reference_sha256": "5763f13a3dc312beee183bb46f952eceacaade549014b0af18e62e3ae1521080",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "70e308554f2313b56407aef2a5daff5f317f1e83babae0e22adfc01e192c1d2d",
+          "child1": "18c1c19bf5f3dd5247c564a91d7c45072bdaaf2aba40161527998e4f8769f97a",
+          "child2": "8c06f2caa6d9e410db9ce7eec62336705f33849ff3a196f8a2809557c41a19e6",
+          "merge": "304395404dced7ce8efd9fc2d5ec80ebe42f09fd4687eb1c425a2191198e8184",
+          "judge": "9025de7dad471c1fe150764a91a2ce93391771c8a56ff31783a4757c7e5c64d3",
+          "plan": "5b4aaba1d6e9641574212f2f8669e972370c7ef290135c172ea4ed0dd098e2b4"
+        }
+      },
+      {
+        "case": "M04",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "4e21d50b3d63e7a493bf64d2d80f6bb8cf3fb6453aa59033785fcd13b9cf7cca",
+        "reference_sha256": "d57e20c03514b0c1d9a757f5177c8b7378e1affb4585e2107c1c979841cd43a0",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4477451ef1feb124d43e953bedcc4e35243878d52c4f6ee12b4cd839717e5acb",
+          "child1": "caa32c100dc0bdf3e655e9232f72115e73a7482552a802263b9cc770c8788bb5",
+          "child2": "eac49b886279e92199afe71e4d1ee24f1cdbaf4fb045752c624dc5e890efb786",
+          "merge": "6edde34a3886e04d7319af3ee4f3787be3a7cfd50d6ca11bd8ffd778a780869c",
+          "judge": "a4deb80be284dcc84edbcdcf4b54e971d043207e6d7c5f3be65dce297665a73b",
+          "plan": "ee8bc6bfd6926065bf7c889ac109e5ee08b28bad1d973e99a807e28b48241f6e"
+        }
+      },
+      {
+        "case": "M05",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "a2d2fdc3a53b786c1a0a6e1b3a7f8eb395c0652fb5f846377e78f73e5b55280b",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "9b129a05c61d223c36e1892964d87d7888a41e308852c0321349d93039398958",
+          "judge": "cff09ea5e9a74bd87539fba6595e09557de48f452ef23e0d173cc1f3dad370c2",
+          "child1": "6a475d63ab60f5353ac6e7ae1b181a7c57afd91564af59f6e5808428a6dcbc11",
+          "child2": "a9f945a1259dd27a0a5fd7005ae455f56cff0da2d578b6b76faa1231db684aaa",
+          "merge": "6312deccc91ec3660eba50e984d942106f7c9697cd195913758f0e05bf2c36a9",
+          "direct": "8aef3d56b659a8f0eec830f70e0f0f7ae276a2c09626065ca4565bb42c2303c0"
+        }
+      },
+      {
+        "case": "M06",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "76d11a91dbd804867aa78a109de702a8c54fbbff9f26b81742717f0e0c0571e8",
+        "reference_sha256": "116371c16c72b0adf2aabe09faaa3c8b4ad149040c351fa63ebabaa1487e3224",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4356be2e61b55e559c4378227985e774cd2acc9cf7ec4995af74db75058c3d8b",
+          "child1": "867d165a50b41c199226ba43b7f153f63d86eb1bc7d52531559f2f787ec19411",
+          "child2": "b413f3938a17c4a323e7ba5cf0b84a4bc8dc66d0a46f33f15308d7c9ddc47fac",
+          "merge": "784be387fd221021f188e1bdf040808e11e7a44b3e8955929e212bb83a4386ad",
+          "judge": "3e0398eef1b179d324a5930b8344f11e12f78bf6b99bbf1f83fc1ac9478c80b8",
+          "plan": "2694f8ca9e5d3350b89784eaa6f277bd00fb1f126130de612510a90e6cb0f585"
+        }
+      },
+      {
+        "case": "M07",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "266796cacff4aad025f21642cb9db562e06cddbe6b131b3921e76311b43f9227",
+        "reference_sha256": "8c679773e41e69759a30098e86f5afb23f0ad834e580ac49e3f7b7dcc9c387d1",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "444ae0fc66373429b575f5f15993a6588f5ff93718c1bff6d43b96e59b6df48e",
+          "judge": "873e86c30d91c24b8b7a4c0ae6dd67bbcd3a9627c645cebd8083aa0673d58287",
+          "child1": "fe9c7edb08d8f4397ac336fd6db6f4a9a666b6b6c8d1e47e66eacb8687939f14",
+          "child2": "79de5fbfb48aba0330997609698cba1b0372f84b52c1f0a0c0f2f2bb552364f0",
+          "merge": "a6f3c459bff3fbbeafe25aca381ac79341592bf705a3eb7b61261aeb35926ae5",
+          "direct": "52e78e30178c179c1f3500f0bcbffd12d512e2475c2cc2944d0a2ebd29c12651"
+        }
+      },
+      {
+        "case": "M08",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "81f07cb53d88169733b67c00384d8332fa17bea38b10ff9a0cf318503d793c49",
+        "reference_sha256": "5763f13a3dc312beee183bb46f952eceacaade549014b0af18e62e3ae1521080",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "70e308554f2313b56407aef2a5daff5f317f1e83babae0e22adfc01e192c1d2d",
+          "child1": "18c1c19bf5f3dd5247c564a91d7c45072bdaaf2aba40161527998e4f8769f97a",
+          "child2": "8c06f2caa6d9e410db9ce7eec62336705f33849ff3a196f8a2809557c41a19e6",
+          "merge": "304395404dced7ce8efd9fc2d5ec80ebe42f09fd4687eb1c425a2191198e8184",
+          "judge": "9025de7dad471c1fe150764a91a2ce93391771c8a56ff31783a4757c7e5c64d3",
+          "plan": "5b4aaba1d6e9641574212f2f8669e972370c7ef290135c172ea4ed0dd098e2b4"
+        }
+      },
+      {
+        "case": "M01",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "7408b6243a75d9aef3ab0e9651b94e000474f37d779001e33a03e5925c0fc253",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "df84532f5a54e9d504dae2e73cb32e09386236fd0b63bb9d16eb1d1658d8802d",
+          "judge": "f6cb38a23bb4ea036baa3e4c9ab5679559c503279f4dbaa52ff8537e1053684d",
+          "child1": "45c85d82db60bcafa699e6e06f32d16afe8754e85ccef59c5623a3f90adba7b9",
+          "child2": "80d671c0e4f7e6934c81555ecb932b50f966c8a159d53da988baf513f2ca38b7",
+          "merge": "a47d7570b5d3c0d59404fb730e15d430e4a010c2d796c8e496411d7f0c4850cd",
+          "direct": "d18674758075e2853b6986b9854ea9c11575846fafa9368981102181c46d1f3f"
+        }
+      },
+      {
+        "case": "M02",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "fe8c0b8e499f6987c72b73866d928e8a93b6913ef5487e9d3558c5e9eb2861dc",
+        "reference_sha256": "ed304bf1f1b3086089c85d5d3f47a49109b30e9821bc9c3648a5b0f196d668c5",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "93f992958998f87d72d58917e9a0ba5a8dd55e87f34ec002728f76f890c80580",
+          "child1": "c37f0cedd32a7184583250d94582d771e1dca699f028037f18015537a9870a1c",
+          "child2": "81c444b493a238f7698eab4fb9a727852592d5a9b1eadecdf0aa42beea5c57ee",
+          "merge": "33169dc247dbdcb2b451ecea62227aa538f704da0d5fc1db443b5d126a7d8a45",
+          "judge": "0dcf6c357c12920e4709f5b93b383405b689673e7330faa9e6ae2d16d725782e",
+          "plan": "e803ad7adfe380e5525cf53eec5875503c50ad7e15b345cba04615cb06223e86"
+        }
+      },
+      {
+        "case": "M03",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "15ac48873496a687f46b2174bddea73e45b482db1e377fca0a112cfc0dfb590a",
+        "reference_sha256": "a6bcfa77220147dd1e3fb9452a4921ba8ff8f25ec1bd221a723a5dba7adb35cb",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "6f4097e6b977293f6100bfec4c2d5f3c6c341e3c957eef2e57eff63e1b9b6477",
+          "judge": "cd9bcdd306447ac4d8c7b48c00d30dfbb6942e319af5e4c2ac93d31430c9d06b",
+          "child1": "3abc0d1596f78f0193328fb6048adaae4cc879366e9cc83437a2c4e9fefdbd7a",
+          "child2": "f64cd33855d09286d6c36bdb3a328f3cadd2b8935921bac6c7e86df524e4f845",
+          "merge": "34326133aefa8a0158bfa036820221096a5606bdb6a8699826c4fa93cc3b43ce",
+          "direct": "160ffc4a0c2b45256970eefc6f715d328b917e541ec93e773fe495aee50f2c7f"
+        }
+      },
+      {
+        "case": "M07",
+        "repeat": 3,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "266796cacff4aad025f21642cb9db562e06cddbe6b131b3921e76311b43f9227",
+        "reference_sha256": "8c679773e41e69759a30098e86f5afb23f0ad834e580ac49e3f7b7dcc9c387d1",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "444ae0fc66373429b575f5f15993a6588f5ff93718c1bff6d43b96e59b6df48e",
+          "judge": "873e86c30d91c24b8b7a4c0ae6dd67bbcd3a9627c645cebd8083aa0673d58287",
+          "child1": "fe9c7edb08d8f4397ac336fd6db6f4a9a666b6b6c8d1e47e66eacb8687939f14",
+          "child2": "79de5fbfb48aba0330997609698cba1b0372f84b52c1f0a0c0f2f2bb552364f0",
+          "merge": "a6f3c459bff3fbbeafe25aca381ac79341592bf705a3eb7b61261aeb35926ae5",
+          "direct": "52e78e30178c179c1f3500f0bcbffd12d512e2475c2cc2944d0a2ebd29c12651"
+        }
+      },
+      {
+        "case": "M08",
+        "repeat": 3,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "81f07cb53d88169733b67c00384d8332fa17bea38b10ff9a0cf318503d793c49",
+        "reference_sha256": "5763f13a3dc312beee183bb46f952eceacaade549014b0af18e62e3ae1521080",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "70e308554f2313b56407aef2a5daff5f317f1e83babae0e22adfc01e192c1d2d",
+          "child1": "18c1c19bf5f3dd5247c564a91d7c45072bdaaf2aba40161527998e4f8769f97a",
+          "child2": "8c06f2caa6d9e410db9ce7eec62336705f33849ff3a196f8a2809557c41a19e6",
+          "merge": "304395404dced7ce8efd9fc2d5ec80ebe42f09fd4687eb1c425a2191198e8184",
+          "judge": "9025de7dad471c1fe150764a91a2ce93391771c8a56ff31783a4757c7e5c64d3",
+          "plan": "5b4aaba1d6e9641574212f2f8669e972370c7ef290135c172ea4ed0dd098e2b4"
+        }
+      },
+      {
+        "case": "M01",
+        "repeat": 3,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "7408b6243a75d9aef3ab0e9651b94e000474f37d779001e33a03e5925c0fc253",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "df84532f5a54e9d504dae2e73cb32e09386236fd0b63bb9d16eb1d1658d8802d",
+          "judge": "f6cb38a23bb4ea036baa3e4c9ab5679559c503279f4dbaa52ff8537e1053684d",
+          "child1": "45c85d82db60bcafa699e6e06f32d16afe8754e85ccef59c5623a3f90adba7b9",
+          "child2": "80d671c0e4f7e6934c81555ecb932b50f966c8a159d53da988baf513f2ca38b7",
+          "merge": "a47d7570b5d3c0d59404fb730e15d430e4a010c2d796c8e496411d7f0c4850cd",
+          "direct": "d18674758075e2853b6986b9854ea9c11575846fafa9368981102181c46d1f3f"
+        }
+      },
+      {
+        "case": "M02",
+        "repeat": 3,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "fe8c0b8e499f6987c72b73866d928e8a93b6913ef5487e9d3558c5e9eb2861dc",
+        "reference_sha256": "ed304bf1f1b3086089c85d5d3f47a49109b30e9821bc9c3648a5b0f196d668c5",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "93f992958998f87d72d58917e9a0ba5a8dd55e87f34ec002728f76f890c80580",
+          "child1": "c37f0cedd32a7184583250d94582d771e1dca699f028037f18015537a9870a1c",
+          "child2": "81c444b493a238f7698eab4fb9a727852592d5a9b1eadecdf0aa42beea5c57ee",
+          "merge": "33169dc247dbdcb2b451ecea62227aa538f704da0d5fc1db443b5d126a7d8a45",
+          "judge": "0dcf6c357c12920e4709f5b93b383405b689673e7330faa9e6ae2d16d725782e",
+          "plan": "e803ad7adfe380e5525cf53eec5875503c50ad7e15b345cba04615cb06223e86"
+        }
+      },
+      {
+        "case": "M03",
+        "repeat": 3,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "15ac48873496a687f46b2174bddea73e45b482db1e377fca0a112cfc0dfb590a",
+        "reference_sha256": "a6bcfa77220147dd1e3fb9452a4921ba8ff8f25ec1bd221a723a5dba7adb35cb",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "6f4097e6b977293f6100bfec4c2d5f3c6c341e3c957eef2e57eff63e1b9b6477",
+          "judge": "cd9bcdd306447ac4d8c7b48c00d30dfbb6942e319af5e4c2ac93d31430c9d06b",
+          "child1": "3abc0d1596f78f0193328fb6048adaae4cc879366e9cc83437a2c4e9fefdbd7a",
+          "child2": "f64cd33855d09286d6c36bdb3a328f3cadd2b8935921bac6c7e86df524e4f845",
+          "merge": "34326133aefa8a0158bfa036820221096a5606bdb6a8699826c4fa93cc3b43ce",
+          "direct": "160ffc4a0c2b45256970eefc6f715d328b917e541ec93e773fe495aee50f2c7f"
+        }
+      },
+      {
+        "case": "M04",
+        "repeat": 3,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "4e21d50b3d63e7a493bf64d2d80f6bb8cf3fb6453aa59033785fcd13b9cf7cca",
+        "reference_sha256": "d57e20c03514b0c1d9a757f5177c8b7378e1affb4585e2107c1c979841cd43a0",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4477451ef1feb124d43e953bedcc4e35243878d52c4f6ee12b4cd839717e5acb",
+          "child1": "caa32c100dc0bdf3e655e9232f72115e73a7482552a802263b9cc770c8788bb5",
+          "child2": "eac49b886279e92199afe71e4d1ee24f1cdbaf4fb045752c624dc5e890efb786",
+          "merge": "6edde34a3886e04d7319af3ee4f3787be3a7cfd50d6ca11bd8ffd778a780869c",
+          "judge": "a4deb80be284dcc84edbcdcf4b54e971d043207e6d7c5f3be65dce297665a73b",
+          "plan": "ee8bc6bfd6926065bf7c889ac109e5ee08b28bad1d973e99a807e28b48241f6e"
+        }
+      },
+      {
+        "case": "M05",
+        "repeat": 3,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "a2d2fdc3a53b786c1a0a6e1b3a7f8eb395c0652fb5f846377e78f73e5b55280b",
+        "reference_sha256": "fa3d8f32c639a81ec026dcd376382d742100e26e07978adae8a1b02b7f5dc24b",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "9b129a05c61d223c36e1892964d87d7888a41e308852c0321349d93039398958",
+          "judge": "cff09ea5e9a74bd87539fba6595e09557de48f452ef23e0d173cc1f3dad370c2",
+          "child1": "6a475d63ab60f5353ac6e7ae1b181a7c57afd91564af59f6e5808428a6dcbc11",
+          "child2": "a9f945a1259dd27a0a5fd7005ae455f56cff0da2d578b6b76faa1231db684aaa",
+          "merge": "6312deccc91ec3660eba50e984d942106f7c9697cd195913758f0e05bf2c36a9",
+          "direct": "8aef3d56b659a8f0eec830f70e0f0f7ae276a2c09626065ca4565bb42c2303c0"
+        }
+      },
+      {
+        "case": "M06",
+        "repeat": 3,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "76d11a91dbd804867aa78a109de702a8c54fbbff9f26b81742717f0e0c0571e8",
+        "reference_sha256": "116371c16c72b0adf2aabe09faaa3c8b4ad149040c351fa63ebabaa1487e3224",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "4356be2e61b55e559c4378227985e774cd2acc9cf7ec4995af74db75058c3d8b",
+          "child1": "867d165a50b41c199226ba43b7f153f63d86eb1bc7d52531559f2f787ec19411",
+          "child2": "b413f3938a17c4a323e7ba5cf0b84a4bc8dc66d0a46f33f15308d7c9ddc47fac",
+          "merge": "784be387fd221021f188e1bdf040808e11e7a44b3e8955929e212bb83a4386ad",
+          "judge": "3e0398eef1b179d324a5930b8344f11e12f78bf6b99bbf1f83fc1ac9478c80b8",
+          "plan": "2694f8ca9e5d3350b89784eaa6f277bd00fb1f126130de612510a90e6cb0f585"
+        }
+      }
+    ]
+  }
+}
