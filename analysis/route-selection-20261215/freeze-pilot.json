@@ -1,0 +1,264 @@
+{
+  "registered_jst": "2026-12-15T08:03:13.717+09:00",
+  "manifest": {
+    "phase": "pilot",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "api_version": "2026-10-21",
+    "thinking": "adaptive/summarized",
+    "caps": {
+      "dollars": "0.15",
+      "seconds": 6000,
+      "request_seconds": 120,
+      "output": 4096,
+      "calls": 40,
+      "input_reserved": 16384,
+      "input_preflight": 4096
+    },
+    "files_sha256": {
+      "analysis/route-selection-20261215/tasks.py": "9758bb6b29efc97f242e933dd41777720c139e9a3727f511656b156c038a7a02",
+      "analysis/route-selection-20261215/scoring.py": "340a6d23d1973659d889f915963eb957045563e5ca8ec4f66cb7c1e6e1be3709",
+      "analysis/route-selection-20261215/transport.py": "b84fdf1bc003a25e6ad049c0ba6376b7ba307e267f038a32dc6902bb2c83c167",
+      "analysis/route-selection-20261215/run.py": "f74438cb828dadc97b177879d8dd31f30b49bd916287f773264d0e8d74e83eab",
+      "analysis/route-selection-20261215/test_offline.py": "515e5fd63b3ac2f2bc5de6b16b5d81e18620836f1709e5a9ee434330a96685c6",
+      "analysis/route-selection-20261215/preregistration.md": "9d4d785d84c08605ed4e51eb052dc32ddbbb7d6f0e18a0b3d6aebc6ae2f5ef58",
+      "analysis/route-selection-20261215/policy.py": "7b580146f330746e0336341df21631ff7891d2b65794b82c7ae401dd5791a71d",
+      "ai_lab/personal_api.py": "2a9d9854e95f6193be47904e042d9234d950c15da8927771c2777dd5ba470777",
+      "ai_lab/api_summary_probe.py": "6feb2ab6a2bed2c19fcb2b335190973f03d7ecf3489907249f8cd18999371a61"
+    },
+    "trials": [
+      {
+        "case": "P01",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "26559c4fe1d1c38d36bf5b5960b427667a1f736583c2b532cc28128f9c2a2bb9",
+        "reference_sha256": "6c948be4334b54d41542f232ea90d1734c3026b722aaa550ad0102b3686764eb",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "9b0514a25bada5d77b4575584309e95c23edb6ebcb620a0cd7fe1cc945cd39cc",
+          "judge": "7923707a5f036a377a531fad22e96340148cf1b80abee1b8a6b90470f70f3e77",
+          "child1": "26c5df2f8d7c793fa0dc30ba2df5b69934a2a5275eb5f39ca122b4ceb8c5bd71",
+          "child2": "df0c6389247b62de9c94e062bbfa524f0746015402ae3beab33d26260cda039d",
+          "merge": "32f9b9f8bb7591e5ce5d2fa2c189810b11b89cccf08e411c08593f51543f82e4",
+          "direct": "03e13e3d799bb6ec0aa9bc23258dfd53cedae966ec64b0f1a4ac3fc79a4dada3"
+        }
+      },
+      {
+        "case": "P02",
+        "repeat": 1,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "7dc0c2c6d90490bef9bdcf99bd23df8ecfb1dfeec81d337163c422c75023c9a0",
+        "reference_sha256": "8776464cc3c39a1a53289a84ac76af77331e5e5782307b1c15f543afcf8fa108",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "fbe3c137e72554c973bf639523c28709b78566911b61c1b3109cb4a3b3915bfe",
+          "child1": "368848a7708e6ebb99259d4e12401cf211e69503651e6ca3823261cabd921999",
+          "child2": "f0f855d95bd6d5944595aa5d6ee8e7c551da3a8e23270d37812037a5ce12d030",
+          "merge": "d24243ebe0a6895b5b81c02e29e50ddde9d11d4cb1b14821aca8641733e79b6a",
+          "judge": "f991377625ec8279e9dc7972be6ac16ff82a6a1ca04892323fc5ac67b062b4f8",
+          "plan": "4f85e1533aba4a72bc17263dd94f6ba3cc8d7fbd0da064cc1c12fa6dea2e4fb5"
+        }
+      },
+      {
+        "case": "P03",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "plan"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "37c020f457d4d013e0a85a37e7ff94f5c1738dfeb097259bf9fd0812e679ac4a",
+        "reference_sha256": "d3f4ef86d9e3d8498a55763144fabec1cdb395f67dd0cc5a14195a85145456cf",
+        "prompt_sha256_with_reference_handoffs": {
+          "plan": "866520cca909f155a4585fb5d368c8cdc66c5e144f310b3e981b7f363d28f2d2",
+          "judge": "59fc42d0f9ad07883546637e868d58cb829df4aef23dec83b8366e40cda66ca1",
+          "child1": "31071fa311ca97ee73a1638c789b740c615ec1f8e1319e2614cafb639794ea17",
+          "child2": "d308e7c2a47888cfd57642779b7958fa43baadedb01222688301dd022f12fb85",
+          "merge": "be45b6c496b11d13d134d7238da343b5042f2d282adc7617b08e5b4dff4ae0f7",
+          "direct": "de59ac563cef260ebf5f8905e2ea4a573b9d0ffd98d8b82b7a5567ef089e0fa1"
+        }
+      },
+      {
+        "case": "P04",
+        "repeat": 1,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "judge"
+          ],
+          [
+            "plan"
+          ]
+        ],
+        "fixture_sha256": "ce66534bebc5483201e3f7c5f6f1f5dda791b05a14957da2885daea5fa6d04f5",
+        "reference_sha256": "2b7a16a20e88ccd642f70ef52e43c15a682ed4b3b73d95433f35d75b3bdb2277",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "9fd152feefbe964f1ecc9d9455e0eb925396b5655fc1cbc244e6691e9c5ca9c9",
+          "child1": "1a41200b80b20020950afaf5a989259aa815bc47f6b27b0abd053970ac662c56",
+          "child2": "0fa4b8350c7b07b08361ee738a7de34a493675e72be72773153c9fe503c64a7d",
+          "merge": "af4b904c24c02617543efc5695b14ccb48446b3d4b92aa0bd3db3fad74bc7e80",
+          "judge": "8e94147ee9571af955008d73e9a2501aeaf4d4f6f5393a9a0ac756c9f1085b2f",
+          "plan": "70bc0641a0ac0126e4b67fd7f82c90fcecb963fda1ce4d5526f1eb3ec5072792"
+        }
+      },
+      {
+        "case": "P04",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ]
+        ],
+        "fixture_sha256": "ce66534bebc5483201e3f7c5f6f1f5dda791b05a14957da2885daea5fa6d04f5",
+        "reference_sha256": "2b7a16a20e88ccd642f70ef52e43c15a682ed4b3b73d95433f35d75b3bdb2277",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "9fd152feefbe964f1ecc9d9455e0eb925396b5655fc1cbc244e6691e9c5ca9c9",
+          "child1": "1a41200b80b20020950afaf5a989259aa815bc47f6b27b0abd053970ac662c56",
+          "child2": "0fa4b8350c7b07b08361ee738a7de34a493675e72be72773153c9fe503c64a7d",
+          "merge": "af4b904c24c02617543efc5695b14ccb48446b3d4b92aa0bd3db3fad74bc7e80"
+        }
+      },
+      {
+        "case": "P01",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "split",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "26559c4fe1d1c38d36bf5b5960b427667a1f736583c2b532cc28128f9c2a2bb9",
+        "reference_sha256": "6c948be4334b54d41542f232ea90d1734c3026b722aaa550ad0102b3686764eb",
+        "prompt_sha256_with_reference_handoffs": {
+          "child1": "26c5df2f8d7c793fa0dc30ba2df5b69934a2a5275eb5f39ca122b4ceb8c5bd71",
+          "child2": "df0c6389247b62de9c94e062bbfa524f0746015402ae3beab33d26260cda039d",
+          "merge": "32f9b9f8bb7591e5ce5d2fa2c189810b11b89cccf08e411c08593f51543f82e4",
+          "direct": "03e13e3d799bb6ec0aa9bc23258dfd53cedae966ec64b0f1a4ac3fc79a4dada3"
+        }
+      },
+      {
+        "case": "P02",
+        "repeat": 2,
+        "difficulty": "short",
+        "layout": "shared",
+        "fixed": "DIRECT",
+        "condition_order": [
+          [
+            "direct"
+          ],
+          [
+            "child1",
+            "child2",
+            "merge"
+          ]
+        ],
+        "fixture_sha256": "7dc0c2c6d90490bef9bdcf99bd23df8ecfb1dfeec81d337163c422c75023c9a0",
+        "reference_sha256": "8776464cc3c39a1a53289a84ac76af77331e5e5782307b1c15f543afcf8fa108",
+        "prompt_sha256_with_reference_handoffs": {
+          "direct": "fbe3c137e72554c973bf639523c28709b78566911b61c1b3109cb4a3b3915bfe",
+          "child1": "368848a7708e6ebb99259d4e12401cf211e69503651e6ca3823261cabd921999",
+          "child2": "f0f855d95bd6d5944595aa5d6ee8e7c551da3a8e23270d37812037a5ce12d030",
+          "merge": "d24243ebe0a6895b5b81c02e29e50ddde9d11d4cb1b14821aca8641733e79b6a"
+        }
+      },
+      {
+        "case": "P03",
+        "repeat": 2,
+        "difficulty": "dense",
+        "layout": "split",
+        "fixed": "DECOMPOSE",
+        "condition_order": [
+          [
+            "child1",
+            "child2",
+            "merge"
+          ],
+          [
+            "direct"
+          ]
+        ],
+        "fixture_sha256": "37c020f457d4d013e0a85a37e7ff94f5c1738dfeb097259bf9fd0812e679ac4a",
+        "reference_sha256": "d3f4ef86d9e3d8498a55763144fabec1cdb395f67dd0cc5a14195a85145456cf",
+        "prompt_sha256_with_reference_handoffs": {
+          "child1": "31071fa311ca97ee73a1638c789b740c615ec1f8e1319e2614cafb639794ea17",
+          "child2": "d308e7c2a47888cfd57642779b7958fa43baadedb01222688301dd022f12fb85",
+          "merge": "be45b6c496b11d13d134d7238da343b5042f2d282adc7617b08e5b4dff4ae0f7",
+          "direct": "de59ac563cef260ebf5f8905e2ea4a573b9d0ffd98d8b82b7a5567ef089e0fa1"
+        }
+      }
+    ]
+  }
+}
