@@ -1,0 +1,150 @@
+{
+  "registered_jst": "2026-12-16T14:37:52.278+09:00",
+  "manifest": {
+    "phase": "main",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "api_version": "2026-10-21",
+    "thinking": "adaptive/summarized",
+    "output_cap": 16384,
+    "job_calls": 12,
+    "job_seconds": 900,
+    "caps": {
+      "usd": "0.90",
+      "seconds": 10800,
+      "calls": 150
+    },
+    "total_usd": "1.20",
+    "request_seconds": 120,
+    "input_reserved": 16384,
+    "input_preflight": 4096,
+    "prompt_bytes": 16384,
+    "files_sha256": {
+      "analysis/decomposition-depth-20261216/fixtures.py": "95171705615d58c76cf64b8fc567b80825eb23bcf593a98554151c787c5d0fb2",
+      "analysis/decomposition-depth-20261216/grading.py": "e014e58765c8bf0baf16cf803d5d6553ed3aa9d2c419551743a589b4f8e5ff03",
+      "analysis/decomposition-depth-20261216/transport.py": "780ac8d0191b74b5304a1e59e2194f95afedd061aa42b14ed04a8cbbd1dcc970",
+      "analysis/decomposition-depth-20261216/run.py": "4d6535dc17985298de4f4b92cedd222dbf569a87c20dc4c78419c90b5997624f",
+      "analysis/decomposition-depth-20261216/test_offline.py": "6a5ae298e388545e4cab106d70bff0b53d20b14e7d4e78708c5a0c5bdc42a15f",
+      "analysis/decomposition-depth-20261216/preregistration.md": "c037099fe7ee87c76d9c671b13dc2899966d31db77e41fe95999bd796269e97f",
+      "analysis/decomposition-depth-20261216/promote.py": "bdd38260b0db6b2d4c14fc0c80c0fc11747f062ea04ee0b778b8526a84462a9a",
+      "analysis/route-selection-20261215/tasks.py": "9758bb6b29efc97f242e933dd41777720c139e9a3727f511656b156c038a7a02",
+      "analysis/route-selection-20261215/scoring.py": "340a6d23d1973659d889f915963eb957045563e5ca8ec4f66cb7c1e6e1be3709",
+      "ai_lab/personal_api.py": "2a9d9854e95f6193be47904e042d9234d950c15da8927771c2777dd5ba470777",
+      "ai_lab/api_summary_probe.py": "6feb2ab6a2bed2c19fcb2b335190973f03d7ecf3489907249f8cd18999371a61"
+    },
+    "cases": {
+      "M07": {
+        "layout": "split",
+        "fixture_sha256": "266796cacff4aad025f21642cb9db562e06cddbe6b131b3921e76311b43f9227",
+        "reference_sha256": "8c679773e41e69759a30098e86f5afb23f0ad834e580ac49e3f7b7dcc9c387d1",
+        "direct_prompt_sha256": "52e78e30178c179c1f3500f0bcbffd12d512e2475c2cc2944d0a2ebd29c12651",
+        "plan_prompt_sha256": {
+          "oneshot": "62d49313f1ee45f39d056d97ae5ffb32038018142f5c7a7d6f6bffaffd3c3f2e",
+          "recursive": "8423bdeb88204aa8f4da04337de2aab77e7aab510a0178554149167724f95c67"
+        }
+      },
+      "M08": {
+        "layout": "shared",
+        "fixture_sha256": "81f07cb53d88169733b67c00384d8332fa17bea38b10ff9a0cf318503d793c49",
+        "reference_sha256": "5763f13a3dc312beee183bb46f952eceacaade549014b0af18e62e3ae1521080",
+        "direct_prompt_sha256": "70e308554f2313b56407aef2a5daff5f317f1e83babae0e22adfc01e192c1d2d",
+        "plan_prompt_sha256": {
+          "oneshot": "782d8bee6e1c2b0a493a9290b03fdf6a3172bfc5ed82d33b8f0a0ecabd3c0114",
+          "recursive": "f6c42923f54aa171a8fe62e447c7f993462e145aadcb0295ee63feb19621a8e7"
+        }
+      }
+    },
+    "order": [
+      [
+        "M07",
+        1,
+        "direct"
+      ],
+      [
+        "M07",
+        1,
+        "oneshot"
+      ],
+      [
+        "M07",
+        1,
+        "recursive"
+      ],
+      [
+        "M08",
+        1,
+        "oneshot"
+      ],
+      [
+        "M08",
+        1,
+        "recursive"
+      ],
+      [
+        "M08",
+        1,
+        "direct"
+      ],
+      [
+        "M08",
+        2,
+        "oneshot"
+      ],
+      [
+        "M08",
+        2,
+        "recursive"
+      ],
+      [
+        "M08",
+        2,
+        "direct"
+      ],
+      [
+        "M07",
+        2,
+        "recursive"
+      ],
+      [
+        "M07",
+        2,
+        "direct"
+      ],
+      [
+        "M07",
+        2,
+        "oneshot"
+      ],
+      [
+        "M07",
+        3,
+        "recursive"
+      ],
+      [
+        "M07",
+        3,
+        "direct"
+      ],
+      [
+        "M07",
+        3,
+        "oneshot"
+      ],
+      [
+        "M08",
+        3,
+        "direct"
+      ],
+      [
+        "M08",
+        3,
+        "oneshot"
+      ],
+      [
+        "M08",
+        3,
+        "recursive"
+      ]
+    ]
+  }
+}
