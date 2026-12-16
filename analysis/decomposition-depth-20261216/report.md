@@ -1,6 +1,6 @@
 # AI実験室 #36 B208 直接実行・一括分解・再帰分解
 
-記事タイトル案「【AI実験室 #36】AIに仕事を細かく分けさせると品質は上がるのか？ ～AIの脳内を覗いてみよう！～」
+2026-12-17 JSTに、AI実験室 #36「AIに仕事を細かく分けさせると品質は上がるのか？ ～分ける前に、考える余裕を与えてみた～」として公開。公開データは成果物確定コミット `f83c83ea6f351147b7b0570579ecb853ba79c370`。公開後の追加モデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n97fea9c01bab) · [X](https://x.com/arisan2026/status/2133341960979251537) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp036-article)
 
 [事前登録](preregistration.md) · [設計案](design.md) · [記事用集計表](article-tables.md) · [仕事別CSV](jobs.csv) · [呼び出し別CSV](calls.csv) · [AI夜勤向け判断メモ](ai-yakin-memo.md)
 

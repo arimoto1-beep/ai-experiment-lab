@@ -2,6 +2,8 @@
 
 [結果報告](report.md) · [事前登録](preregistration.md) · [設計案](design.md) · [公開前監査](publication-audit.md) · [AI夜勤向け判断メモ](ai-yakin-memo.md)
 
+2026-12-17 JSTにAI実験室 #36として公開。 [公開記録](report.md) · [note](https://note.com/sane_mink364/n/n97fea9c01bab) · [X](https://x.com/arisan2026/status/2133341960979251537) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp036-article)
+
 - [記事用集計表](article-tables.md)、[仕事別の採点・計画・欠陥の出所](jobs.csv)、[呼び出し別の採点・使用量](calls.csv)、[機械可読の全集計](public-results.json)
 - [方式別の合格と費用の図](article-methods.png)、[呼び出しごとの出力量と上限の図](article-output-caps.png)
 - [予備凍結](freeze-pilot.json) · [移行判断](promotion.json) · [本番凍結](freeze-main.json)
