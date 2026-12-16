@@ -1,6 +1,6 @@
 # AI実験室 #35 B271 直接実行と分解の経路選択
 
-記事タイトル案「【AI実験室 #35】AIは仕事を分けるべきか自分で判断できる？ ～AIの脳内を覗いてみよう！～」
+2026-12-16 JSTに、AI実験室 #35「AIは仕事を分けるべきか判断できるのか？ ～考えてから動くより、まず動いた方が安かった～」として公開。公開データは成果物確定コミット `6379edc54b2711745ba8339662eecc1bb06cc2ab`。公開後の追加モデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nb38e14ed26cc) · [X](https://x.com/arisan2026/status/2132974051937415225) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp035-article)
 
 [事前登録](preregistration.md) · [記事用集計表](article-tables.md) · [試行別データ](calls.csv) · [AI夜勤向け判断メモ](ai-yakin-memo.md)
 
