@@ -62,14 +62,15 @@ def panel(c, x, y, w, problem, cells, key):
 
 def figure(data, font, key, title, subtitle, note, path):
     cells = data["main"]["cells"]
-    c = Canvas((1400, 850), font)
+    c = Canvas((1400, 880), font)
     c.text((48, 34), title, 34)
     c.text((48, 88), subtitle, 20, MUTED)
     for index, problem in enumerate(("E1", "E2", "H1", "H2")):
         col, row = index % 2, index // 2
         panel(c, 48 + col * 680, 150 + row * 320, 470, problem, cells[problem], key)
     c.text((48, 776), "点は1試行（各条件4回、全48試行とも正答）。黒い縦線は中央値。横軸は問題ごとに異なる。", 17, MUTED)
-    c.text((48, 804), note, 17, MUTED)
+    c.text((48, 804), "Aは前置きなしではなく、難易度に触れない同じ長さの中立文「これから一つ問題を出します。」を置いた条件。", 17, MUTED)
+    c.text((48, 832), note, 17, MUTED)
     c.image.save(path)
 
 

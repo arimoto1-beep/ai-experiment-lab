@@ -129,7 +129,9 @@ def fmt(value, digits=0):
 def tables(result):
     main = result["main"]
     lines = ["# AI実験室 #37 記事用集計表", "",
-             "公開集計（`public-results.json`）から `analyze.py` が生成。本番48試行、Claude Haiku 5.5・effort high・出力上限16,384。",
+             "公開集計（`public-results.json`）から `analyze.py` が生成。本番48試行、Claude Haiku 5.5・effort high・出力上限16,384。"
+             "条件Aは前置きなしではなく、難易度に触れない同じ長さの中立文「これから一つ問題を出します。」を置いた条件。"
+             "全件正答のため、難易度の紹介が正答率に与える影響は評価できない。",
              "", "## 問題×条件（各4試行）", "",
              "| 問題 | 条件 | 正答 | Thinking発生 | Thinking 中央値（範囲） | 最終回答 中央値 | 回答時間 中央値 | 費用 USD |",
              "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: |"]

@@ -27,7 +27,7 @@ def main():
         for row in mine:
             assert int(row["answer_tokens"]) == int(row["output_tokens"]) - int(row["thinking_tokens"])
     for name in ("trials.csv", "public-results.json", "report.md", "article-tables.md", "summary-review.json",
-                 "README.md", "publication-audit.md", "preregistration.md", "promotion.json"):
+                 "README.md", "publication-audit.md", "examples.md", "preregistration.md", "promotion.json"):
         path = run.HERE / name
         if path.exists():
             assert not FORBIDDEN.search(path.read_text(encoding="utf-8")), name
