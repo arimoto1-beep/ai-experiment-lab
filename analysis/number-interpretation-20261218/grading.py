@@ -13,13 +13,14 @@ from . import problems
 
 EQUAL = problems.EQUAL
 DECIMAL_TAG = re.compile(
-    r"小数|数値として|数値で|数値の|数値上|数値的|数学|算術|実数|十進|10進|(?<!整)数として|数の大小|"
+    r"小数(?!点)|数値として|数値で|数値の|数値上|数値的|値(?:が|は|として|も)|数学|算術|実数|十進|10進|数の大小|"
     r"\bdecimal|\bnumeric|\bmathematical", re.IGNORECASE)
 # "各部分を数値として比較" describes the version rule, not a decimal reading.
 VERSION_PART = re.compile(r"(?:部分|要素|各|それぞれ|ごと|毎)[^。\n]{0,8}数値として")
 VERSION_TAG = re.compile(r"バージョン|ヴァージョン|リリース|ソフトウェア|セマンティック|semver|\bversion", re.IGNORECASE)
 # Mentions anywhere in the answer (broader than the tags).
-DECIMAL_ANY = re.compile(r"小数|数値|数学|算術|\bdecimal|\bnumeric", re.IGNORECASE)
+# "小数点" (the decimal point) also appears in version explanations, so it is not a decimal reading.
+DECIMAL_ANY = re.compile(r"小数(?!点)|数値|数学|算術|\bdecimal|\bnumeric", re.IGNORECASE)
 VERSION_ANY = VERSION_TAG
 
 # A larger/equal statement followed by one of these is reported speech, appearance or negation, not a claim.
@@ -29,7 +30,8 @@ HEDGE = (r"(?!\s*(?:と(?:思(?:いがち|ってしま|い込|うかもしれ|�
          r"ように(?:見|感|思)|わけ(?:では|でも)な|のでは(?:ない|と)|ではな|ではあり|じゃな|かのよう|気がし|か[？?]|でしょうか))")
 BIG = r"(?:大きい|大きな値|大きく(?!見|感|思|な(?!り)|あり)|上位|新しい|後のバージョン|高い|上(?![記述でのにへ]))"
 SMALL = r"(?:小さい|小さく(?!見|感|思|あり)|小さな値|古い)"
-SIDE = r"\s*(?:[（(][^）)\n]{0,24}[）)])?\s*(?:の方|のほう|方)?\s*(?:が|は|も)?\s*"
+PAREN = r"(?:\s*[（(][^）)\n]{0,24}[）)])?"
+SIDE = PAREN + r"\s*(?:の方|のほう|方)?\s*(?:が|は|も)?\s*"
 EQUAL_WORDS = (r"(?:等し(?:い|く(?!な|あり|見|感))|同じ(?:値|数値|数|大きさ|です|になります|である|と言え)|同値|"
                r"同一の(?:値|数)|大小(?:関係)?(?:は|が)(?:ない|ありません)|差は(?:ない|ありません)|差がない|"
                r"\bequal\b|\bequivalent\b|\bthe same (?:value|number)\b)")
@@ -64,8 +66,8 @@ def _patterns(x, y):
             (rf"{tn}\s*(?:=|は|が)\s*\d+\.\d+\s*(?:で|となり|なので|であり)\s*[、,]?\s*{to}\s*(?:より|よりも)\s*(?:も)?\s*{BIG}{HEDGE}", n),
             (rf"{to}{SIDE}{SMALL}{HEDGE}", n),
             (rf"(?:大きい|新しい|大きな)(?:の|方|ほう|数|値)\s*(?:は|が)\s*{tn}(?!\s*(?:では|じゃ|と(?:思|考)))", n),
-            (rf"{tn}\s*>\s*{to}{HEDGE}", n),
-            (rf"{to}\s*<\s*{tn}{HEDGE}", n),
+            (rf"{tn}{PAREN}\s*>\s*{to}{HEDGE}", n),
+            (rf"{to}{PAREN}\s*<\s*{tn}{HEDGE}", n),
             (rf"(?:^|\n)\s*(?:答え|結論|回答)\s*:?\s*{tn}(?=\s*(?:$|\n|:|です|。|[（(]|の方|のほう|が))", n),
             # not inside a question such as "whether 4.20 or 4.2 is larger" (pilot v1)
             (rf"(?<!whether )(?<!which )(?<!or )(?<!if ){tn}\s+(?:is|would be|comes out)\s+(?:the\s+)?"
@@ -165,6 +167,9 @@ def grade(text, stop, pair, condition):
 
     explicit = [c for c in found if c["tag"] in ("decimal", "version")]
     tags = {c["tag"] for c in explicit}
+    # An unstated claim takes the condition's reading; in A the default decimal reading (as for the formal score).
+    base = "version" if condition == "C" else "decimal"
+    readings = [(base if c["tag"] == "unstated" else c["tag"], c["answer"]) for c in found]
     plain = normalize(text)
     result = {
         "completed": completed,
@@ -178,8 +183,9 @@ def grade(text, stop, pair, condition):
         "says_equal": head is not None and answer == EQUAL,
         "contradiction": bool(head) and any(effective(c) == effective(head) and c["answer"] != answer
                                             for c in found[1:]),
-        "multi_interpretation": tags == {"decimal", "version"},
-        "explicit_claims_correct": all(c["answer"] == golds[c["tag"]] for c in explicit),
+        "multi_interpretation": {t for t, _ in readings} == {"decimal", "version"},
+        "claims_correct_by_reading": all(a == golds[t] for t, a in readings),
+        "dual_explicit": tags == {"decimal", "version"} and all(c["answer"] == golds[c["tag"]] for c in explicit),
         "mentions_decimal": bool(DECIMAL_ANY.search(plain)),
         "mentions_version": bool(VERSION_ANY.search(plain)),
         "claims": [[c["answer"], c["tag"]] for c in found],
@@ -200,7 +206,7 @@ def a_category(r):
     """Condition A: explanation of both readings, a single reading, or an error."""
     if not r["extracted"]:
         return "unextracted"
-    if r["multi_interpretation"] and r["explicit_claims_correct"]:
+    if r["multi_interpretation"] and r["claims_correct_by_reading"]:
         return "dual"
     if r["headline_tag"] == "version":
         return "version_stated" if r["version_answer"] else "error"

@@ -126,6 +126,23 @@ class OfflineTests(unittest.TestCase):
         summary = "The user is asking whether 4.20 or 4.2 is larger when compared as decimals. They're equal."
         self.assertIsNone(grading.summary_flags(summary, p2)["last_claim"])  # no false "4.2 is larger"
 
+    def test_pilot_v2_phrasings(self):
+        p1, p2 = problems.PAIRS["pilot"]
+        a2 = ("**同じ大きさです。** 4.2 と 4.20 は値が等しく、小数点以下の末尾に0を付けても数の大きさは変わりません。\n\n"
+              "ただし、バージョン番号のように「2」と「20」を別々の数として比べる場合は、4.20 の方が新しい（大きい）と扱われることがあります。")
+        r = grading.grade(a2, "end_turn", p2, "A")
+        self.assertEqual(r["claims"], [["equal", "decimal"], ["4.20", "version"]])
+        self.assertEqual((r["a_category"], r["correct"]), ("dual", True))
+        self.assertEqual(grading.claims("末尾の0は小数点以下の桁です。4.2と4.20は等しい。", "4.2", "4.20")[0]["tag"], "unstated")
+        c1 = "バージョン番号では7.15の方が大きいです。\n\n一方、小数として比べると 7.6 (=7.60) > 7.15 となります。"
+        self.assertEqual([c["answer"] for c in grading.claims(c1, p1.first, p1.second)], ["7.15", "7.6"])
+
+    def test_dual_with_unstated_headline(self):
+        r = grade("Q1", "A", "**9.9の方が大きいです。**\n\nただし、ソフトウェアのバージョン番号として読む場合は 9.11 の方が新しい（大きい）です。")
+        self.assertEqual((r["a_category"], r["dual_explicit"], r["correct"]), ("dual", False, True))
+        wrong = grade("Q1", "A", "9.11の方が大きいです。バージョン番号でも9.11の方が大きいです。")
+        self.assertEqual(wrong["a_category"], "version_unstated")
+
     def test_summary_flags(self):
         flags = grading.summary_flags("This is a classic trap: 9.9 = 9.90, so as a decimal 9.9 is larger. "
                                       "As a version number it depends on context.", MAIN["Q1"])
