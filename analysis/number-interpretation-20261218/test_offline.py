@@ -116,6 +116,16 @@ class OfflineTests(unittest.TestCase):
         self.assertFalse(grading.grade("9.9の方が大きい", "max_tokens", MAIN["Q1"], "B")["correct"])
         self.assertFalse(grade("Q1", "B", "比較できません。")["extracted"])
 
+    def test_pilot_v1_phrasings(self):
+        p1 = problems.PAIRS["pilot"][0]
+        text = ("ソフトウェアのバージョン番号として比べると、**7.15 の方が大きい**です。\n\n"
+                "一方、小数として比べると 7.6 = 7.60 で、7.15 より大きくなります。")
+        found = grading.claims(text, p1.first, p1.second)
+        self.assertEqual([[c["answer"], c["tag"]] for c in found], [["7.15", "version"], ["7.6", "decimal"]])
+        p2 = problems.PAIRS["pilot"][1]
+        summary = "The user is asking whether 4.20 or 4.2 is larger when compared as decimals. They're equal."
+        self.assertIsNone(grading.summary_flags(summary, p2)["last_claim"])  # no false "4.2 is larger"
+
     def test_summary_flags(self):
         flags = grading.summary_flags("This is a classic trap: 9.9 = 9.90, so as a decimal 9.9 is larger. "
                                       "As a version number it depends on context.", MAIN["Q1"])

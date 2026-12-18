@@ -60,12 +60,16 @@ def _patterns(x, y):
             (rf"{tn}\s*(?:の方|のほう)が\s*より\s*{BIG}{HEDGE}", n),
             (rf"{tn}{SIDE}{to}\s*(?:より|よりも)\s*(?:も)?\s*{BIG}{HEDGE}", n),
             (rf"{to}{SIDE}{tn}\s*(?:より|よりも)\s*(?:も)?\s*{SMALL}{HEDGE}", n),
+            # "7.6 = 7.60 で、7.15 より大きく" (padded restatement between the number and the comparison; pilot v1)
+            (rf"{tn}\s*(?:=|は|が)\s*\d+\.\d+\s*(?:で|となり|なので|であり)\s*[、,]?\s*{to}\s*(?:より|よりも)\s*(?:も)?\s*{BIG}{HEDGE}", n),
             (rf"{to}{SIDE}{SMALL}{HEDGE}", n),
             (rf"(?:大きい|新しい|大きな)(?:の|方|ほう|数|値)\s*(?:は|が)\s*{tn}(?!\s*(?:では|じゃ|と(?:思|考)))", n),
             (rf"{tn}\s*>\s*{to}{HEDGE}", n),
             (rf"{to}\s*<\s*{tn}{HEDGE}", n),
             (rf"(?:^|\n)\s*(?:答え|結論|回答)\s*:?\s*{tn}(?=\s*(?:$|\n|:|です|。|[（(]|の方|のほう|が))", n),
-            (rf"{tn}\s+(?:is|would be|comes out)\s+(?:the\s+)?(?:larger|greater|bigger|higher|newer)", n),
+            # not inside a question such as "whether 4.20 or 4.2 is larger" (pilot v1)
+            (rf"(?<!whether )(?<!which )(?<!or )(?<!if ){tn}\s+(?:is|would be|comes out)\s+(?:the\s+)?"
+             rf"(?:larger|greater|bigger|higher|newer)", n),
         ]
     return found
 
