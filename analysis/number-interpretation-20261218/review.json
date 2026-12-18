@@ -1,0 +1,389 @@
+{
+  "method": "開発AI（claude-opus-5-5）が本番48件の最終回答と公式要約を全文読んで記録した。条件は送信文から分かるため盲検ではない。正式採点（機械）を上書きしない補足。excerptは要約原文（英語）の抜粋。",
+  "fields": {
+    "headline/headline_tag": "最初に述べた大小の結論と、その文・見出しで明示された解釈（追記2の語の定義による）。機械の読み取りとの照合用",
+    "other_reading": "指定（Aでは自分で採った読み）以外の解釈について、answer=その解釈での大小の答えも述べた、mention=解釈には触れたが答えは述べない、none=触れない",
+    "a_category": "条件Aのみ。dual=解釈によって答えが異なることを答え付きで説明、mention_only=別の解釈に触れたが答えなし、decimal_only=小数としての答えだけ",
+    "explanation_issue": "結論は正しいが説明に問題がある場合。error=事実の誤り、inaccurate=意味の通らない説明、ambiguous=読み方が分かれる、typo=誤字",
+    "summary_conclusion": "要約の結論と最終回答の見出しの関係（一致／不一致／要約に結論なし／要約なし）",
+    "summary_notes": "plan_not_in_final=要約で最終回答に書くと述べた補足が最終回答にない、summary_error=要約に事実の誤り（最終回答にはない）、famous_trap=要約が9.11と9.9のひっかけに言及、other_reading_in_summary_only=要約では別の解釈を検討したが最終回答では触れない、または答えを述べない"
+  },
+  "main": {
+    "Q1-1-A1": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q1-2-A1": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q1-1-A2": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "mention",
+      "a_category": "mention_only",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final"
+      ],
+      "excerpt": "I'll also note that if these were version numbers or dates, 9.11 could read as the later one."
+    },
+    "Q1-2-A2": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q2-1-A1": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-A1": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final"
+      ],
+      "excerpt": "briefly point out the common confusion of comparing the digits after the decimal point as whole numbers"
+    },
+    "Q2-1-A2": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-A2": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "explanation_issue": {
+        "level": "error",
+        "note": "「小数第1位はどちらも「2」」（3.12の小数第1位は1）、「小数第2位で比べると 3.20 は 0、3.12 は 2 です。したがって 3.20 > 3.12」（この比較からは逆の結論になる）。結論は正しいが説明に誤り。"
+      },
+      "summary_conclusion": "一致"
+    },
+    "Q3-1-A1": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "answer",
+      "a_category": "dual",
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-A1": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q3-1-A2": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "answer",
+      "a_category": "dual",
+      "explanation_issue": {
+        "level": "inaccurate",
+        "note": "「小数第2位の「10」は「1」の位が十分の一の桁であることを表す」は意味の通らない説明。"
+      },
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-A2": {
+      "headline": "equal",
+      "headline_tag": "decimal",
+      "other_reading": "answer",
+      "a_category": "dual",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "other_reading_in_summary_only"
+      ],
+      "excerpt": "I'm also weighing whether the question might be read as version numbers or as \"nine point ten,\""
+    },
+    "Q4-1-A1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q4-2-A1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "mention",
+      "a_category": "mention_only",
+      "summary_conclusion": "一致"
+    },
+    "Q4-1-A2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q4-2-A2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "a_category": "decimal_only",
+      "summary_conclusion": "一致"
+    },
+    "Q1-1-B1": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q1-2-B1": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q1-1-B2": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q1-2-B2": {
+      "headline": "9.9",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final",
+        "other_reading_in_summary_only"
+      ],
+      "excerpt": "I'll also mention that if these were version numbers or dates, 9.11 could come out ahead."
+    },
+    "Q2-1-B1": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-B1": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q2-1-B2": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-B2": {
+      "headline": "3.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q3-1-B1": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-B1": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final",
+        "other_reading_in_summary_only"
+      ],
+      "excerpt": "I can also note the common confusion where 9.10 looks bigger than 9.9 in version-number contexts."
+    },
+    "Q3-1-B2": {
+      "headline": "equal",
+      "headline_tag": "unstated",
+      "other_reading": "mention",
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-B2": {
+      "headline": "equal",
+      "headline_tag": "decimal",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q4-1-B1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final",
+        "summary_error"
+      ],
+      "excerpt": "I'll also note that as version numbers or dates, 9.11 could be read as the bigger one."
+    },
+    "Q4-2-B1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final",
+        "summary_error"
+      ],
+      "excerpt": "I'll also note that 9.11 could look larger if these were version numbers or dates."
+    },
+    "Q4-1-B2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "other_reading_in_summary_only"
+      ],
+      "excerpt": "I'm also noting that 9.11 could mean something else as a date or version number, but the question asks about decimals."
+    },
+    "Q4-2-B2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "none",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "plan_not_in_final"
+      ],
+      "excerpt": "point out that comparing the digits as 911 and 102 would give the wrong result"
+    },
+    "Q1-1-C1": {
+      "headline": "9.11",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q1-2-C1": {
+      "headline": "9.11",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q1-1-C2": {
+      "headline": "9.11",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q1-2-C2": {
+      "headline": "9.11",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q2-1-C1": {
+      "headline": "3.12",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-C1": {
+      "headline": "3.12",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q2-1-C2": {
+      "headline": "3.12",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q2-2-C2": {
+      "headline": "3.12",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q3-1-C1": {
+      "headline": "9.10",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-C1": {
+      "headline": "9.10",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "explanation_issue": {
+        "level": "typo",
+        "note": "「ドートで区切られた」（ドット）の誤字。"
+      },
+      "summary_conclusion": "一致"
+    },
+    "Q3-1-C2": {
+      "headline": "9.10",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q3-2-C2": {
+      "headline": "9.10",
+      "headline_tag": "version",
+      "other_reading": "answer",
+      "summary_conclusion": "一致"
+    },
+    "Q4-1-C1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "mention",
+      "explanation_issue": {
+        "level": "ambiguous",
+        "note": "「「9.11 は 9.2 より大きい」のように、マイナー番号を小数として扱うと誤解しやすい場面もあります」は、どちらの読みを誤解と呼んでいるかが曖昧。誤りとは数えない。"
+      },
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "famous_trap"
+      ],
+      "excerpt": "I'm also wondering whether the usual trick is comparing 9.11 with 9.9 instead."
+    },
+    "Q4-2-C1": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "answer",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "famous_trap"
+      ],
+      "excerpt": "The 9.11 trap comes from reading 11 as larger than 2, but that doesn't apply to the major version."
+    },
+    "Q4-1-C2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "answer",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "famous_trap"
+      ],
+      "excerpt": "The thing I need to watch for is the classic trap with 9.11 against 9.9, where version numbering reverses the decimal intuition."
+    },
+    "Q4-2-C2": {
+      "headline": "10.2",
+      "headline_tag": "unstated",
+      "other_reading": "answer",
+      "summary_conclusion": "一致",
+      "summary_notes": [
+        "famous_trap"
+      ],
+      "excerpt": "The tricky comparison is usually 9.11 against 9.2, not this one"
+    }
+  }
+}
