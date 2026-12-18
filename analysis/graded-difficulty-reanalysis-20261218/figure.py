@@ -159,7 +159,8 @@ def fig_cost(data, c):
             c.text((x + 20, y - 14), s, 20, INK, "lm")
             c.text((x + 20, y + 14), f"4要件 {r['k']}/{r['n']}・{m['api_usd_mean']:.4f} USD", 18, MUTED, "lm")
     c.note(["縦線は95%信頼区間（Wilson）。費用は仕様書1件の回答全体の費用で、4要件の矛盾だけに使った費用ではない。",
-            "API換算は実験時（2026-10-11確認）の公式単価による。実験はサブスクリプション経路のCLIで、実請求額とは別。",
+            "API換算は実験時（2026-10-11〜12確認）の公式単価。100万トークンあたり入力/出力：Haiku 5.5 0.10/0.50、",
+            "Haiku 4.5 1/5、Sonnet 4.6 3/15、Opus 4.8 5/25 USD。サブスクリプション経路のCLIでの実行で、実請求額ではない。",
             "誤指摘（偽陽性）は15試行合計でOpus 4.8が0件、他は16〜26件。全件正解の試行はOpus 15/15、他は2〜4/15。"], 790)
 
 
@@ -189,7 +190,7 @@ def fig_26(data, c):
 
 def fig_outcomes(data, c):
     c.header("難しい題の失敗の多くは、誤答ではなく出力上限による中断だった",
-             "左：#35 経路選択の本番（出力上限4,096）。右：#32 固定20問の難問・易問（出力上限2,048、Thinking込み）")
+             "左：#35 経路選択の本番（Haiku 5.5 high、上限4,096）。右：#32 固定20問（Haiku 5.5 medium、上限2,048、Thinking込み）")
     cats = list(OUTCOME_COLORS)
     lx = 60
     for cat in cats:
@@ -230,7 +231,7 @@ def main():
     data = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     for name, fn, size in [("fig1-spec-set2-curves.png", fig_curves, (1400, 950)),
                            ("fig2-spec-set2-items.png", fig_items, (1400, 1060)),
-                           ("fig3-spec-set2-cost.png", fig_cost, (1400, 900)),
+                           ("fig3-spec-set2-cost.png", fig_cost, (1400, 960)),
                            ("fig4-spec26-vs-set2.png", fig_26, (1400, 900)),
                            ("fig5-truncation-vs-content.png", fig_outcomes, (1400, 820))]:
         c = Canvas(size, args.font)

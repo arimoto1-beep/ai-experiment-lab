@@ -198,7 +198,7 @@ def study32():
                    "出力上限で中断": sum(r["stop"] == "max_tokens" for r in sub),
                    "内容の誤り": sum(r["stop"] == "end_turn" and r["correct"] != "True" for r in sub)}
             assert sum(cnt.values()) == len(sub)
-            rows.append({"study": "#32 Adaptive Thinking（固定20問）", "series": {"A": "基準", "S": "16Kシステム文", "H": "16K履歴"}[cond],
+            rows.append({"study": "#32 Adaptive Thinking（固定20問）", "model": "claude-haiku-5-5", "effort": "medium", "series": {"A": "基準", "S": "16Kシステム文", "H": "16K履歴"}[cond],
                          "level_factor": "問題の難しさ", "level": {"easy": "易しい四則演算", "hard": "難問"}[diff],
                          "n": len(sub), **cnt,
                          "thinking_median": statistics.median(int(r["thinking"] or 0) for r in sub),
@@ -222,6 +222,32 @@ def study37():
     return rows, {"trials.csv": sha(d / "trials.csv")}
 
 
+# 費用の算出条件。各実験が保存したAPI換算額をそのまま使い、この再分析では再計算しない。
+COST_BASIS = [
+    {"study": "#2〜#4 第2セット", "route": "Claude Code CLI・サブスクリプション認証（2026-10-12実行）",
+     "unit_prices_usd_per_mtok": {"claude-haiku-5-5": "入力0.10・出力0.50・キャッシュ読み0.01・1時間書き込み0.20",
+                                  "claude-haiku-4-5": "入力1・出力5・キャッシュ読み0.10・1時間書き込み2",
+                                  "claude-sonnet-4-6": "入力3・出力15・キャッシュ読み0.30・1時間書き込み6",
+                                  "claude-opus-4-8": "入力5・出力25・キャッシュ読み0.50・1時間書き込み10"},
+     "pricing_checked_on": "Haiku 5.5・Opus 4.8は2026-10-11、Sonnet 4.6・Haiku 4.5は2026-10-12（Anthropic公式料金表）",
+     "billing": "サブスクリプションの利用枠で実行。API換算額は実請求額ではない"},
+    {"study": "#26", "route": "Claude Code CLI 2.1.302・サブスクリプション認証（2026-12-07実行）",
+     "unit_prices_usd_per_mtok": {"claude-haiku-5-5": "入力0.10・出力0.50・キャッシュ読み0.01・1時間書き込み0.20"},
+     "pricing_checked_on": "CLIの報告額。公式単価による計算と一致することを保存使用量で確認（例：T09-P1）",
+     "billing": "サブスクリプションの利用枠で実行。API換算額は実請求額ではない"},
+    {"study": "#32 固定20問", "route": "直接Messages API・APIキーの従量経路（2026-12-13実行）、キャッシュなし",
+     "unit_prices_usd_per_mtok": {"claude-haiku-5-5": "入力0.10・出力0.50（Thinking込み）"},
+     "pricing_checked_on": "元の実験の記録による", "billing": "従量経路。実請求額はこの再分析では照合していない"},
+    {"study": "#35 本番", "route": "直接Messages API・既存の従量API経路（2026-12-15実行）、明示キャッシュなし",
+     "unit_prices_usd_per_mtok": {"claude-haiku-5-5": "入力0.10・出力0.50（Thinking込み）"},
+     "pricing_checked_on": "元の実験の監査（ai_lab/personal_api.py の単価表）による", "billing": "従量経路。実請求額はこの再分析では照合していない"},
+    {"study": "#37 本番", "route": "直接Messages API・既存の従量API経路（2026-12-17実行）",
+     "unit_prices_usd_per_mtok": {"claude-haiku-5-5": "入力0.10・出力0.50（Thinking込み）"},
+     "pricing_checked_on": "元の実験の記録による", "billing": "従量経路。実請求額はこの再分析では照合していない"},
+]
+ACCOUNTING = ("この再分析のモデル呼び出しは0件、費用は0。表中の試行数・費用は元の実験（#2〜#4・#26・#32・#35・#37）で"
+              "計上済みのもので、累計のモデル実行回数や費用に再度加えない。")
+
 # 報告書から転記した、段階のある観測（再集計できる試行別データがないもの、または天井）
 REPORTED = [
     {"study": "#15 B45 予備", "level_factor": "1行の語数", "levels": "8・11・14語", "observation": "3段階すべて21/21（天井）",
@@ -244,7 +270,7 @@ def main():
     s32, h32 = study32()
     s37, h37 = study37()
     result = {
-        "generated_by": "analyze.py", "model_calls": 0,
+        "generated_by": "analyze.py", "model_calls": 0, "accounting": ACCOUNTING, "cost_basis": COST_BASIS,
         "inputs_sha256_lf": {
             "spec_set2/trials.csv": sha(SET2 / "trials.csv"),
             "spec_set2/by_requirement_count.csv": sha(SET2 / "by_requirement_count.csv"),
