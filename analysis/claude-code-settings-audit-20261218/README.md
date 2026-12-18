@@ -17,7 +17,7 @@ Claude Codeの設定（effort、ultrathink、ultracode、設定ファイル、�
   - 2.1.348（同、`1884bd6f1669c573`）
   - 2.1.299（PATH上のネイティブ版、`295b49ec092f31a7`）
   - 最新は2.1.352（2026-12-17）だが、手元に無いため未監査。
-- **ケース**：94件×3版。共通の引数は `--print --model claude-haiku-5-5 --output-format stream-json --verbose --max-turns 2 --tools "" --strict-mcp-config`（一部のケースはツールやモデルを変更）。定義は [cases.py](cases.py)。
+- **ケース**：94件×3版（後に追記の9件を加え、計103件）。共通の引数は `--print --model claude-haiku-5-5 --output-format stream-json --verbose --max-turns 2 --tools "" --strict-mcp-config`（一部のケースはツールやモデルを変更）。定義は [cases.py](cases.py)。
 - **実行**：2026-12-18 14:08〜14:13 JST。全282試行が正常終了し、時間切れは0件。
 - **集計**：[summarize.py](summarize.py) と [compare.py](compare.py)。
   - 版ごとの結果は [summary_2.1.351.csv](summary_2.1.351.csv)、[summary_2.1.348.csv](summary_2.1.348.csv)、[summary_2.1.299.csv](summary_2.1.299.csv)。
@@ -120,6 +120,25 @@ Claude Codeの設定（effort、ultrathink、ultracode、設定ファイル、�
   - `Agent` ツールの実行前に、**Sonnet 5の「セキュリティ監視」呼び出し**（自動モードの分類器）が最大10回発生した。模擬サーバーが分類結果を返せないため、サブエージェントは起動しなかった。ツールを許した `auto` モードの実行では、表に出ないモデル呼び出しが加わりうる。
 - **送信本文の共通項目**：`max_tokens: 128000`、`thinking: {"type":"adaptive","display":"updates"}`、`context_management`（Thinkingの消去）。2.1.35x系は `messages` の途中に `role: system` のメッセージ（環境情報、ultrathinkやultracodeの通知）を挟む。
 
+## 追記：effortとultracodeの2×2（2026-12-18）
+
+段階0の承認後、B336の比較条件（high、high＋ultracode、xhigh、xhigh＋ultracode）を作れるかを同じ方法で確かめた。ツールは制限せず（Workflowツールあり）、9ケース×3版を追加した（被験呼び出しなし）。
+
+| 条件 | 指定 | 送信effort | ultracodeの通知 |
+| --- | --- | --- | --- |
+| high | `--effort high` | high | なし |
+| high＋ultracode | `--effort high --settings '{"ultracode":true}'` | high | あり |
+| xhigh | `--effort xhigh` | xhigh | なし |
+| xhigh＋ultracode（設定キー） | `--effort xhigh --settings '{"ultracode":true}'` | xhigh | あり |
+| xhigh＋ultracode（フラグ） | `--effort ultracode` | xhigh | あり |
+
+- 3版とも、4条件の違いは送信effortと通知の有無だけだった。
+- システムプロンプトは、実行ごとの一時パスを除いて同一だった。ツール一覧とベータ機能の見出しも同一だった。
+- 通知の文面は、設定キーとフラグで同一だった。
+- Sonnet 5.5・Opus 5.5でも、`--effort high` ＋設定キーで、highのまま通知が加わった。Sonnet 5.5の `--effort ultracode` はxhighになった。
+- `--effort ultracode` に `--settings '{"ultracode":false}'` を重ねても、ultracodeは有効のままだった。
+- サーバー側で受け付けられるか、Workflowが実際に動くかは未確認（実機確認が必要）。
+
 ## 実験条件への影響
 
 1. **CLIを被験にする実験は、送信値で条件を確認する。** 2.1.348以降はセッション記録の `api-request` で確認できる。`--no-session-persistence` は外し、記録を隔離した場所に保存する。ただし `CLAUDE_CODE_EXTRA_BODY` を使う場合は記録と送信が食い違うため、使わない（使う場合は模擬試験で確認する）。
@@ -129,7 +148,7 @@ Claude Codeの設定（effort、ultrathink、ultracode、設定ファイル、�
    - `--setting-sources` で読む設定元を限定する（認証への影響は未確認）。
    - `--model`・`--effort` を明示したうえで、利用者設定の `env` と、表に出ない項目を記録する。
 4. **ultrathinkの研究（B335）**は、「effortをxhighに上げる効果」ではなく「通知文を追加する効果」として設計し直す。比較の軸は、基本、ultrathink（通知あり）、`--effort xhigh`、通知文の手動追加、の4つにする。
-5. **ultracodeの研究（B336）**では、`--effort ultracode`（xhigh＋通知）と設定キー（effort据え置き＋通知）は別条件として扱う。キーワードは非対話では発動しない。
+5. **ultracodeの研究（B336）**では、`--effort ultracode`（xhigh＋通知）と設定キー（effort据え置き＋通知）は別条件として扱う。キーワードは非対話では発動しない。effortとultracodeを分けるには、effortを `--effort` で、ultracodeを設定キーで独立に指定する（追記の2×2）。
 6. **サブエージェントのeffort**は、親と別のモデルを指定すると既定値（medium）に戻る。利用者設定の `modelSettings` があれば、その値が使われる。B337で記録する。
 
 ## 限界

@@ -183,4 +183,17 @@ CASES = [
       files={"user:settings.json": {**MARK, "modelSettings": {"claude-haiku-5-5": {"effortLevel": "low"}},
                                     "env": {"CLAUDE_CODE_MAX_OUTPUT_TOKENS": "4321"}},
              "user:CLAUDE.md": "CANARY_USER_MEMO_2B9C"}),
+    # --- 14. 追加（2026-12-18 承認後）：effort と ultracode の 2×2 の送信値（B336 の比較条件の確認）---
+    c("uc2x2_high", ["--effort", "high"], base=ALLTOOLS),
+    c("uc2x2_high_uc", ["--effort", "high", "--settings", '{"ultracode":true}'], base=ALLTOOLS),
+    c("uc2x2_xhigh", ["--effort", "xhigh"], base=ALLTOOLS),
+    c("uc2x2_xhigh_uc_key", ["--effort", "xhigh", "--settings", '{"ultracode":true}'], base=ALLTOOLS),
+    c("uc2x2_xhigh_uc_flag", ["--effort", "ultracode"], base=ALLTOOLS),
+    c("uc2x2_high_uc_sonnet", ["--effort", "high", "--settings", '{"ultracode":true}'],
+      base=[a if a != "claude-haiku-5-5" else "claude-sonnet-5-5" for a in ALLTOOLS]),
+    c("uc2x2_xhigh_uc_flag_sonnet", ["--effort", "ultracode"],
+      base=[a if a != "claude-haiku-5-5" else "claude-sonnet-5-5" for a in ALLTOOLS]),
+    c("uc2x2_high_uc_opus", ["--effort", "high", "--settings", '{"ultracode":true}'], base=OPUS_ALL),
+    c("uc2x2_flag_then_key_off", ["--effort", "ultracode", "--settings", '{"ultracode":false}'], base=ALLTOOLS,
+      note="--effort ultracode と設定キー false の競合"),
 ]
