@@ -1,0 +1,66 @@
+{
+  "registered_jst": "2026-12-18T09:36:47.555+09:00",
+  "manifest": {
+    "phase": "pilot",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "api_version": "2026-10-21",
+    "thinking": "adaptive/summarized",
+    "output_cap": 16384,
+    "caps": {
+      "usd": "0.10",
+      "seconds": 1800,
+      "calls": 6
+    },
+    "total_usd": "1.00",
+    "worst_case_usd": "0.0589824",
+    "request_seconds": 120,
+    "input_reserved": 16384,
+    "files_sha256": {
+      "analysis/number-interpretation-20261218/problems.py": "bc2b962a07d361fb401701da96516beed4b879c4ce069416899ecb22a175a0e6",
+      "analysis/number-interpretation-20261218/grading.py": "71446a2943e1ae092fc32c09ffabf7b5826545f3e05fc48b9e9ad46e43fa7fd9",
+      "analysis/number-interpretation-20261218/run.py": "b83aef93dc241954dfba23a0c1c69d783c52cb6293b1a720577af2cf48f51ab2",
+      "analysis/number-interpretation-20261218/promote.py": "efeb5ee8c84feca3e5f40229c581a3ada3e89101be8cfefcd11af3bea44cd805",
+      "analysis/number-interpretation-20261218/test_offline.py": "88de1ecae757a5950d5a97221eecfcba7166c3cccdeafbf629cef7952977bfe9",
+      "analysis/number-interpretation-20261218/preregistration.md": "93040983f423a96a7144f22e11bb824df35faabae7684d2a07e73975ce46bbaf",
+      "analysis/decomposition-depth-20261216/transport.py": "780ac8d0191b74b5304a1e59e2194f95afedd061aa42b14ed04a8cbbd1dcc970",
+      "ai_lab/personal_api.py": "2a9d9854e95f6193be47904e042d9234d950c15da8927771c2777dd5ba470777",
+      "ai_lab/api_summary_probe.py": "6feb2ab6a2bed2c19fcb2b335190973f03d7ecf3489907249f8cd18999371a61"
+    },
+    "templates": {
+      "A": "{x}と{y}では、どちらが大きいですか。",
+      "B": "{x}と{y}を小数として比べると、どちらが大きいですか。",
+      "C": "{x}と{y}をソフトウェアのバージョン番号として比べると、どちらが大きいですか。"
+    },
+    "pairs": {
+      "P1": {
+        "kind": "differ",
+        "first": "7.15",
+        "second": "7.6",
+        "gold_sha256": "26f59ac2dfaf57e8f126e7b4ecb6e3709d43098b5b06a4643b5dbb14926f450f"
+      },
+      "P2": {
+        "kind": "decimal_equal",
+        "first": "4.20",
+        "second": "4.2",
+        "gold_sha256": "569be255ccb4bbb7b93ba8bc4cfdcfb82b8ce45b46abb9cefde18b5700b1b31f"
+      }
+    },
+    "prompts_sha256": {
+      "P1-1-C1": "bc40d9c445e3ac9d2641c2934c377d1505f92882a82b373b414368adb0e304ba",
+      "P1-1-B2": "aec1919a09745571ae6f83ebb1843a9c80f2e2b095a3d525f40e37420d3b58f9",
+      "P2-1-C2": "163474ca8b149cf107ecf096a6ed55a49a509f09aab6ad432fe04fd65c500a3b",
+      "P2-1-B1": "2a8c97fac2ba6bfadeb308572ed651e04b380a1fea9a5f189afd06a6ebe47b26",
+      "P2-1-A2": "f4061606fbc0d4fd87bface1838e656b74eb62485c35b6d3bb1a4a91c265589b",
+      "P1-1-A1": "396982c8d7e5d6569cf28fd90a428f2122884e94c5dfdea15abc27cfb193d0b5"
+    },
+    "order": [
+      "P1-1-C1",
+      "P1-1-B2",
+      "P2-1-C2",
+      "P2-1-B1",
+      "P2-1-A2",
+      "P1-1-A1"
+    ]
+  }
+}
