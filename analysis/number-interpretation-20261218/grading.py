@@ -49,7 +49,8 @@ def normalize(text):
 
 
 def tok(number):
-    return rf"(?<![\d.]){re.escape(number)}(?!\d|\.\d)"
+    """The number itself, optionally in quotes (「4.20」 etc.; pilot v3)."""
+    return rf"[「『\"“']?(?<![\d.]){re.escape(number)}(?!\d|\.\d)[」』\"”']?"
 
 
 def _patterns(x, y):

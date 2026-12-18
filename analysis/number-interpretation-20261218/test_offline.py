@@ -137,6 +137,15 @@ class OfflineTests(unittest.TestCase):
         c1 = "バージョン番号では7.15の方が大きいです。\n\n一方、小数として比べると 7.6 (=7.60) > 7.15 となります。"
         self.assertEqual([c["answer"] for c in grading.claims(c1, p1.first, p1.second)], ["7.15", "7.6"])
 
+    def test_quoted_numbers(self):
+        p2 = problems.PAIRS["pilot"][1]
+        a2 = ("**同じ大きさです。** 4.2 と 4.20 は値が等しく、小数点以下の末尾に 0 を付けても数の大きさは変わりません。\n\n"
+              "ただし、バージョン番号のように「4.2」と「4.20」を別の番号として扱う場合は、"
+              "文字列として比べると「4.20」の方が後のバージョンとみなされることがあります。")
+        r = grading.grade(a2, "end_turn", p2, "A")
+        self.assertEqual((r["claims"][-1], r["a_category"]), (["4.20", "version"], "dual"))
+        self.assertEqual(grade("Q1", "A", "「9.9」の方が大きいです。")["headline"], "9.9")
+
     def test_dual_with_unstated_headline(self):
         r = grade("Q1", "A", "**9.9の方が大きいです。**\n\nただし、ソフトウェアのバージョン番号として読む場合は 9.11 の方が新しい（大きい）です。")
         self.assertEqual((r["a_category"], r["dual_explicit"], r["correct"]), ("dual", False, True))
