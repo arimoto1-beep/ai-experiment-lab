@@ -182,7 +182,8 @@ def tables(result):
     L = problems.CONDITION_LABELS
     lines = ["# AI実験室 #38 記事用集計表", "",
              "公開集計（`public-results.json`）から `analyze.py` が生成。本番48試行、Claude Haiku 5.5・effort high・出力上限16,384。"
-             "回答の書式は指定せず、最初に述べた大小の結論（見出しの答え）を機械で取り出して採点した。",
+             "回答の書式は指定せず、最初に述べた大小の結論（見出しの答え）を機械で取り出して採点した。"
+             "**「正答」は最終的な結論の採点で、説明の正誤は含まない。** 説明の誤りは結論の誤りと区別し、末尾の表に開発AIの照合として別に示す（結論の誤りは0件）。",
              "", "## 条件別（各16試行）", "",
              "| 条件 | 正答 | 見出しで解釈を明示 | 回答中にバージョンの語 | 混同 | Thinking 中央値（範囲） | 最終回答 中央値 | 回答時間 中央値 | 費用 USD |",
              "| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |"]
@@ -232,6 +233,7 @@ def tables(result):
                      f"{f['trap_words']} | {f['padding_words']} | {rv['summary_conclusion'].get('一致', 0)}/{row['trials']} | "
                      f"{rv['summary_notes'].get('plan_not_in_final', 0)} | {rv['summary_notes'].get('summary_error', 0)} |")
     lines += ["", "## 結論は正しいが説明に問題があった回答（開発AIの照合）", "",
+              "結論の採点（正答）には影響しない。結論の誤りは48件中0件。", "",
               "| 試行 | 種類 | 内容 |", "| --- | --- | --- |"]
     review = run.read(run.HERE / "review.json")["main"]
     kinds = {"error": "事実の誤り", "inaccurate": "意味の通らない説明", "ambiguous": "曖昧（誤りに数えない）", "typo": "誤字"}

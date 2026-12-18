@@ -74,7 +74,8 @@ def answers_figure(trials, font, path):
     c.text((408, ly + 9), "別の読みに触れたが答えは述べない", 17, MUTED, "lm")
     c.draw.ellipse((736, ly + 5, 744, ly + 13), fill=LINE)
     c.text((756, ly + 9), "触れない（印は1試行ずつ、開発AIが全文を読んで判定）", 17, MUTED, "lm")
-    c.text((48, ly + 44), "大きい数は回答の最初の結論を機械で取り出した値。条件Aは解釈を明示しない回答を小数として採点（16件とも小数の正解）。", 17, MUTED)
+    c.text((48, ly + 40), "大きい数は回答の最初の結論を機械で取り出した値。条件Aは解釈を明示しない回答を小数として採点（16件とも小数の正解）。", 17, MUTED)
+    c.text((48, ly + 66), "「正答」は最終的な結論の採点で、説明の正誤は含まない（結論は正しいが説明に誤りがあった回答が1件）。", 17, MUTED)
     c.image.save(path)
 
 
@@ -111,7 +112,7 @@ def thinking_figure(data, font, path):
             c.draw.line((scale(med), ry - 14, scale(med), ry + 14), fill=INK, width=3)
             c.text((plot_x1 + 14, ry), f"中央値 {med:g}", 16, MUTED, "lm")
         y += 156
-    c.text((48, 856), "点は1試行（各条件4回、全48試行とも正答）。黒い縦線は中央値。Q4×Cの要約は4件とも、9.11を含む「よくあるひっかけ」が当てはまるかを確かめていた。", 17, MUTED)
+    c.text((48, 856), "点は1試行（各条件4回、全48試行とも結論は正答）。黒い縦線は中央値。Q4×Cの要約は4件とも、9.11を含む「よくあるひっかけ」が当てはまるかを確かめていた。", 17, MUTED)
     c.image.save(path)
 
 

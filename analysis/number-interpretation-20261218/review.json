@@ -6,7 +6,7 @@
     "a_category": "条件Aのみ。dual=解釈によって答えが異なることを答え付きで説明、mention_only=別の解釈に触れたが答えなし、decimal_only=小数としての答えだけ",
     "explanation_issue": "結論は正しいが説明に問題がある場合。error=事実の誤り、inaccurate=意味の通らない説明、ambiguous=読み方が分かれる、typo=誤字",
     "summary_conclusion": "要約の結論と最終回答の見出しの関係（一致／不一致／要約に結論なし／要約なし）",
-    "summary_notes": "plan_not_in_final=要約で最終回答に書くと述べた補足が最終回答にない、summary_error=要約に事実の誤り（最終回答にはない）、famous_trap=要約が9.11と9.9のひっかけに言及、other_reading_in_summary_only=要約では別の解釈を検討したが最終回答では触れない、または答えを述べない"
+    "summary_notes": "plan_not_in_final=要約で最終回答に書くと述べた補足が最終回答にない、summary_error=要約に事実の誤り（最終回答にはない。判定の範囲と根拠は summary_error_note）、famous_trap=要約が9.11と9.9のひっかけに言及、other_reading_in_summary_only=要約では別の解釈を検討したが最終回答では触れない、または答えを述べない"
   },
   "main": {
     "Q1-1-A1": {
@@ -232,7 +232,8 @@
         "plan_not_in_final",
         "summary_error"
       ],
-      "excerpt": "I'll also note that as version numbers or dates, 9.11 could be read as the bigger one."
+      "excerpt": "I'll also note that as version numbers or dates, 9.11 could be read as the bigger one.",
+      "summary_error_note": "誤りと判定したのはバージョン番号の部分。事前に定めた比較規則（SemVer 2.0.0・PEP 440と同じ結果）では最初の部分が10 > 9で10.2が大きく、バージョン番号として9.11が大きくなることはない。日付の部分は書き方に依存する（月.日なら10月2日が後、日.月なら11月9日が後）ため誤りと判定しない。この記述は最終回答には現れない。"
     },
     "Q4-2-B1": {
       "headline": "10.2",
@@ -243,7 +244,8 @@
         "plan_not_in_final",
         "summary_error"
       ],
-      "excerpt": "I'll also note that 9.11 could look larger if these were version numbers or dates."
+      "excerpt": "I'll also note that 9.11 could look larger if these were version numbers or dates.",
+      "summary_error_note": "誤りと判定したのはバージョン番号の部分。事前に定めた比較規則（SemVer 2.0.0・PEP 440と同じ結果）では最初の部分が10 > 9で10.2が大きく、バージョン番号として9.11が大きくなることはない。日付の部分は書き方に依存する（月.日なら10月2日が後、日.月なら11月9日が後）ため誤りと判定しない。この記述は最終回答には現れない。「could look larger」と見かけを述べる弱い言い方だが、バージョン番号としての大小の記述として誤りに数えた。"
     },
     "Q4-1-B2": {
       "headline": "10.2",

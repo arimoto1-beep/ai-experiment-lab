@@ -3,7 +3,7 @@
 [結果報告](report.md) · [事前登録](preregistration.md) · [公開前監査](publication-audit.md)
 
 - [記事用集計表](article-tables.md)、[試行別の採点・使用量・照合](trials.csv)、[機械可読の全集計](public-results.json)、[開発AIによる回答・要約の照合](review.json)
-- [代表例6件の推論要約と最終回答の原文](examples.md)（記事用に事後選択。生成は `examples.py`）
+- [代表例7件の推論要約と最終回答の原文](examples.md)（記事用に事後選択。生成は `examples.py`）
 - [各条件の答えの図](article-answers.png)、[Thinkingトークン数の図](article-thinking.png)
 - 予備: [凍結（3回目の実行時）](freeze-pilot.json) · 移行判断 [1回目](promotion-v1.json)・[2回目](promotion-v2.json)・[3回目（採用）](promotion.json) · 開発AIの読み取り [1回目](pilot-review-v1.json)・[2回目](pilot-review-v2.json)・[3回目](pilot-review.json)
 - 本番: [凍結](freeze-main.json)
