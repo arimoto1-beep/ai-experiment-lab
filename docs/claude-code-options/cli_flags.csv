@@ -1,0 +1,90 @@
+flag,in_help_2.1.299,in_help_2.1.351,in_official_cli_reference,mechanism,relevance,backlog,note_ja
+--add-dir,yes,yes,yes,M6/M7,C,B334,作業ディレクトリ追加
+--advisor,,,yes,M4/M5,A,B87,相談役モデル。--help 非掲載
+--agent,yes,yes,yes,M1/M5/M7,B,B337,主スレッドのエージェント
+--agents,yes,yes,yes,M4,A,B337,サブエージェント定義を渡す
+--allow-account-switch,,yes,yes,,,,
+--allow-dangerously-skip-permissions,yes,yes,yes,,,,
+--allowed-tools,yes,yes,,,,,
+--allowedTools,yes,yes,yes,M7,B,B334,許可規則
+--append-subagent-system-prompt,,,yes,M1,B,B337,全サブエージェントに追記（-p専用）
+--append-subagent-system-prompt-file,,,yes,M1,B,B337,同上のファイル版
+--append-system-prompt,yes,yes,yes,M1,B,B196,既定のシステムプロンプトに追記
+--append-system-prompt-file,,,yes,M1,B,B196,同上のファイル版。--help 非掲載
+--autocompact,yes,yes,yes,M3/M6,A,B289,自動圧縮の窓
+--ax-screen-reader,yes,yes,yes,,,,
+--background,yes,yes,,,,,
+--bare,yes,yes,yes,M1/M6/M7,A,B196・B334,最小構成。OAuthを読まないためAPIキーが必要（認証の変更に当たる）
+--betas,yes,yes,yes,M2,C,B334,ベータヘッダー（APIキー利用者のみ）
+--bg,yes,yes,yes,M4,C,B337,背景セッション
+--brief,yes,yes,,,,,
+--channels,,,yes,,,,
+--chrome,yes,yes,yes,,,,
+--cloud,yes,yes,yes,,,,
+--continue,yes,yes,yes,,,,
+--correlation-id,,,yes,,,,
+--dangerously-load-development-channels,,,yes,,,,
+--dangerously-skip-permissions,yes,yes,yes,,,,
+--debug,yes,yes,yes,M8,B,B334,デバッグ記録
+--debug-file,yes,yes,yes,M8,B,B334,デバッグ記録の出力先
+--desktop,yes,yes,yes,,,,
+--disable-slash-commands,yes,yes,yes,M6,C,B334,スキル・コマンドを無効化
+--disallowed-tools,yes,yes,,,,,
+--disallowedTools,yes,yes,yes,M7,B,B337,Agent を拒否すればサブエージェントを止められる
+--effort,yes,yes,yes,M2/M4,A,B02・B334・B336,low〜max と ultracode（=xhigh＋ultracode）。--help には ultracode の記載なし
+--enable-auto-mode,,,yes,,,,
+--environment,yes,yes,yes,,,,
+--exclude-dynamic-system-prompt-sections,yes,yes,yes,M1/M6,B,B334,環境依存部分を最初の利用者発話へ移す
+--exec,,,yes,,,,
+--fallback-model,yes,yes,yes,M5,B,B334,代替モデル。設定の fallbackModel に優先
+--file,yes,yes,,,,,
+--fork-session,yes,yes,yes,M6,C,—,再開時に新しいID
+--forward-subagent-text,yes,yes,yes,M8,A,B337,サブエージェントの本文とThinkingを出力
+--from-pr,yes,yes,yes,,,,
+--help,yes,yes,,,,,
+--ide,yes,yes,yes,,,,
+--include-hook-events,yes,yes,yes,M8,C,B334,フックのイベント
+--include-partial-messages,yes,yes,yes,M8,B,B295,部分イベント
+--init,,,yes,,,,
+--init-only,,,yes,,,,
+--input-format,yes,yes,yes,M3,C,B334,stream-json 入力
+--json-schema,yes,yes,yes,M3,C,—,構造化出力の検証と再試行
+--maintenance,,,yes,,,,
+--max-budget-usd,yes,yes,yes,M3,A,B339,換算費用の上限（-p専用）。請求額ではない
+--max-turns,,,yes,M3,A,B339,ターン上限（-p専用）。--help 非掲載
+--mcp-config,yes,yes,yes,M7,C,B334,MCP設定
+--metadata,,,yes,,,,
+--model,yes,yes,yes,M5,A,B334,モデル。--model は ANTHROPIC_MODEL と model 設定に優先（公式）
+--name,yes,yes,yes,,,,
+--no-chrome,yes,yes,yes,,,,
+--no-session-persistence,yes,yes,yes,M8,B,B334,セッション記録を残さない（送信パラメータの記録も消える点に注意）
+--output-format,yes,yes,yes,M8,A,B334,json・stream-json で使用量と利用枠イベントを取得
+--permission-mode,yes,yes,yes,M7,B,B339,権限モード
+--permission-prompt-tool,,,yes,M7,C,B339,確認に答えるMCPツール。--help 非掲載
+--permission-prompts,yes,yes,yes,M7,B,B339,-p での確認を none で自動拒否
+--plugin-dir,yes,yes,yes,,,,
+--plugin-url,yes,yes,yes,,,,
+--print,yes,yes,yes,M3,A,B334,非対話モード。キーワード起動など対話専用の挙動と区別が必要
+--prompt-suggestions,yes,yes,yes,M4,C,B338,次の入力の予測（追加呼び出し）
+--ref,,,yes,,,,
+--remote,,,yes,,,,
+--remote-control,yes,yes,yes,,,,
+--remote-control-session-name-prefix,yes,yes,yes,,,,
+--replay-user-messages,yes,yes,yes,,,,
+--restricted,yes,yes,yes,M7,B,B334,評価用。コード実行ツールを外し、利用者設定を読まない
+--resume,yes,yes,yes,,,,
+--safe-mode,yes,yes,yes,M6/M7,B,B334,利用者の拡張を無効化
+--session-id,yes,yes,yes,,,,
+--setting-sources,yes,yes,yes,M2〜M7,A,B334,読み込む設定元を限定（利用者設定の混入防止）
+--settings,yes,yes,yes,M2〜M7,A,B334,試行ごとの設定。同名キーをファイルより優先
+--strict-mcp-config,yes,yes,yes,M7,B,B334,MCPの混入防止
+--system-prompt,yes,yes,yes,M1,B,B196,システムプロンプトを置換
+--system-prompt-file,,,yes,M1,B,B196,同上のファイル版。--help 非掲載
+--system-prompt-snapshot,yes,yes,yes,M1/M6,B,B334,初回のシステムプロンプトを記録して再利用
+--teammate-mode,,,yes,M3/M4,C,B336,エージェントチームの実行方式。--help 非掲載
+--teleport,yes,yes,yes,,,,
+--tmux,yes,yes,yes,,,,
+--tools,yes,yes,yes,M7,A,B334,"組み込みツールの限定。"""" で全停止"
+--verbose,yes,yes,yes,M8,B,B334,stream-json に必要
+--version,yes,yes,yes,,,,
+--worktree,yes,yes,yes,M7,C,B336,作業ツリー分離
