@@ -12,7 +12,7 @@
 
 - `mechanism`：設定が効く仕組み。M1 プロンプト、M2 APIリクエストのパラメータ、M3 Claude Code側の処理、M4 AI呼び出し回数、M5 使用モデル、M6 コンテキスト構成、M7 ツール・権限・実行環境、M8 計測・記録。
 - `relevance`：A＝実験で直接操作する候補、B＝条件として固定・記録が必要、C＝間接的。空欄は実験の主対象外。
-- `backlog`：登録先のバックログID。「見送り」は研究計画に理由を記載。
+- `backlog`：登録先のバックログID。「実験保留」は研究計画に理由を記載。
 - `schema_default`：スキーマに既定値の項目がある場合だけ記入。多くの既定値は説明文中にしかなく、主要なものは研究計画の本文に記載した。
 - `deprecated_in_schema`：スキーマの説明が非推奨と明記している項目。
 - `in_official_cli_reference`：公式CLIリファレンス（2026-12-18取得）への掲載。`--allowed-tools`・`--disallowed-tools`・`--background` は掲載フラグの別名。
