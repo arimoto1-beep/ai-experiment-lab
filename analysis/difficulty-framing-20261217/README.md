@@ -2,6 +2,8 @@
 
 [結果報告](report.md) · [事前登録](preregistration.md) · [公開前監査](publication-audit.md)
 
+2026-12-18 JSTにAI実験室 #37として公開。 [公開記録](report.md) · [note](https://note.com/sane_mink364/n/n034f21e816df) · [X](https://x.com/arisan2026/status/2133698737293893686) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp037-article)
+
 - [記事用集計表](article-tables.md)、[試行別の採点・使用量・要約の判定](trials.csv)、[機械可読の全集計](public-results.json)、[公式要約の分類と抜粋](summary-review.json)
 - [代表例5件の推論要約と最終回答の原文](examples.md)（記事用に事後選択。生成は `examples.py`）
 - [Thinkingトークン数の図](article-thinking.png)、[最終回答トークン数の図](article-answer.png)
