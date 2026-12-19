@@ -26,6 +26,8 @@ RATERS = {
     "terra": {"provider": "openai", "model": "gpt-6.1-terra", "usd": "0.60", "seconds": 5400},
 }
 MAX_OUTPUT = 4096
+UNPARSED_STOP = (4, 2)   # preregistered: stop if 2 or more of the first 4 outputs cannot be read
+PROJECTION_AFTER = 8     # added before rating: stop if the projected total would exceed the cap
 FOLDER = run.PRIVATE / "rating"
 
 INTRO_ANSWER = ("以下の【回答】は、あるAIアシスタントが、Pythonモジュールの仕様・実装・テスト・テストの実行結果を示され、"
@@ -161,7 +163,7 @@ def rate(name, complete=None):
     run.write(out_dir / "started.json", {"jst": run.time_jst(), "model": cfg["model"], "items": len(items),
                                         "items_sha256": run.digest(run.read(FOLDER / "items.json")),
                                         "rate_py_sha256": run.lf_sha(__file__)})
-    done, stop, usd = 0, None, Decimal("0")
+    done, stop, usd, unparsed = 0, None, Decimal("0"), 0
     started = time.monotonic()
     for it in items:
         messages = [{"role": "user", "content": prompt(it["kind"], it["text"])}]
@@ -182,9 +184,17 @@ def rate(name, complete=None):
             "raw_text": text, "parsed": parse(it["kind"], text)})
         usd += cost
         done += 1
+        unparsed += parse(it["kind"], text) is None
         print(f"{name} {done}/{len(items)} {it['item']} parsed={parse(it['kind'], text) is not None} usd={cost}",
               flush=True)
+        if done <= UNPARSED_STOP[0] and unparsed >= UNPARSED_STOP[1]:
+            stop = f"unparsed_{unparsed}_of_first_{done}"
+            break
+        if done == PROJECTION_AFTER and usd / done * len(items) > Decimal(cfg["usd"]):
+            stop = f"projected_usd_{usd / done * len(items):.4f}_over_cap_{cfg['usd']}"
+            break
     result = {"rater": name, "ended_jst": run.time_jst(), "done": done, "items": len(items), "stop": stop,
+              "unparsed": unparsed,
               "estimated_usd": str(usd), "wall_seconds": time.monotonic() - started}
     run.write(out_dir / "phase.json", result)
     print(json.dumps(result, ensure_ascii=False), flush=True)
