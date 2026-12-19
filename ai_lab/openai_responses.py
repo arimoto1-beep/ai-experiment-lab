@@ -30,6 +30,11 @@ RATES = {
     "gpt-6.2-sol": (Decimal("2"), Decimal("10")),
     "gpt-6.1-terra": (Decimal("1"), Decimal("5")),
 }
+CACHED_INPUT_RATES = {"chat-latest": Decimal("0.5"), "gpt-6.2-sol": Decimal("0.10"), "gpt-6.1-terra": Decimal("0.05")}
+# Models that accept prompt_cache_options (sent in explicit mode so that nothing is cached unless asked).
+# chat-latest rejects the field (HTTP 400, found by #41's connection check on 2026-12-19); its model page
+# lists no prompt-caching feature, although the pricing page gives it a cached-input rate.
+CACHE_OPTION_MODELS = {"gpt-6.2-sol", "gpt-6.1-terra"}
 # Efforts this client will send. gpt-6.2-sol rejects "none" (model page); other values are not listed
 # officially, so only the levels an experiment needs are allowed. None = parameter omitted.
 EFFORTS = {
@@ -70,6 +75,13 @@ def token_cost(model, input_tokens, output_tokens):
     return (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000
 
 
+def usage_cost(model, input_tokens, cached_tokens, output_tokens):
+    """Cost with cached input at the cached rate (cached tokens are part of input_tokens)."""
+    input_rate, output_rate = RATES[model]
+    return ((input_tokens - cached_tokens) * input_rate + cached_tokens * CACHED_INPUT_RATES[model]
+            + output_tokens * output_rate) / 1_000_000
+
+
 def reserved_input(input_estimate):
     return int((input_estimate * INPUT_MARGIN).to_integral_value(ROUND_CEILING)) + 256
 
@@ -77,8 +89,10 @@ def reserved_input(input_estimate):
 def payload(setting, messages):
     body = {
         "model": setting.model, "input": messages, "max_output_tokens": setting.max_output,
-        "store": False, "service_tier": "default", "prompt_cache_options": {"mode": "explicit"},
+        "store": False, "service_tier": "default",
     }
+    if setting.model in CACHE_OPTION_MODELS:
+        body["prompt_cache_options"] = {"mode": "explicit"}
     if setting.effort is not None:
         body["reasoning"] = {"effort": setting.effort}
         if setting.summary:
@@ -168,10 +182,13 @@ class ResponsesApi:
             raise ApiError("usage_unavailable")
         if input_tokens > input_cap or output_tokens > setting.max_output:
             raise ApiError("usage_exceeds_reservation")
-        if any((usage.get("input_tokens_details") or {}).get(field) for field in (
-            "cached_tokens", "cache_write_tokens",
-        )):
-            raise ApiError("unexpected_usage_options")
-        estimate = token_cost(setting.model, input_tokens, output_tokens)
+        details = usage.get("input_tokens_details") or {}
+        if details.get("cache_write_tokens"):
+            raise ApiError("unexpected_usage_options")  # never requested; would be billed at a write rate
+        cached = details.get("cached_tokens") or 0
+        if not base._int_tokens(cached) or cached > input_tokens:
+            raise ApiError("usage_unavailable")
+        # Automatic cache reads (possible on chat-latest) are recorded and priced, not refused.
+        estimate = usage_cost(setting.model, input_tokens, cached, output_tokens)
         self.budget.settle(reserve, estimate)
         return result, estimate

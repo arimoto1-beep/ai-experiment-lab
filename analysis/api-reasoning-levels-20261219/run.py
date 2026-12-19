@@ -228,7 +228,9 @@ def check():
     write(folder / "C0-models.json", lookups)
     if not all(r["available"] for r in lookups.values()):
         return {"C0": {k: r.get("http_status") for k, r in lookups.items()}, "stop": "model_unavailable"}
-    client = oa.ResponsesApi(oa.Limits(3, CHECK_CAP_USD, 600), timeout=120)
+    # The cap covers every connection-check call, including earlier attempts and the C1 diagnosis.
+    prior = sum((Decimal(read(f).get("usd", "0")) for f in folder.glob("*-diagnosis.json")), Decimal("0"))
+    client = oa.ResponsesApi(oa.Limits(3, CHECK_CAP_USD - prior, 600), timeout=120)
     messages = [{"role": "user", "content": "1から5までの和を数字だけで答えてください。"}]
     out = {"C0": {k: r.get("http_status") for k, r in lookups.items()}}
     for name, s in (("C1", oa.Setting("chat-latest", None, False, 64)),
@@ -250,6 +252,7 @@ def check():
             out[name] = {"ok": False, "error": str(error)}
         write(folder / f"{name}.json", rec)
     out["usd_total"] = str(client.budget.estimated)
+    out["usd_including_prior_attempts"] = str(client.budget.estimated + prior)
     write(folder / "summary.json", out)
     write(HERE / "records" / "check.json", out)
     return out

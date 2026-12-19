@@ -43,9 +43,11 @@ class SettingTests(unittest.TestCase):
     def test_payload_sends_reasoning_only_when_set(self):
         plain = oa.payload(oa.Setting("chat-latest", max_output=64), MESSAGES)
         self.assertNotIn("reasoning", plain)
+        self.assertNotIn("prompt_cache_options", plain)
         self.assertEqual(plain["max_output_tokens"], 64)
         self.assertIs(plain["store"], False)
         sol = oa.payload(oa.Setting("gpt-6.2-sol", "medium", summary=True), MESSAGES)
+        self.assertEqual(sol["prompt_cache_options"], {"mode": "explicit"})
         self.assertEqual(sol["reasoning"], {"effort": "medium", "summary": "auto"})
         self.assertEqual(oa.payload(oa.Setting("gpt-6.2-sol", "high"), MESSAGES)["reasoning"], {"effort": "high"})
 
@@ -53,6 +55,7 @@ class SettingTests(unittest.TestCase):
         self.assertEqual(oa.token_cost("chat-latest", 1_000_000, 1_000_000), Decimal("35"))
         self.assertEqual(oa.token_cost("gpt-6.2-sol", 1_000, 2_000), Decimal("0.022"))
         self.assertEqual(oa.reserved_input(1000), 1506)
+        self.assertEqual(oa.usage_cost("chat-latest", 1_000_000, 400_000, 0), Decimal("3.2"))
 
 
 class ClientTests(unittest.TestCase):
@@ -89,6 +92,13 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(oa.extract(result)["incomplete_reason"], "max_output_tokens")
         self.assertEqual(cost, Decimal("0.00066"))
 
+    def test_cached_input_is_priced_not_refused(self):
+        cached = response(**{"usage": {"input_tokens": 100, "output_tokens": 10,
+                                       "input_tokens_details": {"cached_tokens": 80, "cache_write_tokens": 0}}})
+        self.http.side_effect = [{"input_tokens": 100}, cached]
+        _, cost = self.client().complete(oa.Setting("chat-latest", max_output=64), MESSAGES)
+        self.assertEqual(cost, Decimal("0.00044"))
+
     def test_budget_refuses_before_network(self):
         client = self.client(calls=1, usd="0.001")
         with self.assertRaisesRegex(oa.ApiError, "^cost_limit$"):
@@ -105,7 +115,9 @@ class ClientTests(unittest.TestCase):
             (response(output_tokens=65), "usage_exceeds_reservation"),
             ({"output": []}, "usage_unavailable"),
             (response(**{"usage": {"input_tokens": 9, "output_tokens": 9,
-                                   "input_tokens_details": {"cached_tokens": 5}}}), "unexpected_usage_options"),
+                                   "input_tokens_details": {"cache_write_tokens": 5}}}), "unexpected_usage_options"),
+            (response(**{"usage": {"input_tokens": 9, "output_tokens": 9,
+                                   "input_tokens_details": {"cached_tokens": 10}}}), "usage_unavailable"),
             (response(echo=DUMMY), "credential_in_response"),
         ):
             with self.subTest(code=code):
