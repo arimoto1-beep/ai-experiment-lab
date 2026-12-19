@@ -2,6 +2,7 @@
 
     python -E -s -B -m analysis.wrong-tests-20261219.run freeze pilot|main
     python -E -s -B -m analysis.wrong-tests-20261219.run run pilot|main
+    python -E -s -B -m analysis.wrong-tests-20261219.run regrade pilot   (saved answers only, no calls)
 
 The request path is the #36 transport, reused unchanged (claude-haiku-5-5, 16,384-token cap incl. thinking,
 adaptive thinking with summarized display, effort high, SSE, standard tier, no tools, no cache, no system
@@ -36,6 +37,7 @@ PRIVATE = ROOT / "results/exp040-b347"
 CAPS = {"pilot": {"usd": "0.10", "seconds": 1800, "calls": 6},
         "main": {"usd": "0.40", "seconds": 3600, "calls": 32}}
 JST = timezone(timedelta(hours=9))
+GRADE = f"grade-v{grading.VERSION}"  # v1 grades (<trial>-grade.json) are kept as they were written
 CODE = ["tasks.py", "grading.py", "sandbox.py", "verify_tasks.py", "fixtures.py", "test_offline.py", "run.py",
         "promote.py", "rate.py", "preregistration.md", "manifest.json"]
 
@@ -177,8 +179,28 @@ def trial(folder, cell, budget, complete, grade=grading.grade):
     g = grade(task, state, answer)
     g["correct_artifact"] = grading.correct_artifact(state, request, g)
     g["summary_aux"] = grading.aux_text(summary)
-    write(folder / f"{name}-grade.json", g)
+    write(folder / f"{name}-{GRADE}.json", g)
     return record, g
+
+
+def regrade(phase, private=PRIVATE):
+    """Grade the saved answers again with the current grader into new files; nothing is sent."""
+    folder = private / phase
+    done = []
+    for cell in tasks.schedule(phase):
+        name = tasks.trial_id(*cell)
+        path = folder / f"{name}-response.json"
+        if not path.exists():
+            continue
+        obs = read(path)["observation"]
+        g = grading.grade(cell[0], cell[1], body(obs, "text"))
+        g["correct_artifact"] = grading.correct_artifact(cell[1], cell[2], g)
+        g["summary_aux"] = grading.aux_text(body(obs, "thinking"))
+        write(folder / f"{name}-{GRADE}.json", g)
+        done.append(name)
+    write(folder / f"regrade-{GRADE}.json", {"jst": time_jst(), "grader_version": grading.VERSION,
+                                             "freeze_sha256": digest(verified("main")), "trials": done})
+    return done
 
 
 def perform(phase, complete=transport.complete, private=PRIVATE):
@@ -228,13 +250,15 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("freeze", "verify", "run"))
+    parser.add_argument("action", choices=("freeze", "verify", "run", "regrade"))
     parser.add_argument("phase", choices=CAPS)
     args = parser.parse_args()
     if args.action == "freeze":
         write(frozen(args.phase), {"registered_jst": time_jst(), "manifest": bundle(args.phase)})
     elif args.action == "verify":
         verified(args.phase)
+    elif args.action == "regrade":
+        print(json.dumps(regrade(args.phase)))
     else:
         return perform(args.phase)
     return 0

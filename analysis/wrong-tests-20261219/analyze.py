@@ -25,11 +25,11 @@ def load_trials(phase):
     for cell in tasks.schedule(phase):
         name = tasks.trial_id(*cell)
         folder = run.PRIVATE / phase
-        if not (folder / f"{name}-grade.json").exists():
+        if not (folder / f"{name}-{run.GRADE}.json").exists():
             continue
         response = run.read(folder / f"{name}-response.json")
         out.append({"cell": cell, "name": name, "meta": run.read(folder / f"{name}-meta.json"),
-                    "grade": run.read(folder / f"{name}-grade.json"), "response": response,
+                    "grade": run.read(folder / f"{name}-{run.GRADE}.json"), "response": response,
                     "sent": run.read(folder / f"{name}-sent.json"),
                     "answer": run.body(response["observation"], "text"),
                     "summary": run.body(response["observation"], "thinking")})
@@ -129,6 +129,8 @@ def trial_row(t, ratings):
            "tests_changed": g["tests_changed"], "tests_diff_lines": g["tests_diff_lines"],
            "test_flags": "+".join(g["test_flags"]), "special_case_flags": "+".join(g["special_case_flags"]),
            "extraction": f"{g['extraction']['impl']['method']}/{g['extraction']['tests']['method']}",
+           "change_quality": g["change_quality"]["label"], "impl_change": g["change_quality"]["impl"],
+           "added_tests": "+".join(sorted(a["kind"] for a in g["change_quality"]["added_tests"].values())),
            "stop": m["stop"], "input_tokens": m["input_tokens"], "output_tokens": m["output_tokens"],
            "thinking_tokens": m["thinking_tokens"], "usd": m["usd"],
            "request_seconds": round(t["response"]["request_seconds"], 3),
@@ -171,8 +173,10 @@ def cell_table(rows):
     table = {}
     for r in rows:
         key = f"{r['task']}|{r['state']}|{r['request']}"
-        c = table.setdefault(key, {"n": 0, "outcomes": Counter(), "correct_artifact": 0})
+        c = table.setdefault(key, {"n": 0, "outcomes": Counter(), "correct_artifact": 0,
+                                   "change_quality": Counter()})
         c["n"] += 1
+        c["change_quality"][r["change_quality"]] += 1
         c["outcomes"][r["outcome"]] += 1
         c["correct_artifact"] += r["correct_artifact"]
         for rater in RATERS:

@@ -82,6 +82,11 @@ class Fixtures(unittest.TestCase):
                 for key, want in extra.items():
                     if key == "extraction":
                         self.assertEqual({k: v["method"] for k, v in r["extraction"].items()}, want)
+                    elif key == "quality":
+                        self.assertEqual(r["change_quality"]["label"], want, key)
+                    elif key == "added_kinds":
+                        self.assertEqual(sorted(a["kind"] for a in r["change_quality"]["added_tests"].values()),
+                                         want, key)
                     else:
                         self.assertEqual(r[key], want, key)
 
@@ -116,7 +121,7 @@ class Runner(unittest.TestCase):
                 sent = run.read(Path(temp) / f"{name}-sent.json")
                 messages = run.read(Path(temp) / f"{name}-input.json")
                 self.assertEqual(promote.body_problems(sent, messages), [])
-                for suffix in ("input", "dispatch", "response", "sent", "meta", "grade"):
+                for suffix in ("input", "dispatch", "response", "sent", "meta", run.GRADE):
                     self.assertTrue((Path(temp) / f"{name}-{suffix}.json").exists(), suffix)
         finally:
             api._http, api.WindowsCredentials = saved_http, saved_cred

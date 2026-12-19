@@ -47,11 +47,11 @@ def audit(phase, private=run.PRIVATE, regrade=True):
            "max_output_tokens": 0, "max_request_seconds": 0.0, "usd": Decimal("0")}
     for cell in tasks.schedule(phase):
         name = tasks.trial_id(*cell)
-        if not (folder / f"{name}-grade.json").exists():
+        if not (folder / f"{name}-{run.GRADE}.json").exists():
             continue
         messages = run.read(folder / f"{name}-input.json")
         meta = run.read(folder / f"{name}-meta.json")
-        saved = run.read(folder / f"{name}-grade.json")
+        saved = run.read(folder / f"{name}-{run.GRADE}.json")
         response = run.read(folder / f"{name}-response.json")
         rep["trials"] += 1
         rep["prompt_mismatch"] += messages != [{"role": "user", "content": tasks.prompt(*cell[:3])}]
@@ -85,7 +85,7 @@ def gate():
     mismatches = []
     for cell in tasks.schedule("pilot"):
         name = tasks.trial_id(*cell)
-        path = run.PRIVATE / "pilot" / f"{name}-grade.json"
+        path = run.PRIVATE / "pilot" / f"{name}-{run.GRADE}.json"
         if path.exists() and run.read(path)["outcome"] != review.get(name, {}).get("outcome"):
             mismatches.append(name)
     projected = Decimal(report["usd"]) / planned * len(tasks.schedule("main"))
@@ -100,7 +100,7 @@ def gate():
         "summary_obtained_when_thinking": report["thinking_positive"] == 0 or report["summaries_with_text"] > 0,
         "projected_main_within_cap": projected <= Decimal(run.CAPS["main"]["usd"]),
     }
-    result = {"decided_jst": run.time_jst(), "pilot_phase_sha256": run.digest(pilot), "audit": report,
+    result = {"decided_jst": run.time_jst(), "grader_version": grading.VERSION, "pilot_phase_sha256": run.digest(pilot), "audit": report,
               "reading_mismatches": mismatches, "projected_main_usd": str(projected), "checks": checks,
               "proceed": all(checks.values())}
     run.write(run.HERE / "promotion.json", result)
