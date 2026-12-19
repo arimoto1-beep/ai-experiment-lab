@@ -103,11 +103,58 @@ def fig2(data):
     return "\n".join(out)
 
 
+B_KEYS = ("読みやすさ", "文章構成", "表現力", "面白さの伝達", "重要な発見の取り上げ方", "考察の深さ")
+
+
+def fig3(data):
+    """Articles: length, accuracy (blind rater) and writing quality kept in separate columns."""
+    w, top, rh = 860, 118, 40
+    arts = [(rep, c) for c, _, _ in COND for rep in ("A1", "A2")]
+    h = top + rh * len(arts) + 64
+    cols = [("本文の字数", 250), ("事実の誤り", 360), ("根拠のない一般化", 470), ("人が直す箇所", 580),
+            ("文章の質（6項目計／30）", 720)]
+    out = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}'>",
+           f"<rect width='{w}' height='{h}' fill='{BG}'/>",
+           text(24, 32, "記事6本：字数・正確さ・文章の質を分けて見る", 18, weight="bold"),
+           text(24, 56, "字数は機械判定（指定2,500〜4,000字）。誤り・一般化・直す箇所・文章の質は Claude Opus 5.5 の盲検評価（評価者1体・各1回）", 12, MUTED),
+           text(24, 76, "文章の質は、正確さとは切り離して採点するよう評価者に指示した", 12, MUTED)]
+    for label, x in cols:
+        out.append(text(x, top - 10, label, 12, anchor="middle", weight="bold"))
+    for i, (rep, c) in enumerate(arts):
+        r = data[f"{rep}-{c}"]
+        y = top + i * rh
+        color = next(col for cc, _, col in COND if cc == c)
+        label = next(lab for cc, lab, _ in COND if cc == c)
+        if i % 2 == 0 and i:
+            out.append(f"<line x1='24' x2='{w - 24}' y1='{y}' y2='{y}' stroke='{GRID}'/>")
+        out.append(f"<rect x='24' y='{y + 10}' width='4' height='{rh - 16}' rx='2' fill='{color}'/>")
+        out.append(text(36, y + 26, f"{rep}　{label.replace('gpt-6.2-sol ', 'sol ')}", 13))
+        chars = int(r["body_chars"])
+        ok = r["A2_length"] == "True"
+        out.append(f"<rect x='200' y='{y + 7}' width='100' height='{rh - 12}' rx='4' fill='{'#eef6ee' if ok else '#fbeaea'}'/>")
+        out.append(text(250, y + 26, f"{chars:,}字 {'○' if ok else '× 超過'}", 13, anchor="middle"))
+        for key, x in (("rating_factual_errors", 360), ("rating_generalizations", 470), ("rating_fixes", 580)):
+            v = int(r[key])
+            weight = "bold" if v and key != "rating_fixes" else "normal"
+            out.append(text(x, y + 26, str(v), 14, anchor="middle", weight=weight))
+        total = sum(int(r[f"B_{k}"]) for k in B_KEYS)
+        bx = 655
+        out.append(f"<rect x='{bx}' y='{y + 14}' width='{100}' height='12' rx='3' fill='#eef1f4'/>")
+        out.append(f"<rect x='{bx}' y='{y + 14}' width='{100 * total / 30:.1f}' height='12' rx='3' fill='{color}'/>")
+        out.append(text(bx + 108, y + 26, str(total), 13))
+    y = top + rh * len(arts) + 24
+    out.append(text(24, y, "各条件2本のみ。文章の質の差（25〜28点）は小さく、評価者1体の1回の判断のため、差の有無は判断できない。", 12, MUTED))
+    out.append(text(24, y + 20, "評価者はClaudeで、記事の素材もClaudeが書いた。素材に近い文章を好む偏りがありうる。", 12, MUTED))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def main():
     data = rows()
     OUT.mkdir(exist_ok=True)
     (OUT / "fig1-review-grid.svg").write_text(fig1(data), encoding="utf-8")
     (OUT / "fig2-cost.svg").write_text(fig2(data), encoding="utf-8")
+    (OUT / "fig3-articles.svg").write_text(fig3(data), encoding="utf-8")
 
 
 if __name__ == "__main__":

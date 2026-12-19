@@ -157,10 +157,62 @@ def rate(complete=None):
     return int(bool(stop))
 
 
+CAP2_USD = Decimal("0.75")  # whole rating, approved 2026-12-19 after block 1 stopped under the 0.50 rule
+
+
+def rate_block2(complete=None):
+    """Block 2 (A2) after the user's approval: same rubric, setting and blind items as block 1.
+
+    The cap covers the whole rating, so block 1's spend is subtracted. Each call reserves its worst
+    case (counted input x1.25 + 256, full output limit); to let three calls fit, the item with the
+    longest text goes last. Calls are independent, so the order is not visible to the rater.
+    """
+    blocks = run.read(FOLDER / "items.json")
+    phase1 = run.read(FOLDER / "phase.json")
+    if phase1["done"] != len(blocks[0]) or phase1["stop"] != "block_1_projected_over_cap":
+        raise SystemExit("block 1 is not in the expected state")
+    spent1 = Decimal(phase1["estimated_usd"])
+    block = sorted(blocks[1], key=lambda it: len(it["text"]))
+    client = am.MessagesApi(am.Limits(len(block), CAP2_USD - spent1, 3600))
+    complete = complete or client.complete
+    run.write(FOLDER / "started2.json", {
+        "jst": run.time_jst(), "model": SETTING.model, "effort": SETTING.effort, "max_output": SETTING.max_output,
+        "items_sha256": run.digest(blocks), "rate_py_sha256": run.lf_sha(__file__), "cap_total_usd": str(CAP2_USD),
+        "spent_block1_usd": str(spent1), "order": [it["item"] for it in block]}, exclusive=True)
+    done, unparsed, stop, usd = 0, 0, None, Decimal("0")
+    for it in block:
+        sent = []
+        t0 = time.monotonic()
+        try:
+            with run.recording(sent):
+                result, cost = complete(SETTING, [{"role": "user", "content": prompt(it["text"])}])
+        except am.ApiError as error:
+            stop = str(error)
+            run.write(FOLDER / f"{it['item']}-error.json", {"jst": run.time_jst(), "error": stop, "sent": sent})
+            break
+        got = am.extract(result)
+        parsed = parse(got["text"]) if got["stop_reason"] == "end_turn" else None
+        run.write(FOLDER / f"{it['item']}.json", {
+            "jst": run.time_jst(), "item": it["item"], "seconds": time.monotonic() - t0, "usd": str(cost),
+            "usage": result.get("usage"), "stop_reason": got["stop_reason"], "model": got["model"],
+            "sent": sent, "raw_text": got["text"], "parsed": parsed})
+        usd += cost
+        done += 1
+        unparsed += parsed is None
+        print(f"rating block2 {done}/{len(block)} {it['item']} parsed={parsed is not None} usd={cost}", flush=True)
+    result = {"ended_jst": run.time_jst(), "done": done, "items": len(block), "unparsed": unparsed, "stop": stop,
+              "estimated_usd": str(usd), "estimated_total_usd": str(spent1 + usd)}
+    run.write(FOLDER / "phase2.json", result)
+    print(json.dumps(result, ensure_ascii=False))
+    return int(bool(stop))
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["prepare"]:
         print(json.dumps(prepare()))
     elif sys.argv[1:] == ["run"]:
         raise SystemExit(rate())
+    elif sys.argv[1:] == ["run2"]:
+        raise SystemExit(rate_block2())
     else:
-        raise SystemExit("usage: rate prepare | rate run")
+        raise SystemExit("usage: rate prepare | rate run | rate run2")

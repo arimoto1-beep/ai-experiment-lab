@@ -11,9 +11,9 @@ REQ-005の追加依頼（2026-12-19）。OpenAI APIの `chat-latest`（I）、`g
 | `items.py` | レビュー項目（#40の依頼と回答の再構成、ハッシュの照合）、正解と重要な指摘事項、依頼文の雛形 |
 | `scoring.py` | レビューと記事の機械採点 |
 | `run.py` | 依頼文の固定（`prompts.json`・`manifest.json`）、無料の計数、接続確認、本番、採点 |
-| `rate.py` | Opus 5.5 による盲検評価 |
+| `rate.py` | Opus 5.5 による盲検評価（`run`：1ブロック目、`run2`：上限引き上げ後の2ブロック目） |
 | `analyze.py`・`export.py`・`figures.py` | 集計、公開データの書き出し（秘密情報の目印検査を含む）、図 |
-| `test_offline.py` | オフライン検査（18件） |
+| `test_offline.py` | オフライン検査（17件） |
 | `prompts.json`・`manifest.json` | 固定した依頼文とハッシュ |
 | `records/` | 計数、接続確認（1回目・2回目）、本番の開始・終了 |
 | `data/<項目>-<条件>.json` | 試行ごとの設定、送信本文のハッシュ、使用量、状態、最終回答、推論の設定の表示、要約の有無、時間、費用、機械採点 |
@@ -35,7 +35,8 @@ python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.run check     
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.run main      # 本番30呼び出し（有料、上限1.60 USD）
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.run score
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.rate prepare
-python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.rate run      # 盲検評価（有料、上限0.50 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.rate run      # 盲検評価1ブロック目（有料、上限0.50 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.rate run2     # 2ブロック目（評価全体の上限0.75 USD）
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.analyze
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.export
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.figures

@@ -33,8 +33,9 @@ def main():
         n += 1
     rating_dir = run.HERE / "rating"
     if (rate.FOLDER / "phase.json").exists():
-        for name in ("items.json", "key.json", "started.json", "phase.json"):
-            run.write(rating_dir / name, run.read(rate.FOLDER / name))
+        for name in ("items.json", "key.json", "started.json", "phase.json", "started2.json", "phase2.json"):
+            if (rate.FOLDER / name).exists():
+                run.write(rating_dir / name, run.read(rate.FOLDER / name))
         for iid in run.read(rate.FOLDER / "key.json"):
             path = rate.FOLDER / f"{iid}.json"
             if path.exists():
