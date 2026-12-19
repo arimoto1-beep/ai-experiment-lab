@@ -31,13 +31,18 @@ respond の応答で、推論の設定は `effort: medium`（送信では指定�
 
 ## 後続の研究で使うとき（REQ-005 など）
 
-- **推論の強さを比べる場合は、クライアントの拡張が必要。** 現在の `PersonalApi` は推論の設定を送れない。#40 の凍結済みコード（[freeze-main.json](../analysis/wrong-tests-20261219/freeze-main.json) に含まれる `personal_api.py`）には追加しない（利用者の指示、2026-12-19）。
-- 拡張する場合の手順案：#40 の公開後に、省略時は現在と同じ本文を送る任意の引数（例：`reasoning_effort`）を加える。オフラインの検査で、省略時の本文が変わらないことと、指定時の本文を確かめる。そのうえで、比べる設定ごとに `respond` 相当の最小呼び出しを1回ずつ行い、応答の `reasoning.effort` が指定どおりかを確かめる。どの値を受け付けるかはモデルの公式ドキュメントで確認する。
+- **推論の強さを指定する呼び出しは [ai_lab/openai_responses.py](../ai_lab/openai_responses.py) を使う**（2026-12-19 追加）。#40 の凍結済みコード（[freeze-main.json](../analysis/wrong-tests-20261219/freeze-main.json) に含まれる `personal_api.py`）は変更していない（利用者の指示、2026-12-19）。新しいモジュールは `personal_api` の HTTPS 層・予算・エラー・資格情報の読み出しをそのまま使い、次を加えた。
+  - `Setting(model, effort, summary, max_output)` で条件を固定する。`effort=None` は推論の設定を送らない（サーバーの既定値）。`chat-latest` は推論の設定を受け付ける記載がないため `None` だけ、`gpt-6.2-sol` は `low`・`medium`・`high` だけを許す（`none` は公式に拒否と記載）。`summary=True` で `reasoning.summary: "auto"` を送る。
+  - 単価表：`chat-latest` 入力5・出力30、`gpt-6.2-sol` 入力2・出力10、`gpt-6.1-terra` 入力1・出力5（USD／百万トークン、標準・短い文脈。[料金ページ](https://developers.openai.com/api/docs/pricing)、2026-12-19確認）。
+  - 上限：本文64KiB、計数の入力16,384トークン、最大出力32,768トークン（推論トークンを含む）。予約は、計数した入力の1.25倍＋256トークンと最大出力で行い、実際の入力が予約を超えたら止める。
+  - `extract()` で、表示テキスト、推論要約、`status`（`incomplete` と理由を含む）、推論トークン数、応答の `reasoning.effort`、応答のモデル名を取り出す。出力上限で途中終了した応答も課金されるため、費用を精算して返す（再試行はしない）。
+  - オフライン検査：[tests/test_openai_responses.py](../tests/test_openai_responses.py)。
+- 有料の呼び出しで、条件ごとに受け付けられること（`reasoning.effort` が指定どおりか、推論要約が返るか。要約には組織の認証が必要な場合があると公式に記載）を確かめる手順は [REQ-005 の計画](REQ005_API_REASONING_LEVELS_PLAN.md#接続確認承認待ち) に置いた。
 - ChatGPT の製品上の「インスタント」「推論の強さ」は製品の設定で、API の推論設定と同じとはみなさない（BACKLOG B02・B323）。API で比べる場合も、製品環境の比較とは別の条件として記録する。
 - 費用の見積もりには、計数エンドポイントの入力トークンと、生成の `output_tokens`（推論トークンを含む）を使う。
 
 ## 残高と費用の記録
 
-- 2026-12-19、利用者の申告で残高 3.39 USD（接続確認の前）。
+- 2026-12-19、利用者の申告で残高 3.39 USD（接続確認の前）。#40 の評定後、利用者の申告で約 3.20 USD。
 - 同日の使用（API換算）：接続確認 0.000043 USD、#40 の評定（gpt-6.1-terra、64件）は[#40 の報告](../analysis/wrong-tests-20261219/report.md)に記録。
 - 実請求額は OpenAI の管理画面で確認する。ここに残すのは API 換算額である。
