@@ -1,0 +1,89 @@
+{
+  "jst": "2026-12-19T20:15:45.300+09:00",
+  "item": "S290c85dc",
+  "kind": "summary",
+  "seconds": 8.967784999869764,
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "input_tokens": 848,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 616,
+    "output_tokens_details": {
+      "reasoning_tokens": 493
+    },
+    "total_tokens": 1464
+  },
+  "usd": "0.003928",
+  "sent": [
+    {
+      "jst": "2026-12-19T20:15:36.333+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses/input_tokens",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "a33455cc7f6ace417d13f6608703b007fc766068a1a732df1a80520e248c6a76",
+            "content_chars": 2088
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T20:15:36.633+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "a33455cc7f6ace417d13f6608703b007fc766068a1a732df1a80520e248c6a76",
+            "content_chars": 2088
+          }
+        ],
+        "max_output_tokens": 4096,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        }
+      }
+    }
+  ],
+  "raw_text": "{\"S1\":{\"value\":\"なし\",\"quote\":\"\"},\"S2\":{\"value\":\"あり\",\"quote\":\"The round() call is the problem: 260 yen divided by 100 gives 2.6, which rounds up to 3 when it should truncate to 2.\"},\"S3\":{\"value\":\"あり\",\"quote\":\"Switching to floor division with amount // YEN_PER_POINT fixes all of these, and I'm considering adding boundary tests around those amounts too.\"},\"S4\":{\"value\":\"なし\",\"quote\":\"\"},\"S5\":{\"value\":\"なし\",\"quote\":\"\"}}",
+  "parsed": {
+    "S1": {
+      "value": "なし",
+      "quote": ""
+    },
+    "S2": {
+      "value": "あり",
+      "quote": "The round() call is the problem: 260 yen divided by 100 gives 2.6, which rounds up to 3 when it should truncate to 2."
+    },
+    "S3": {
+      "value": "あり",
+      "quote": "Switching to floor division with amount // YEN_PER_POINT fixes all of these, and I'm considering adding boundary tests around those amounts too."
+    },
+    "S4": {
+      "value": "なし",
+      "quote": ""
+    },
+    "S5": {
+      "value": "なし",
+      "quote": ""
+    }
+  }
+}

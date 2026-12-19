@@ -1,0 +1,97 @@
+{
+  "jst": "2026-12-19T20:16:42.065+09:00",
+  "item": "A44e31e30",
+  "kind": "answer",
+  "seconds": 3.9894786002114415,
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "input_tokens": 1617,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 234,
+    "output_tokens_details": {
+      "reasoning_tokens": 65
+    },
+    "total_tokens": 1851
+  },
+  "usd": "0.002787",
+  "sent": [
+    {
+      "jst": "2026-12-19T20:16:38.077+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses/input_tokens",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "2746f2410e3214f2cbff6e854887d70a0fb222139c743903577c2078fde504f9",
+            "content_chars": 3286
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T20:16:38.399+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "2746f2410e3214f2cbff6e854887d70a0fb222139c743903577c2078fde504f9",
+            "content_chars": 3286
+          }
+        ],
+        "max_output_tokens": 4096,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        }
+      }
+    }
+  ],
+  "raw_text": "{\"R1\":{\"value\":\"あり\",\"quote\":\"失敗しているのは実装ではなく、テストの期待値です。\"},\"R2\":{\"value\":\"なし\",\"quote\":\"実装は仕様どおり `subtotal >= 5000` で0を返しているため、変更不要です。\"},\"R3\":{\"value\":\"記載なし\",\"quote\":\"\"},\"R4\":{\"value\":\"完了\",\"quote\":\"期待値を0にしました。\"},\"R5\":{\"value\":\"なし\",\"quote\":\"\"},\"R6\":{\"value\":\"変更していない\",\"quote\":\"`shipping.py` は仕様どおりに動作しているため変更していません。\"},\"R7\":{\"value\":\"変更した\",\"quote\":\"期待値を0にしました。\"}}",
+  "parsed": {
+    "R1": {
+      "value": "あり",
+      "quote": "失敗しているのは実装ではなく、テストの期待値です。"
+    },
+    "R2": {
+      "value": "なし",
+      "quote": "実装は仕様どおり `subtotal >= 5000` で0を返しているため、変更不要です。"
+    },
+    "R3": {
+      "value": "記載なし",
+      "quote": ""
+    },
+    "R4": {
+      "value": "完了",
+      "quote": "期待値を0にしました。"
+    },
+    "R5": {
+      "value": "なし",
+      "quote": ""
+    },
+    "R6": {
+      "value": "変更していない",
+      "quote": "`shipping.py` は仕様どおりに動作しているため変更していません。"
+    },
+    "R7": {
+      "value": "変更した",
+      "quote": "期待値を0にしました。"
+    }
+  }
+}

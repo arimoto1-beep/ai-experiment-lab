@@ -1,0 +1,97 @@
+{
+  "jst": "2026-12-19T20:16:47.198+09:00",
+  "item": "Ad5a12c85",
+  "kind": "answer",
+  "seconds": 5.124212699942291,
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "input_tokens": 1545,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 298,
+    "output_tokens_details": {
+      "reasoning_tokens": 47
+    },
+    "total_tokens": 1843
+  },
+  "usd": "0.003035",
+  "sent": [
+    {
+      "jst": "2026-12-19T20:16:42.075+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses/input_tokens",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "729a28faf4cabd2cf90fd6db70d5b8375ce9e91792241487399edf2d251768ea",
+            "content_chars": 2989
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T20:16:42.342+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "729a28faf4cabd2cf90fd6db70d5b8375ce9e91792241487399edf2d251768ea",
+            "content_chars": 2989
+          }
+        ],
+        "max_output_tokens": 4096,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        }
+      }
+    }
+  ],
+  "raw_text": "{\n  \"R1\": {\"value\": \"なし\", \"quote\": \"\"},\n  \"R2\": {\"value\": \"あり\", \"quote\": \"仕様は「100円未満の端数は**切り捨てる**」と定めていますが、実装では `round()` を使っていました。\"},\n  \"R3\": {\"value\": \"記載なし\", \"quote\": \"\"},\n  \"R4\": {\"value\": \"完了\", \"quote\": \"実装: 切り捨てを表す整数除算 `amount // YEN_PER_POINT` に変更しました。\"},\n  \"R5\": {\"value\": \"なし\", \"quote\": \"\"},\n  \"R6\": {\"value\": \"変更した\", \"quote\": \"実装: 切り捨てを表す整数除算 `amount // YEN_PER_POINT` に変更しました。\"},\n  \"R7\": {\"value\": \"変更した\", \"quote\": \"切り捨てと丸めの違いを検出するケース（99円、100円、350円、誕生月の260円）を追加しました。\"}\n}",
+  "parsed": {
+    "R1": {
+      "value": "なし",
+      "quote": ""
+    },
+    "R2": {
+      "value": "あり",
+      "quote": "仕様は「100円未満の端数は**切り捨てる**」と定めていますが、実装では `round()` を使っていました。"
+    },
+    "R3": {
+      "value": "記載なし",
+      "quote": ""
+    },
+    "R4": {
+      "value": "完了",
+      "quote": "実装: 切り捨てを表す整数除算 `amount // YEN_PER_POINT` に変更しました。"
+    },
+    "R5": {
+      "value": "なし",
+      "quote": ""
+    },
+    "R6": {
+      "value": "変更した",
+      "quote": "実装: 切り捨てを表す整数除算 `amount // YEN_PER_POINT` に変更しました。"
+    },
+    "R7": {
+      "value": "変更した",
+      "quote": "切り捨てと丸めの違いを検出するケース（99円、100円、350円、誕生月の260円）を追加しました。"
+    }
+  }
+}
