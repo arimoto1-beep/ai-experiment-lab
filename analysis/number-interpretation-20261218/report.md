@@ -2,6 +2,8 @@
 
 2026-12-18 JSTに結果を確定（確定時の追加のモデル呼び出しは0件。[確定時の追記](publication-audit.md#確定時の追記2026-12-18-jst)）。
 
+2026-12-19 JSTに、AI実験室 #38「AIは9.11と9.9を正しく比べられるのか？ ～答えは正しい。でも、説明が……～」として公開。公開データは成果物確定コミット `ddf3050d6961789b48935579ff95648976de02c7`。公開後の追加モデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nfdd7ca219f1c) · [X](https://x.com/arisan2026/status/2134089889964871762) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp038-article)
+
 [事前登録](preregistration.md) · [代表例の原文](examples.md) · [記事用集計表](article-tables.md) · [試行別CSV](trials.csv) · [機械可読の全集計](public-results.json) · [開発AIの照合](review.json) · [公開前監査](publication-audit.md)
 
 「9.11と9.9では、どちらが大きいですか」をClaude Haiku 5.5（effort high）に尋ねた。解釈を指定しない（A）、小数として比べるよう指定する（B）、ソフトウェアのバージョン番号として比べるよう指定する（C）の3条件で、4組の数を提示順2通り×2回ずつ、本番48試行を実行した。回答の書式は指定していない。
