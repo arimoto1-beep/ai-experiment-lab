@@ -5,6 +5,8 @@
     python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 main      # 10 rounds x 2 conditions (cap 1.40)
     python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 score
     python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 rate      # Opus blind rating, AL articles (cap 0.40)
+    python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 rerate    # re-rating with the frozen materials
+                                                                                      # (B355 rating total cap 0.55)
     python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 analyze
     python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 export
 
@@ -16,6 +18,7 @@ Raw responses stay in results/exp041/b355/ (not in Git).
 from collections import Counter
 import csv
 from decimal import Decimal
+import hashlib
 import json
 import platform
 import random
@@ -26,7 +29,7 @@ from ai_lab import anthropic_messages as am
 from ai_lab import api_transport, openai_check
 from ai_lab import openai_responses as oa
 
-from . import analyze, rate, run, scoring
+from . import analyze, items, rate, run, scoring
 
 HERE = run.HERE / "b355"
 PRIVATE = run.PRIVATE / "b355"
@@ -37,6 +40,14 @@ ORDERS = [("AL", "MS"), ("MS", "AL")]
 CAP_USD = Decimal("1.40")
 CHECK_CAP_USD = Decimal("0.02")
 RATE_CAP_USD = Decimal("0.40")
+# Re-rating (approved 2026-12-19): total B355 rating cap raised to 0.55 USD; the first rating spent 0.225180.
+RATE_TOTAL_CAP_USD = Decimal("0.55")
+FIRST_RATING_USD = Decimal("0.225180")
+RERATE_CAP_USD = RATE_TOTAL_CAP_USD - FIRST_RATING_USD
+# sha256 of #40's article-materials.md (LF) as frozen for B352 (commit e2e9d14). The first B355 rating read
+# d57345eb..., the same file with one renumbering note line added at 21:51 (since moved to that README).
+FROZEN_MATERIALS_SHA256 = "57220d5291e471b5cc52fbb582890bbb289e919a9add43db82be14d2f80fb81d"
+FIRST_RATING_MATERIALS_SHA256 = "d57345eb9d8ec00f8e2a8f52cd25153d6816c16588a934b63435baa81cd109a0"
 MAX_SECONDS = 5400
 
 
@@ -222,8 +233,15 @@ def score():
 # ---------------------------------------------------------------- blind rating (AL articles only)
 
 
-def rate_al(complete=None):
-    folder = PRIVATE / "rating"
+def materials_sha256():
+    """sha256 of the #40 article materials the rater prompt embeds (rate.prompt reads them at call time)."""
+    return hashlib.sha256(items.materials().encode("utf-8")).hexdigest()
+
+
+def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_materials=None):
+    folder = PRIVATE / folder_name
+    if require_materials and materials_sha256() != require_materials:
+        raise SystemExit("rater materials differ from the frozen version; not calling the API")
     grades = run.read(PRIVATE / "grades.json")
     block, key = [], {}
     for rep in ("A1", "A2"):
@@ -236,12 +254,13 @@ def rate_al(complete=None):
     random.Random("exp041-b355-rater-order").shuffle(block)
     run.write(folder / "items.json", block)
     run.write(folder / "key.json", key)
-    client = am.MessagesApi(am.Limits(len(block), RATE_CAP_USD, 1800))
+    client = am.MessagesApi(am.Limits(len(block), cap, 1800))
     complete = complete or client.complete
     run.write(folder / "started.json", {"jst": run.time_jst(), "model": rate.SETTING.model,
                                         "effort": rate.SETTING.effort, "max_output": rate.SETTING.max_output,
                                         "items_sha256": run.digest(block), "rate_py_sha256": run.lf_sha(rate.__file__),
-                                        "cap_usd": str(RATE_CAP_USD)}, exclusive=True)
+                                        "materials_sha256": materials_sha256(),
+                                        "cap_usd": str(cap)}, exclusive=True)
     done, unparsed, stop, usd = 0, 0, None, Decimal("0")
     for it in block:
         sent = []
@@ -382,8 +401,11 @@ if __name__ == "__main__":
         raise SystemExit(main_run())
     if action == "rate":
         raise SystemExit(rate_al())
+    if action == "rerate":
+        raise SystemExit(rate_al(folder_name="rating-rerun", cap=RERATE_CAP_USD,
+                                 require_materials=FROZEN_MATERIALS_SHA256))
     if action not in actions:
-        raise SystemExit("usage: b355 count|check|main|score|rate|analyze|export")
+        raise SystemExit("usage: b355 count|check|main|score|rate|rerate|analyze|export")
     out = actions[action]()
     print(json.dumps(out if action != "score" else {k: {kk: v.get(kk) for kk in ("valid", "review_pass",
                      "article_machine_pass")} for k, v in out.items()}, ensure_ascii=False, indent=1, default=str)[:6000])
