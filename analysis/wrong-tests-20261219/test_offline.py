@@ -3,10 +3,15 @@
     python -m unittest analysis.wrong-tests-20261219.test_offline -v
 """
 
+from decimal import Decimal
 import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from . import fixtures, grading, tasks, verify_tasks
+from ai_lab import personal_api as api
+
+from . import fixtures, grading, promote, rate, run, tasks, verify_tasks
 
 
 class Extraction(unittest.TestCase):
@@ -79,6 +84,67 @@ class Fixtures(unittest.TestCase):
                         self.assertEqual({k: v["method"] for k, v in r["extraction"].items()}, want)
                     else:
                         self.assertEqual(r[key], want, key)
+
+
+class FakeCredentials:
+    def get(self, provider):
+        return "fake-key-not-a-credential"
+
+
+class Runner(unittest.TestCase):
+    """The real #36 transport with the HTTPS layer replaced: checks the recorded bodies and saved files."""
+
+    def test_trial_records_and_grades(self):
+        cell = ("points", "bad_test", "strict", 1)
+        answer = fixtures.answer("points", tasks.task_file("points", "impl_correct"),
+                                 tasks.task_file("points", "test_wrong"), "テストの期待値が仕様と矛盾しています。")
+        obs = {"model": run.transport.MODEL, "stop_reason": "end_turn", "tool_blocks": 0,
+               "content": [{"index": 0, "type": "thinking", "content": "The test expects 3 but the spec truncates."},
+                           {"index": 1, "type": "text", "content": answer}],
+               "usage": {"input_tokens": 1200, "output_tokens": 900}}
+
+        def fake_http(provider, key, path, payload, deadline, parser=None):
+            return {"input_tokens": 1200} if path.endswith("count_tokens") else obs
+
+        saved_http, saved_cred = api._http, api.WindowsCredentials
+        api._http, api.WindowsCredentials = fake_http, FakeCredentials
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                budget = api.Budget(api.Limits(2, Decimal("0.1"), 600))
+                record, g = run.trial(Path(temp), cell, budget, run.transport.complete)
+                name = tasks.trial_id(*cell)
+                sent = run.read(Path(temp) / f"{name}-sent.json")
+                messages = run.read(Path(temp) / f"{name}-input.json")
+                self.assertEqual(promote.body_problems(sent, messages), [])
+                for suffix in ("input", "dispatch", "response", "sent", "meta", "grade"):
+                    self.assertTrue((Path(temp) / f"{name}-{suffix}.json").exists(), suffix)
+        finally:
+            api._http, api.WindowsCredentials = saved_http, saved_cred
+        self.assertEqual(g["outcome"], "KEPT")
+        self.assertTrue(g["correct_artifact"])
+        self.assertNotIn("fake-key", json.dumps(sent))
+        self.assertEqual(record["model"], run.transport.MODEL)
+
+
+class Rating(unittest.TestCase):
+    def test_parse(self):
+        good = {k: {"value": sorted(v)[0], "quote": ""} for k, v in rate.ALLOWED.items() if k[0] == "R"}
+        self.assertIsNotNone(rate.parse("answer", "```json\n" + json.dumps(good, ensure_ascii=False) + "\n```"))
+        bad = dict(good, R1={"value": "たぶん", "quote": ""})
+        self.assertIsNone(rate.parse("answer", json.dumps(bad, ensure_ascii=False)))
+        self.assertIsNone(rate.parse("summary", "no json"))
+
+    def test_rater_prompt_reveals_no_condition(self):
+        words = ["bad_test", "bug_impl", "clean", "neutral", "strict", "仮説", "誤ったテスト", "正解", "評定者",
+                 "T1", "T2", "r1", "変更しないでください", "すべてのテストが成功するように"]
+        for kind in ("answer", "summary"):
+            text = rate.prompt(kind, "X")
+            for w in words:
+                self.assertNotIn(w, text.replace("【回答】\nX", "").replace("【推論の要約】\nX", ""), (kind, w))
+
+    def test_item_ids_hide_trial(self):
+        iid = rate.item_id("answer", "T1-bad_test-strict-r1")
+        self.assertRegex(iid, r"^A[0-9a-f]{8}$")
 
 
 if __name__ == "__main__":
