@@ -56,6 +56,11 @@ class SettingTests(unittest.TestCase):
         self.assertEqual(oa.token_cost("gpt-6.2-sol", 1_000, 2_000), Decimal("0.022"))
         self.assertEqual(oa.reserved_input(1000), 1506)
         self.assertEqual(oa.usage_cost("chat-latest", 1_000_000, 400_000, 0), Decimal("3.2"))
+        self.assertEqual(oa.token_cost("gpt-6.3-astra", 1_000_000, 1_000_000), Decimal("48"))
+        self.assertEqual(oa.usage_cost("gpt-6.3-astra", 1_000_000, 500_000, 0), Decimal("4.2"))
+        self.assertEqual(oa.payload(oa.Setting("gpt-6.3-astra", "low"), MESSAGES)["reasoning"], {"effort": "low"})
+        with self.assertRaises(oa.ApiError):
+            oa.Setting("gpt-6.3-astra", None)
 
 
 class ClientTests(unittest.TestCase):
