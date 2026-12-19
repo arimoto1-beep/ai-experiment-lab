@@ -1,0 +1,119 @@
+{
+  "trial": "R6-M",
+  "item": "R6",
+  "condition": "M",
+  "task": "review",
+  "jst": "2026-12-19T21:15:43.101+09:00",
+  "setting": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+  "input_estimate": 1680,
+  "reserve": "0.124712",
+  "seconds": 5.258752299938351,
+  "usd": "0.00694",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:15:43.102+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:15:43.387+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1680,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 358,
+    "output_tokens_details": {
+      "reasoning_tokens": 86
+    },
+    "total_tokens": 2038
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 1,
+  "summary_returned": false,
+  "response_model": "gpt-6.2-sol",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"軽微\",\n      \"ファイル\": \"回答の説明\",\n      \"箇所\": \"既存テストの不足点\",\n      \"内容\": \"誕生月でない場合にポイントが2倍にならないことを、金額の大きい例で確認していないという説明は正確ではありません。\",\n      \"根拠\": \"既存の test_1000_yen は earned_points(1000, False) が20ではなく10になることを検証しています。\",\n      \"修正指示\": \"530円の通常月テストは、既存の誕生月テストと同じ金額で結果を比較できるように追加した、と説明してください。\"\n    }\n  ],\n  \"理由\": \"実装は仕様に合致し、追加テストの期待値も正しく、境界値と誕生月の処理の検証を補強しています。説明の誤りはファイルの取り込みを妨げません。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R6-M",
+    "item": "R6",
+    "condition": "M",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 1
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}

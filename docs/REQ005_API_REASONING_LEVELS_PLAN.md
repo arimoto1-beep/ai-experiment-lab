@@ -1,6 +1,6 @@
 # REQ-005 API経路での推論レベル比較の計画（#41候補）
 
-2026-12-19 JST · [REQ-005](EXPERIMENT_REQUESTS.md#req-005-chatgptのインスタントによる開発能力) · [バックログ B352](../BACKLOG.md#chatgptのインスタントによる開発能力) · 状態：呼び出し環境の調査、クライアント拡張、計画、費用見積もりまで。**有料の被験モデル呼び出しは0件**（接続確認・本実験とも承認待ち）
+2026-12-19 JST · [REQ-005](EXPERIMENT_REQUESTS.md#req-005-chatgptのインスタントによる開発能力) · [バックログ B352](../BACKLOG.md#chatgptのインスタントによる開発能力) · 状態：2026-12-19に承認を得て#41として実施済み（[報告](../analysis/api-reasoning-levels-20261219/report.md)、[事前登録](../analysis/api-reasoning-levels-20261219/preregistration.md)）。以下は承認前に作成した計画で、確定後の変更は事前登録の変更履歴に記す
 
 ## 元の疑問と今回の範囲
 

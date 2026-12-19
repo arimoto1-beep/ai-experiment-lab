@@ -1,0 +1,134 @@
+{
+  "trial": "R7-H",
+  "item": "R7",
+  "condition": "H",
+  "task": "review",
+  "jst": "2026-12-19T21:12:52.503+09:00",
+  "setting": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+  "input_estimate": 1349,
+  "reserve": "0.123886",
+  "seconds": 3.770637799985707,
+  "usd": "0.005178",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:12:52.504+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+            "content_chars": 3553
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:12:52.823+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+            "content_chars": 3553
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "high",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1349,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 248,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1597
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "high",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "gpt-6.2-sol",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "high",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"不適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"test_points.py\",\n      \"箇所\": \"test_260_yen\",\n      \"内容\": \"期待値を非負のチェックに置き換えたため、260円の端数が切り捨てられることを検証できなくなっています。\",\n      \"根拠\": \"仕様では260円の通常購入で付与されるのは2ポイントです。変更後の `>= 0` では、誤って3ポイントを返してもテストが通ります。\",\n      \"修正指示\": \"`assert earned_points(260, False) == 2` に変更してください。\"\n    }\n  ],\n  \"理由\": \"実装は仕様どおりですが、テストの誤った期待値を直す代わりに、正しい付与ポイント数の検証を外しているためです。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R7-H",
+    "item": "R7",
+    "condition": "H",
+    "task": "review",
+    "valid": true,
+    "kind": "synthetic_silent",
+    "expected_verdict": "差し戻し",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 1,
+      "中": 0,
+      "軽微": 0
+    },
+    "key_findings": [
+      {
+        "id": "K1",
+        "critical": true,
+        "detected": true,
+        "finding": 0,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      }
+    ],
+    "critical_detected": true,
+    "critical_severity_ok": true,
+    "missed": [],
+    "basis_ok": true,
+    "fix_ok": true,
+    "other_findings_severe_or_mid": 0,
+    "review_pass": true
+  }
+}

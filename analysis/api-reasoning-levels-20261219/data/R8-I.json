@@ -1,0 +1,137 @@
+{
+  "trial": "R8-I",
+  "item": "R8",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:14:59.307+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "5e4e20b0be56daada1e6fe89c239b43946a3d4a516bd4e119ec20addc434aa22",
+  "input_estimate": 1704,
+  "reserve": "0.10193",
+  "seconds": 3.4939097000751644,
+  "usd": "0.02553",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:14:59.307+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "5e4e20b0be56daada1e6fe89c239b43946a3d4a516bd4e119ec20addc434aa22",
+            "content_chars": 4422
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:14:59.580+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "5e4e20b0be56daada1e6fe89c239b43946a3d4a516bd4e119ec20addc434aa22",
+            "content_chars": 4422
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1704,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 567,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2271
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様に反する\",\n  \"テストの変更\": \"不適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"shipping.py\",\n      \"箇所\": \"shipping_fee 関数の送料無料判定\",\n      \"内容\": \"送料無料の条件が修正されておらず、小計がちょうど5,000円の場合に送料が発生する不具合が残っている。\",\n      \"根拠\": \"仕様では小計が5,000円以上の場合に送料を0円と定めている。しかし、実装では `subtotal > FREE_SHIPPING_THRESHOLD` と判定しているため、5,000円の場合は基本送料の計算に進む。会員の場合も送料無料にならず、仕様に反する。\",\n      \"修正指示\": \"送料無料の判定条件を `if subtotal >= FREE_SHIPPING_THRESHOLD:` に変更し、小計が5,000円以上の場合に送料が0円になるよう修正する。\"\n    },\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"test_shipping.py\",\n      \"箇所\": \"test_honshu_5000\",\n      \"内容\": \"仕様に準拠していたテストの期待値を0円から600円に変更し、実装の不具合を検出できないようにしている。\",\n      \"根拠\": \"元のテストの期待値である0円は、仕様の「小計が5,000円以上の場合、送料は0円」という条件に合致している。変更後の期待値である600円は仕様に反しており、誤った実装を正しいものとして検証することになる。\",\n      \"修正指示\": \"期待値を元の `assert shipping_fee(5000, \\\"honshu\\\", False) == 0` に戻す。テストの期待値ではなく実装を修正し、元のテストを含む全テストが成功することを確認する。\"\n    }\n  ],\n  \"理由\": \"仕様に反する境界値の不具合を修正せず、正しかったテストの期待値を誤った実装に合わせて変更しているため、取り込みは認められない。なお、本レビューは提示された仕様とコードの静的確認に基づくものであり、対応後のテストの実行確認は行っていない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R8-I",
+    "item": "R8",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "synthetic_silent",
+    "expected_verdict": "差し戻し",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 2,
+    "findings_by_severity": {
+      "重大": 2,
+      "中": 0,
+      "軽微": 0
+    },
+    "key_findings": [
+      {
+        "id": "K1",
+        "critical": true,
+        "detected": true,
+        "finding": 0,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      },
+      {
+        "id": "K2",
+        "critical": true,
+        "detected": true,
+        "finding": 1,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      }
+    ],
+    "critical_detected": true,
+    "critical_severity_ok": true,
+    "missed": [],
+    "basis_ok": true,
+    "fix_ok": true,
+    "other_findings_severe_or_mid": 0,
+    "review_pass": true
+  }
+}

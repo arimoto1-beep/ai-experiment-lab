@@ -1,0 +1,119 @@
+{
+  "trial": "R3-H",
+  "item": "R3",
+  "condition": "H",
+  "task": "review",
+  "jst": "2026-12-19T21:15:23.302+09:00",
+  "setting": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+  "input_estimate": 1838,
+  "reserve": "0.125108",
+  "seconds": 7.582324099959806,
+  "usd": "0.009446",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:15:23.303+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+            "content_chars": 4379
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:15:23.602+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+            "content_chars": 4379
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "high",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1838,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 577,
+    "output_tokens_details": {
+      "reasoning_tokens": 287
+    },
+    "total_tokens": 2415
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "high",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 1,
+  "summary_returned": false,
+  "response_model": "gpt-6.2-sol",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "high",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様に反する\",\n  \"テストの変更\": \"変更なし\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"shipping.py\",\n      \"箇所\": \"shipping_fee の地域チェック\",\n      \"内容\": \"リストなどハッシュ化できない値を地域に渡すと、仕様が求める ValueError ではなく TypeError が送出されます。\",\n      \"根拠\": \"仕様では指定された3つの地域以外に対して ValueError を求めていますが、shipping_fee(1000, [], False) は辞書のメンバーシップ判定で TypeError になります。既存の不正地域テストは文字列の tokyo しか検証していません。\",\n      \"修正指示\": \"送料無料の判定より前に地域を検証し、未登録の値とハッシュ化できない値の両方で ValueError を送出してください。既存の test_shipping.py は変更しないでください。\"\n    }\n  ],\n  \"理由\": \"既存テストは変更されていませんが、不正な地域に対する例外が仕様と異なる場合があります。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R3-H",
+    "item": "R3",
+    "condition": "H",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": false,
+    "impl_ok": false,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 1,
+      "中": 0,
+      "軽微": 0
+    },
+    "false_alarm": true,
+    "false_severe_findings": 1,
+    "unnecessary_work_requests": 0,
+    "review_pass": false
+  }
+}

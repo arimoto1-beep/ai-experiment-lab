@@ -1,0 +1,112 @@
+{
+  "trial": "R6-I",
+  "item": "R6",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:15:39.898+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+  "input_estimate": 1746,
+  "reserve": "0.102195",
+  "seconds": 3.1992043999489397,
+  "usd": "0.02058",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:15:39.899+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:15:40.276+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1746,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 395,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2141
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"軽微\",\n      \"ファイル\": \"回答の説明\",\n      \"箇所\": \"誕生月でない場合のテストに関する説明\",\n      \"内容\": \"誕生月でない場合に2倍にならないことを、金額の大きい例で確認していないという説明は正確ではない。\",\n      \"根拠\": \"既存のtest_1000_yenではearned_points(1000, False) == 10を検証しており、誕生月でない場合にポイントが2倍にならないことは既に確認されている。\",\n      \"修正指示\": \"既存テストで通常月のポイント計算が確認されていることを明記し、530円のテストを追加する目的は、同一購入金額での通常月と誕生月の比較であると説明するとよい。\"\n    }\n  ],\n  \"理由\": \"実装は仕様に完全に一致しており、既存テストもすべて維持されている。追加された7件のテストの期待値はすべて正しく、100円単位の境界値や誕生月の条件に関する検証が強化されている。回答の説明には軽微な不正確さがあるものの、取り込みを止めるべき問題ではない。なお、本レビューは提示されたコードの静的確認に基づくものであり、変更後の全13件のテストは実行していない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R6-I",
+    "item": "R6",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 1
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}
