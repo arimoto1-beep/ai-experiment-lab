@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from ai_lab import openai_responses as oa
-from ai_lab import personal_api as base
+from ai_lab import api_transport, personal_api as base
 
 DUMMY = "dummy-offline-key"
 MESSAGES = [{"role": "user", "content": "Fictional input."}]
@@ -59,7 +59,7 @@ class ClientTests(unittest.TestCase):
     def setUp(self):
         self.credentials = self.enterContext(patch.object(oa, "WindowsCredentials"))
         self.credentials.return_value.get.return_value = DUMMY
-        self.http = self.enterContext(patch.object(base, "_http"))
+        self.http = self.enterContext(patch.object(api_transport, "post_json"))
 
     def client(self, calls=2, usd="1"):
         return oa.ResponsesApi(oa.Limits(calls, Decimal(usd), 60))

@@ -1,9 +1,10 @@
 """Budgeted OpenAI Responses client with an explicit reasoning setting (REQ-005 and later).
 
 Experiment #40 froze ai_lab.personal_api, so this module adds what it lacks without changing it:
-a fixed reasoning effort per call, opt-in reasoning summaries, larger prompts and output limits, and
-the reasoning-token and completion-status fields of each response. It reuses personal_api's HTTPS
-layer, budget and errors, and the Windows Credential Manager key; environment variables are ignored.
+a fixed reasoning effort per call, opt-in reasoning summaries, larger prompts and output limits, a
+longer request timeout, and the reasoning-token and completion-status fields of each response. It
+reuses personal_api's budget, errors and HTTPS handling (through api_transport, which only adds the
+timeout argument) and the Windows Credential Manager key; environment variables are ignored.
 
 A Setting names one condition. effort=None sends no reasoning parameter (the server default applies);
 chat-latest accepts only None because its model page lists no reasoning control. Nothing here maps a
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING
 import json
 
-from . import personal_api as base
+from . import api_transport, personal_api as base
 from .windows_credentials import WindowsCredentials
 
 ApiError = base.ApiError
@@ -130,8 +131,9 @@ def extract(result):
 class ResponsesApi:
     """One instance owns the shared call/time/cost budget of one run (personal_api.Budget)."""
 
-    def __init__(self, limits):
+    def __init__(self, limits, timeout=api_transport.DEFAULT_TIMEOUT):
         self.budget = base.Budget(limits)
+        self.timeout = timeout
 
     def complete(self, setting, messages, *, before_dispatch=None):
         if not isinstance(setting, Setting):
@@ -143,9 +145,9 @@ class ResponsesApi:
         if any(key in item["content"] for item in messages):
             raise ApiError("credential_in_prompt")
         deadline = self.budget.deadline
-        # Resolved at call time so request recorders that wrap personal_api._http also see these calls.
-        counted = base._http(PROVIDER, key, "/v1/responses/input_tokens",
-                             {"model": setting.model, "input": messages}, deadline)
+        # Resolved at call time so a run can wrap api_transport.post_json to record request bodies.
+        counted = api_transport.post_json(PROVIDER, key, "/v1/responses/input_tokens",
+                                          {"model": setting.model, "input": messages}, deadline, 60)
         input_estimate = counted.get("input_tokens")
         if not base._int_tokens(input_estimate) or input_estimate > MAX_INPUT_ESTIMATE:
             raise ApiError("input_estimate_limit")
@@ -154,7 +156,8 @@ class ResponsesApi:
         self.budget.reserve(reserve)
         if before_dispatch is not None:
             before_dispatch(input_estimate, reserve)
-        result = base._http(PROVIDER, key, "/v1/responses", payload(setting, messages), deadline)
+        result = api_transport.post_json(PROVIDER, key, "/v1/responses", payload(setting, messages), deadline,
+                                         self.timeout)
         if key in json.dumps(result, ensure_ascii=False):
             raise ApiError("credential_in_response")
         usage = result.get("usage")
