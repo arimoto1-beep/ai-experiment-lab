@@ -47,6 +47,19 @@
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
+### 未公開記事の公開番号の変更（2026-12-19）
+
+利用者の方針により、未公開の3記事の公開順序と記事番号を変更した。確定済みの実験データ、事前登録、報告書、コミット履歴は書き換えず、それらの中の番号（旧番号）はそのまま残す。記事公開タグは公開時の記事番号（新番号）で作る（変更時点で `exp039-article`〜`exp041-article` はローカル・GitHubとも存在しない）。
+
+| 新しい記事番号 | 旧番号（実験記録上の番号） | 記事の仮題 | 関連バックログID | 実験記録 | 記事公開タグ（予定） |
+| --- | --- | --- | --- | --- | --- |
+| #39 | #41 | ChatGPTはInstantだけで十分なのか？ | B352 | [報告](analysis/api-reasoning-levels-20261219/report.md)・[記事化素材](analysis/api-reasoning-levels-20261219/article-materials.md) | `exp039-article` |
+| #40 | #39（REQ-007 段階0） | AIの評価は再現できるのか？ | B291 | [報告](analysis/sycophancy-audit-stage0-20261218/report.md)・[記事化素材](analysis/sycophancy-audit-stage0-20261218/article-materials.md) | `exp040-article` |
+| #41 | #40 | 間違ったテストを渡したらAIはどうする？ | B347 | [報告](analysis/wrong-tests-20261219/report.md)・[記事化素材](analysis/wrong-tests-20261219/article-materials.md) | `exp041-article` |
+
+- 旧番号に基づく記述（例：B352の報告書の「#41」、B347の報告書の「#40」、それまでの指示にあった `exp040-article`（B347）・`exp041-article`（B352）というタグ名）は、上の表で新番号に読み替える。
+- 旧#39と REQ-007 段階0の対応は、利用者の記事題と段階0の記事化素材（過去の評定をAIに採点し直させた）の照合による。
+
 ## 週刊AI実験室
 
 | 号数 | 公開タイトル | 公開日（JST） | note | X | 調査資料 |

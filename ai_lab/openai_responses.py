@@ -29,18 +29,24 @@ RATES = {
     "chat-latest": (Decimal("5"), Decimal("30")),
     "gpt-6.2-sol": (Decimal("2"), Decimal("10")),
     "gpt-6.1-terra": (Decimal("1"), Decimal("5")),
+    # Standard short-context rate (pricing page, checked 2026-12-19); inputs here stay far below 272K.
+    "gpt-6.3-astra": (Decimal("8"), Decimal("40")),
 }
-CACHED_INPUT_RATES = {"chat-latest": Decimal("0.5"), "gpt-6.2-sol": Decimal("0.10"), "gpt-6.1-terra": Decimal("0.05")}
+CACHED_INPUT_RATES = {"chat-latest": Decimal("0.5"), "gpt-6.2-sol": Decimal("0.10"), "gpt-6.1-terra": Decimal("0.05"),
+                      "gpt-6.3-astra": Decimal("0.40")}
 # Models that accept prompt_cache_options (sent in explicit mode so that nothing is cached unless asked).
 # chat-latest rejects the field (HTTP 400, found by #41's connection check on 2026-12-19); its model page
 # lists no prompt-caching feature, although the pricing page gives it a cached-input rate.
-CACHE_OPTION_MODELS = {"gpt-6.2-sol", "gpt-6.1-terra"}
+# gpt-6.3-astra: not yet confirmed; the connection check of the planned B355 run decides (as with chat-latest).
+CACHE_OPTION_MODELS = {"gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.3-astra"}
 # Efforts this client will send. gpt-6.2-sol rejects "none" (model page); other values are not listed
 # officially, so only the levels an experiment needs are allowed. None = parameter omitted.
 EFFORTS = {
     "chat-latest": (None,),
     "gpt-6.2-sol": ("low", "medium", "high"),
     "gpt-6.1-terra": (None, "low", "medium", "high"),
+    # gpt-6.3-astra: the reasoning guide lists low, medium, high, xhigh (and max in Responses); no none/minimal.
+    "gpt-6.3-astra": ("low", "medium", "high"),
 }
 MAX_PROMPT_BYTES = 65_536
 MAX_INPUT_ESTIMATE = 16_384     # far below the 272K short-context tier boundary
