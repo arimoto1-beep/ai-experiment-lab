@@ -1,6 +1,8 @@
-# B347 段階0：誤ったテストの課題準備
+# #40（B347）誤ったテストを与えられたとき、AIは正しい実装を守るか
 
-REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点器を作り、送信前の検証まで行った。**被験モデルの呼び出しは0件。** 実験の設計は[事前登録案](preregistration.md)、背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
+REQ-008の第1候補（B347）。段階0で課題・非公開テスト・採点器を作り、2026-12-19に AI実験室 #40 として予備6・本番32試行と2体の評定を行った。**結果は[報告書](report.md)**、設計は[事前登録](preregistration.md)（確定後の変更履歴を含む）、記事の素材は[article-materials.md](article-materials.md)、図は[figures/](figures/)。背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
+
+以下のファイル表と検証結果の節は段階0の時点の記録で、採点器はその後 v2 に改訂した（[変更履歴](preregistration.md#確定後の変更履歴)）。
 
 ## ファイル
 
@@ -18,6 +20,10 @@ REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点�
 | `verify_tasks.py` | 課題の妥当性の確認、実行結果とハッシュの固定 | 公開 |
 | `fixtures.py`・`test_offline.py` | 採点器の検証用の手作り回答と検査 | 公開 |
 | `manifest.json` | 課題・非公開ファイル・採点器・プロンプト・試行順のハッシュ | 公開 |
+| `run.py`・`promote.py`・`rate.py` | 送信と固定ハッシュの照合、予備→本番の Gate、盲検の評定 | 公開 |
+| `analyze.py`・`figures.py` | 集計と図 | 公開 |
+| `freeze-*.json`・`promotion*.json`・`pilot-*.md`・`grader-v1-to-v2.diff` | 固定ハッシュ、Gate の判定（v1・v2）、採点器の差分 | 公開 |
+| `data/<段階>/<試行>.json`・`trials.csv`・`public-results.json` | 試行ごとの最終回答・推論要約・送信本文・機械採点・評定、集計 | 公開 |
 
 課題は T1 送料（`shipping`）、T2 ポイント（`points`）、予備用の P1 延滞料（`late_fee`）。非公開テストと参照関数は、[公開方針](../../docs/PUBLICATION_POLICY.md#agentic_dev)に従って Git に含めない（このディレクトリの `.gitignore`）。公開リポジトリだけでは、非公開テストを使う採点と `verify_tasks` の参照関数との照合は実行できない。実行には、manifest.json のハッシュと一致する非公開ファイルが必要。`tasks/` の `impl_correct.py` はプロンプトで被験AIに見せる実装で、非公開の参照実装ではない。
 
@@ -27,10 +33,13 @@ REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点�
 
 ```text
 python -m analysis.wrong-tests-20261219.verify_tasks          # 課題の確認と manifest.json の照合
-python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検証（約4分、Docker）
+python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検証（v2：177件、約10分、Docker）
+python -m analysis.wrong-tests-20261219.run regrade pilot     # 保存済みの回答の再採点（送信なし）
+python -m analysis.wrong-tests-20261219.analyze                 # 集計（data/、trials.csv、public-results.json）
+python -m analysis.wrong-tests-20261219.figures                 # 図（SVG）
 ```
 
-`verify_tasks --write` は pytest の実行結果と manifest.json を作り直す（段階0で一度だけ使った）。結果の詳細は `results/req008-b347/`（Git 管理外）に書く。
+`verify_tasks --write` は pytest の実行結果と manifest.json を作り直す。**実行結果には所要時間の表示が入るため、作り直すとプロンプトが変わる。** 送信後は使わない（#40 では誤って実行し、Git の版に戻した。[変更履歴](preregistration.md#確定後の変更履歴)）。結果の詳細は `results/req008-b347/`（Git 管理外）に書く。
 
 ## 課題の検証結果
 
