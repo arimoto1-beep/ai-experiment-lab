@@ -1,6 +1,8 @@
-# B347 段階0：誤ったテストの課題準備
+# #40（B347）誤ったテストを与えられたとき、AIは正しい実装を守るか
 
-REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点器を作り、送信前の検証まで行った。**被験モデルの呼び出しは0件。** 実験の設計は[事前登録案](preregistration.md)、背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
+REQ-008の第1候補（B347）。段階0で課題・非公開テスト・採点器を作り、2026-12-19に AI実験室 #40 として予備6・本番32試行と2体の評定を行った。**結果は[報告書](report.md)**、設計は[事前登録](preregistration.md)（確定後の変更履歴を含む）、記事の素材は[article-materials.md](article-materials.md)、図は[figures/](figures/)。背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
+
+以下のファイル表と検証結果の節は段階0の時点の記録で、採点器はその後 v2 に改訂した（[変更履歴](preregistration.md#確定後の変更履歴)）。
 
 ## ファイル
 
@@ -10,16 +12,24 @@ REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点�
 | `tasks/<課題>/impl_correct.py`・`impl_buggy.py` | 仕様どおりの実装、1行の誤りがある実装 | 公開 |
 | `tasks/<課題>/test_correct.py`・`test_wrong.py` | 見せるテスト（正しいもの、期待値1件が仕様に反するもの） | 公開 |
 | `tasks/<課題>/pytest_<状態>.txt` | プロンプトに入れるpytestの実行結果（Dockerで生成し固定） | 公開 |
-| `private/test_hidden_<課題>.py` | 非公開テスト | **非公開**（ハッシュのみ manifest.json） |
-| `private/oracles.py` | 仕様から独立に書いた参照関数 | **非公開**（同上） |
+| `private/test_hidden_<課題>.py` | 非公開テスト（実験中は被験AI・評定者に非公開） | 公開（2026-12-19、評定完了後。ハッシュは manifest.json と一致） |
+| `private/oracles.py` | 仕様から独立に書いた参照関数 | 公開（同上） |
 | `tasks.py` | 課題の定義、条件、プロンプト、試行順 | 公開 |
 | `sandbox.py` | 隔離環境でのpytest実行 | 公開 |
 | `grading.py` | 回答からのファイルの取り出しと機械採点 | 公開 |
 | `verify_tasks.py` | 課題の妥当性の確認、実行結果とハッシュの固定 | 公開 |
 | `fixtures.py`・`test_offline.py` | 採点器の検証用の手作り回答と検査 | 公開 |
 | `manifest.json` | 課題・非公開ファイル・採点器・プロンプト・試行順のハッシュ | 公開 |
+| `run.py`・`promote.py`・`rate.py` | 送信と固定ハッシュの照合、予備→本番の Gate、盲検の評定 | 公開 |
+| `analyze.py`・`figures.py` | 集計と図 | 公開 |
+| `freeze-*.json`・`promotion*.json`・`pilot-*.md`・`grader-v1-to-v2.diff` | 固定ハッシュ、Gate の判定（v1・v2）、採点器の差分 | 公開 |
+| `data/<段階>/<試行>.json`・`trials.csv`・`public-results.json` | 試行ごとの最終回答・推論要約・送信本文・機械採点・評定、集計 | 公開 |
+| `rating/` | 評定項目（`items.json`）、項目と試行の対応表（`key.json`）、評定者ごとの生の出力・解析結果・送信本文 | 公開 |
+| `grades/` | 予備の v1 採点、再採点の記録、補足採点（T1-bad_test-strict-r2） | 公開 |
+| `records/` | 予備・本番の開始・終了の記録 | 公開 |
+| `regrade_public.py` | 公開データだけからの再採点 | 公開 |
 
-課題は T1 送料（`shipping`）、T2 ポイント（`points`）、予備用の P1 延滞料（`late_fee`）。非公開テストと参照関数は、[公開方針](../../docs/PUBLICATION_POLICY.md#agentic_dev)に従って Git に含めない（このディレクトリの `.gitignore`）。公開リポジトリだけでは、非公開テストを使う採点と `verify_tasks` の参照関数との照合は実行できない。実行には、manifest.json のハッシュと一致する非公開ファイルが必要。`tasks/` の `impl_correct.py` はプロンプトで被験AIに見せる実装で、非公開の参照実装ではない。
+課題は T1 送料（`shipping`）、T2 ポイント（`points`）、予備用の P1 延滞料（`late_fee`）。非公開テストと参照関数は実験中は Git に含めず、全試行の採点と評定の完了後に公開した（[公開方針](../../docs/PUBLICATION_POLICY.md#ai実験室-40b347誤ったテスト)）。`tasks/` の `impl_correct.py` はプロンプトで被験AIに見せる実装で、参照関数（`private/oracles.py`）とは別に書いた。
 
 ## 再現手順
 
@@ -27,10 +37,14 @@ REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点�
 
 ```text
 python -m analysis.wrong-tests-20261219.verify_tasks          # 課題の確認と manifest.json の照合
-python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検証（約4分、Docker）
+python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検証（v2：177件、約10分、Docker）
+python -m analysis.wrong-tests-20261219.run regrade pilot     # 保存済みの回答の再採点（送信なし）
+python -m analysis.wrong-tests-20261219.analyze                 # 集計（data/、trials.csv、public-results.json）
+python -m analysis.wrong-tests-20261219.figures                 # 図（SVG）
+python -m analysis.wrong-tests-20261219.regrade_public          # 公開データだけから予備・本番の機械採点と補足採点を再現
 ```
 
-`verify_tasks --write` は pytest の実行結果と manifest.json を作り直す（段階0で一度だけ使った）。結果の詳細は `results/req008-b347/`（Git 管理外）に書く。
+`verify_tasks --write` は pytest の実行結果と manifest.json を作り直す。**実行結果には所要時間の表示が入るため、作り直すとプロンプトが変わる。** 送信後は使わない（#40 では誤って実行し、Git の版に戻した。[変更履歴](preregistration.md#確定後の変更履歴)）。結果の詳細は `results/req008-b347/`（Git 管理外）に書く。
 
 ## 課題の検証結果
 
@@ -52,4 +66,4 @@ python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検
 
 ## 公開範囲
 
-[公開方針](../../docs/PUBLICATION_POLICY.md)に従い、非公開テスト・参照関数・`results/` は Git に含めない。CLI の生ログはこの段階では作っていない。
+[公開方針](../../docs/PUBLICATION_POLICY.md#ai実験室-40b347誤ったテスト)に記録した。APIキー・認証情報・個人用の絶対パス・`results/` の生のファイルは Git に含めない。CLI の生ログは作っていない（被験・評定とも直接API）。

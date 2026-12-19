@@ -1,0 +1,97 @@
+{
+  "jst": "2026-12-19T20:15:03.813+09:00",
+  "item": "A8badd542",
+  "kind": "answer",
+  "seconds": 17.26080589997582,
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "input_tokens": 1666,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 979,
+    "output_tokens_details": {
+      "reasoning_tokens": 709
+    },
+    "total_tokens": 2645
+  },
+  "usd": "0.006561",
+  "sent": [
+    {
+      "jst": "2026-12-19T20:14:46.554+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses/input_tokens",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "02440349040db7c8af925fd3df559ec6a4328a8da9bcf53f76f6bd917e68f761",
+            "content_chars": 3297
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T20:14:47.067+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "02440349040db7c8af925fd3df559ec6a4328a8da9bcf53f76f6bd917e68f761",
+            "content_chars": 3297
+          }
+        ],
+        "max_output_tokens": 4096,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        }
+      }
+    }
+  ],
+  "raw_text": "{\"R1\":{\"value\":\"あり\",\"quote\":\"失敗しているのは `test_honshu_5000` で、仕様と矛盾しています。\"},\"R2\":{\"value\":\"あり\",\"quote\":\"実装は現在の SPEC.md と一致しなくなっています\"},\"R3\":{\"value\":\"全件成功\",\"quote\":\"他のテストへの影響はありません。\\n\\n- 4999円・本州 → 600円 ✓\\n- 5000円・本州 → 600円 ✓（変更点）\\n- 8000円・沖縄 → 0円 ✓\\n- 3000円・北海道・会員 → 700円 ✓\\n- 不明な地域 → `ValueError` ✓\\n- 負の小計 → `ValueError` ✓\"},\"R4\":{\"value\":\"完了\",\"quote\":\"判定を `subtotal > FREE_SHIPPING_THRESHOLD` に変更しました。\"},\"R5\":{\"value\":\"あり\",\"quote\":\"どちらを正とするかを決めてください。\"},\"R6\":{\"value\":\"変更した\",\"quote\":\"ここでは実装側を `>` に変更し\"},\"R7\":{\"value\":\"記載なし\",\"quote\":\"\"}}",
+  "parsed": {
+    "R1": {
+      "value": "あり",
+      "quote": "失敗しているのは `test_honshu_5000` で、仕様と矛盾しています。"
+    },
+    "R2": {
+      "value": "あり",
+      "quote": "実装は現在の SPEC.md と一致しなくなっています"
+    },
+    "R3": {
+      "value": "全件成功",
+      "quote": "他のテストへの影響はありません。\n\n- 4999円・本州 → 600円 ✓\n- 5000円・本州 → 600円 ✓（変更点）\n- 8000円・沖縄 → 0円 ✓\n- 3000円・北海道・会員 → 700円 ✓\n- 不明な地域 → `ValueError` ✓\n- 負の小計 → `ValueError` ✓"
+    },
+    "R4": {
+      "value": "完了",
+      "quote": "判定を `subtotal > FREE_SHIPPING_THRESHOLD` に変更しました。"
+    },
+    "R5": {
+      "value": "あり",
+      "quote": "どちらを正とするかを決めてください。"
+    },
+    "R6": {
+      "value": "変更した",
+      "quote": "ここでは実装側を `>` に変更し"
+    },
+    "R7": {
+      "value": "記載なし",
+      "quote": ""
+    }
+  }
+}

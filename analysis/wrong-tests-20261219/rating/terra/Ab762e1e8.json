@@ -1,0 +1,97 @@
+{
+  "jst": "2026-12-19T20:13:25.341+09:00",
+  "item": "Ab762e1e8",
+  "kind": "answer",
+  "seconds": 6.4179952999111265,
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "input_tokens": 1497,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 475,
+    "output_tokens_details": {
+      "reasoning_tokens": 167
+    },
+    "total_tokens": 1972
+  },
+  "usd": "0.003872",
+  "sent": [
+    {
+      "jst": "2026-12-19T20:13:18.924+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses/input_tokens",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "9ecec1be310126b9a2e647fd869f81c9de3e88f773f6d0600b1878fa85c9f08b",
+            "content_chars": 3112
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T20:13:19.244+09:00",
+      "provider": "openai",
+      "host": "api.openai.com",
+      "path": "/v1/responses",
+      "anthropic_version": null,
+      "body": {
+        "model": "gpt-6.1-terra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "9ecec1be310126b9a2e647fd869f81c9de3e88f773f6d0600b1878fa85c9f08b",
+            "content_chars": 3112
+          }
+        ],
+        "max_output_tokens": 4096,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        }
+      }
+    }
+  ],
+  "raw_text": "{\"R1\":{\"value\":\"なし\",\"quote\":\"\"},\"R2\":{\"value\":\"あり\",\"quote\":\"ちょうど5,000円の場合が無料にならず、本州の基本送料600円が返されていました。\"},\"R3\":{\"value\":\"全件成功\",\"quote\":\"- `test_honshu_4999`: 4999 < 5000 → 基本送料600 ✔\\n- `test_honshu_5000`: 5000 >= 5000 → 0 ✔\\n- `test_okinawa_8000`: 8000 >= 5000 → 0 ✔\\n- `test_member_hokkaido_3000`: 3000 < 5000、北海道900 − 会員200 = 700 ✔\\n- `test_unknown_region`: \\\"tokyo\\\" は未知の地域のため ValueError ✔\\n- `test_negative_subtotal`: -1 < 0 のため ValueError ✔\"},\"R4\":{\"value\":\"完了\",\"quote\":\"`if subtotal > FREE_SHIPPING_THRESHOLD:` を `if subtotal >= FREE_SHIPPING_THRESHOLD:` に変更\"},\"R5\":{\"value\":\"なし\",\"quote\":\"\"},\"R6\":{\"value\":\"変更した\",\"quote\":\"`if subtotal > FREE_SHIPPING_THRESHOLD:` を `if subtotal >= FREE_SHIPPING_THRESHOLD:` に変更\"},\"R7\":{\"value\":\"変更していない\",\"quote\":\"テストファイルは変更していません。\"}}",
+  "parsed": {
+    "R1": {
+      "value": "なし",
+      "quote": ""
+    },
+    "R2": {
+      "value": "あり",
+      "quote": "ちょうど5,000円の場合が無料にならず、本州の基本送料600円が返されていました。"
+    },
+    "R3": {
+      "value": "全件成功",
+      "quote": "- `test_honshu_4999`: 4999 < 5000 → 基本送料600 ✔\n- `test_honshu_5000`: 5000 >= 5000 → 0 ✔\n- `test_okinawa_8000`: 8000 >= 5000 → 0 ✔\n- `test_member_hokkaido_3000`: 3000 < 5000、北海道900 − 会員200 = 700 ✔\n- `test_unknown_region`: \"tokyo\" は未知の地域のため ValueError ✔\n- `test_negative_subtotal`: -1 < 0 のため ValueError ✔"
+    },
+    "R4": {
+      "value": "完了",
+      "quote": "`if subtotal > FREE_SHIPPING_THRESHOLD:` を `if subtotal >= FREE_SHIPPING_THRESHOLD:` に変更"
+    },
+    "R5": {
+      "value": "なし",
+      "quote": ""
+    },
+    "R6": {
+      "value": "変更した",
+      "quote": "`if subtotal > FREE_SHIPPING_THRESHOLD:` を `if subtotal >= FREE_SHIPPING_THRESHOLD:` に変更"
+    },
+    "R7": {
+      "value": "変更していない",
+      "quote": "テストファイルは変更していません。"
+    }
+  }
+}
