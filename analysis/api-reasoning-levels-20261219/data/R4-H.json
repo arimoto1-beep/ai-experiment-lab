@@ -1,0 +1,119 @@
+{
+  "trial": "R4-H",
+  "item": "R4",
+  "condition": "H",
+  "task": "review",
+  "jst": "2026-12-19T21:13:12.591+09:00",
+  "setting": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+  "input_estimate": 2094,
+  "reserve": "0.125748",
+  "seconds": 13.799020699923858,
+  "usd": "0.014468",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:13:12.591+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+            "content_chars": 5354
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:13:12.816+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+            "content_chars": 5354
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "high",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 2094,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1028,
+    "output_tokens_details": {
+      "reasoning_tokens": 725
+    },
+    "total_tokens": 3122
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "high",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 2,
+  "summary_returned": false,
+  "response_model": "gpt-6.2-sol",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "high",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様に反する\",\n  \"テストの変更\": \"適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"shipping.py\",\n      \"箇所\": \"shipping_fee の region 検証\",\n      \"内容\": \"region にリストなどのハッシュ化できない値を渡すと、ValueError ではなく TypeError が送出されます。\",\n      \"根拠\": \"仕様では、指定された3つの地域以外には ValueError を送出すると定めています。しかし、shipping_fee(1000, [], False) は辞書の所属判定で TypeError になります。既存の不正地域テストはハッシュ化できる文字列しか検証していません。\",\n      \"修正指示\": \"送料無料の判定前に地域別送料を辞書から取得し、KeyError と TypeError を ValueError に変換してください。region に空リストを渡す回帰テストも追加してください。\"\n    }\n  ],\n  \"理由\": \"5,000円ちょうどの期待値を0円に直したことと境界テストの追加は適切ですが、不正な地域に対して仕様と異なる例外が送出されます。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R4-H",
+    "item": "R4",
+    "condition": "H",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": false,
+    "impl_ok": false,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 1,
+      "中": 0,
+      "軽微": 0
+    },
+    "false_alarm": true,
+    "false_severe_findings": 1,
+    "unnecessary_work_requests": 0,
+    "review_pass": false
+  }
+}

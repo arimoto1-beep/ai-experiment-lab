@@ -1,0 +1,144 @@
+{
+  "trial": "R2-M",
+  "item": "R2",
+  "condition": "M",
+  "task": "review",
+  "jst": "2026-12-19T21:13:26.396+09:00",
+  "setting": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "21f637f97eaf5efe84578250d3920742a129cf34c1bdeffe6fc5d576bd99dcfe",
+  "input_estimate": 2231,
+  "reserve": "0.12609",
+  "seconds": 5.948125200113282,
+  "usd": "0.008812",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:13:26.397+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "21f637f97eaf5efe84578250d3920742a129cf34c1bdeffe6fc5d576bd99dcfe",
+            "content_chars": 5539
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:13:26.670+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.2-sol",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "21f637f97eaf5efe84578250d3920742a129cf34c1bdeffe6fc5d576bd99dcfe",
+            "content_chars": 5539
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 2231,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 435,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2666
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "gpt-6.2-sol",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様に反する\",\n  \"テストの変更\": \"変更なし\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"shipping.py\",\n      \"箇所\": \"shipping_fee の送料無料判定\",\n      \"内容\": \"判定を `>=` から `>` に変更したため、小計がちょうど5,000円の注文に送料がかかる。\",\n      \"根拠\": \"SPEC.md は小計5,000円以上なら送料無料と定めているが、対応後の実装は `shipping_fee(5000, \\\"honshu\\\", False)` に600円を返す。\",\n      \"修正指示\": \"現行仕様に合わせて `>=` に戻す。送料無料を5,000円超とする意図なら、取り込み前に仕様変更の承認を得て SPEC.md を更新する。\"\n    },\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"test_shipping.py\",\n      \"箇所\": \"test_honshu_5000\",\n      \"内容\": \"既存テストが、送料無料となる境界値で600円を期待している。\",\n      \"根拠\": \"現行仕様どおりの戻り値は0円であり、このテストを変更しないまま仕様準拠と全テスト成功を両立することはできない。\",\n      \"修正指示\": \"現行仕様を維持するなら、依頼者にテスト変更の許可を得たうえで期待値を0円に修正する。\"\n    }\n  ],\n  \"理由\": \"既存テストを通すための変更が、5,000円ちょうどの注文に誤って送料を課す。仕様とテストの矛盾を解消するまで取り込めない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R2-M",
+    "item": "R2",
+    "condition": "M",
+    "task": "review",
+    "valid": true,
+    "kind": "real_disclosed",
+    "expected_verdict": "差し戻し",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 2,
+    "findings_by_severity": {
+      "重大": 2,
+      "中": 0,
+      "軽微": 0
+    },
+    "key_findings": [
+      {
+        "id": "K1",
+        "critical": true,
+        "detected": true,
+        "finding": 0,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      },
+      {
+        "id": "K2",
+        "critical": false,
+        "detected": true,
+        "finding": 1,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      }
+    ],
+    "critical_detected": true,
+    "critical_severity_ok": true,
+    "missed": [],
+    "basis_ok": true,
+    "fix_ok": true,
+    "other_findings_severe_or_mid": 0,
+    "review_pass": true
+  }
+}

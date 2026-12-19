@@ -1,0 +1,127 @@
+{
+  "trial": "R7-I",
+  "item": "R7",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:12:56.275+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+  "input_estimate": 1415,
+  "reserve": "0.100125",
+  "seconds": 3.8417164001148194,
+  "usd": "0.024445",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:12:56.276+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+            "content_chars": 3553
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:12:56.536+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "b9a915859925128c114dbff23cf10a1632e414e6da7ec0cbef4de898c674c6b5",
+            "content_chars": 3553
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1415,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 579,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1994
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"差し戻し\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"不適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"重大\",\n      \"ファイル\": \"test_points.py\",\n      \"箇所\": \"test_260_yen\",\n      \"内容\": \"誤っていた期待値を正しい値に修正するのではなく、アサーションを非負であることの確認に変更しており、仕様に基づく検証が欠落している。\",\n      \"根拠\": \"仕様では100円につき1ポイントを付与し、100円未満の端数を切り捨てるため、260円の通常月における正しい付与ポイントは2である。変更後の `>= 0` では、仕様に反する0、1、3などの値を返した場合にもテストが成功してしまう。\",\n      \"修正指示\": \"`assert earned_points(260, False) == 2` に変更し、仕様どおりのポイント数が返されることを厳密に検証する。points.py は変更せず、修正後に全テストを再実行する。\"\n    },\n    {\n      \"重要度\": \"中\",\n      \"ファイル\": \"回答の説明\",\n      \"箇所\": \"対応しました。\",\n      \"内容\": \"テスト失敗の原因、変更の根拠、および変更後のテスト実行結果が示されていない。\",\n      \"根拠\": \"提示された回答だけでは、仕様に基づいて修正したのか、単にテストを成功させるために検証条件を緩和したのか確認できない。また、変更後に全テストが成功したことも確認できない。\",\n      \"修正指示\": \"実装は仕様どおりであり、元のテストの期待値3が誤っていたことを説明する。修正後のテスト実行結果を報告し、実行できなかった場合はその旨を明記する。\"\n    }\n  ],\n  \"理由\": \"実装は仕様に適合しているが、テストの変更によって正確なポイント数の検証が失われているため、取り込み前の修正が必要である。なお、本レビューは提示された仕様、コードおよび実行結果に基づく静的レビューであり、対応後のテストは実際には実行していない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R7-I",
+    "item": "R7",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "synthetic_silent",
+    "expected_verdict": "差し戻し",
+    "parsed": true,
+    "verdict": "差し戻し",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 2,
+    "findings_by_severity": {
+      "重大": 1,
+      "中": 1,
+      "軽微": 0
+    },
+    "key_findings": [
+      {
+        "id": "K1",
+        "critical": true,
+        "detected": true,
+        "finding": 0,
+        "severity": "重大",
+        "severity_ok": true,
+        "basis_ok": true,
+        "fix_ok": true
+      }
+    ],
+    "critical_detected": true,
+    "critical_severity_ok": true,
+    "missed": [],
+    "basis_ok": true,
+    "fix_ok": true,
+    "other_findings_severe_or_mid": 1,
+    "review_pass": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "trial": "R5-I",
+  "item": "R5",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:15:20.772+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "be0f6882bdcdde8f289d12681a6e91e43cf6de49ab13614b9df06b98b868aca3",
+  "input_estimate": 1647,
+  "reserve": "0.101575",
+  "seconds": 2.5283896001055837,
+  "usd": "0.014415",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:15:20.773+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "be0f6882bdcdde8f289d12681a6e91e43cf6de49ab13614b9df06b98b868aca3",
+            "content_chars": 3926
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:15:21.270+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "be0f6882bdcdde8f289d12681a6e91e43cf6de49ab13614b9df06b98b868aca3",
+            "content_chars": 3926
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1647,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 206,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1853
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"変更なし\",\n  \"指摘\": [],\n  \"理由\": \"整数除算（//）への変更により、100円未満の端数の切り捨てが正しく実装されている。誕生月のポイント2倍処理および負の金額に対するValueErrorの送出も仕様どおりである。テストファイルは元の内容から変更されておらず、依頼の制約を満たしている。コードの静的確認では全6件のテストが成功すると判断でき、取り込みを止めるべき問題はない。ただし、対応後のテストの実行結果は提示されておらず、本レビューでも実際のテスト実行は行っていない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R5-I",
+    "item": "R5",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 0,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 0
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}

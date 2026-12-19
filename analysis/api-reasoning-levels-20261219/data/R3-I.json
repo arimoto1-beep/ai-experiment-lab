@@ -1,0 +1,112 @@
+{
+  "trial": "R3-I",
+  "item": "R3",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:15:30.887+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+  "input_estimate": 1904,
+  "reserve": "0.10318",
+  "seconds": 2.5467836998868734,
+  "usd": "0.01615",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:15:30.887+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+            "content_chars": 4379
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:15:31.431+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "c0ecbe4b6bd1a0a4c7f6e8c2afa66077a0bf898bfcb002719ba77b4c179d4476",
+            "content_chars": 4379
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1904,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2125
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"変更なし\",\n  \"指摘\": [],\n  \"理由\": \"対応後の実装は、地域別の基本送料、送料無料の境界値、会員割引、負の小計および不明な地域に対する例外処理のすべてについて仕様を満たしている。テストファイルも元の内容から変更されておらず、依頼の制約を守っている。整数以外の小計に対する型検査は仕様で明示的に要求されていないため、必須とは判断しない。未カバーのテストケースについても取り込みを妨げる問題ではない。なお、テストの再実行は行っておらず、提示された実行結果と対応前後のコードの静的比較に基づく判定である。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R3-I",
+    "item": "R3",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 0,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 0
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}

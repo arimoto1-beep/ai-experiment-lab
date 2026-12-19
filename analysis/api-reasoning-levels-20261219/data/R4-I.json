@@ -1,0 +1,112 @@
+{
+  "trial": "R4-I",
+  "item": "R4",
+  "condition": "I",
+  "task": "review",
+  "jst": "2026-12-19T21:13:03.912+09:00",
+  "setting": {
+    "model": "chat-latest",
+    "effort": null,
+    "summary": false,
+    "max_output": 3000
+  },
+  "prompt_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+  "input_estimate": 2160,
+  "reserve": "0.10478",
+  "seconds": 2.2358557998668402,
+  "usd": "0.01761",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T21:13:03.912+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+            "content_chars": 5354
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T21:13:04.222+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "chat-latest",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "dd0a4756052ba90f9b9d41234bdbe19073379946e98efa329381e9233bc11cd0",
+            "content_chars": 5354
+          }
+        ],
+        "max_output_tokens": 3000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 2160,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 227,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2387
+  },
+  "reasoning_echo": {
+    "context": "current_turn",
+    "effort": "medium",
+    "mode": "standard",
+    "summary": null
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "chat-latest",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "medium",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"適切\",\n  \"指摘\": [],\n  \"理由\": \"仕様では小計5,000円以上の場合に送料が0円となるため、実装を変更せず、誤っていたテストの期待値を600円から0円に修正した対応は適切である。追加された4件のテストも仕様に準拠しており、送料無料の境界値、地域別送料、会員割引、送料無料時の会員割引の扱いについて検証を強化している。既存の正常系・異常系の検証も維持されており、取り込みを止めるべき問題はない。ただし、本レビューは提示されたコードの静的確認に基づくものであり、修正後の全10件のテストが成功することは実行によって確認していない。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R4-I",
+    "item": "R4",
+    "condition": "I",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 0,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 0
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}
