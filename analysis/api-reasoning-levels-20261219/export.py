@@ -21,6 +21,10 @@ def main():
         data = {k: rec.get(k) for k in ("trial", "item", "condition", "task", "jst", "setting", "prompt_sha256",
                                         "input_estimate", "reserve", "seconds", "usd", "usd_assumed_reserve",
                                         "error", "sent", "usage")}
+        response = rec.get("response") or {}
+        data |= {"reasoning_echo": response.get("reasoning"),
+                 "reasoning_items": sum(o.get("type") == "reasoning" for o in response.get("output") or []),
+                 "summary_returned": bool(ex.get("reasoning_summary"))}
         data |= {"response_model": ex.get("model"), "status": ex.get("status"),
                  "incomplete_reason": ex.get("incomplete_reason"), "reasoning_effort": ex.get("reasoning_effort"),
                  "final_answer": ex.get("text"), "reasoning_summary": ex.get("reasoning_summary"),
