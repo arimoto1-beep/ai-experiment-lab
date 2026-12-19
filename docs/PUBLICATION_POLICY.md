@@ -60,5 +60,5 @@ OpenAI 接続確認の記録（`results/openai-check/`、内容は[OPENAI_API_RO
 HTTPの応答全体（`gpt-6.2-sol` の推論の項目に付く暗号化された推論内容を含む）、接続確認の診断の生の記録（`results/exp041/`）。
 `export.py` が公開前にAPIキーと個人用パスの目印を検査する。正式採点と補足評価は両方を残し、正式採点を書き換えない。
 
-追加比較 B355（`analysis/api-reasoning-levels-20261219/b355/`）も同じ範囲で公開し、HTTPの応答全体は `results/exp041/b355/` に置いて公開しない。`b355.py export` が同じ目印（暗号化された推論内容の項目名を含む）を検査する。
+追加比較 B355（`analysis/api-reasoning-levels-20261219/b355/`）も同じ範囲で公開し、HTTPの応答全体は `results/exp041/b355/` に置いて公開しない。`b355.py export` が同じ目印（暗号化された推論内容の項目名を含む）を検査する。元の素材での再評価の記録（`b355/rating-rerun/`）も、最初の評価（`b355/rating/`）と並べて公開する。
 

@@ -22,7 +22,7 @@ REQ-005の追加依頼（2026-12-19）。OpenAI APIの `chat-latest`（I）、`g
 | `rating/` | 評価項目、項目IDと試行の対応表、評価者の生の出力と解析結果、開始・終了の記録 |
 | `trials.csv`・`public-results.json` | 試行ごとの表と条件ごとの集計 |
 | `figures/` | 図（SVGとPNG） |
-| `b355.py`・`b355/` | 追加比較（B355）の実行・採点・評価・集計・書き出しと、その記録（`data/`・`rating/`・`records/`・`trials.csv`・`public-results.json`）。図は `figures/fig4-astra-low` |
+| `b355.py`・`b355/` | 追加比較（B355）の実行・採点・評価・集計・書き出しと、その記録（`data/`・`rating/`・`records/`・`trials.csv`・`public-results.json`）。図は `figures/fig4-astra-low`、5条件の横断比較は `figures/fig5-five-conditions`。再評価の記録は `b355/rating-rerun/` |
 
 HTTPの応答全体（暗号化された推論内容を含む）と接続確認の診断の生の記録は非公開（`results/exp041/`、B355は `results/exp041/b355/`、Gitに含めない）。
 
@@ -53,6 +53,7 @@ python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 check    
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 main      # 本番20呼び出し（有料、上限1.40 USD）
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 score
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 rate      # Astra low の記事2本の盲検評価（有料、上限0.40 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 rerate    # 固定時の素材で再評価（有料、評価の合計上限0.55 USD。素材のハッシュが違えば呼び出さない）
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 analyze
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 export
 ```

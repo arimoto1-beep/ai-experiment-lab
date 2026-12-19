@@ -192,7 +192,7 @@ def main_run(client=None, counts=None, folder=None):
     result = {"ended_jst": run.time_jst(), "calls": done, "planned": len(schedule()), "stop": stop,
               "estimated_usd": str(client.budget.estimated), "reserved_usd": str(client.budget.reserved),
               "wall_seconds": time.monotonic() - started}
-    run.write(folder / "phase.json", result)
+    run.write(folder / f"phase{suffix}.json", result)
     print(json.dumps(result, ensure_ascii=False))
     return 1 if stop else 0
 
@@ -238,7 +238,7 @@ def materials_sha256():
     return hashlib.sha256(items.materials().encode("utf-8")).hexdigest()
 
 
-def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_materials=None):
+def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_materials=None, resume=False):
     folder = PRIVATE / folder_name
     if require_materials and materials_sha256() != require_materials:
         raise SystemExit("rater materials differ from the frozen version; not calling the API")
@@ -252,11 +252,22 @@ def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_mater
             block.append({"item": iid, "text": text})
             key[iid] = trial
     random.Random("exp041-b355-rater-order").shuffle(block)
-    run.write(folder / "items.json", block)
-    run.write(folder / "key.json", key)
-    client = am.MessagesApi(am.Limits(len(block), cap, 1800))
+    suffix = ""
+    if resume:
+        # Rate only items without a result, in a new numbered phase; earlier records are kept unchanged.
+        if run.read(folder / "items.json") != block or run.read(folder / "key.json") != key:
+            raise SystemExit("resume: items differ from the first phase")
+        block = [it for it in block if not (folder / f"{it['item']}.json").exists()]
+        n = 2
+        while (folder / f"started-{n}.json").exists():
+            n += 1
+        suffix = f"-{n}"
+    else:
+        run.write(folder / "items.json", block)
+        run.write(folder / "key.json", key)
+    client = am.MessagesApi(am.Limits(max(len(block), 1), cap, 1800))
     complete = complete or client.complete
-    run.write(folder / "started.json", {"jst": run.time_jst(), "model": rate.SETTING.model,
+    run.write(folder / f"started{suffix}.json", {"jst": run.time_jst(), "model": rate.SETTING.model,
                                         "effort": rate.SETTING.effort, "max_output": rate.SETTING.max_output,
                                         "items_sha256": run.digest(block), "rate_py_sha256": run.lf_sha(rate.__file__),
                                         "materials_sha256": materials_sha256(),
@@ -270,7 +281,7 @@ def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_mater
                 result, cost = complete(rate.SETTING, [{"role": "user", "content": rate.prompt(it["text"])}])
         except am.ApiError as error:
             stop = str(error)
-            run.write(folder / f"{it['item']}-error.json", {"jst": run.time_jst(), "error": stop, "sent": sent})
+            run.write(folder / f"{it['item']}-error{suffix}.json", {"jst": run.time_jst(), "error": stop, "sent": sent})
             break
         got = am.extract(result)
         parsed = rate.parse(got["text"]) if got["stop_reason"] == "end_turn" else None
@@ -284,7 +295,7 @@ def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_mater
         print(f"rating {done}/{len(block)} {it['item']} parsed={parsed is not None} usd={cost}", flush=True)
     result = {"ended_jst": run.time_jst(), "done": done, "items": len(block), "unparsed": unparsed, "stop": stop,
               "estimated_usd": str(usd)}
-    run.write(folder / "phase.json", result)
+    run.write(folder / f"phase{suffix}.json", result)
     print(json.dumps(result, ensure_ascii=False))
     return int(bool(stop))
 
@@ -292,8 +303,8 @@ def rate_al(complete=None, folder_name="rating", cap=RATE_CAP_USD, require_mater
 # ---------------------------------------------------------------- analysis and export
 
 
-def ratings():
-    folder = PRIVATE / "rating"
+def ratings(folder_name="rating"):
+    folder = PRIVATE / folder_name
     if not (folder / "key.json").exists():
         return {}
     out = {}
@@ -375,14 +386,11 @@ def export():
                  "refusal": ex.get("refusal"), "machine_grade": grades.get(rec["trial"])}
         run.write(HERE / "data" / f"{rec['trial']}.json", data)
         n += 1
-    folder = PRIVATE / "rating"
-    for name in ("items.json", "key.json", "started.json", "phase.json"):
-        if (folder / name).exists():
-            run.write(HERE / "rating" / name, run.read(folder / name))
-    if (folder / "key.json").exists():
-        for iid in run.read(folder / "key.json"):
-            if (folder / f"{iid}.json").exists():
-                run.write(HERE / "rating" / f"{iid}.json", run.read(folder / f"{iid}.json"))
+    for name in ("rating", "rating-rerun"):
+        folder = PRIVATE / name
+        if folder.exists():
+            for path in sorted(folder.glob("*.json")):
+                run.write(HERE / name / path.name, run.read(path))
     for name in ("started.json", "phase.json"):
         if (PRIVATE / "main" / name).exists():
             run.write(HERE / "records" / f"main-{name}", run.read(PRIVATE / "main" / name))
@@ -404,8 +412,13 @@ if __name__ == "__main__":
     if action == "rerate":
         raise SystemExit(rate_al(folder_name="rating-rerun", cap=RERATE_CAP_USD,
                                  require_materials=FROZEN_MATERIALS_SHA256))
+    if action == "rerate-resume":
+        # Cap = total B355 rating cap minus everything already spent (first rating + earlier re-rating phases).
+        spent = FIRST_RATING_USD + sum(Decimal(r["rating_usd"]) for r in ratings("rating-rerun").values())
+        raise SystemExit(rate_al(folder_name="rating-rerun", cap=RATE_TOTAL_CAP_USD - spent,
+                                 require_materials=FROZEN_MATERIALS_SHA256, resume=True))
     if action not in actions:
-        raise SystemExit("usage: b355 count|check|main|score|rate|rerate|analyze|export")
+        raise SystemExit("usage: b355 count|check|main|score|rate|rerate|rerate-resume|analyze|export")
     out = actions[action]()
     print(json.dumps(out if action != "score" else {k: {kk: v.get(kk) for kk in ("valid", "review_pass",
                      "article_machine_pass")} for k, v in out.items()}, ensure_ascii=False, indent=1, default=str)[:6000])
