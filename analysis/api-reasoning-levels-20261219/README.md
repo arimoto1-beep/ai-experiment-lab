@@ -4,6 +4,8 @@ REQ-005の追加依頼（2026-12-19）。OpenAI APIの `chat-latest`（I）、`g
 
 **ChatGPTの画面のInstant・Medium・Highとの同等性は確認できていない。** 結果はAPI条件の比較として扱う。
 
+**追加比較（B355、別時点）：** GPT‑6.3 Astra low と Sol medium の同時対照を `b355/` で実行した。結果は[B355の報告](b355/report.md)、設計は[B355の事前登録](b355/preregistration.md)。
+
 ## ファイル
 
 | パス | 内容 |
@@ -20,8 +22,9 @@ REQ-005の追加依頼（2026-12-19）。OpenAI APIの `chat-latest`（I）、`g
 | `rating/` | 評価項目、項目IDと試行の対応表、評価者の生の出力と解析結果、開始・終了の記録 |
 | `trials.csv`・`public-results.json` | 試行ごとの表と条件ごとの集計 |
 | `figures/` | 図（SVGとPNG） |
+| `b355.py`・`b355/` | 追加比較（B355）の実行・採点・評価・集計・書き出しと、その記録（`data/`・`rating/`・`records/`・`trials.csv`・`public-results.json`）。図は `figures/fig4-astra-low` |
 
-HTTPの応答全体（暗号化された推論内容を含む）と接続確認の診断の生の記録は非公開（`results/exp041/`、Gitに含めない）。
+HTTPの応答全体（暗号化された推論内容を含む）と接続確認の診断の生の記録は非公開（`results/exp041/`、B355は `results/exp041/b355/`、Gitに含めない）。
 
 ## 再現手順
 
@@ -40,6 +43,18 @@ python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.rate run2     
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.analyze
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.export
 python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.figures
+```
+
+B355（追加比較）：
+
+```text
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 count
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 check     # 接続確認（有料、上限0.02 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 main      # 本番20呼び出し（有料、上限1.40 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 score
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 rate      # Astra low の記事2本の盲検評価（有料、上限0.40 USD）
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 analyze
+python -E -s -B -X utf8 -m analysis.api-reasoning-levels-20261219.b355 export
 ```
 
 `chat-latest` は予告なく中身が更新される別名のため、追試では同じ結果になるとは限らない。

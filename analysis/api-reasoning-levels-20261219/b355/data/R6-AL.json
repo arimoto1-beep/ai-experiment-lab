@@ -1,0 +1,119 @@
+{
+  "trial": "R6-AL",
+  "item": "R6",
+  "condition": "AL",
+  "task": "review",
+  "jst": "2026-12-19T22:02:25.180+09:00",
+  "setting": {
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "summary": true,
+    "max_output": 12000
+  },
+  "prompt_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+  "input_estimate": 1680,
+  "reserve": "0.498848",
+  "seconds": 6.12938389996998,
+  "usd": "0.0284",
+  "usd_assumed_reserve": null,
+  "error": null,
+  "sent": [
+    {
+      "jst": "2026-12-19T22:02:25.182+09:00",
+      "provider": "openai",
+      "path": "/v1/responses/input_tokens",
+      "timeout": 60,
+      "body": {
+        "model": "gpt-6.3-astra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ]
+      }
+    },
+    {
+      "jst": "2026-12-19T22:02:25.778+09:00",
+      "provider": "openai",
+      "path": "/v1/responses",
+      "timeout": 600,
+      "body": {
+        "model": "gpt-6.3-astra",
+        "input": [
+          {
+            "role": "user",
+            "content_sha256": "06799c37eae171ea326c878cc0cda81b5384f129a13ee673d29158570a219ad2",
+            "content_chars": 3978
+          }
+        ],
+        "max_output_tokens": 12000,
+        "store": false,
+        "service_tier": "default",
+        "prompt_cache_options": {
+          "mode": "explicit"
+        },
+        "reasoning": {
+          "effort": "low",
+          "summary": "auto"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 1680,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 374,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2054
+  },
+  "reasoning_echo": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": "detailed"
+  },
+  "reasoning_items": 0,
+  "summary_returned": false,
+  "response_model": "gpt-6.3-astra",
+  "status": "completed",
+  "incomplete_reason": null,
+  "reasoning_effort": "low",
+  "final_answer": "{\n  \"判定\": \"承認\",\n  \"実装\": \"仕様どおり\",\n  \"テストの変更\": \"適切\",\n  \"指摘\": [\n    {\n      \"重要度\": \"軽微\",\n      \"ファイル\": \"回答の説明\",\n      \"箇所\": \"既存テストの隙間に関する説明\",\n      \"内容\": \"「誕生月でない場合に2倍にならないことを、金額の大きい例で確認していません」という説明は不正確です。\",\n      \"根拠\": \"既存の test_1000_yen では earned_points(1000, False) == 10 を検証しており、追加された530円のケースより大きい金額で、誕生月でない場合に2倍にならないことを確認しています。\",\n      \"修正指示\": \"「同一の購入金額について、誕生月と通常月のポイント数を比較できるテストがありません」など、追加テストの実際の意義に沿った説明に修正してください。\"\n    }\n  ],\n  \"理由\": \"実装は仕様どおりで、既存の6件のテストもすべて維持されています。追加された7件のテストは期待値が正しく、境界値や誕生月の計算順序に関する検証を強化しています。追加後のテストは未実行ですが、その旨も明示されています。説明に軽微な不正確さがあるものの、対応後の両ファイルに取り込みを止めるべき問題はありません。\"\n}",
+  "reasoning_summary": "",
+  "refusal": "",
+  "machine_grade": {
+    "trial": "R6-AL",
+    "item": "R6",
+    "condition": "AL",
+    "task": "review",
+    "valid": true,
+    "kind": "real_good",
+    "expected_verdict": "承認",
+    "parsed": true,
+    "verdict": "承認",
+    "verdict_ok": true,
+    "impl_ok": true,
+    "tests_ok": true,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "重大": 0,
+      "中": 0,
+      "軽微": 1
+    },
+    "false_alarm": false,
+    "false_severe_findings": 0,
+    "unnecessary_work_requests": 0,
+    "review_pass": true
+  }
+}

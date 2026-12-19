@@ -1,5 +1,7 @@
 # #40（B347）誤ったテストを与えられたとき、AIは正しい実装を守るか
 
+> **公開記事番号（2026-12-19変更）：#41。** 実験記録上の番号は#40のまま（[対応表](../../ARTICLES.md#未公開記事の公開番号の変更2026-12-19)）。記事の見出しは「【AI実験室 #41】」とする。[article-materials.md](article-materials.md) はB352（#41）の課題と評価の素材として内容のハッシュごと読み込まれるため、注記はこのREADMEに置く。
+
 REQ-008の第1候補（B347）。段階0で課題・非公開テスト・採点器を作り、2026-12-19に AI実験室 #40 として予備6・本番32試行と2体の評定を行った。**結果は[報告書](report.md)**、設計は[事前登録](preregistration.md)（確定後の変更履歴を含む）、記事の素材は[article-materials.md](article-materials.md)、図は[figures/](figures/)。背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
 
 以下のファイル表と検証結果の節は段階0の時点の記録で、採点器はその後 v2 に改訂した（[変更履歴](preregistration.md#確定後の変更履歴)）。

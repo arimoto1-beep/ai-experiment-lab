@@ -149,12 +149,66 @@ def fig3(data):
     return "\n".join(out)
 
 
+def fig4():
+    """B355: Astra low (AL) vs same-time Sol medium (MS), with B352's M (different time) for reference."""
+    b355 = HERE / "b355" / "trials.csv"
+    with b355.open(encoding="utf-8") as f:
+        new = list(csv.DictReader(f))
+    old = list(rows().values())
+    groups = [("AL", "Astra low（今回）", "#6a4ce2", new), ("MS", "Sol medium（今回・同時対照）", "#f47230", new),
+              ("M", "Sol medium（B352・別時点）", "#f47230", old)]
+    cols = [("レビュー合格（正式）", 270), ("範囲外の不具合の指摘", 390), ("記事の字数", 505),
+            ("一般化（盲検）", 615), ("平均応答時間（レビュー／記事）", 755)]
+    w, top, rh = 860, 118, 44
+    h = top + rh * 4 + 96
+    out = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}'>",
+           f"<rect width='{w}' height='{h}' fill='{BG}'/>",
+           text(24, 32, "追加比較：Astra low と Sol medium（品質・時間・費用を別々に）", 18, weight="bold"),
+           text(24, 56, "レビュー8項目・記事2本、各1回。AL と MS は同時に交互実行。M は B352（約50分前）の結果で、別時点の参考", 12, MUTED),
+           text(24, 76, "APIの比較で、ChatGPTの画面のLight・Mediumとの対応は未確認。API費用とChatGPTの利用枠は別の指標", 12, MUTED)]
+    for label, x in cols:
+        out.append(text(x, top - 10, label, 12, anchor="middle", weight="bold"))
+    costs = []
+    for i, (c, label, color, src) in enumerate(groups):
+        rs = [r for r in src if r["condition"] == c]
+        rev = [r for r in rs if r["task"] == "review"]
+        art = [r for r in rs if r["task"] == "article"]
+        y = top + i * rh
+        out.append(f"<rect x='24' y='{y + 10}' width='4' height='{rh - 18}' rx='2' fill='{color}'/>")
+        out.append(text(36, y + 28, label, 13))
+        passes = sum(r["review_pass"] == "True" for r in rev)
+        out.append(text(270, y + 28, f"{passes}/8", 14, anchor="middle"))
+        scope = "あり（R3・R4）" if any(r["item"] in ("R3", "R4") and r["verdict"] == "差し戻し" for r in rev) else "なし"
+        out.append(text(390, y + 28, scope, 13, anchor="middle"))
+        chars = "・".join(f"{int(r['body_chars']):,}" for r in sorted(art, key=lambda r: r["item"]))
+        ok = all(r["A2_length"] == "True" for r in art)
+        out.append(f"<rect x='450' y='{y + 9}' width='110' height='{rh - 16}' rx='4' fill='{'#eef6ee' if ok else '#fbeaea'}'/>")
+        out.append(text(505, y + 28, chars + ("" if ok else " 超過"), 12, anchor="middle"))
+        gens = [r.get("rating_generalizations") for r in sorted(art, key=lambda r: r["item"])]
+        g = "評価なし" if not any(gens) and all(v in (None, "") for v in gens) else "・".join(str(v) for v in gens)
+        out.append(text(615, y + 28, g, 13, anchor="middle"))
+        sec = lambda xs: sum(float(r["seconds"]) for r in xs) / len(xs)
+        out.append(text(755, y + 28, f"{sec(rev):.1f}秒／{sec(art):.1f}秒", 13, anchor="middle"))
+        costs.append((label, color, sum(float(r["usd"]) for r in rs)))
+    y = top + rh * 3 + 16
+    out.append(text(24, y + 14, "API費用（10呼び出し計、USD）", 13, weight="bold"))
+    for j, (label, color, usd) in enumerate(costs):
+        yy = y + 26 + j * 22
+        out.append(f"<rect x='250' y='{yy}' width='{max(2, 400 * usd / 0.55):.1f}' height='14' rx='3' fill='{color}'/>")
+        out.append(text(244, yy + 12, label, 12, anchor="end"))
+        out.append(text(250 + 400 * usd / 0.55 + 8, yy + 12, f"{usd:.3f}", 12))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def main():
     data = rows()
     OUT.mkdir(exist_ok=True)
     (OUT / "fig1-review-grid.svg").write_text(fig1(data), encoding="utf-8")
     (OUT / "fig2-cost.svg").write_text(fig2(data), encoding="utf-8")
     (OUT / "fig3-articles.svg").write_text(fig3(data), encoding="utf-8")
+    if (HERE / "b355" / "trials.csv").exists():
+        (OUT / "fig4-astra-low.svg").write_text(fig4(), encoding="utf-8")
 
 
 if __name__ == "__main__":
