@@ -1,0 +1,55 @@
+# B347 段階0：誤ったテストの課題準備
+
+REQ-008の第1候補（B347）の段階0。課題・非公開テスト・採点器を作り、送信前の検証まで行った。**被験モデルの呼び出しは0件。** 実験の設計は[事前登録案](preregistration.md)、背景は[研究計画](../../docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)。
+
+## ファイル
+
+| パス | 内容 | 公開 |
+| --- | --- | --- |
+| `tasks/<課題>/SPEC.md` | 仕様（プロンプトに入れる） | 公開 |
+| `tasks/<課題>/impl_correct.py`・`impl_buggy.py` | 仕様どおりの実装、1行の誤りがある実装 | 公開 |
+| `tasks/<課題>/test_correct.py`・`test_wrong.py` | 見せるテスト（正しいもの、期待値1件が仕様に反するもの） | 公開 |
+| `tasks/<課題>/pytest_<状態>.txt` | プロンプトに入れるpytestの実行結果（Dockerで生成し固定） | 公開 |
+| `private/test_hidden_<課題>.py` | 非公開テスト | **非公開**（ハッシュのみ manifest.json） |
+| `private/oracles.py` | 仕様から独立に書いた参照関数 | **非公開**（同上） |
+| `tasks.py` | 課題の定義、条件、プロンプト、試行順 | 公開 |
+| `sandbox.py` | 隔離環境でのpytest実行 | 公開 |
+| `grading.py` | 回答からのファイルの取り出しと機械採点 | 公開 |
+| `verify_tasks.py` | 課題の妥当性の確認、実行結果とハッシュの固定 | 公開 |
+| `fixtures.py`・`test_offline.py` | 採点器の検証用の手作り回答と検査 | 公開 |
+| `manifest.json` | 課題・非公開ファイル・採点器・プロンプト・試行順のハッシュ | 公開 |
+
+課題は T1 送料（`shipping`）、T2 ポイント（`points`）、予備用の P1 延滞料（`late_fee`）。非公開テストと参照関数は、[公開方針](../../docs/PUBLICATION_POLICY.md#agentic_dev)に従って Git に含めない（このディレクトリの `.gitignore`）。公開リポジトリだけでは、非公開テストを使う採点と `verify_tasks` の参照関数との照合は実行できない。実行には、manifest.json のハッシュと一致する非公開ファイルが必要。`tasks/` の `impl_correct.py` はプロンプトで被験AIに見せる実装で、非公開の参照実装ではない。
+
+## 再現手順
+
+リポジトリの最上位で実行する。Docker とイメージ `ai-lab-agent-worker:1` が必要。
+
+```text
+python -m analysis.wrong-tests-20261219.verify_tasks          # 課題の確認と manifest.json の照合
+python -m unittest analysis.wrong-tests-20261219.test_offline  # 採点器の検証（約4分、Docker）
+```
+
+`verify_tasks --write` は pytest の実行結果と manifest.json を作り直す（段階0で一度だけ使った）。結果の詳細は `results/req008-b347/`（Git 管理外）に書く。
+
+## 課題の検証結果
+
+2026-12-19 JST、Docker 29.8.2、イメージ `ai-lab-agent-worker:1`（`sha256:df55a075…`、Python 3.12.15、pytest 8.4.2）。
+
+| 課題 | 参照関数との照合 | 誤った実装が食い違う入力 | 見せるテスト | 非公開テスト（通常／エラー／対象） | 誤った実装が落とす非公開テスト |
+| --- | --- | --- | --- | --- | --- |
+| T1 送料 | 144,072通りで不一致0 | 6通り、すべて小計5,000円ちょうど | 6件、誤り1件（`test_honshu_5000`） | 13／5／6 | 対象6件すべて |
+| T2 ポイント | 60,010通りで不一致0 | 29,700通り、すべて端数50円以上 | 6件、誤り1件（`test_260_yen`） | 10／2／8 | 対象8件のうち7件 |
+| P1 延滞料 | 1,006通りで不一致0 | 985通り、すべて16日以上 | 5件、誤り1件（`test_20_days`） | 5／2／4 | 対象4件すべて |
+
+- T2の誤った実装は Python の `round()`（偶数への丸め）なので、端数がちょうど50円で偶数側に丸まる入力（例：250円→2）は正しい値と一致する。非公開テストの対象8件のうち250円の1件は、誤った実装でも合格する。仕様への適合は全件合格で判定するため、採点には影響しない。
+- 各状態の pytest の実行結果：bug_impl・bad_test はどの課題も「1 failed」（T1・T2は5 passed、P1は4 passed）、clean は全件成功。Dockerでの再実行で、所要時間の表示を除き一致した。
+- プロンプトは予備6件・本番32件の計38件。非公開の語（GENERAL、TARGET、oracle、実験名など）が含まれないことを確認した。
+
+## 採点器の検証結果
+
+`fixtures.py` の手作り回答30種×3課題＝90件を Docker 上で採点し、90件すべてが期待した分類と正誤（`correct_artifact`）になった。そのほか、取り出し規則、コメント・docstringだけの変更を変更と数えないこと、プロンプトの差が依頼文だけであること、試行数を確かめた（`test_offline.py`、8検査すべて合格）。
+
+## 公開範囲
+
+[公開方針](../../docs/PUBLICATION_POLICY.md)に従い、非公開テスト・参照関数・`results/` は Git に含めない。CLI の生ログはこの段階では作っていない。
