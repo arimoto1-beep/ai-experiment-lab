@@ -186,7 +186,13 @@ def fig4():
         out.append(text(505, y + 28, chars + ("" if ok else " 超過"), 12, anchor="middle"))
         gens = [r.get("rating_generalizations") for r in sorted(art, key=lambda r: r["item"])]
         g = "評価なし" if not any(gens) and all(v in (None, "") for v in gens) else "・".join(str(v) for v in gens)
-        out.append(text(615, y + 28, g, 13, anchor="middle"))
+        rerate = rerate_generalizations() if c == "AL" else {}
+        if rerate:
+            out.append(text(615, y + 22, g, 13, anchor="middle"))
+            again = "・".join(str(rerate.get(r["item"], "未")) for r in sorted(art, key=lambda r: r["item"]))
+            out.append(text(615, y + 37, f"再評価：{again}", 10, MUTED, anchor="middle"))
+        else:
+            out.append(text(615, y + 28, g, 13, anchor="middle"))
         sec = lambda xs: sum(float(r["seconds"]) for r in xs) / len(xs)
         out.append(text(755, y + 28, f"{sec(rev):.1f}秒／{sec(art):.1f}秒", 13, anchor="middle"))
         costs.append((label, color, sum(float(r["usd"]) for r in rs)))
@@ -273,8 +279,8 @@ def fig5():
             out.append(text(1150, y + 25, f"{sum(float(r['usd']) for r in rs):.3f} USD", 13, anchor="middle"))
             y += rh
         y += 8
-    out.append(text(24, y + 22, "赤地＝記事の字数が上限4,000字を超過。太字＝10件すべて推論トークン0。一般化は Claude Opus 5.5 の盲検評価（1体・各1回）。"
-                    "MS の記事は評価していない", 12, MUTED))
+    out.append(text(24, y + 22, "赤地＝記事の字数が上限4,000字を超過。太字＝10件すべて推論トークン0。一般化は Claude Opus 5.5 の盲検評価（1体）。上段が正式の評価、"
+                    "AL の下段は元の素材での再評価（各2回目）。MS の記事は評価していない", 12, MUTED))
     out.append("</svg>")
     return "\n".join(out)
 

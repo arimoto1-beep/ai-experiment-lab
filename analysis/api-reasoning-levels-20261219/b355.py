@@ -40,8 +40,8 @@ ORDERS = [("AL", "MS"), ("MS", "AL")]
 CAP_USD = Decimal("1.40")
 CHECK_CAP_USD = Decimal("0.02")
 RATE_CAP_USD = Decimal("0.40")
-# Re-rating (approved 2026-12-19): total B355 rating cap raised to 0.55 USD; the first rating spent 0.225180.
-RATE_TOTAL_CAP_USD = Decimal("0.55")
+# Re-rating (approved 2026-12-19): total B355 rating cap raised to 0.55, then 0.57 USD; the first rating spent 0.225180.
+RATE_TOTAL_CAP_USD = Decimal("0.57")   # raised from 0.55 by approval (2026-12-19) for the A2-AL re-rating
 FIRST_RATING_USD = Decimal("0.225180")
 RERATE_CAP_USD = RATE_TOTAL_CAP_USD - FIRST_RATING_USD
 # sha256 of #40's article-materials.md (LF) as frozen for B352 (commit e2e9d14). The first B355 rating read
