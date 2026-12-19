@@ -1,6 +1,6 @@
 # B355 追加比較の計画：GPT‑6.3 Astra の軽い推論設定は Sol medium より効率的か（B352の追加実験）
 
-2026-12-19 JST · [バックログ B355](../BACKLOG.md#chatgptのインスタントによる開発能力から得た候補) · 元の実験：[B352（実験記録上の#41、公開記事#39）](../analysis/api-reasoning-levels-20261219/report.md) · 状態：**計画と費用見積もりまで。有料の呼び出しは0件（承認待ち）**
+2026-12-19 JST · [バックログ B355](../BACKLOG.md#chatgptのインスタントによる開発能力から得た候補) · 元の実験：[B352（実験記録上の#41、公開記事#39）](../analysis/api-reasoning-levels-20261219/report.md) · 状態：**実施済み（2026-12-19、AL・MS 各10呼び出し、OpenAI 0.650300 USD、Anthropic 0.225180 USD）。結果は[B355の報告](../analysis/api-reasoning-levels-20261219/b355/report.md)。** 以下は実施前の計画で、書き換えていない
 
 ## 問い
 
