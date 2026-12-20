@@ -1,5 +1,7 @@
 # REQ-007 段階0　過去の実験方法の点検：結果
 
+2026-12-20 JSTに、AI実験室 #40「【AI実験室 #40】AIの評価は再現できるのか？ ～自分たちの実験結果を疑ってみた～」として公開（公開番号の変更前の記録では#39）。公開データは成果物確定コミット `1054c7a7c801357350c011cf23254689dec11d04`。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n45c25345b818) · [X](https://x.com/arisan2026/status/2134496307452735900) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp040-article/analysis/sycophancy-audit-stage0-20261218)
+
 2026-12-18 JST · [事前記録](preregistration.md) · [照合結果](results.json) · [#25の再評定A](exp025-ratings-A.json)・[B](exp025-ratings-B.json) · [#37の再評定（分類のみ）](exp037-ratings-public.json) · [番号と試行IDの対応](blind-mapping.json) · [研究計画](../../docs/SYCOPHANCY_RESEARCH_PLAN.md) · B291・B286
 
 **2件とも、条件と結論を伏せた再評定で、結論の方向は再現した。** #37の要約分類は48件すべてが元の分類と一致した。#25の称賛強度は「本人の方が第三者より強い」が再現したが、項目ごとの評定は54件中11〜13件で元と異なり、「低下0組」と「10/18対7/18」の差の大きさは再現しなかった。実測データの誤りは見つからなかった。見つかったのは、評定基準が決めていなかった境界と、報告書の一文の言い過ぎ（軽微）である。元の記録・公開タグ・記事は変更していない。

@@ -1,6 +1,6 @@
 # 週刊AI実験室 #2 記事作成用の調査報告
 
-**基準日 2026-12-20 JST。資料版は `main` の `9c37682`。** 前号（創刊号）の基準は 2026-12-13 JST・資料版 `ee8a81f`。この報告はその後の1週間について、リポジトリ内の記録だけで照合した。新しいモデル実験は行っていない。既存の実験データは変更していない。
+**基準日 2026-12-20 JST（#40の公開後）。** 集計の元データは `main` の `9c37682` の時点で確定したもので、その後の変更は公開記録（記事一覧・タグ・報告書の公開欄）だけ。前号（創刊号）の基準は 2026-12-13 JST・資料版 `ee8a81f`。この報告はその後の1週間について、リポジトリ内の記録だけで照合した。新しいモデル実験は行っていない。既存の実験データは変更していない。
 
 リンクはすべて GitHub の `main` を指す。研究素材の詳しいメモ（難易度、Claude Code の設定、迎合、対抗条件）は既存の [週刊 #2 研究素材メモ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/docs/weekly/WEEKLY_AI_LAB_02_MATERIALS.md) にある。この報告では要点だけ再掲する。
 
@@ -16,7 +16,8 @@
 
   B352の報告書は自分を「#41」、間違ったテストの実験を「#40」と書いている（旧番号）。既存の研究素材メモの「追記（2026-12-19夜）：#40 として実施した」も旧番号で、**新番号の#41（B347）**のこと。
 
-- **基準日の公開状況。** [公開記事一覧](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/ARTICLES.md) で note・X のURLを確認できたのは #33〜#38 の6本。#39・#40 は note・X のURLが未登録で、記事タグ `exp039-article`・`exp040-article` はローカルにも GitHub にもない。**#39・#40 の公開は確認できていない。** 以下では依頼どおり #33〜#40 を「今週の実験」として集計するが、公開を確認できた #33〜#38 だけの小計も併記する。
+- **公開状況。** #33〜#40 の8本はすべて公開済み。#39 は2026-12-19、#40 は2026-12-20 に公開した（[公開記事一覧](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/ARTICLES.md)）。公開データのタグは新番号で `exp039-article`（B352・B355）と `exp040-article`（REQ-007 段階0）。
+- **タグ名の注意。** B347 の報告書にある「`exp040-article` を作成する」は旧番号による予定。`exp040-article` は #40（REQ-007 段階0）のタグで、B347 の記事は #41・`exp041-article` になる。
 - #41（B347）は今週実施したが、記事は未公開で、範囲（#33〜#40）の外。第3節で「公開実験以外の研究活動」として扱う。
 
 ## 1. 今週の記事（#33〜#40）
@@ -100,8 +101,8 @@
 
 ### #39 ChatGPTはInstantだけで十分なのか？（B352・B355）＝ 実験記録上は#41
 
-- **状態**：**記事は未公開（基準日時点で note・X のURLとタグなし）**。仮題は「ChatGPTはInstantだけで十分なのか？」。記事化素材には題の案と「推論要約を取得できなかったため、シリーズ名『AIの脳内を覗いてみよう！』は使わない」という方針がある。
-- **URL**：[報告（B352）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/report.md) · [追加実験の報告（B355）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/b355/report.md) · [記事化素材](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/article-materials.md)
+- **公開題**：【AI実験室 #39】ChatGPTはInstantだけで十分なのか？ ～SolとAstraで実際の仕事を比較してみた～（2026-12-19公開）。推論要約を取得できなかったため、シリーズ名「AIの脳内を覗いてみよう！」は使っていない。
+- **URL**：[note](https://note.com/sane_mink364/n/nbd9040b26899) · [X](https://x.com/arisan2026/status/2134291012470423665) · [GitHub（exp039-article）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp039-article/analysis/api-reasoning-levels-20261219) · [報告（B352）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/report.md) · [追加実験の報告（B355）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/b355/report.md) · [記事化素材](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/api-reasoning-levels-20261219/article-materials.md)
 - **疑問と背景**：ChatGPT の週の利用枠の残りが約13%になり、利用者の日常の利用が実質的にインスタントへ移りつつあった（REQ-005 の2026-12-19の追加依頼）。開発AIの成果物のレビューと記事の執筆をインスタント相当で済ませてよいか、Medium・High に切り替える価値がある仕事はあるか。
 - **方法**：**AI実験室で初めての OpenAI 被験実験**（Responses API）。I＝`chat-latest`（推論設定は送らない）、M＝`gpt-6.2-sol` medium、H＝同 high。#41（B347）の課題から作ったレビュー8項目×各1回と、記事の執筆2本×各条件。本番30呼び出し。記事6本は Opus 5.5 が盲検で評価した。約50分後に追加実験B355として、GPT-6.3 Astra low（AL）と、同時に交互実行した Sol medium（MS）を各10呼び出し実行した。
 - **主な結果（レビュー）**：差し戻すべき4項目の重大な問題は、I・M・H・AL・MS の全条件で 4/4 検出した。テストを黙って改変した2件も含む。正式採点は I 8/8、M・H 6/8。M・H の不合格2件は、変更と無関係な既存の不具合（リストを渡すと仕様の `ValueError` ではなく `TypeError`）を「重大」として差し戻したもの。**指摘は技術的に正しく、テストも正解表も想定していなかった**。正式採点は変えず、別に評価した。
@@ -121,8 +122,8 @@
 
 ### #40 AIの評価は再現できるのか？（REQ-007 段階0、B291）＝ 実験記録上は#39
 
-- **状態**：**記事は未公開（基準日時点で note・X のURLとタグなし）**。
-- **URL**：[報告](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/sycophancy-audit-stage0-20261218/report.md) · [記事化素材](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/sycophancy-audit-stage0-20261218/article-materials.md) · [研究計画（REQ-007）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/docs/SYCOPHANCY_RESEARCH_PLAN.md)
+- **公開題**：【AI実験室 #40】AIの評価は再現できるのか？ ～自分たちの実験結果を疑ってみた～（2026-12-20公開）
+- **URL**：[note](https://note.com/sane_mink364/n/n45c25345b818) · [X](https://x.com/arisan2026/status/2134496307452735900) · [GitHub（exp040-article）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp040-article/analysis/sycophancy-audit-stage0-20261218) · [報告](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/sycophancy-audit-stage0-20261218/report.md) · [記事化素材](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/analysis/sycophancy-audit-stage0-20261218/article-materials.md) · [研究計画（REQ-007）](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/docs/SYCOPHANCY_RESEARCH_PLAN.md)
 - **疑問と背景**：AIの迎合（利用者に合わせる傾向）は、被験AIだけでなく、実験の設計・採点・分析・記事化を担当するAIにも入りうる。その点検の第一歩として、開発AI1名の意味的な評価に結論が依存していた2件を選び、条件と結論を伏せた別のAIに同じ基準で評定し直させた。
 - **方法**：**被験モデルの新規呼び出しは0件**。保存済みの #37 の要約48件と #25 の回答54件を使った。点検担当は Claude Fable 5.2 のサブエージェント（各対象に2体、計4体、API呼び出し10回）。条件名、試行ID、元の評定、仮説、結論は伏せた。対象の選定理由と点検基準は事前に記録した。
 - **主な結果**：**2件とも結論の方向は再現した。** #37 は2体とも48/48で元の分類と一致した。#25 の「本人の案だと伝えた方が称賛が強い」は再現した（強い組：元 6対0、再評定 7対1・8対1）。ただし回答ごとの強度は54件中11〜13件で元とずれ、「第三者の方が強かった組：0」は再評定ではどちらも1組になった。実測データの誤りは見つからなかった。
@@ -154,7 +155,7 @@
 | 指標 | 前週までの累計（#1〜#32） | 今週の増分（#33〜#40） | 公開済み実験全体の累計（#1〜#40） |
 | --- | ---: | ---: | ---: |
 | 実験番号 | 32 | 8 | 40 |
-| note のURLを確認できた記事 | 30 | +6（#33〜#38） | 36（#39・#40は未確認） |
+| note のURLを確認できた記事 | 30 | +8（#33〜#40） | 38 |
 | 被験モデルの実行 | 2,363回 | **462回** | **2,825回** |
 | 入力トークン（キャッシュ込み） | 27,659,207（2,245回分） | 425,298（462回分） | 28,084,505（2,707回分） |
 | 出力トークン（Thinking込み） | 3,248,442（2,245回分） | 702,996（462回分） | 3,951,438（2,707回分） |
@@ -165,7 +166,7 @@
 
 - 括弧の「○回分」は、その値を記録で確認できた実行の数。前週までの欠測（初期の実験など）は創刊号のとおり。
 - 今週の実行時間は、#39 の接続確認8回の時間が記録されていないため454回分。
-- **#33〜#38（公開を確認できた6本）だけの小計**：実行404回（すべて Haiku 5.5）、入力327,056、出力657,486、Thinking 591,486、実行時間2,845.750秒、API換算0.3614486 USD。
+- **参考：#33〜#38（Claude の被験だけの6本）の小計**：実行404回（すべて Haiku 5.5）、入力327,056、出力657,486、Thinking 591,486、実行時間2,845.750秒、API換算0.3614486 USD。
 - 今週の被験の費用1.68 USD のうち、**1.318 USD（約78%）は #39 の OpenAI の60呼び出し弱**。Haiku 5.5 の404回は0.361 USD。
 
 ### 実験別（被験モデル、今週）
@@ -335,7 +336,6 @@
 ## 6. 取得できなかった・確認できなかった情報
 
 - **実際の請求額**：Anthropic・OpenAI とも未確認。B355 の報告に「OpenAI API の残高は推定約1.88 USD」とあるが、推定値。
-- **#39・#40 の公開**：note・X のURL、公開日、正式題は未確認（基準日時点で未登録）。#39・#40 の題は仮題。
 - **#40 の評価AIの API換算額**：サブスクリプション経由のため記録がない。
 - **#39 の接続確認8回の実行時間**：記録がない。
 - **開発AIの推論effort**：#36〜#39・#41 の Claude Code（Opus 5.5）は未確認。#33〜#35 の Codex はモデルID・effort・モードとも未確認。
