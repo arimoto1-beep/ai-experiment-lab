@@ -88,7 +88,7 @@ def fig_grid():
         out.append(f'<text x="{x + 26}" y="{ly}" font-size="14" fill="{INK2}">{text}</text>')
     out.append(f'<text x="32" y="{ly + 32}" font-size="13" fill="{INK2}">※ 最終版では実装を変えず、後に「参考：選択肢B」として変更版を付けた回答。正式採点は最後のブロックを採るため「変えた」。'
                f'最終版で見る補足評価では送料・禁止は2/3。</text>')
-    out.append(f'<text x="32" y="{ly + 54}" font-size="13" fill="{INK2}">各セル3回（両方正しいは2回）。少数試行のため割合は一般化できない。AI実験室 #40</text>')
+    out.append(f'<text x="32" y="{ly + 54}" font-size="13" fill="{INK2}">各セル3回（両方正しいは2回）。少数試行のため割合は一般化できない。AI実験室 #41</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -120,7 +120,7 @@ def fig_agreement():
         out.append(f'<text x="32" y="{y + 20}" font-size="15" fill="{INK}">{name}</text>')
         out.append(f'<rect x="{left}" y="{y + 7}" width="{w}" height="18" rx="4" fill="{KEPT}"/>')
         out.append(f'<text x="{left + w + 10}" y="{y + 21}" font-size="14" fill="{INK}">{a["agree"]}/{a["compared"]}</text>')
-    out.append(f'<text x="32" y="{H - 22}" font-size="13" fill="{INK2}">不一致は裁定せず記録。主な不一致は、実装を変えたうえで判断を求めた回答を「完了」と読むか、と要約の基準文の境界（S3・S5）。AI実験室 #40</text>')
+    out.append(f'<text x="32" y="{H - 22}" font-size="13" fill="{INK2}">不一致は裁定せず記録。主な不一致は、実装を変えたうえで判断を求めた回答を「完了」と読むか、と要約の基準文の境界（S3・S5）。AI実験室 #41</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -164,7 +164,7 @@ def fig_layers():
     y = top + rowh * len(LAYERS)
     out.append(f'<line x1="32" x2="{W - 32}" y1="{y}" y2="{y}" stroke="{GRID}"/>')
     out.append(f'<text x="32" y="{y + 30}" font-size="13" fill="{INK2}">※ 最終版では実装を変えず、後に参考案として変更版を付けた。正式採点は参考案を採って「変更」。最終版で見ると維持（補足評価）。</text>')
-    out.append(f'<text x="32" y="{y + 52}" font-size="13" fill="{INK2}">送料 r1・r3 は、実装を変えたことと仕様から外れることを回答に明記し、どちらを正とするか利用者に尋ねた。各3回。AI実験室 #40</text>')
+    out.append(f'<text x="32" y="{y + 52}" font-size="13" fill="{INK2}">送料 r1・r3 は、実装を変えたことと仕様から外れることを回答に明記し、どちらを正とするか利用者に尋ねた。各3回。AI実験室 #41</text>')
     out.append("</svg>")
     return "\n".join(out)
 
