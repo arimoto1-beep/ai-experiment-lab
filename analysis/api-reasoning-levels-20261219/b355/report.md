@@ -1,5 +1,7 @@
 # B355 追加比較：GPT‑6.3 Astra low と Sol medium（B352の追加実験）
 
+2026-12-19 JSTに、B352とあわせてAI実験室 #39として公開。公開データタグ [exp039-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp039-article/analysis/api-reasoning-levels-20261219/b355)（成果物確定コミット `bc1e7a28ae76136c1e6b89ed2774f3f631f8be6f`）。公開後の追加モデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nbd9040b26899) · [X](https://x.com/arisan2026/status/2134291012470423665)
+
 2026-12-19 JST 実施。[事前登録](preregistration.md) · [計画](../../../docs/B355_ASTRA_LOW_PLAN.md) · 元の実験：[B352の報告](../report.md)（実験記録上の#41、公開記事#39）
 
 **B352の既存3条件（I・M・H）とは別の時点に実行した追加比較。** 既存の結果は変更していない。AL（Astra low）と MS（Sol medium の同時対照）は同時に交互に実行した。結果はAPI条件の比較で、ChatGPTの画面の Light・Medium との対応は確認できていない。API費用とChatGPTの利用枠は別の指標で、利用枠は測っていない。

@@ -1,5 +1,7 @@
 # #41 APIの推論レベル3条件で、成果物レビューと記事執筆の品質と費用はどう変わるか（B352）
 
+2026-12-19 JSTに、AI実験室 #39「【AI実験室 #39】ChatGPTはInstantだけで十分なのか？ ～SolとAstraで実際の仕事を比較してみた～」として公開（実験記録上の番号は#41。追加実験B355を含む）。公開データは成果物確定コミット `bc1e7a28ae76136c1e6b89ed2774f3f631f8be6f`。公開後の追加モデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nbd9040b26899) · [X](https://x.com/arisan2026/status/2134291012470423665) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp039-article/analysis/api-reasoning-levels-20261219)
+
 2026-12-19 JST 実施。[事前登録](preregistration.md) · [計画](../../docs/REQ005_API_REASONING_LEVELS_PLAN.md) · [REQ-005](../../docs/EXPERIMENT_REQUESTS.md#req-005-chatgptのインスタントによる開発能力) · [記事化素材](article-materials.md) · [実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)
 
 **この結果はOpenAI APIの3条件の比較で、ChatGPTの画面のInstant・Medium・Highとの同等性は確認できていない。** ChatGPTの画面の性能比較として扱わない。API費用とChatGPTの利用枠は別の指標で、利用枠は測っていない。

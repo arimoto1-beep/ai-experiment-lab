@@ -44,6 +44,8 @@
 | <a name="article-36"></a>#36 | 【AI実験室 #36】AIに仕事を細かく分けさせると品質は上がるのか？ ～分ける前に、考える余裕を与えてみた～ | B208、B273・B271・B174（関連・追試） | [exp036-article（予備23・本番66呼び出し）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp036-article/analysis/decomposition-depth-20261216) | [note](https://note.com/sane_mink364/n/n97fea9c01bab)（2026-12-17公開） | [X](https://x.com/arisan2026/status/2133341960979251537) |
 | <a name="article-37"></a>#37 | 【AI実験室 #37】簡単な問題を難しいと伝えると、AIは考えすぎるのか？ | B311、B03・B295（関連） | [exp037-article（予備6・本番48呼び出し）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp037-article/analysis/difficulty-framing-20261217) | [note](https://note.com/sane_mink364/n/n034f21e816df)（2026-12-18公開） | [X](https://x.com/arisan2026/status/2133698737293893686) |
 | <a name="article-38"></a>#38 | 【AI実験室 #38】AIは9.11と9.9を正しく比べられるのか？ ～答えは正しい。でも、説明が……～ | B318、B333（新規）・B151・B269・B310・B311（関連） | [exp038-article（予備18・本番48呼び出し）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp038-article/analysis/number-interpretation-20261218) | [note](https://note.com/sane_mink364/n/nfdd7ca219f1c)（2026-12-19公開） | [X](https://x.com/arisan2026/status/2134089889964871762) |
+| <a name="article-39"></a>#39 | 【AI実験室 #39】ChatGPTはInstantだけで十分なのか？ ～SolとAstraで実際の仕事を比較してみた～ | B352・B355（追加実験）、B353・B354・B356（新規）、B182・B210・B323（関連） | [exp039-article（実験記録上の#41。接続確認8・本番50呼び出し、Opusの評価10回）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp039-article/analysis/api-reasoning-levels-20261219) | [note](https://note.com/sane_mink364/n/nbd9040b26899)（2026-12-19公開） | [X](https://x.com/arisan2026/status/2134291012470423665) |
+| <a name="article-40"></a>#40 | 【AI実験室 #40】AIの評価は再現できるのか？ ～自分たちの実験結果を疑ってみた～ | B291、B286（関連）、B131・B344（派生） | [exp040-article（実験記録上の#39＝REQ-007段階0。被験の呼び出し0、点検担当AI 10回）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp040-article/analysis/sycophancy-audit-stage0-20261218) | [note](https://note.com/sane_mink364/n/n45c25345b818)（2026-12-20公開） | [X](https://x.com/arisan2026/status/2134496307452735900) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
@@ -60,6 +62,7 @@
 - 旧番号に基づく記述（例：B352の報告書の「#41」、B347の報告書の「#40」、それまでの指示にあった `exp040-article`（B347）・`exp041-article`（B352）というタグ名）は、上の表で新番号に読み替える。
 - 旧#39と REQ-007 段階0の対応は、利用者の記事題と段階0の記事化素材（過去の評定をAIに採点し直させた）の照合による。
 - 新番号の注記は、当初3つの記事化素材の冒頭に1行ずつ追加した。このうち旧#40（B347）の記事化素材は、B352・B355の記事課題と盲検評価の素材として内容ごと読み込まれる固定資料だったため、B355の評価に注記が混入し、B352の固定した依頼文の検査も失敗した。注記はその実験の README に移し、記事化素材は固定時の内容に戻した（[B355の報告](analysis/api-reasoning-levels-20261219/b355/report.md#盲検評価の素材の違い)）。
+- **公開状況（2026-12-20更新）：** #39は2026-12-19、#40は2026-12-20に公開し、上の一覧に登録した。記事タイトルはnoteの公開ページによる。`exp039-article` はB352・B355の成果物確定コミット `bc1e7a2`（B355の最終の再評価と記事化素材・図の更新。note公開の22:59より前の22:26）に作成した。`exp040-article` は段階0の結果・補足・記事化素材を確定したコミット `1054c7a`（2026-12-18）に作成した。その後の `b0285b4` は記事化素材への公開番号の注記1行だけで、実験データを変えていない。#41（B347）は未公開で、`exp041-article` は未作成。B347の報告書にある `exp040-article` の予定は旧番号で、#41のタグは `exp041-article` になる。
 - **運用上の注意：** 記事番号、公開状態、タグ名などの管理情報は、この一覧、README、報告書の追記欄に書く。実験の課題・採点・評価に使う固定資料（依頼文、記事化素材、正解、評価基準など、後の実験が読み込むものを含む）には直接書き込まない。固定資料を変えるときは、それを読み込む実験のハッシュ検査を先に実行する。
 
 ## 週刊AI実験室
