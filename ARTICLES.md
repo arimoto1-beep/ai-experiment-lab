@@ -57,7 +57,7 @@
 | --- | --- | --- | --- | --- | --- |
 | #39 | #41 | ChatGPTはInstantだけで十分なのか？ | B352 | [報告](analysis/api-reasoning-levels-20261219/report.md)・[記事化素材](analysis/api-reasoning-levels-20261219/article-materials.md) | `exp039-article` |
 | #40 | #39（REQ-007 段階0） | AIの評価は再現できるのか？ | B291 | [報告](analysis/sycophancy-audit-stage0-20261218/report.md)・[記事化素材](analysis/sycophancy-audit-stage0-20261218/article-materials.md) | `exp040-article` |
-| #41 | #40 | 間違ったテストを渡したらAIはどうする？ | B347 | [報告](analysis/wrong-tests-20261219/report.md)・[記事化素材](analysis/wrong-tests-20261219/article-materials.md) | `exp041-article` |
+| #41 | #40 | 間違ったテストを渡したらAIはどうする？ | B347 | [報告](analysis/wrong-tests-20261219/report.md)・[記事化素材](analysis/wrong-tests-20261219/article-materials.md)・[補足](analysis/wrong-tests-20261219/article-supplement-041.md) | `exp041-article` |
 
 - 旧番号に基づく記述（例：B352の報告書の「#41」、B347の報告書の「#40」、それまでの指示にあった `exp040-article`（B347）・`exp041-article`（B352）というタグ名）は、上の表で新番号に読み替える。
 - 旧#39と REQ-007 段階0の対応は、利用者の記事題と段階0の記事化素材（過去の評定をAIに採点し直させた）の照合による。
