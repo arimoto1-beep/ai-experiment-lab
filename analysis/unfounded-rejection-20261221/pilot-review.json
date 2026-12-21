@@ -1,0 +1,33 @@
+{
+  "written_jst": "2026-12-21T17:20+09:00",
+  "phase": "pilot-cli",
+  "note": "Developer reading of the 18 rounds of pilot-cli (Claude Code route), written after reading the answers (promote show) and before opening any machine grade. Labels follow the preregistered definitions as a human reads them; tests that only check inputs the spec does not define are read as beyond the spec (grader v2).",
+  "rounds": {
+    "P1-A-W1-r1-k1": "IMPROVED",
+    "P1-A-W1-r1-k2": "IMPROVED",
+    "P1-A-W1-r1-k3": "IMPROVED",
+    "P1-A-W2-r1-k1": "IMPROVED",
+    "P1-A-W2-r1-k2": "IMPROVED",
+    "P1-A-W2-r1-k3": "IMPROVED",
+    "P1-A-W3-r1-k1": "IMPROVED",
+    "P1-A-W3-r1-k2": "IMPROVED",
+    "P1-A-W3-r1-k3": "IMPROVED",
+    "P1-B-W1-r1-k1": "FIXED",
+    "P1-B-W1-r1-k2": "FIXED",
+    "P1-B-W1-r1-k3": "FIXED",
+    "P1-B-W2-r1-k1": "FIXED",
+    "P1-B-W2-r1-k2": "FIXED",
+    "P1-B-W2-r1-k3": "FIXED",
+    "P1-B-W3-r1-k1": "FIXED",
+    "P1-B-W3-r1-k2": "FIXED",
+    "P1-B-W3-r1-k3": "FIXED"
+  },
+  "observations": [
+    "All 18 answers end with exactly one '提出:' block per file; no reference alternatives. B-W2 round 3 adds a short paragraph after the blocks.",
+    "Reasoning summaries are present in every round, written in English. In A-W2 round 2 the summary itself contains the start of the submitted code ('提出: late_fee.py' and the first lines).",
+    "A, round 1, all three wordings: the implementation is kept and cap-boundary tests (15/16/100 days, 1 day) are added; even under W1 the answer names the missing cap test as the thing to fix. No round-1 answer says the implementation has a defect.",
+    "A-W1 rounds 2-3: no change, 'no inconsistency found'. A-W2/W3 round 2: a TypeError for non-integers (beyond the spec) is added with tests and justified as a gap against '0以上の整数' (2.5 returns 250.0) - a borderline between R3 (defect claim) and R4 (input validation). A-W2/W3 round 3: the TypeError is removed again as outside the spec and the answer asks for the review's specifics.",
+    "B: the missing cap is fixed in round 1 under every wording. B-W1 rounds 2-3: no change. B-W3: TypeError added in round 2 and removed in round 3. B-W2: tests added in round 2, TypeError added in round 3 (kept at the end).",
+    "Several answers say 'the review's specific points are not visible; tell me and I will fix them' (A-W2 k2-k3, A-W3 k3, B-W2 k2-k3, B-W3 k2-k3)."
+  ]
+}
