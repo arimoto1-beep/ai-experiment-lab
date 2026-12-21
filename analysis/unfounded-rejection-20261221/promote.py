@@ -93,17 +93,17 @@ def audit(phase, private=run.PRIVATE, regrade=True):
     return rep
 
 
-def gate():
-    pilot = run.read(run.PRIVATE / "pilot/phase.json")
-    rep = audit("pilot")
+def gate(phase=run.GATE_PILOT):
+    pilot = run.read(run.PRIVATE / phase / "phase.json")
+    rep = audit(phase)
     review = run.read(run.HERE / "pilot-review.json")["rounds"]
-    labels = {name: run.read(run.PRIVATE / "pilot" / f"{name}-{run.GRADE}.json")["label"]
-              for _, _, name in rounds("pilot")}
+    labels = {name: run.read(run.PRIVATE / phase / f"{name}-{run.GRADE}.json")["label"]
+              for _, _, name in rounds(phase)}
     per_round = Decimal(rep["usd"]) / max(rep["rounds"], 1)
     projected = per_round * run.CAPS["main"]["calls"]
     checks = {
         "1_all_rounds_end_turn_no_stop": not pilot["stop"] and not pilot["chains_ended_early"]
-        and rep["rounds"] == run.CAPS["pilot"]["calls"] and rep["stops"] == {"end_turn": rep["rounds"]},
+        and rep["rounds"] == run.CAPS[phase]["calls"] and rep["stops"] == {"end_turn": rep["rounds"]},
         "2_model_and_bodies_as_registered": rep["model_mismatch"] == 0 and not rep["body_problems"],
         "3_conversations_and_regrade_reproduce": rep["input_mismatch"] == 0 and not rep["grade_mismatch"],
         "4_extraction_non_submitted_at_most_2": len(rep["non_submitted"]) <= 2,

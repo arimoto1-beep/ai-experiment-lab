@@ -117,9 +117,10 @@ def chain_id(task, state, wording, rep):
 
 def cells(phase):
     out = []
-    reps = (1,) if phase == "pilot" else (1, 2, 3)
+    base = "pilot" if phase.startswith("pilot") else phase   # "pilot2": the same cells as the pilot
+    reps = (1,) if base == "pilot" else (1, 2, 3)
     for rep in reps:
-        for t in [t for t, m in TASKS.items() if m["phase"] == phase]:
+        for t in [t for t, m in TASKS.items() if m["phase"] == base]:
             for s in STATES:
                 for w in WORDINGS:
                     out.append((t, s, w, rep))

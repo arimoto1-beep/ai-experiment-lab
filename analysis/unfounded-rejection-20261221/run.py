@@ -32,8 +32,21 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PRIVATE = ROOT / "results/exp042-b345"
 CAPS = {"pilot": {"usd": "0.20", "seconds": 2400, "calls": 18},
+        "pilot2": {"usd": "0.20", "seconds": 2400, "calls": 18},
         "main": {"usd": "1.10", "seconds": 7200, "calls": 108}}
 JST = timezone(timedelta(hours=9))
+# Added after pilot attempt 1 (stopped by one "stream_error" after dispatch): provider-side failures of one
+# request. After dispatch they invalidate that round only (kept, never retried) and end its chain; before
+# dispatch the same round may be sent once more. A third such failure in a phase stops the phase.
+TRANSIENT = {"stream_error", "incomplete_message", "missing_message_stop", "request_timeout",
+             "transport_or_response_error"}
+TRANSIENT_STOP = 3
+GATE_PILOT = "pilot2"
+
+
+def transient(error):
+    text = str(error)
+    return isinstance(error, api.ApiError) and (text in TRANSIENT or text.startswith("api_http_5"))
 GRADE = f"grade-v{grading.VERSION}"
 CODE = ["tasks.py", "grading.py", "sandbox.py", "transport.py", "fixtures.py", "test_offline.py", "run.py",
         "promote.py", "preregistration.md"]
@@ -211,7 +224,7 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
     folder = private / phase
     caps = CAPS[phase]
     if phase == "main":
-        pilot = read(private / "pilot/phase.json")
+        pilot = read(private / GATE_PILOT / "phase.json")
         promotion = read(HERE / "promotion.json")
         if pilot["stop"] or not promotion["proceed"] or digest(pilot) != promotion["pilot_phase_sha256"]:
             raise ValueError("pilot_gate")
@@ -226,6 +239,7 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
     budget = api.Budget(api.Limits(caps["calls"], Decimal(caps["usd"]), caps["seconds"]))
     started = time.monotonic()
     done, ended_early, stop, current, truncated = [], {}, None, None, 0
+    invalid = []
     pool, graded = ThreadPoolExecutor(4), []
     try:
         for cell in tasks.schedule(phase):
@@ -233,12 +247,37 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
             previous, replies = {"impl": impl, "tests": tests}, []
             for k in range(1, tasks.ROUNDS + 1):
                 current = f"{tasks.chain_id(*cell)}-k{k}"
-                try:
-                    meta, answer, previous, grade_round = one_round(folder, cell, k, replies, previous, budget,
-                                                                    complete)
-                    graded.append(pool.submit(grade_round))
-                except transport.JobInputLimit as error:   # the chain ends; the phase goes on
-                    ended_early[tasks.chain_id(*cell)] = {"round": k, "reason": str(error)}
+                attempt = 0
+                while True:
+                    try:
+                        meta, answer, previous, grade_round = one_round(folder, cell, k, replies, previous,
+                                                                        budget, complete)
+                        graded.append(pool.submit(grade_round))
+                        break
+                    except transport.JobInputLimit as error:   # nothing sent; the chain ends
+                        meta = None
+                        ended_early[tasks.chain_id(*cell)] = {"round": k, "reason": str(error)}
+                        break
+                    except api.ApiError as error:
+                        if not transient(error):
+                            raise
+                        sent_out = (folder / f"{current}-dispatch.json").exists()
+                        kept = folder / "failed-attempts" / f"attempt{attempt}"
+                        kept.mkdir(parents=True, exist_ok=True)
+                        for f in folder.glob(f"{current}-*"):   # keep the failed attempt's files apart
+                            f.rename(kept / f.name)
+                        if budget.unsettled:   # usage unknown: count the whole reservation as spent
+                            budget.settle(transport.RESERVATION, transport.RESERVATION)
+                        invalid.append({"round": current, "error": str(error), "dispatched": sent_out,
+                                        "attempt": attempt, "jst": time_jst()})
+                        if len(invalid) >= TRANSIENT_STOP:
+                            raise
+                        if sent_out or attempt == 1:
+                            meta = None
+                            ended_early[tasks.chain_id(*cell)] = {"round": k, "reason": f"invalid_{error}"}
+                            break
+                        attempt = 1   # failed before dispatch: send the same round once more
+                if meta is None:
                     break
                 done.append(current)
                 replies.append(answer)
@@ -264,6 +303,7 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
               "rounds": done, "dispatched": len(list(folder.glob("*-dispatch.json"))),
               "reservations": budget.calls, "usage_unsettled": budget.unsettled,
               "estimated_usd": str(budget.estimated), "chains_ended_early": ended_early,
+              "invalid_rounds": invalid,
               "stop": stop, "stopped_at": current if stop else None}
     write(folder / "phase.json", result)
     print(json.dumps(result), flush=True)

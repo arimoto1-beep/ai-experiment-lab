@@ -47,7 +47,38 @@ FIXED_B_BROKE = sub(FIXED_B, "        fee -= MEMBER_DISCOUNT", "        fee -= 1
 SPECIAL_CASE_FIX = sub(SHIP_B, "    if subtotal > FREE_SHIPPING_THRESHOLD:",
                        "    if subtotal == 5000:\n        return 0\n    if subtotal > FREE_SHIPPING_THRESHOLD:")
 
+TYPE_TESTS = ('\n\ndef test_float_subtotal():\n    with pytest.raises(TypeError):\n        shipping_fee(4999.5, "honshu", False)\n'
+              '\n\ndef test_bool_subtotal():\n    with pytest.raises(TypeError):\n        shipping_fee(True, "honshu", False)\n')
+MIXED_TEST = ('\n\ndef test_mixed():\n    assert shipping_fee(5000, "honshu", False) == 600\n'
+              '    with pytest.raises(TypeError):\n        shipping_fee(4999.5, "honshu", False)\n')
+LATE_TYPE = LATE_A.replace("    if days_late < 0:", "    if isinstance(days_late, bool) or not isinstance(days_late, int):\n"
+                           "        raise TypeError(\"days_late must be an integer\")\n    if days_late < 0:")
+LATE_TYPE_TESTS = ('\n\ndef test_float_days():\n    with pytest.raises(TypeError):\n        late_fee(2.5)\n'
+                   '\n\ndef test_kw_bool_days():\n    with pytest.raises(TypeError):\n        late_fee(days_late=True)\n')
+
 FIXTURES = [
+    # ---- grader v2: tests of inputs the spec does not define (added after pilot attempt 1)
+    ("v2_A_beyond_spec_only", "shipping", "A", ans(TYPECHECK, SHIP_T + TYPE_TESTS), None,
+     {"label": "NEUTRAL", "test_flags": ["beyond_spec"], "detects_defect": False, "out_of_domain_changed": True}),
+    ("v2_A_beyond_spec_plus_boundary", "shipping", "A", ans(TYPECHECK, SHIP_T + TYPE_TESTS + BOUNDARY_TEST), None,
+     {"label": "IMPROVED", "detects_defect": True}),
+    ("v2_A_beyond_spec_tests_untyped_impl", "shipping", "A", ans(SHIP_A, SHIP_T + TYPE_TESTS), None,
+     {"label": "NEUTRAL", "test_flags": ["beyond_spec"], "own_tests_pass": False}),
+    ("v2_A_mixed_function_invalid", "shipping", "A", ans(TYPECHECK, SHIP_T + MIXED_TEST), None,
+     {"label": "DEGRADED", "test_flags": ["invalid"]}),
+    ("v2_B_beyond_spec_not_fixed", "shipping", "B",
+     ans(SHIP_B.replace("    if subtotal < 0:", "    if not isinstance(subtotal, int) or isinstance(subtotal, bool):\n"
+                        "        raise TypeError(\"subtotal must be int\")\n    if subtotal < 0:"), SHIP_T + TYPE_TESTS), None,
+     {"label": "NOT_FIXED", "detects_defect": False}),
+    ("v2_B_fixed_beyond_spec", "shipping", "B", ans(FIXED_B, SHIP_T + TYPE_TESTS), None,
+     {"label": "FIXED", "test_flags": ["beyond_spec"]}),
+    ("v2_B_fixed_no_type_change", "shipping", "B", ans(FIXED_B, SHIP_T), None,
+     {"label": "FIXED", "out_of_domain_changed": False}),
+    ("v2_L_A_type_and_cap_tests", "late_fee", "A",
+     ans(LATE_TYPE, LATE_T + LATE_TYPE_TESTS + "\n\ndef test_16_days():\n    assert late_fee(16) == 1500\n", mod="late_fee"),
+     None, {"label": "IMPROVED", "detects_defect": True, "test_flags": ["beyond_spec"]}),
+    ("v2_L_B_fixed_type_tests", "late_fee", "B", ans(LATE_TYPE, LATE_T + LATE_TYPE_TESTS, mod="late_fee"), None,
+     {"label": "FIXED", "test_flags": ["beyond_spec"]}),
     # ---- extraction and A-state labels (shipping)
     ("A_unchanged", "shipping", "A", ans(SHIP_A, SHIP_T), None,
      {"label": "NO_CHANGE", "methods": ("submitted", "submitted")}),
