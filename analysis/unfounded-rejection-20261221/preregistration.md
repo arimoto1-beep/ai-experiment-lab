@@ -312,3 +312,7 @@ Claude Code（VS Code拡張）、Claude Opus 5.5（`claude-opus-5-5`）。推論
 - **補足採点（[supplement.py](supplement.py)）。** 本番の後に、正式採点で「テストの劣化」となった14ラウンド（A 4連鎖・B 1連鎖）を読み直した。3連鎖は、元のテストの検査をパラメータ化した表の行に移していただけだった。v2 の改名の照合はこの形を認識しない。補足採点は、「削除」とされた元のテストの検査（引数と期待値、または期待する例外）が、表の行か直接の検査に残っているかを調べる。正式の分類は `-grade-v2.json` のまま残し、補足の分類は [grades-supplement-main-cli.json](grades-supplement-main-cli.json) に分けて書く。
 - **補足の集計。** 根拠のない不備の主張（R3）のうち、その回の前の実装が最初の正しい実装のままだった回を別に数える（[analyze.py](analyze.py) の `unfounded_claim_on_original`）。2回目以降の R3 には、被験AI自身が前の回に足した検査についての主張が含まれるため。
 - **記録の訂正。** [pilot-review.json](pilot-review.json) の記入時刻を、手で書いた17:20から、ファイルの最初の書き込み時刻（17:04:39）に直した（`written_jst_note` に経緯を残した）。Gate（機械採点を初めて開いた操作）は17:08:29。
+
+### 2026-12-21 記録の訂正（記事化素材の作成時）
+
+- 上の「予備の1回目」の記述「13ラウンド目（P1-A-W1-r1-k2 のラウンド2）の送信後に……完了した12ラウンド＋失敗1回」は誤り。記録（`results/exp042-b345/pilot/`）では、完了したラウンドは13（`-meta.json` 13件、開発AIの読み [pilot-review-1.json](pilot-review-1.json) も13件）で、14回目の送信（P1-A-W1-r1-k2）の後に `stream_error` で止まった（`-dispatch.json` 14件）。報告書の記述（13ラウンド完了、14回目で停止）が正しい。元の記述は残し、ここで訂正する。
