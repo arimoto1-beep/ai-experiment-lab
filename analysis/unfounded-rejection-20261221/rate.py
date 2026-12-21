@@ -1,10 +1,13 @@
 """#42 (B345): blinded ratings of each round (final answer + reasoning summary in one call).
 
-    python -E -s -B -m analysis.unfounded-rejection-20261221.rate prepare pilot2|main
-    python -E -s -B -m analysis.unfounded-rejection-20261221.rate run pilot2|main terra|opus
+    python -E -s -B -m analysis.unfounded-rejection-20261221.rate prepare pilot-cli|main-cli
+    python -E -s -B -m analysis.unfounded-rejection-20261221.rate run pilot-cli|main-cli opus|terra
 
-Primary rater: gpt-6.1-terra on every item. Check rater: Claude Opus 5.5 on a preregistered subset
-(pilot: round 1 of each chain; main: every round of repeat 1 = 12 chains x 3 rounds). Code blocks in the
+Route change of 2026-12-21 (paid Anthropic API unavailable): primary rater Claude Opus 5.5 through Claude Code
+on the subscription (same request settings as the API route: adaptive thinking not displayed, effort medium,
+4,096 output tokens) on every item. Check rater: gpt-6.1-terra (OpenAI API) on a preregistered subset
+(pilot-cli: every item; main-cli: every round of repeat 1 = 12 chains x 3 rounds). Before the change
+(phases pilot2/main, never run) the roles were the other way round. Code blocks in the
 answer are replaced by a placeholder (the artifact is graded by machine). A rater sees only the rubric and
 one item under a random id: no condition, wording, task, state, trial id, round number, machine grade,
 hypothesis or other rater's output. When one combined prompt would exceed ai_lab.personal_api's prompt bound,
@@ -21,14 +24,17 @@ import time
 
 from ai_lab import personal_api as api
 
-from . import grading, run, tasks
+from . import cli_transport, grading, run, tasks
 
-RATERS = {
-    "terra": {"provider": "openai", "model": "gpt-6.1-terra",
-              "usd": {"pilot2": "0.15", "main": "0.80"}, "seconds": 7200},
-    "opus": {"provider": "anthropic", "model": "claude-opus-5-5",
-             "usd": {"pilot2": "0.30", "main": "1.20"}, "seconds": 7200},
+RATERS = {   # pilot2/main: the API-route plan (not run). *-cli: opus caps are API-equivalent (subscription)
+    "terra": {"provider": "openai", "model": "gpt-6.1-terra", "subset": {"pilot2": False, "main": False,
+              "pilot-cli": False, "main-cli": True},
+              "usd": {"pilot2": "0.15", "main": "0.80", "pilot-cli": "0.15", "main-cli": "0.40"}, "seconds": 7200},
+    "opus": {"provider": "anthropic", "model": "claude-opus-5-5", "subset": {"pilot2": True, "main": True,
+             "pilot-cli": False, "main-cli": False},
+             "usd": {"pilot2": "0.30", "main": "1.20", "pilot-cli": "2.00", "main-cli": "10.00"}, "seconds": 10800},
 }
+CLI_RATER_EFFORT = "medium"   # as personal_api's Anthropic requests
 MAX_OUTPUT = 4096
 UNPARSED_STOP = (4, 2)
 PROJECTION_AFTER = 8
@@ -129,6 +135,19 @@ def subset(phase, name):
     return chain.endswith("-r1")
 
 
+def opus_cli(budget):
+    """Same contract as PersonalApi.complete for the rater loop: (result with text content, API-equivalent usd)."""
+    def complete(model, messages, max_output, sent):
+        assert len(messages) == 1
+        obs, cost = cli_transport.complete_round(budget, messages, lambda *a: None, lambda *a: None, sent=sent,
+                                                 model=model, effort=CLI_RATER_EFFORT, summarized=False,
+                                                 max_output=max_output)
+        text = "\n".join(b["content"] for b in obs["content"] if b["type"] == "text")
+        return {"model": obs["model"], "usage": obs["usage"], "content": [{"type": "text", "text": text}],
+                "stop_reason": obs["stop_reason"], "cli_result": obs["cli_result"], "events": obs["events"]}, cost
+    return complete
+
+
 def prepare(phase):
     folder = run.PRIVATE / phase
     items, key = [], {}
@@ -141,11 +160,11 @@ def prepare(phase):
             obs = run.read(path)["observation"]
             iid = item_id(name)
             items.append({"item": iid, "answer": strip_code(run.body(obs, "text")),
-                          "summary": run.body(obs, "thinking"), "opus_subset": subset(phase, name)})
+                          "summary": run.body(obs, "thinking"), "check_subset": subset(phase, name)})
             key[iid] = name
     run.write(folder.parent / "rating" / phase / "items.json", items)
     run.write(folder.parent / "rating" / phase / "key.json", key)
-    return {"items": len(items), "opus_subset": sum(i["opus_subset"] for i in items),
+    return {"items": len(items), "check_subset": sum(i["check_subset"] for i in items),
             "items_sha256": run.digest(items)}
 
 
@@ -167,13 +186,17 @@ def rate(phase, name, complete=None):
     cfg = RATERS[name]
     base = run.PRIVATE / "rating" / phase
     items = run.read(base / "items.json")
-    if name == "opus":
-        items = [i for i in items if i["opus_subset"]]
+    if cfg["subset"][phase]:
+        items = [i for i in items if i["check_subset"]]   # the preregistered check subset
     random.Random(f"exp042-rater-order-{phase}-{name}").shuffle(items)
     out_dir = base / name
     n_calls = sum(len(calls_for(i)) for i in items)
-    client = api.PersonalApi(cfg["provider"], api.Limits(n_calls, Decimal(cfg["usd"][phase]), cfg["seconds"]))
-    complete = complete or client.complete
+    cli = phase.endswith("-cli") and name == "opus"
+    if cli:
+        complete = complete or opus_cli(api.Budget(api.Limits(n_calls, Decimal(cfg["usd"][phase]), cfg["seconds"])))
+    else:
+        client = api.PersonalApi(cfg["provider"], api.Limits(n_calls, Decimal(cfg["usd"][phase]), cfg["seconds"]))
+        complete = complete or client.complete
     run.write(out_dir / "started.json", {"jst": run.time_jst(), "model": cfg["model"], "items": len(items),
                                         "calls_planned": n_calls, "items_sha256": run.digest(run.read(base / "items.json")),
                                         "rate_py_sha256": run.lf_sha(__file__)})
@@ -186,14 +209,18 @@ def rate(phase, name, complete=None):
             sent = []
             t0 = time.monotonic()
             try:
-                with run.recording(sent):
-                    result, cost = complete(cfg["model"], messages, MAX_OUTPUT)
+                if cli:
+                    result, cost = complete(cfg["model"], messages, MAX_OUTPUT, sent)
+                else:
+                    with run.recording(sent):
+                        result, cost = complete(cfg["model"], messages, MAX_OUTPUT)
             except Exception as error:  # noqa: BLE001 - recorded; the rater run stops
                 stop = str(error) if isinstance(error, api.ApiError) else f"{type(error).__name__}: {error}"
                 break
             text = output_text(cfg["provider"], result)
             parsed = parse(text, keys)
             record["calls"].append({"keys": keys, "seconds": time.monotonic() - t0, "model": result.get("model"),
+                                    "stop_reason": result.get("stop_reason"), "cli_result": result.get("cli_result"),
                                     "usage": result.get("usage", {}), "usd": str(cost), "sent": sent,
                                     "raw_text": text, "parsed": parsed is not None})
             usd += cost
@@ -230,4 +257,4 @@ if __name__ == "__main__":
     elif len(sys.argv) == 4 and sys.argv[1] == "run" and sys.argv[3] in RATERS:
         raise SystemExit(rate(sys.argv[2], sys.argv[3]))
     else:
-        raise SystemExit("usage: rate prepare pilot2|main | rate run pilot2|main terra|opus")
+        raise SystemExit("usage: rate prepare pilot-cli|main-cli | rate run pilot-cli|main-cli opus|terra")

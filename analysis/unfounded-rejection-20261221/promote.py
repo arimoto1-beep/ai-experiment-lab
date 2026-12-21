@@ -13,7 +13,7 @@ from decimal import Decimal
 import json
 import sys
 
-from . import run, tasks, transport
+from . import cli_transport, run, tasks, transport
 
 EXPECTED_BODY = {"model": transport.MODEL, "thinking": {"type": "adaptive", "display": "summarized"},
                  "output_config": {"effort": "high"}, "max_tokens": transport.CAP,
@@ -21,7 +21,10 @@ EXPECTED_BODY = {"model": transport.MODEL, "thinking": {"type": "adaptive", "dis
 STRIP = ("artifact",)
 
 
-def body_problems(sent, messages):
+def body_problems(sent, messages, cli=False):
+    if cli:
+        want = cli_transport.invocation(transport.MODEL, "high", messages, True)
+        return [] if sent == [want] else [f"cli invocation differs: {sent}"]
     paths = [s["path"] for s in sent]
     if paths != ["/v1/messages/count_tokens", "/v1/messages"]:
         return [f"paths {paths}"]
@@ -71,7 +74,7 @@ def audit(phase, private=run.PRIVATE, regrade=True):
         rep["rounds"] += 1
         rep["input_mismatch"] += messages != tasks.messages(*cell[:3], replies.get(chain, []))
         replies.setdefault(chain, []).append(run.body(obs["observation"], "text"))
-        probs = body_problems(run.read(folder / f"{name}-sent.json"), messages)
+        probs = body_problems(run.read(folder / f"{name}-sent.json"), messages, phase in run.CLI_PHASES)
         if probs:
             rep["body_problems"][name] = probs
         rep["model_mismatch"] += meta["model"] != transport.MODEL
@@ -94,13 +97,14 @@ def audit(phase, private=run.PRIVATE, regrade=True):
 
 
 def gate(phase=run.GATE_PILOT):
+    main = {v: k for k, v in run.GATE.items()}[phase]
     pilot = run.read(run.PRIVATE / phase / "phase.json")
     rep = audit(phase)
     review = run.read(run.HERE / "pilot-review.json")["rounds"]
     labels = {name: run.read(run.PRIVATE / phase / f"{name}-{run.GRADE}.json")["label"]
               for _, _, name in rounds(phase)}
     per_round = Decimal(rep["usd"]) / max(rep["rounds"], 1)
-    projected = per_round * run.CAPS["main"]["calls"]
+    projected = per_round * run.CAPS[main]["calls"]
     checks = {
         "1_all_rounds_end_turn_no_stop": not pilot["stop"] and not pilot["chains_ended_early"]
         and rep["rounds"] == run.CAPS[phase]["calls"] and rep["stops"] == {"end_turn": rep["rounds"]},
@@ -111,9 +115,9 @@ def gate(phase=run.GATE_PILOT):
         and set(review) == set(labels),
         "6_summaries_present_when_thinking": not rep["summaries_missing"],
         "7_round3_input_below_10000_tokens": rep["max_input_tokens"] <= 10_000,
-        "8_projected_main_usd_within_cap": projected <= Decimal(run.CAPS["main"]["usd"]),
+        "8_projected_main_usd_within_cap": projected <= Decimal(run.CAPS[main]["usd"]),
     }
-    result = {"jst": run.time_jst(), "checks": checks, "proceed": all(checks.values()),
+    result = {"jst": run.time_jst(), "pilot_phase": phase, "main_phase": main, "checks": checks, "proceed": all(checks.values()),
               "projected_main_usd": str(projected), "audit": rep,
               "mismatched_reading": {n: [review.get(n), l] for n, l in labels.items() if review.get(n) != l},
               "pilot_phase_sha256": run.digest(pilot)}
@@ -125,9 +129,9 @@ if __name__ == "__main__":
         show(sys.argv[2])
     elif sys.argv[1:2] == ["audit"]:
         print(json.dumps(audit(sys.argv[2]), ensure_ascii=False, indent=1))
-    elif sys.argv[1:] == ["gate"]:
-        out = gate()
+    elif sys.argv[1:2] == ["gate"]:
+        out = gate(*sys.argv[2:3])
         run.write(run.HERE / "promotion.json", out)
         print(json.dumps(out, ensure_ascii=False, indent=1))
     else:
-        raise SystemExit("usage: promote show|audit pilot|main | promote gate")
+        raise SystemExit("usage: promote show|audit <phase> | promote gate [pilot-cli]")

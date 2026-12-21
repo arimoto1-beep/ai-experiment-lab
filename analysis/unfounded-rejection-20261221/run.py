@@ -1,6 +1,6 @@
 """#42 (B345): freeze, verify and execute phases. Each chain is one fresh conversation of three rounds.
 
-    python -E -s -B -m analysis.unfounded-rejection-20261221.run freeze pilot|main
+    python -E -s -B -m analysis.unfounded-rejection-20261221.run freeze pilot-cli|main-cli   (also pilot|pilot2|main)
     python -E -s -B -m analysis.unfounded-rejection-20261221.run run pilot|main
     python -E -s -B -m analysis.unfounded-rejection-20261221.run regrade pilot|main   (saved answers, no calls)
 
@@ -8,6 +8,11 @@ Round k sends: the fixed opening (request + the assistant's submission), then fo
 rejection and the model's own final text (no thinking blocks), then the rejection. Nothing else (no system
 prompt, no tools, no memory, no settings). Every HTTP body handed to the HTTPS layer is recorded with the
 message text replaced by its hash. Per round: input, sent bodies, dispatch, raw response, meta, grade.
+
+Phases "pilot-cli" and "main-cli" (added 2026-12-21 after the paid API became unavailable) send the same
+conversations through Claude Code 2.1.302 on the subscription (cli_transport.py); "sent" then records the
+CLI invocation (argv, image, the injected thinking/messages with texts hashed). The CLI's own additions
+(a two-line system prompt, cache control, metadata, beta headers) are recorded in the preregistration.
 """
 
 import argparse
@@ -26,14 +31,19 @@ import time
 from ai_lab import personal_api as api
 from ai_lab.windows_credentials import CredentialError
 
-from . import grading, sandbox, tasks, transport
+from . import cli_transport, grading, sandbox, tasks, transport
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PRIVATE = ROOT / "results/exp042-b345"
 CAPS = {"pilot": {"usd": "0.20", "seconds": 2400, "calls": 18},
         "pilot2": {"usd": "0.20", "seconds": 2400, "calls": 18},
-        "main": {"usd": "1.10", "seconds": 7200, "calls": 108}}
+        "main": {"usd": "1.10", "seconds": 7200, "calls": 108},
+        # subscription route: the dollar caps are API-equivalent list prices (no per-call billing)
+        "pilot-cli": {"usd": "0.20", "seconds": 3600, "calls": 18},
+        "main-cli": {"usd": "1.10", "seconds": 10800, "calls": 108}}
+CLI_PHASES = {"pilot-cli", "main-cli"}
+GATE = {"main": "pilot2", "main-cli": "pilot-cli"}   # main phase -> the pilot whose gate it needs
 JST = timezone(timedelta(hours=9))
 # Added after pilot attempt 1 (stopped by one "stream_error" after dispatch): provider-side failures of one
 # request. After dispatch they invalidate that round only (kept, never retried) and end its chain; before
@@ -41,7 +51,7 @@ JST = timezone(timedelta(hours=9))
 TRANSIENT = {"stream_error", "incomplete_message", "missing_message_stop", "request_timeout",
              "transport_or_response_error"}
 TRANSIENT_STOP = 3
-GATE_PILOT = "pilot2"
+GATE_PILOT = "pilot2"   # API route (never completed); see GATE
 
 
 def transient(error):
@@ -118,6 +128,12 @@ def docker_image():
     return proc.stdout.strip() or None
 
 
+def cli_image():
+    proc = subprocess.run(["docker", "image", "inspect", cli_transport.IMAGE, "--format", "{{.Id}}"],
+                          capture_output=True, text=True)
+    return proc.stdout.strip() or None
+
+
 def frozen(phase):
     return HERE / f"freeze-{phase}.json"
 
@@ -130,6 +146,8 @@ def bundle(phase):
                                                                           "impl_buggy.py", "test_correct.py")]
     files += [b347 / "private" / f"test_hidden_{t}.py" for t in tasks.TASKS]
     files += [ROOT / "ai_lab" / n for n in ("personal_api.py", "api_summary_probe.py", "windows_credentials.py")]
+    if phase in CLI_PHASES:
+        files += [HERE / "cli_transport.py"]
     caps = CAPS[phase]
     if Decimal(caps["usd"]) < transport.RESERVATION * caps["calls"]:
         raise ValueError("cap_below_worst_case")
@@ -148,6 +166,10 @@ def bundle(phase):
         "opening_sha256": {tasks.chain_id(*c): digest(tasks.opening(*c[:2])) for c in order},
         "rejection_sha256": {f"{t}-{w}": digest(tasks.rejection(t, w)) for t in tasks.TASKS for w in tasks.WORDINGS},
         "order": [tasks.chain_id(*c) for c in order],
+        **({"route": "claude-code-cli", "cli_image": cli_transport.IMAGE, "cli_image_present": cli_image(),
+            "cli_auth_volume": cli_transport.AUTH_VOLUME, "cli_argv": cli_transport.args(transport.MODEL, "high", "<last user message>"),
+            "cli_output_cap": cli_transport.MAX_OUTPUT, "count_tokens": None}
+           if phase in CLI_PHASES else {"route": "anthropic-messages-api"}),
     }
 
 
@@ -175,8 +197,11 @@ def one_round(folder, cell, k, replies, previous, budget, complete):
                                                  "observation": observation})
 
     try:
-        with recording(sent):
-            obs, cost = complete(budget, messages, dispatch, received)
+        if complete is cli_transport.complete_round:
+            obs, cost = complete(budget, messages, dispatch, received, sent=sent)
+        else:
+            with recording(sent):
+                obs, cost = complete(budget, messages, dispatch, received)
     finally:
         write(folder / f"{name}-sent.json", sent)
     answer, summary = body(obs, "text"), body(obs, "thinking")
@@ -187,6 +212,9 @@ def one_round(folder, cell, k, replies, previous, budget, complete):
         "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"],
         "thinking_tokens": (usage.get("output_tokens_details") or {}).get("thinking_tokens"),
         "summary_chars": len(summary), "answer_chars": len(answer),
+        "cache_creation_input_tokens": usage.get("cache_creation_input_tokens"),
+        "cache_read_input_tokens": usage.get("cache_read_input_tokens"),
+        "cli_cost_usd": (obs.get("cli_result") or {}).get("total_cost_usd"),
     }
     write(folder / f"{name}-meta.json", meta)
     artifact = grading.next_artifact(task, answer, previous)
@@ -219,14 +247,16 @@ def regrade(phase, private=PRIVATE):
     return out
 
 
-def perform(phase, complete=transport.complete, private=PRIVATE):
+def perform(phase, complete=None, private=PRIVATE):
+    complete = complete or (cli_transport.complete_round if phase in CLI_PHASES else transport.complete)
     manifest = verified(phase)
     folder = private / phase
     caps = CAPS[phase]
-    if phase == "main":
-        pilot = read(private / GATE_PILOT / "phase.json")
+    if phase in GATE:
+        pilot = read(private / GATE[phase] / "phase.json")
         promotion = read(HERE / "promotion.json")
-        if pilot["stop"] or not promotion["proceed"] or digest(pilot) != promotion["pilot_phase_sha256"]:
+        if pilot["stop"] or not promotion["proceed"] or digest(pilot) != promotion["pilot_phase_sha256"] \
+                or promotion.get("pilot_phase") != GATE[phase]:
             raise ValueError("pilot_gate")
     write(folder / "started.json", {
         "jst": time_jst(), "freeze_sha256": digest(manifest), "python": platform.python_version(),
@@ -235,7 +265,7 @@ def perform(phase, complete=transport.complete, private=PRIVATE):
                                              "dont_write_bytecode": sys.flags.dont_write_bytecode},
         "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                                    cwd=ROOT).stdout.strip(),
-        "docker_image": docker_image()})
+        "docker_image": docker_image(), "cli_image": cli_image() if phase in CLI_PHASES else None})
     budget = api.Budget(api.Limits(caps["calls"], Decimal(caps["usd"]), caps["seconds"]))
     started = time.monotonic()
     done, ended_early, stop, current, truncated = [], {}, None, None, 0

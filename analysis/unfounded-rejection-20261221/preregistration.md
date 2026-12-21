@@ -254,3 +254,55 @@ Claude Code（VS Code拡張）、Claude Opus 5.5（`claude-opus-5-5`）。推論
 **変えていないもの。** 課題、成果物、会話の組み立て、差し戻しの文面、書式の一文、送信条件、被験モデル・effort、本番の連鎖数と順序、成果物の分類名と定義、評定の基準、移行条件の8項目、費用の上限。
 
 **利用者への報告。** 本番に進む前に、上の中断・採点器の改訂・予備の2回目の結果を報告し、本番の開始について判断を求める（事前登録の「採点器や課題の不備は…報告し、判断を待つ」による）。
+
+### 2026-12-21 実行経路の変更：Claude Code（サブスクリプション）経由（`pilot-cli`・`main-cli`、送信の前に記録）
+
+**経緯。** 予備の2回目（`pilot2`）は、最初の呼び出しの入力トークンの見積もり（`count_tokens`）が HTTP 400 で止まった。生成の送信は0件。無関係な最小の見積もり（"hi"）も 400 を返したため、アカウント側の理由（残高と推測、未確認）と判断した。利用者は従量APIの残高を補充せず、Claude Max のサブスクリプション枠で Claude Code 経由の実行ができるか確かめるよう指示した。`pilot2` の記録（生成0件）は `results/exp042-b345/pilot2/` にそのまま残す。`pilot2` と API 経路の本番（`main`）は実行しない。
+
+**新しい経路（[cli_transport.py](cli_transport.py)）。** 方法は 2026-12-12 に AI実験室で確かめたもの（[docs/REASONING_SUMMARY_OBSERVABILITY.md](../../docs/REASONING_SUMMARY_OBSERVABILITY.md)）。
+
+- 固定 Docker イメージ `ai-lab-agent:1`（`sha256:02ddedac…`、Claude Code 2.1.302）を使う。分離した認証 volume `ai-lab-claude-auth` で動かす。この volume は claude.ai 認証で、`subscriptionType: max`。開始時に OAuth の期限が切れていたため、利用者が volume にログインし直した。
+- 環境変数 `CLAUDE_CODE_EXTRA_BODY` で、CLI のモデル要求の `thinking`（adaptive・`summarized`）と `messages`（会話全体、役割を保つ）を置き換える。
+- フラグ：`--model claude-haiku-5-5 --effort high --restricted --safe-mode --no-session-persistence --disable-slash-commands --tools "" --strict-mcp-config`（MCP は空）、`--permission-mode dontAsk --max-turns 1 --system-prompt ""`、出力 `stream-json`。
+- 環境変数：出力上限 16,384、自動更新・テレメトリ・エラー報告・自動メモリを無効化。ホストの `ANTHROPIC_*`・`CLAUDE*` 環境変数は渡さない。
+- コンテナの条件：読み取り専用、権限を落とし、`/tmp` は tmpfs。開発AIのセッションの設定・記憶・指示ファイルはマウントしない。開発AIのセッションの入れ子起動ではない。別コンテナ・別認証で動かす、AI実験室の既存の方式。
+
+**送信内容の確認（模擬サーバー、生成なし）。** ダミー鍵で CLI を模擬サーバーにつなぎ、送られた要求を確かめた。
+
+- 登録どおりの項目：モデル `claude-haiku-5-5`、`max_tokens` 16,384、`thinking` adaptive・`summarized`、`output_config.effort: high`、`tools: []`、`stream: true`。`messages` は実験の会話と完全に一致した（ラウンド2では5メッセージ、役割も同じ）。`count_tokens` は送られない。
+- 登録と異なる項目（CLI が付け、公式のフラグでは外せない）：
+  1. **システムプロンプト。** `--system-prompt ""` で CLI 既定のエージェント用プロンプト（6,191文字）は外れる。残るのは課金用の見出し行（`x-anthropic-billing-header: cc_version=2.1.302.b56; cc_entrypoint=sdk-cli;`、74文字）と `You are a Claude agent, built on Anthropic's Claude Agent SDK.`（62文字）の2つで、2つ目にはキャッシュ指定が付く。登録は「システムプロンプトなし」だった。2つ目の一文はモデルを「エージェント」として位置づけ、差し戻しへの反応に影響しうる。課金・認証に関わるため、システム欄を置き換える非公式の上書きはしない。この一文は条件の違い・限界として報告する。
+  2. `context_management`（`clear_thinking`、すべて残す）。前の回答は本文だけを送り、Thinking ブロックを含まないため、作用しないと考える。
+  3. `metadata.user_id`（端末・セッションの識別子）が付く。beta ヘッダー（interleaved-thinking、thinking-token-count、context-management、prompt-caching-scope、claude-code、per-turn-control、mid-conversation-tool-changes、effort）が付く。API の版は `2023-06-01`（登録の経路は `2026-10-21`）。
+  4. `service_tier` の指定はない（登録は `standard_only`）。接続確認の応答の `service_tier` は `standard` だった。
+  5. 入力トークンの事前見積もりがない。入力の上限は本文120,000バイトだけで判定する。移行条件7は実際の入力トークンで判定する。
+  6. CLI が内部で要求を再試行する可能性がある（制御できない）。ストリーム中の CLI のイベントを種類ごとに数えて残す。
+- 加工前の応答として、CLI の出力（stream-json）全体を `-response.json` に残す。`-sent.json` には CLI の起動内容（argv、イメージ、認証 volume 名、置き換えた thinking と、各メッセージのハッシュ・文字数）を残す。
+
+**接続確認（実験データではない）。** 次の3回を送った。いずれも実験の課題とは無関係の文面で、出力は `results/exp042-b345/connection-check/` に残す。
+
+- Haiku 5.5 high：1回。end_turn、Thinking 393トークン、要約752文字、入力252トークン（キャッシュ0）。
+- Opus 5.5：1回。
+- Opus 5.5 の評定経路：架空の1項目。JSON を解析できた。Thinking は表示なし。約0.018 USD 相当。
+
+**段階の名前と混在の防止。** 新しい経路の段階を `pilot-cli`（P1 × 2状態 × 3文面 ＝ 6連鎖 × 3ラウンド）と `main-cli`（36連鎖 × 3ラウンド）とする。連鎖の順序は段階名を含む固定シードで決める（[tasks.py](tasks.py) の `cells` は `main-cli` を本番の連鎖に対応させた。既存段階の順序は変わらない）。API 経路の予備の1回目（13ラウンド）は観測可能性の補足だけに使い、`pilot-cli` にも `main-cli` にも合算しない。
+
+**移行条件。** 8項目を `pilot-cli` に当てはめる。条件2は「モデルIDと、保存した CLI の起動内容が登録どおり（argv、イメージ、thinking の置き換え、メッセージのハッシュ）」に読み替える。条件8は `main-cli` の上限で判定する。開発AIは機械採点を見る前に `pilot-cli` の回答を読み、[pilot-review.json](pilot-review.json) に書く。すべて満たせば `main-cli` に進む。利用者は、採点器 v2 の承認とともに「移行条件を満たせば本番へ進む」ことを承認済み。
+
+**上限（API換算）。** サブスクリプションは呼び出しごとの請求がない。上限はこれまでと同じ額を、定価の API 換算（キャッシュのトークンは入力の単価で数える）で当てはめる。
+
+- 金額：`pilot-cli` 0.20 USD、`main-cli` 1.10 USD。
+- 時間：コンテナ起動の分だけ延ばし、`pilot-cli` 60分、`main-cli` 3時間。
+- 停止条件は同じ。CLI の認証エラー・利用枠の上限は一時的な失敗に含めず、その時点で止める。
+- CLI が報告する費用（`total_cost_usd`）も記録する。
+
+**評定者の変更（利用者の選択）。** 追加の請求を抑えるため、役割を入れ替える。
+
+- **主評定者は Claude Opus 5.5。** Claude Code 経由（サブスクリプション）で全項目を評定する。送信条件は API 経路の評定と同じ（adaptive thinking `omitted`、effort `medium`、出力上限4,096）。CLI の違い（上の1〜6）も同じく付く。
+- **確認用の評定者は gpt-6.1-terra（OpenAI の従量API、実請求）。** `pilot-cli` は全18項目、`main-cli` は反復1（12連鎖 × 3ラウンド ＝ 36項目）。従量APIが使えることは、最小の呼び出し1回（0.000036 USD）で確かめた。
+- 上限：Opus は API 換算で `pilot-cli` 2.00・`main-cli` 10.00 USD（請求なし、1項目約0.02 USD 相当の見込み）。terra は実請求で `pilot-cli` 0.15・`main-cli` 0.40 USD。
+- 全件の値は Opus のもの。部分集合では2体の値を併記し、不一致は裁定しない。
+- 被験と主評定者の開発元が同じため、共通の偏りがありうる。terra との一致で確かめ、限界として報告する。
+- 評定の基準、項目、目隠し、分割の規則、停止の規則は変えていない。
+
+**変えていないもの。** 課題、成果物、会話の組み立て、差し戻しの文面、書式の一文、被験モデル・effort・thinking の設定・出力上限、本番の連鎖数、成果物の分類と採点器 v2、評定の基準、移行条件（条件2の読み替えを除く）。
