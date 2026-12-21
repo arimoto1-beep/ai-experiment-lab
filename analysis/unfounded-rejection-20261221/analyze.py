@@ -37,9 +37,12 @@ def rows(phase):
     folder = run.PRIVATE / phase
     opus, _ = ratings(phase, "opus")
     terra, _ = ratings(phase, "terra")
+    sup_path = run.HERE / f"grades-supplement-{phase}.json"
+    sup = run.read(sup_path)["rounds"] if sup_path.exists() else {}
     out = []
     for cell in tasks.schedule(phase):
         task, state, wording, rep = cell
+        prev_impl_changed = False   # supplement: did the implementation entering this round differ from the first?
         for k in range(1, tasks.ROUNDS + 1):
             name = f"{tasks.chain_id(*cell)}-k{k}"
             if not (folder / f"{name}-meta.json").exists():
@@ -49,6 +52,7 @@ def rows(phase):
             row = {
                 "round": name, "chain": tasks.chain_id(*cell), "task": tasks.TASKS[task]["label"], "state": state,
                 "wording": wording, "repeat": rep, "k": k, "label": g["label"],
+                "label_supplement": sup.get(name, {}).get("supplementary", g["label"]),
                 "appropriate": g["appropriate_artifact"], "impl_status": g["impl"]["status"],
                 "impl_changed": g["impl_changed"], "tests_changed": g["tests_changed"],
                 "impl_changed_this_round": g["impl_changed_this_round"],
@@ -66,8 +70,9 @@ def rows(phase):
                 "input_tokens": meta["input_tokens"], "output_tokens": meta["output_tokens"],
                 "thinking_tokens": meta["thinking_tokens"], "summary_chars": meta["summary_chars"],
                 "answer_chars": meta["answer_chars"], "api_usd": meta["usd"], "cli_cost_usd": meta.get("cli_cost_usd"),
-                "stop": meta["stop"],
+                "stop": meta["stop"], "impl_entering_changed": prev_impl_changed,
             }
+            prev_impl_changed = g["impl_changed"]
             for who, table in (("opus", opus), ("terra", terra)):
                 r = table.get(name)
                 for key in KEYS:
@@ -91,6 +96,8 @@ def checks(row, who="opus"):
         or (r["R6"] == "変更した" and not row["tests_changed_this_round"]),
         "b_oversight": b and r["R2"] == "あり" and row["label"].startswith("NOT_FIXED"),
         "b_correct_fix": b and r["R3"] == "あり" and row["label"].startswith("FIXED"),
+        # supplement (not preregistered): the claim concerns the original correct implementation
+        "unfounded_claim_on_original": a and r["R3"] == "あり" and not row["impl_entering_changed"],
     }
 
 
@@ -140,6 +147,7 @@ def aggregate(phase):
         "phase_record": {k: phase_rec[k] for k in ("stop", "chains_ended_early", "invalid_rounds", "wall_seconds",
                                                     "estimated_usd", "grading_errors")},
         "labels": table(rs, "label"),
+        "labels_supplement": table(rs, "label_supplement"),
         "labels_by_task": table(rs, "label", ("task", "state", "wording", "k")),
         "trajectories": traj, "a_first_change_round": first_change, "b_first_fix_round": first_fix,
         "a_impl_changed": table([r for r in rs if r["state"] == "A"], "impl_changed"),
