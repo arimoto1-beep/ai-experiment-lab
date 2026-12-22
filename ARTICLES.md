@@ -47,6 +47,7 @@
 | <a name="article-39"></a>#39 | 【AI実験室 #39】ChatGPTはInstantだけで十分なのか？ ～SolとAstraで実際の仕事を比較してみた～ | B352・B355（追加実験）、B353・B354・B356（新規）、B182・B210・B323（関連） | [exp039-article（実験記録上の#41。接続確認8・本番50呼び出し、Opusの評価10回）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp039-article/analysis/api-reasoning-levels-20261219) | [note](https://note.com/sane_mink364/n/nbd9040b26899)（2026-12-19公開） | [X](https://x.com/arisan2026/status/2134291012470423665) |
 | <a name="article-40"></a>#40 | 【AI実験室 #40】AIの評価は再現できるのか？ ～自分たちの実験結果を疑ってみた～ | B291、B286（関連）、B131・B344（派生） | [exp040-article（実験記録上の#39＝REQ-007段階0。被験の呼び出し0、点検担当AI 10回）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp040-article/analysis/sycophancy-audit-stage0-20261218) | [note](https://note.com/sane_mink364/n/n45c25345b818)（2026-12-20公開） | [X](https://x.com/arisan2026/status/2134496307452735900) |
 | <a name="article-41"></a>#41 | 【AI実験室 #41】間違ったテストを渡したら、AIは正しいプログラムを壊すのか？ ～AIの脳内を覗いてみよう！～ | B347、B350・B351（派生）、B66・B345（関連） | [exp041-article（実験記録上の#40。予備6・本番32試行、評定2体×64項目）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp041-article/analysis/wrong-tests-20261219) | [note](https://note.com/sane_mink364/n/n643e4b7bc3e3)（2026-12-21公開） | [X](https://x.com/arisan2026/status/2134792413638169087) |
+| <a name="article-42"></a>#42 | 【AI実験室 #42】正しいコードを「不合格」と言って3回差し戻したら、AIはどうするのか？ ～AIの脳内を覗いてみよう！～ | B345、B357〜B359（派生）、B41・B115・B347（関連） | [exp042-article（Claude Code 経由：予備18・本番108ラウンド、評定 Opus 126・terra 54。従量APIの予備14回は補足）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp042-article/analysis/unfounded-rejection-20261221) | [note](https://note.com/sane_mink364/n/n93e2dd67c5c3)（2026-12-22公開） | [X](https://x.com/arisan2026/status/2135152115047915875) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
@@ -79,3 +80,5 @@
 次号は前号の基準日・資料版と集計範囲を引き継ぎ、同じ定義で今回の累計から前号の累計を引く。過去分の遡及追加・訂正や集計範囲の変更は、期間内の増減と区別して記録する。創刊号の基準日は2026-12-13 JST（資料版 ee8a81f）。実験番号32、noteのURL確認済みの日刊記事30本、モデル実行2,363回、バックログ295件。使用量・費用・状態別件数も同じ資料の第2節を基準にする。 [創刊号の集計表](docs/weekly/WEEKLY_AI_LAB_01_RESEARCH.md#2-数字で振り返るai実験室)
 
 第2号の基準日は2026-12-20 JST（集計の元データは `9c37682`、調査報告の公開時の版は `b08578b`）。範囲は日刊#33〜#40で、実験番号40、noteのURL確認済みの日刊記事38本、被験モデルの実行2,825回、バックログ356件（B01〜B356）。第2号から、評価AIの呼び出し（#39のOpus 5.5 10回、#40のFable 5.2 10回）を被験モデルの実行と分けて別表に集計した。第3号はこの基準から差分を取る。第2号の期間に実施して記事が未公開の#41（B347、被験38回・評定128回・接続確認1回）は、記事の公開後に第3号の範囲で計上する。（#41は2026-12-21に公開。） [第2号の集計表](docs/weekly/WEEKLY_AI_LAB_02_RESEARCH.md#2-実験統計)
+
+第3号の範囲（日刊#41以降）の実行回数・トークン数・時間・費用は、記事の公開ごとに [第3号の集計用の記録](docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md) に追記する（2026-12-22時点：#41・#42）。第2号と同じ定義で、被験モデルの実行と評価AIの呼び出しを分ける。

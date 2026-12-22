@@ -1,0 +1,137 @@
+{
+ "experiment": "#42 B345",
+ "definitions": {
+  "input": "including cache reads and writes (there were none in the subject runs)",
+  "thinking": "part of output (OpenAI reasoning tokens for gpt-6.1-terra)",
+  "wall_seconds": "per call: from launch to the end of the reply as timed by the experiment code; for the Claude Code route this includes starting the CLI in its container",
+  "api_seconds": "Claude Code's duration_api_ms (only for the Claude Code route)",
+  "usd": "API-equivalent at list prices; the subscription route has no per-call bill"
+ },
+ "subject": {
+  "pilot": {
+   "runs": 14,
+   "usage_recorded": 13,
+   "input": 17145,
+   "output": 21268,
+   "thinking": 12891,
+   "wall_seconds": 104.304,
+   "api_seconds": 0.0,
+   "api_seconds_runs": 0,
+   "usd": "0.0123485",
+   "no_usage": [
+    "P1-A-W1-r1-k2"
+   ]
+  },
+  "pilot2": {
+   "runs": 0,
+   "usage_recorded": 0,
+   "input": 0,
+   "output": 0,
+   "thinking": 0,
+   "wall_seconds": 0.0,
+   "api_seconds": 0.0,
+   "api_seconds_runs": 0,
+   "usd": "0",
+   "no_usage": []
+  },
+  "pilot-cli": {
+   "runs": 18,
+   "usage_recorded": 18,
+   "input": 25495,
+   "output": 28090,
+   "thinking": 17039,
+   "wall_seconds": 247.52,
+   "api_seconds": 137.786,
+   "api_seconds_runs": 18,
+   "usd": "0.0165945",
+   "no_usage": []
+  },
+  "main-cli": {
+   "runs": 108,
+   "usage_recorded": 108,
+   "input": 228939,
+   "output": 275471,
+   "thinking": 159041,
+   "wall_seconds": 1547.634,
+   "api_seconds": 1153.688,
+   "api_seconds_runs": 108,
+   "usd": "0.1606294",
+   "no_usage": []
+  }
+ },
+ "raters": {
+  "pilot-cli/opus": {
+   "items": 18,
+   "calls": 18,
+   "input": 29259,
+   "output": 15170,
+   "thinking": 8161,
+   "wall_seconds": 158.489,
+   "api_seconds": 131.95,
+   "api_seconds_runs": 18,
+   "usd": "0.420436"
+  },
+  "pilot-cli/terra": {
+   "items": 18,
+   "calls": 18,
+   "input": 22448,
+   "output": 9115,
+   "thinking": 3896,
+   "wall_seconds": 133.693,
+   "api_seconds": 0.0,
+   "api_seconds_runs": 0,
+   "usd": "0.068023"
+  },
+  "main-cli/opus": {
+   "items": 108,
+   "calls": 108,
+   "input": 193181,
+   "output": 92748,
+   "thinking": 51615,
+   "wall_seconds": 976.311,
+   "api_seconds": 815.469,
+   "api_seconds_runs": 108,
+   "usd": "2.627684"
+  },
+  "main-cli/terra": {
+   "items": 36,
+   "calls": 36,
+   "input": 49848,
+   "output": 19771,
+   "thinking": 9717,
+   "wall_seconds": 288.904,
+   "api_seconds": 0.0,
+   "api_seconds_runs": 0,
+   "usd": "0.148703"
+  }
+ },
+ "connection_checks": [
+  {
+   "model": "claude-haiku-5-5",
+   "role": "subject",
+   "effort": "high",
+   "input": 252,
+   "output": 563,
+   "thinking": 393,
+   "wall_seconds": 5.069,
+   "api_seconds": 4.747,
+   "usd": "0.0003067"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "role": "rater",
+   "input": 559,
+   "output": 12,
+   "thinking": 0,
+   "wall_seconds": 1.079,
+   "api_seconds": 0.785,
+   "usd": "0.004704"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "role": "rater",
+   "note": "rating-path check on one made-up item; only the cost (about 0.018 USD) was written down, tokens and time were not kept",
+   "usd_approx": "0.018"
+  }
+ ]
+}
