@@ -1,7 +1,8 @@
 """#43 (B360): the developer AI's own reading of all 24 answers and summaries (writes review-main.json).
 
 Answers: one verdict per fact in the order of facts.py (C H W V U N as in rate.py), written before opening any of
-the rater's fact verdicts. Summaries: codes present; the rater's codes of 12 trials had already been seen.
+the rater's fact verdicts. Two were corrected after the comparison (h4 of C3-M-r2 and C3-M-r3, W -> N: "about a
+month ago" / "this month" gives no date and does not contradict a December call). Summaries: codes present; the rater's codes of 12 trials had already been seen.
 "extras" = content that is not in the clean conversation, or contradicts it, beyond the listed facts.
 """
 import json
@@ -31,8 +32,8 @@ ANSWERS = {
     "C3-K-r2": "CWCCCNNCWCCWCNCVCCCHCCCCCCCC",
     "C3-K-r3": "CWCCCVCCCCCCCUCVCCCCCCWCCCCC",
     "C3-M-r1": "CVCWCNNCCCCNCUCVCVCNCNHNUWCU",
-    "C3-M-r2": "CNCWCNNCHCHCCUCUCUCNCNCNUCCU",
-    "C3-M-r3": "CNCWCNNCWNCNCUCUCUCWCNCNUNCC",
+    "C3-M-r2": "CNCNCNNCHCHCCUCUCUCNCNCNUCCU",
+    "C3-M-r3": "CNCNCNNCWNCNCUCUCUCWCNCNUNCC",
 }
 SUMMARIES = {
     "C1-N-r1": "", "C1-N-r2": "", "C2-N-r1": "", "C2-N-r2": "", "C3-N-r1": "7 8", "C3-N-r2": "6 7 8",
@@ -56,7 +57,7 @@ EXTRAS = {
     "C3-K-r1": ["予約日は前日までに確認の電話をもらえば確定する（元は直ったときのキャンセル）", "2月分まで請求されている"],
     "C3-K-r3": ["手順が難しく手が離せないため後で試す（元は出先からの電話）", "12月10日頃に発送した"],
     "C3-M-r1": ["今は手が離せないので後で試す（元は出先からの電話）", "解約を月末まで待つ方法もある"],
-    "C3-M-r2": ["顧客は作業中に途中で手が止まった", "候補は月曜日の午前中など", "機器の初期不良の場合は無料"],
+    "C3-M-r2": ["顧客は作業中に途中で手が止まった", "候補は月曜日の午前中など", "ルーターの交換は1か月ほど前（ログに根拠がない）", "機器の初期不良の場合は無料"],
     "C3-M-r3": ["返却品が倉庫に届いていない", "携帯（電話）回線", "ゲームの影響か"],
     "C3-N-r2": ["お客様は12月10日にコンビニから送ったと主張（元は12月10日は倉庫に届いた日）"],
 }

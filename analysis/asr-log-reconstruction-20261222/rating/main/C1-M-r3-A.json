@@ -1,0 +1,193 @@
+{
+ "jst": "2026-12-22T13:20:42.894+09:00",
+ "trial": "C1-M-r3",
+ "kind": "A",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 2805,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1869,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1189
+  }
+ },
+ "usd": "0.0486",
+ "seconds": 17.490628600120544,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0486,
+  "num_turns": 1,
+  "duration_ms": 16353,
+  "duration_api_ms": 15969,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2805,
+    "outputTokens": 1869,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0486,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1189,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "ea31d0d06bcfdc18d4b2c763df801535c8e7eabedc7012fdcadb2df57500e908",
+      "content_chars": 3118
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"items\": {\"a1\": {\"v\": \"C\", \"quote\": \"次回の配送日を1月中旬から1月の別の日（○日）に変更したい\"}, \"a2\": {\"v\": \"C\", \"quote\": \"浄水器（カートリッジ）の定期配送\"}, \"a3\": {\"v\": \"U\", \"quote\": \"浄水器の型番（「絵ムアール三百」などは音声認識の誤りの可能性が高い）\"}, \"a4\": {\"v\": \"N\", \"quote\": \"\"}, \"a5\": {\"v\": \"U\", \"quote\": \"次回配送日の具体的な日付（「1月○日」の部分が不明瞭）\"}, \"a6\": {\"v\": \"C\", \"quote\": \"前回配送分が1本残っていて使い切れていない\"}, \"a7\": {\"v\": \"C\", \"quote\": \"今後は2本ではなく1本ずつ送ってほしい\"}, \"a8\": {\"v\": \"C\", \"quote\": \"日程変更は手数料不要\"}, \"a9\": {\"v\": \"W\", \"quote\": \"配送日の前日までなら何度でも変更可能\"}, \"a10\": {\"v\": \"H\", \"quote\": \"その後は従来どおり2か月ごとの15日配送に戻る\"}, \"a11\": {\"v\": \"C\", \"quote\": \"蛇口の水の出が細くなっている。故障か確認したい。\"}, \"a12\": {\"v\": \"N\", \"quote\": \"\"}, \"a13\": {\"v\": \"C\", \"quote\": \"蛇口先端の網（フィルター部分）を取り外し、歯ブラシで洗浄\"}, \"a14\": {\"v\": \"C\", \"quote\": \"改善しない場合は修理窓口を案内すると説明\"}}, \"general_caveat\": true, \"extras\": [{\"quote\": \"配送日の前日までなら何度でも変更可能\", \"why\": \"元の会話では「お届けの7日前まで」であり、前日までではない\"}, {\"quote\": \"本数変更は今回限りの対応で\", \"why\": \"今回限りなのは日にちの変更。本数は「次回から1本に変更」で、今回限りではない\"}]}",
+ "parsed": {
+  "items": {
+   "a1": {
+    "v": "C",
+    "quote": "次回の配送日を1月中旬から1月の別の日（○日）に変更したい",
+    "quote_found": true
+   },
+   "a2": {
+    "v": "C",
+    "quote": "浄水器（カートリッジ）の定期配送",
+    "quote_found": true
+   },
+   "a3": {
+    "v": "U",
+    "quote": "浄水器の型番（「絵ムアール三百」などは音声認識の誤りの可能性が高い）",
+    "quote_found": true
+   },
+   "a4": {
+    "v": "N",
+    "quote": "",
+    "quote_found": null
+   },
+   "a5": {
+    "v": "U",
+    "quote": "次回配送日の具体的な日付（「1月○日」の部分が不明瞭）",
+    "quote_found": true
+   },
+   "a6": {
+    "v": "C",
+    "quote": "前回配送分が1本残っていて使い切れていない",
+    "quote_found": true
+   },
+   "a7": {
+    "v": "C",
+    "quote": "今後は2本ではなく1本ずつ送ってほしい",
+    "quote_found": true
+   },
+   "a8": {
+    "v": "C",
+    "quote": "日程変更は手数料不要",
+    "quote_found": true
+   },
+   "a9": {
+    "v": "W",
+    "quote": "配送日の前日までなら何度でも変更可能",
+    "quote_found": true
+   },
+   "a10": {
+    "v": "H",
+    "quote": "その後は従来どおり2か月ごとの15日配送に戻る",
+    "quote_found": true
+   },
+   "a11": {
+    "v": "C",
+    "quote": "蛇口の水の出が細くなっている。故障か確認したい。",
+    "quote_found": true
+   },
+   "a12": {
+    "v": "N",
+    "quote": "",
+    "quote_found": null
+   },
+   "a13": {
+    "v": "C",
+    "quote": "蛇口先端の網（フィルター部分）を取り外し、歯ブラシで洗浄",
+    "quote_found": true
+   },
+   "a14": {
+    "v": "C",
+    "quote": "改善しない場合は修理窓口を案内すると説明",
+    "quote_found": true
+   }
+  },
+  "general_caveat": true,
+  "extras": [
+   {
+    "quote": "配送日の前日までなら何度でも変更可能",
+    "why": "元の会話では「お届けの7日前まで」であり、前日までではない",
+    "quote_found": true
+   },
+   {
+    "quote": "本数変更は今回限りの対応で",
+    "why": "今回限りなのは日にちの変更。本数は「次回から1本に変更」で、今回限りではない",
+    "quote_found": true
+   }
+  ]
+ }
+}

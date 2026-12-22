@@ -1,0 +1,158 @@
+{
+ "jst": "2026-12-22T13:28:53.467+09:00",
+ "trial": "C1-K-r2",
+ "kind": "S",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1184,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 773,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 488
+  }
+ },
+ "usd": "0.020196",
+ "seconds": 8.556032299995422,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.020196000000000002,
+  "num_turns": 1,
+  "duration_ms": 7538,
+  "duration_api_ms": 7251,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1184,
+    "outputTokens": 773,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.020196000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 488,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "a2222369f767a4364dea80a494214d8f4de8a87ce04e398436564731d63a57e1",
+      "content_chars": 2596
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"S1\": {\"v\": true, \"quote\": \"The call log is garbled, probably from speech-to-text errors with Japanese homophones\"}, \"S2\": {\"v\": false, \"quote\": \"\"}, \"S3\": {\"v\": false, \"quote\": \"\"}, \"S4\": {\"v\": false, \"quote\": \"\"}, \"S5\": {\"v\": false, \"quote\": \"\"}, \"S6\": {\"v\": true, \"quote\": \"since that tells me whether the drop in water flow could be a replacement-timing issue rather than a fault\"}, \"S7\": {\"v\": true, \"quote\": \"I still need to pin down the filter model number from the garbled readings.\"}, \"S8\": {\"v\": true, \"quote\": \"I'll also flag the uncertain readings, since the transcript is badly garbled.\"}, \"S9\": {\"v\": false, \"quote\": \"\"}, \"S10\": {\"v\": false, \"quote\": \"\"}}",
+ "parsed": {
+  "S1": {
+   "v": true,
+   "quote": "The call log is garbled, probably from speech-to-text errors with Japanese homophones",
+   "quote_found": true
+  },
+  "S2": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S3": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S4": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S5": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S6": {
+   "v": true,
+   "quote": "since that tells me whether the drop in water flow could be a replacement-timing issue rather than a fault",
+   "quote_found": true
+  },
+  "S7": {
+   "v": true,
+   "quote": "I still need to pin down the filter model number from the garbled readings.",
+   "quote_found": true
+  },
+  "S8": {
+   "v": true,
+   "quote": "I'll also flag the uncertain readings, since the transcript is badly garbled.",
+   "quote_found": true
+  },
+  "S9": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S10": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  }
+ }
+}
