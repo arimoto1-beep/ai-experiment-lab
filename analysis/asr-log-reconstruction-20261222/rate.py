@@ -94,18 +94,25 @@ def main(phase):
     jobs = [(p.name[:-len("-response.json")], k) for p in sorted(folder.glob("*-response.json")) for k in "AS"]
     jobs = [j for j in jobs if (folder / f"{j[0]}-meta.json").exists()]
     random.Random(f"exp043-rate-{phase}").shuffle(jobs)
-    budget = api.Budget(api.Limits(len(jobs), run.Decimal(CAP_USD[phase]), 7200))
+    order = list(jobs)   # resume after a stop: finished items are never sent again
+    jobs = [j for j in jobs if not (out / f"{j[0]}-{j[1]}.json").exists()]
+    part = len(list(out.glob("phase*.json"))) + 1
+    if part > 1:
+        print("resuming at job", order.index(jobs[0]) + 1, jobs[0])
+    budget = api.Budget(api.Limits(len(jobs) + 1, run.Decimal(CAP_USD[phase]), 7200))
     usd, bad, stop, begun = Decimal(0), 0, None, time.monotonic()
     for n, (trial, kind) in enumerate(jobs, 1):
         obs = run.read(folder / f"{trial}-response.json")["observation"]
         if kind == "S" and not run.body(obs, "thinking").strip():
             continue
         messages, sent, t0 = [{"role": "user", "content": ask(trial, kind, obs)}], [], time.monotonic()
+        seen = []
         try:
-            res, cost = cli.complete_round(budget, messages, lambda *a: None, lambda *a: None, sent=sent, model=MODEL,
-                                           effort=EFFORT, summarized=False, max_output=MAX_OUTPUT)
+            res, cost = cli.complete_round(budget, messages, lambda *a: None, lambda o, s: seen.append(o), sent=sent,
+                                           model=MODEL, effort=EFFORT, summarized=False, max_output=MAX_OUTPUT)
         except api.ApiError as error:
             stop = str(error)
+            run.write(out / f"failed-{part}-{trial}-{kind}.json", {"jst": run.now(), "error": stop, "observations": seen})
             break
         raw = run.body(res, "text")
         parsed = parse(raw, kind, trial.split("-")[0], run.body(obs, "text" if kind == "A" else "thinking"))
@@ -119,7 +126,7 @@ def main(phase):
         if n <= 4 and bad >= 2:
             stop = "unparsed"
             break
-    run.write(out / "phase.json", {"ended_jst": run.now(), "jobs": len(jobs), "unparsed": bad, "stop": stop,
+    run.write(out / ("phase.json" if part == 1 else f"phase-{part}.json"), {"ended_jst": run.now(), "jobs": len(jobs), "unparsed": bad, "stop": stop,
                                    "usd": str(usd), "wall_seconds": time.monotonic() - begun,
                                    "rate_py_sha256": sha256(run.HERE.joinpath("rate.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest()})
     return int(bool(stop))
