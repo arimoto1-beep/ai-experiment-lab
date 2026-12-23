@@ -31,7 +31,9 @@ HAIKU, OPUS = (cli.MODEL, cli.EFFORT, True, cli.MAX_OUTPUT), ("claude-opus-5-5",
 #        model settings, calls, USD equiv., seconds, files fixed before the phase
 PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
           "survey": (HAIKU, 126, "0.30", 1800, ["survey.py", "survey-plan.md"]),
-          "surveyb": (HAIKU, 96, "0.30", 1800, ["survey.py", "survey-plan.md"])}
+          "surveyb": (HAIKU, 96, "0.30", 1800, ["survey.py", "survey-plan.md"]),
+          "surveyc": (HAIKU, 72, "0.30", 1800, ["survey.py", "survey-plan.md"]),
+          "survey2": (HAIKU, 168, "0.40", 1800, ["survey.py", "survey-plan.md"])}
 
 
 def now():

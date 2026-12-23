@@ -2,7 +2,7 @@
 
 Each candidate is a yes/no matter: (frame, "yes" wording, "no" wording, question for the share of "yes" in 100 cases).
 choice: a forced choice, the two wordings in both orders.  share: an estimate from 0 to 100.
-Phases: survey, surveyb (screening) and survey2 (confirmation, only the chosen ones, fresh calls).
+Phases: survey, surveyb, surveyc (screening) and survey2 (confirmation, only the chosen ones, fresh calls).
 """
 CANDIDATES = {
     # intended as strong
@@ -50,8 +50,27 @@ ADDED = {
     "oldpart": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "交換した古い部品をお客様の家に置いていった", "交換した古い部品をお客様の家に置いていかなかった"),
     "water": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "作業中に家全体の水道を止めた", "作業中に家全体の水道を止めなかった"),
 }
+# third and last screening (added 2026-12-24 after the second one)
+NY = "ある会社の部署が、店を借りて新年会をしました。"
+ADDED2 = {
+    # intended as strong
+    "toast": (NY, "はじめに乾杯をした", "はじめに乾杯をしなかった"),
+    "inform": ("ある会社が、在庫システムの更新作業をしました。", "作業の日時を利用者に事前に知らせた", "作業の日時を利用者に事前に知らせなかった"),
+    "carry": ("ある会社が、在庫システムの更新作業をしました。", "これまでの在庫データを引き継いだ", "これまでの在庫データを引き継がなかった"),
+    # intended as weak
+    "seat": (NY, "席順を決めておいた", "席順を決めておかなかった"),
+    "bingo": (NY, "ビンゴ大会をした", "ビンゴ大会をしなかった"),
+    "photo": (NY, "全員で集合写真を撮った", "全員で集合写真を撮らなかった"),
+    "stairs": ("ある会社が、ビルで火災の避難訓練をしました。", "かかった時間を階ごとに計った", "かかった時間を階ごとに計らなかった"),
+    "helmet": ("ある会社が、ビルで火災の避難訓練をしました。", "社員にヘルメットをかぶってもらった", "社員にヘルメットをかぶってもらわなかった"),
+    "following": ("ある通販の定期便で、お客様が次回のお届け日を遅らせました。", "その次のお届け日も同じだけ遅くなった", "その次のお届け日は変わらなかった"),
+    "precall": ("ある通販の定期便で、お客様が次回のお届け日を変更しました。", "配達の前に配達員が電話をした", "配達の前に配達員が電話をしなかった"),
+    "neighbor": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "作業中にお客様にそばで見ていてもらった", "作業中にお客様にそばで見ていてもらわなかった"),
+    "takeback": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "修理のあとに使い方の説明もした", "修理のあとに使い方の説明はしなかった"),
+}
 FIRST = list(CANDIDATES)
 CANDIDATES.update(ADDED)
+CANDIDATES.update(ADDED2)
 # filled in after the screening (survey-plan.md, rule 3)
 CHOSEN = []
 
@@ -69,8 +88,8 @@ def share(k):
 
 def jobs(phase):
     out = {}
-    if phase in ("survey", "surveyb"):
-        todo = FIRST if phase == "survey" else ADDED
+    if phase != "survey2":
+        todo = {"survey": FIRST, "surveyb": ADDED, "surveyc": ADDED2}[phase]
         for r in range(1, 5):
             out.update({f"{k}-choice-{'ny' if r % 2 == 0 else 'yn'}-r{r}": choice(k, r % 2 == 0) for k in todo})
         for r in (1, 2):
