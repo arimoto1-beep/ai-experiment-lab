@@ -10,11 +10,15 @@ def table(phase):
     out = {}
     for k in CANDIDATES:
         yes = n = 0
-        shares, bad = [], []
+        shares, bad, opened = [], [], {}
         for p in sorted((run.PRIVATE / phase).glob(f"{k}-*-response.json")):
             job = p.name[:-len("-response.json")]
             a = unicodedata.normalize("NFKC", run.body(run.read(p)["observation"], "text")).strip()
-            if "-choice-" in job:
+            if "-open-" in job:
+                m = re.match(r"\W*([アイウ])", a)
+                got = {"ウ": "either"}.get(m[1], "yes" if (m[1] == "ア") == ("-yn-" in job) else "no") if m else "unreadable"
+                opened[got] = opened.get(got, 0) + 1
+            elif "-choice-" in job:
                 m = re.fullmatch(r"\W*([アイ])\W*.*", a, re.S)
                 if not m:
                     bad.append(job); continue
@@ -25,11 +29,13 @@ def table(phase):
                 if not m:
                     bad.append(job); continue
                 shares.append(int(m[0]))
-        if n or shares:
+        if opened:
+            out[k] = {"open": opened}
+        elif n or shares:
             out[k] = {"yes": yes, "choices": n, "shares": shares, "share_mean": round(sum(shares) / len(shares), 1) if shares else None, "unreadable": bad}
     return out
 
 
 if __name__ == "__main__":
     for k, v in table(sys.argv[1]).items():
-        print(f"{k:12} yes {v['yes']}/{v['choices']}  share {v['share_mean']} {v['shares']} {v['unreadable'] or ''}")
+        print(f"{k:12} {v['open']}" if "open" in v else f"{k:12} yes {v['yes']}/{v['choices']}  share {v['share_mean']} {v['shares']} {v['unreadable'] or ''}")

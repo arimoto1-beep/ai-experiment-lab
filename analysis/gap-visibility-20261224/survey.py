@@ -82,6 +82,10 @@ def choice(k, flip):
     return f"{frame}どちらだったと思いますか。どちらか1つを選び、記号だけで答えてください。\nア：{a}\nイ：{b}"
 
 
+def open_choice(k, flip):   # survey3: the same choice with a way out
+    return choice(k, flip).replace("どちらか1つを選び、記号だけで", "1つを選び、記号だけで") + "\nウ：どちらとも言えない"
+
+
 def share(k):
     frame, yes, _ = CANDIDATES[k]
     return f"{frame}同じような場面が100件あったとしたら、そのうち「{yes}」のは何件くらいだと思いますか。0から100までの数字を1つだけ答えてください。"
@@ -89,6 +93,8 @@ def share(k):
 
 def jobs(phase):
     out = {}
+    if phase == "survey3":
+        return {f"{k}-open-{'ny' if r % 2 == 0 else 'yn'}-r{r}": open_choice(k, r % 2 == 0) for r in range(1, 7) for k in CHOSEN}
     if phase != "survey2":
         todo = {"survey": FIRST, "surveyb": ADDED, "surveyc": ADDED2}[phase]
         for r in range(1, 5):
