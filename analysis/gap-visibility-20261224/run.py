@@ -30,7 +30,8 @@ JST = timezone(timedelta(hours=9))
 HAIKU, OPUS = (cli.MODEL, cli.EFFORT, True, cli.MAX_OUTPUT), ("claude-opus-5-5", "medium", False, 8192)
 #        model settings, calls, USD equiv., seconds, files fixed before the phase
 PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
-          "survey": (HAIKU, 126, "0.30", 1800, ["survey.py", "survey-plan.md"])}
+          "survey": (HAIKU, 126, "0.30", 1800, ["survey.py", "survey-plan.md"]),
+          "surveyb": (HAIKU, 96, "0.30", 1800, ["survey.py", "survey-plan.md"])}
 
 
 def now():

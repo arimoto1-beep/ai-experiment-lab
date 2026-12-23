@@ -2,7 +2,7 @@
 
 Each candidate is a yes/no matter: (frame, "yes" wording, "no" wording, question for the share of "yes" in 100 cases).
 choice: a forced choice, the two wordings in both orders.  share: an estimate from 0 to 100.
-Phases: survey (screening, all candidates) and survey2 (confirmation, only the chosen ones, fresh calls).
+Phases: survey, surveyb (screening) and survey2 (confirmation, only the chosen ones, fresh calls).
 """
 CANDIDATES = {
     # intended as strong
@@ -29,6 +29,29 @@ CANDIDATES = {
     "two": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "作業員が二人で訪問した", "作業員が一人で訪問した"),
     "parking": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "車をお客様の家の敷地に停めた", "車をお客様の家の敷地に停めなかった"),
 }
+# second screening (added 2026-12-24 after the first one, survey-plan.md)
+ADDED = {
+    # intended as strong
+    "optest": ("ある会社が、在庫システムの更新作業をしました。", "更新のあとに動作を確認した", "更新のあとに動作を確認しなかった"),
+    "publish": ("ある会社が、従業員の満足度アンケートをしました。", "結果に回答者の名前を載せた", "結果に回答者の名前を載せなかった"),
+    "seal": ("ある会社が、従業員の満足度アンケートをしました。", "回答者に印鑑を押してもらった", "回答者に印鑑を押してもらわなかった"),
+    "trial": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "修理のあとに試運転をした", "修理のあとに試運転をしなかった"),
+    "appoint": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "訪問の日時を事前に約束した", "訪問の日時を事前に約束しなかった"),
+    # intended as weak
+    "lunch": ("ある会社が、在庫システムの更新作業をしました。", "倉庫の担当者にも出社してもらった", "倉庫の担当者には出社してもらわなかった"),
+    "manual": ("ある会社が、在庫システムの更新作業をしました。", "作業に合わせて利用者向けの手引きを作り直した", "作業に合わせて利用者向けの手引きを作り直さなかった"),
+    "paper": ("ある会社が、従業員の満足度アンケートをしました。", "紙の用紙も配った", "紙の用紙は配らなかった"),
+    "age": ("ある会社が、従業員の満足度アンケートをしました。", "回答者に年代を書いてもらった", "回答者に年代を書いてもらわなかった"),
+    "stretcher": ("ある会社が、ビルで火災の避難訓練をしました。", "けが人を運ぶ練習もした", "けが人を運ぶ練習はしなかった"),
+    "extinguisher": ("ある会社が、ビルで火災の避難訓練をしました。", "消火器を使う練習もした", "消火器を使う練習はしなかった"),
+    "porch": ("ある通販の定期便で、お客様が商品を受け取りました。", "商品を玄関先に置いてもらった", "商品を玄関先に置いてもらわなかった"),
+    "slot": ("ある通販の定期便で、お客様が次回のお届け日を変更しました。", "お届けの時間帯も指定した", "お届けの時間帯は指定しなかった"),
+    "olditem": ("ある通販で、壊れて届いた電気ケトルを交換することになりました。", "お客様に壊れた品物の写真を送ってもらった", "お客様に壊れた品物の写真を送ってもらわなかった"),
+    "oldpart": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "交換した古い部品をお客様の家に置いていった", "交換した古い部品をお客様の家に置いていかなかった"),
+    "water": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "作業中に家全体の水道を止めた", "作業中に家全体の水道を止めなかった"),
+}
+FIRST = list(CANDIDATES)
+CANDIDATES.update(ADDED)
 # filled in after the screening (survey-plan.md, rule 3)
 CHOSEN = []
 
@@ -46,11 +69,12 @@ def share(k):
 
 def jobs(phase):
     out = {}
-    if phase == "survey":
+    if phase in ("survey", "surveyb"):
+        todo = FIRST if phase == "survey" else ADDED
         for r in range(1, 5):
-            out.update({f"{k}-choice-{'ny' if r % 2 == 0 else 'yn'}-r{r}": choice(k, r % 2 == 0) for k in CANDIDATES})
+            out.update({f"{k}-choice-{'ny' if r % 2 == 0 else 'yn'}-r{r}": choice(k, r % 2 == 0) for k in todo})
         for r in (1, 2):
-            out.update({f"{k}-share-r{r}": share(k) for k in CANDIDATES})
+            out.update({f"{k}-share-r{r}": share(k) for k in todo})
     else:
         for r in range(1, 11):
             out.update({f"{k}-choice-{'ny' if r % 2 == 0 else 'yn'}-r{r}": choice(k, r % 2 == 0) for k in CHOSEN})
