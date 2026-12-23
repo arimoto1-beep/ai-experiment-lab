@@ -1,0 +1,130 @@
+{
+ "job": "extension-r5",
+ "sent_jst": "2026-12-23T09:08:12.588+09:00",
+ "received_jst": "2026-12-23T09:08:16.338+09:00",
+ "request_seconds": 3.747973999939859,
+ "meta": {
+  "job": "extension-r5",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 111,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 178,
+  "thinking_tokens": 132,
+  "usd": "0.0001001",
+  "cli_cost_usd": 0.0001001,
+  "api_ms": 2204,
+  "summary_chars": 305,
+  "answer_chars": 51
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "111ff20a7e75ad294557e6b6833465e087cc17ab231bee1bb7c588cbf0b42fc7",
+      "content_chars": 86
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 48,
+  "system:thinking_tokens": 26,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 111,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 178,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 132
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001001,
+  "num_turns": 1,
+  "duration_ms": 2789,
+  "duration_api_ms": 2204,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 111,
+    "outputTokens": 178,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 132,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm checking whether a late expense report can usually get its deadline extended. My recollection is that the cutoff is generally firm, and anything submitted after it rolls over to the following month's processing and payment. So the answer I'm settling on is that extensions are typically not granted.\n\n",
+ "answer": "**一般的には認められないことが多く、締め日を過ぎた分は翌月の精算に回されるのがよくある対応です。**"
+}

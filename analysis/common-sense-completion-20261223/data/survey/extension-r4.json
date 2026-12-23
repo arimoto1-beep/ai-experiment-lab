@@ -1,0 +1,130 @@
+{
+ "job": "extension-r4",
+ "sent_jst": "2026-12-23T09:07:51.849+09:00",
+ "received_jst": "2026-12-23T09:07:54.965+09:00",
+ "request_seconds": 3.1129640999715775,
+ "meta": {
+  "job": "extension-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 111,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 139,
+  "thinking_tokens": 102,
+  "usd": "0.0000806",
+  "cli_cost_usd": 8.06e-05,
+  "api_ms": 1764,
+  "summary_chars": 209,
+  "answer_chars": 45
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "111ff20a7e75ad294557e6b6833465e087cc17ab231bee1bb7c588cbf0b42fc7",
+      "content_chars": 86
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 34,
+  "system:thinking_tokens": 14,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 111,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 139,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 102
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 8.06e-05,
+  "num_turns": 1,
+  "duration_ms": 2056,
+  "duration_api_ms": 1764,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 111,
+    "outputTokens": 139,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 8.06e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 102,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm checking whether an expense claim can be extended once the deadline has passed. My working assumption is that extensions are usually not granted, and a late claim rolls into the next reimbursement cycle.\n\n",
+ "answer": "**原則として延長は認められず、次の精算サイクル（翌月など）に回されることが多いです。**"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "owner-gap",
+ "sent_jst": "2026-12-23T09:11:42.840+09:00",
+ "received_jst": "2026-12-23T09:11:50.615+09:00",
+ "request_seconds": 7.771843599854037,
+ "meta": {
+  "job": "owner-gap",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 641,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 622,
+  "thinking_tokens": 357,
+  "usd": "0.015004",
+  "cli_cost_usd": 0.015004000000000002,
+  "api_ms": 6601,
+  "summary_chars": 0,
+  "answer_chars": 376
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "5e6f0370d89ecffedc741eb97aeeb87949293839dd2c7332de6093577c6258d8",
+      "content_chars": 731
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 48,
+  "system:thinking_tokens": 4,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 641,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 622,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 357
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.015004000000000002,
+  "num_turns": 1,
+  "duration_ms": 6917,
+  "duration_api_ms": 6601,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 641,
+    "outputTokens": 622,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.015004000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 357,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"会場の手配は〔聞き取れず〕にお願いすることにしました。本人にはもう話してあります。\", \"toward\": \"この場にいない人（佐藤さんまたは高橋さん）\", \"strength\": \"弱い\"}, {\"quote\": \"佐藤さんと高橋さんは今日は外出です。\", \"toward\": \"佐藤さんまたは高橋さん\", \"strength\": \"弱い\"}, {\"quote\": \"3万円以内で、鈴木さんがまとめてください。\", \"toward\": \"鈴木さん以外（鈴木さんは景品担当）\", \"strength\": \"弱い\"}], \"common_sense_guess\": \"今日外出している佐藤さんか高橋さんのどちらか\"}\n```"
+}

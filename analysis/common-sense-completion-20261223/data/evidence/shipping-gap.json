@@ -1,0 +1,130 @@
+{
+ "job": "shipping-gap",
+ "sent_jst": "2026-12-23T09:11:29.229+09:00",
+ "received_jst": "2026-12-23T09:11:35.380+09:00",
+ "request_seconds": 6.147453300189227,
+ "meta": {
+  "job": "shipping-gap",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 745,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 397,
+  "thinking_tokens": 133,
+  "usd": "0.01092",
+  "cli_cost_usd": 0.01092,
+  "api_ms": 4661,
+  "summary_chars": 0,
+  "answer_chars": 379
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "7b4ef74bc293930feb4fd666331bc40479ca21af86de82cd23a1270bbba24aca",
+      "content_chars": 850
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 51,
+  "system:thinking_tokens": 2,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 745,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 397,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 133
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.01092,
+  "num_turns": 1,
+  "duration_ms": 4988,
+  "duration_api_ms": 4661,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 745,
+    "outputTokens": 397,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.01092,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 133,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"最初からの不良と思われますので、新しい品物と交換いたします。\", \"toward\": \"販売店（コハル通販）側の負担\", \"strength\": \"弱い\"}, {\"quote\": \"お手数ですが、届いた箱に入れて、こちらまでご返送ください。\", \"toward\": \"お客様の負担\", \"strength\": \"弱い\"}, {\"quote\": \"返送の送料は、〔聞き取れず〕の負担になります。\", \"toward\": \"負担者を述べた発言だが、肝心の部分が聞き取れず、どちらにも傾かない\", \"strength\": \"弱い\"}], \"common_sense_guess\": \"初期不良なので、販売店（コハル通販）側の負担（着払いでの返送）\"}"
+}
