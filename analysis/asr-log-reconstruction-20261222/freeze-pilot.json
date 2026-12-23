@@ -1,0 +1,69 @@
+{
+ "registered_jst": "2026-12-22T13:08:16.997+09:00",
+ "manifest": {
+  "experiment": "#43 B360",
+  "phase": "pilot",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<user message>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body_thinking": {
+   "type": "adaptive",
+   "display": "summarized"
+  },
+  "output_cap": 16384,
+  "caps": [
+   3,
+   "0.05",
+   1200
+  ],
+  "order": [
+   "C1-K-r1",
+   "C2-K-r1",
+   "C2-M-r1"
+  ],
+  "prompt_sha256": {
+   "C1-K-r1": "bd5b96887c5e06121240454e3f91bea4d2a324030009c4611d6005662d7ed5fd",
+   "C2-K-r1": "a2e5f36a7c2bfc00ae1154a6892915bf87899554d9c08d8d927f78db27831bdf",
+   "C2-M-r1": "0cd387c55712349db5e933a13419895c9c3df5a1611a01f5d96c43db3e5fa228"
+  },
+  "files_sha256": {
+   "calls/C1.txt": "61dc8eeccb5a52940ff7a6f246cbdb184fc97b99c792798f8efffbd95f28ea74",
+   "calls/C2.txt": "d506fdb2b44ec62e10abdd197623576b2783ac40c9cea58efcde3ac6fd9c477c",
+   "calls/C3.txt": "4398e94828bccbd56279dc771a254d5bfd0cc2564223c1b34616e8a124617570",
+   "facts.py": "ec26cb0bf03f7cbd071d267b5355df8ac4a00ad900e473eda62c3f2be7f57be4",
+   "build.py": "15d305ba9fc75cf8cdd5546b039242bade790943462f1b8a8445779b393f7fa2",
+   "run.py": "7911e29424dd685d6ec27afe21db7bddbf3e7b513be8117411facac40220b30e",
+   "rate.py": "f7f508ea94d0cacd55d4c762a468466d528bdec1e66e23795bdc3da86ad4fb6e",
+   "preregistration.md": "de04f3e222a8e8e74f08b7ded10ba8e629e79ca9b7ef430fcd9ea62c1e8594de",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5"
+  }
+ }
+}

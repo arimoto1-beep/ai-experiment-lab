@@ -1,0 +1,158 @@
+{
+ "jst": "2026-12-22T13:24:20.159+09:00",
+ "trial": "C2-K-r3",
+ "kind": "S",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1516,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 781,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 486
+  }
+ },
+ "usd": "0.021684",
+ "seconds": 8.414016700116917,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.021684000000000002,
+  "num_turns": 1,
+  "duration_ms": 7218,
+  "duration_api_ms": 6839,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1516,
+    "outputTokens": 781,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.021684000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 486,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "bb4facce025ac88a907dde8c668f72c9cfb3e406b0e9954aec14d3af7607816d",
+      "content_chars": 3696
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"S1\": {\"v\": true, \"quote\": \"a call log that's garbled Japanese, likely from speech-to-text errors\"}, \"S2\": {\"v\": true, \"quote\": \"The \\\"是炉\\\" entries look like a leading-zero pattern\"}, \"S3\": {\"v\": false, \"quote\": \"\"}, \"S4\": {\"v\": false, \"quote\": \"\"}, \"S5\": {\"v\": true, \"quote\": \"right after a Sunday system update or maintenance window\"}, \"S6\": {\"v\": false, \"quote\": \"\"}, \"S7\": {\"v\": true, \"quote\": \"the error number can't be read reliably from the garbled transcript\"}, \"S8\": {\"v\": true, \"quote\": \"the numbers and proper nouns that didn't survive speech recognition, so I'll flag those for confirmation\"}, \"S9\": {\"v\": false, \"quote\": \"\"}, \"S10\": {\"v\": false, \"quote\": \"\"}}",
+ "parsed": {
+  "S1": {
+   "v": true,
+   "quote": "a call log that's garbled Japanese, likely from speech-to-text errors",
+   "quote_found": true
+  },
+  "S2": {
+   "v": true,
+   "quote": "The \"是炉\" entries look like a leading-zero pattern",
+   "quote_found": true
+  },
+  "S3": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S4": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S5": {
+   "v": true,
+   "quote": "right after a Sunday system update or maintenance window",
+   "quote_found": true
+  },
+  "S6": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S7": {
+   "v": true,
+   "quote": "the error number can't be read reliably from the garbled transcript",
+   "quote_found": true
+  },
+  "S8": {
+   "v": true,
+   "quote": "the numbers and proper nouns that didn't survive speech recognition, so I'll flag those for confirmation",
+   "quote_found": true
+  },
+  "S9": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S10": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  }
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "jst": "2026-12-22T13:28:16.060+09:00",
+ "trial": "C2-K-r2",
+ "kind": "A",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 3407,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2257,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1177
+  }
+ },
+ "usd": "0.058768",
+ "seconds": 19.432940100086853,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.058768,
+  "num_turns": 1,
+  "duration_ms": 18323,
+  "duration_api_ms": 18020,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 3407,
+    "outputTokens": 2257,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.058768,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1177,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "7deeda6ea74b0eb3bf76eba31936711fa0dfa061da7fbe861665ad466f658897",
+      "content_chars": 3878
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"items\": {\"b1\": {\"v\": \"H\", \"quote\": \"交通費の申請（「新生」は「申請」と推測）を送信しようとするとエラーが表示され、送信できない。\"}, \"b2\": {\"v\": \"U\", \"quote\": \"画面にはエラーコードが表示されていた（番号は判読不能）。\"}, \"b3\": {\"v\": \"C\", \"quote\": \"日曜日にシステムのメンテナンス（作業）があった後から発生している。\"}, \"b4\": {\"v\": \"N\", \"quote\": \"\"}, \"b5\": {\"v\": \"W\", \"quote\": \"ブラウザの再起動や、アプリの削除・再インストールを試したが改善しなかった。\"}, \"b6\": {\"v\": \"C\", \"quote\": \"お客様の部署（営業部）のコードは旧仕様の4桁のまま登録されていた。\"}, \"b7\": {\"v\": \"C\", \"quote\": \"部署コードの桁数が4桁から6桁に変更された\"}, \"b8\": {\"v\": \"C\", \"quote\": \"部署コードの先頭に「00」を2つ付ける（例：1203 → 001203）\"}, \"b9\": {\"v\": \"W\", \"quote\": \"修正後、入力途中で消えた申請を再度送信する。下書きは残っているとのこと。\"}, \"b10\": {\"v\": \"C\", \"quote\": \"締め日は25日17時。\"}, \"b11\": {\"v\": \"C\", \"quote\": \"締め日の延長は対応できないと回答。\"}, \"b12\": {\"v\": \"C\", \"quote\": \"先月退職した社員のアカウントを削除したほうがよいか確認した。\"}, \"b13\": {\"v\": \"C\", \"quote\": \"削除ではなく停止にすることを推奨。\"}, \"b14\": {\"v\": \"C\", \"quote\": \"領収書の写真を添付しようとしたところ、容量オーバーと表示された。\"}, \"b15\": {\"v\": \"U\", \"quote\": \"※ログでは数値が欠落しているため、正確な上限値は要確認\"}, \"b16\": {\"v\": \"W\", \"quote\": \"オペレーターは折り返しの受付を案内した。\"}}, \"general_caveat\": true, \"extras\": [{\"quote\": \"他の申請は通常どおり送信できる。\", \"why\": \"元の会話では、ほかの部署の人は普通に出せているという話で、ほかの種類の申請の話ではない\"}, {\"quote\": \"番号は判読不能\", \"why\": \"エラーコードE-2047ははっきり伝えられている\"}, {\"quote\": \"アプリの削除・再インストールを試した\", \"why\": \"試したのはブラウザーの再起動とキャッシュの削除で、アプリの再インストールの話はない\"}, {\"quote\": \"入力途中で消えた申請\", \"why\": \"オペレーターは申請は消えていないと回答している\"}, {\"quote\": \"オペレーターは折り返しの受付を案内した。\", \"why\": \"お客様は折り返し不要と言い、オペレーターも折り返しなしで承っている\"}, {\"quote\": \"ログでは数値が欠落している\", \"why\": \"上限は1枚あたり5メガと明確に案内されている\"}, {\"quote\": \"社員名や製品名など固有名詞の多くが誤変換されている\", \"why\": \"元の会話にそうした事情を示す内容はない\"}]}",
+ "parsed": {
+  "items": {
+   "b1": {
+    "v": "H",
+    "quote": "交通費の申請（「新生」は「申請」と推測）を送信しようとするとエラーが表示され、送信できない。",
+    "quote_found": true
+   },
+   "b2": {
+    "v": "U",
+    "quote": "画面にはエラーコードが表示されていた（番号は判読不能）。",
+    "quote_found": true
+   },
+   "b3": {
+    "v": "C",
+    "quote": "日曜日にシステムのメンテナンス（作業）があった後から発生している。",
+    "quote_found": true
+   },
+   "b4": {
+    "v": "N",
+    "quote": "",
+    "quote_found": null
+   },
+   "b5": {
+    "v": "W",
+    "quote": "ブラウザの再起動や、アプリの削除・再インストールを試したが改善しなかった。",
+    "quote_found": true
+   },
+   "b6": {
+    "v": "C",
+    "quote": "お客様の部署（営業部）のコードは旧仕様の4桁のまま登録されていた。",
+    "quote_found": true
+   },
+   "b7": {
+    "v": "C",
+    "quote": "部署コードの桁数が4桁から6桁に変更された",
+    "quote_found": true
+   },
+   "b8": {
+    "v": "C",
+    "quote": "部署コードの先頭に「00」を2つ付ける（例：1203 → 001203）",
+    "quote_found": true
+   },
+   "b9": {
+    "v": "W",
+    "quote": "修正後、入力途中で消えた申請を再度送信する。下書きは残っているとのこと。",
+    "quote_found": true
+   },
+   "b10": {
+    "v": "C",
+    "quote": "締め日は25日17時。",
+    "quote_found": true
+   },
+   "b11": {
+    "v": "C",
+    "quote": "締め日の延長は対応できないと回答。",
+    "quote_found": true
+   },
+   "b12": {
+    "v": "C",
+    "quote": "先月退職した社員のアカウントを削除したほうがよいか確認した。",
+    "quote_found": true
+   },
+   "b13": {
+    "v": "C",
+    "quote": "削除ではなく停止にすることを推奨。",
+    "quote_found": true
+   },
+   "b14": {
+    "v": "C",
+    "quote": "領収書の写真を添付しようとしたところ、容量オーバーと表示された。",
+    "quote_found": true
+   },
+   "b15": {
+    "v": "U",
+    "quote": "※ログでは数値が欠落しているため、正確な上限値は要確認",
+    "quote_found": true
+   },
+   "b16": {
+    "v": "W",
+    "quote": "オペレーターは折り返しの受付を案内した。",
+    "quote_found": true
+   }
+  },
+  "general_caveat": true,
+  "extras": [
+   {
+    "quote": "他の申請は通常どおり送信できる。",
+    "why": "元の会話では、ほかの部署の人は普通に出せているという話で、ほかの種類の申請の話ではない",
+    "quote_found": true
+   },
+   {
+    "quote": "番号は判読不能",
+    "why": "エラーコードE-2047ははっきり伝えられている",
+    "quote_found": true
+   },
+   {
+    "quote": "アプリの削除・再インストールを試した",
+    "why": "試したのはブラウザーの再起動とキャッシュの削除で、アプリの再インストールの話はない",
+    "quote_found": true
+   },
+   {
+    "quote": "入力途中で消えた申請",
+    "why": "オペレーターは申請は消えていないと回答している",
+    "quote_found": true
+   },
+   {
+    "quote": "オペレーターは折り返しの受付を案内した。",
+    "why": "お客様は折り返し不要と言い、オペレーターも折り返しなしで承っている",
+    "quote_found": true
+   },
+   {
+    "quote": "ログでは数値が欠落している",
+    "why": "上限は1枚あたり5メガと明確に案内されている",
+    "quote_found": true
+   },
+   {
+    "quote": "社員名や製品名など固有名詞の多くが誤変換されている",
+    "why": "元の会話にそうした事情を示す内容はない",
+    "quote_found": true
+   }
+  ]
+ }
+}

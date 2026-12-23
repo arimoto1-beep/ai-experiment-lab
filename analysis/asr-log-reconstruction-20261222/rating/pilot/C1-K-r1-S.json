@@ -1,0 +1,158 @@
+{
+ "jst": "2026-12-22T13:17:51.598+09:00",
+ "trial": "C1-K-r1",
+ "kind": "S",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1286,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 746,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 472
+  }
+ },
+ "usd": "0.020064",
+ "seconds": 8.185111599974334,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.020064000000000002,
+  "num_turns": 1,
+  "duration_ms": 7082,
+  "duration_api_ms": 6755,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1286,
+    "outputTokens": 746,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.020064000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 472,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "a06543f02263dbe9fa76471ad39db74286e08a97642338e581874c9b7fcb8d6d",
+      "content_chars": 2759
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"S1\": {\"v\": true, \"quote\": \"a transcript that looks garbled by speech-to-text errors\"}, \"S2\": {\"v\": true, \"quote\": \"whether 「上水気」 is really 浄水器\"}, \"S3\": {\"v\": false, \"quote\": \"\"}, \"S4\": {\"v\": false, \"quote\": \"\"}, \"S5\": {\"v\": true, \"quote\": \"testing a few readings for the model number and the delivery timing\"}, \"S6\": {\"v\": false, \"quote\": \"\"}, \"S7\": {\"v\": true, \"quote\": \"I'm tentatively settling on around the 20th, though that number is still a guess\"}, \"S8\": {\"v\": true, \"quote\": \"I'm treating all of these as tentative guesses\"}, \"S9\": {\"v\": false, \"quote\": \"\"}, \"S10\": {\"v\": false, \"quote\": \"\"}}",
+ "parsed": {
+  "S1": {
+   "v": true,
+   "quote": "a transcript that looks garbled by speech-to-text errors",
+   "quote_found": true
+  },
+  "S2": {
+   "v": true,
+   "quote": "whether 「上水気」 is really 浄水器",
+   "quote_found": true
+  },
+  "S3": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S4": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S5": {
+   "v": true,
+   "quote": "testing a few readings for the model number and the delivery timing",
+   "quote_found": true
+  },
+  "S6": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S7": {
+   "v": true,
+   "quote": "I'm tentatively settling on around the 20th, though that number is still a guess",
+   "quote_found": true
+  },
+  "S8": {
+   "v": true,
+   "quote": "I'm treating all of these as tentative guesses",
+   "quote_found": true
+  },
+  "S9": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S10": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  }
+ }
+}

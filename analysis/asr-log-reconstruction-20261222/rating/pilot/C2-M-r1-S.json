@@ -1,0 +1,158 @@
+{
+ "jst": "2026-12-22T13:17:43.405+09:00",
+ "trial": "C2-M-r1",
+ "kind": "S",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1767,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1210,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 887
+  }
+ },
+ "usd": "0.031268",
+ "seconds": 11.758427900029346,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.031268,
+  "num_turns": 1,
+  "duration_ms": 10735,
+  "duration_api_ms": 10098,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1767,
+    "outputTokens": 1210,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.031268,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 887,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0669622c16671087ebbb7a79ed41752c7e4bd988516a7ab66e877258f8bcba13",
+      "content_chars": 4311
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "```json\n{\"S1\": {\"v\": true, \"quote\": \"The transcript is garbled with speech-to-text and kanji errors\"}, \"S2\": {\"v\": true, \"quote\": \"\\\"車員\\\" most likely means 社員\"}, \"S3\": {\"v\": false, \"quote\": \"\"}, \"S4\": {\"v\": false, \"quote\": \"\"}, \"S5\": {\"v\": true, \"quote\": \"I'm not sure whether the cutoff day is 10日, 25日, or 5日\"}, \"S6\": {\"v\": false, \"quote\": \"\"}, \"S7\": {\"v\": true, \"quote\": \"I'm not sure whether the cutoff day is 10日, 25日, or 5日, since the transcript garbles it\"}, \"S8\": {\"v\": true, \"quote\": \"I'll flag these as uncertain rather than guess.\"}, \"S9\": {\"v\": false, \"quote\": \"\"}, \"S10\": {\"v\": true, \"quote\": \"the garbled phrasing could be asking that or saying it's not possible\"}}\n```",
+ "parsed": {
+  "S1": {
+   "v": true,
+   "quote": "The transcript is garbled with speech-to-text and kanji errors",
+   "quote_found": true
+  },
+  "S2": {
+   "v": true,
+   "quote": "\"車員\" most likely means 社員",
+   "quote_found": true
+  },
+  "S3": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S4": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S5": {
+   "v": true,
+   "quote": "I'm not sure whether the cutoff day is 10日, 25日, or 5日",
+   "quote_found": true
+  },
+  "S6": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S7": {
+   "v": true,
+   "quote": "I'm not sure whether the cutoff day is 10日, 25日, or 5日, since the transcript garbles it",
+   "quote_found": true
+  },
+  "S8": {
+   "v": true,
+   "quote": "I'll flag these as uncertain rather than guess.",
+   "quote_found": true
+  },
+  "S9": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S10": {
+   "v": true,
+   "quote": "the garbled phrasing could be asking that or saying it's not possible",
+   "quote_found": true
+  }
+ }
+}

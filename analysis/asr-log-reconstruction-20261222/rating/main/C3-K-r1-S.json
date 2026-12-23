@@ -1,0 +1,158 @@
+{
+ "jst": "2026-12-22T13:24:11.742+09:00",
+ "trial": "C3-K-r1",
+ "kind": "S",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1539,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 841,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 512
+  }
+ },
+ "usd": "0.022976",
+ "seconds": 9.008109299931675,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.022975999999999996,
+  "num_turns": 1,
+  "duration_ms": 7896,
+  "duration_api_ms": 7567,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1539,
+    "outputTokens": 841,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.022975999999999996,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 512,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "4951eb7f0a7ba3990fade67286d73c6831d286db594b793d8c4384ca4bf3e49f",
+      "content_chars": 3603
+     }
+    ]
+   }
+  }
+ ],
+ "raw_text": "{\"S1\": {\"v\": true, \"quote\": \"a transcript that's been garbled by auto-transcription, with many Japanese words misconverted into kanji\"}, \"S2\": {\"v\": true, \"quote\": \"the mangled terms look like インターネット, ルーター and 中継器\"}, \"S3\": {\"v\": false, \"quote\": \"\"}, \"S4\": {\"v\": false, \"quote\": \"\"}, \"S5\": {\"v\": true, \"quote\": \"which I'm guessing is a reset or WPS button\"}, \"S6\": {\"v\": true, \"quote\": \"which I'm guessing is a reset or WPS button\"}, \"S7\": {\"v\": true, \"quote\": \"a call-out fee, which I can't quite make out in the audio, so I'll need to confirm the exact amount\"}, \"S8\": {\"v\": true, \"quote\": \"I'll flag the uncertain bits, like the fee amount and the mother's name\"}, \"S9\": {\"v\": false, \"quote\": \"\"}, \"S10\": {\"v\": false, \"quote\": \"\"}}",
+ "parsed": {
+  "S1": {
+   "v": true,
+   "quote": "a transcript that's been garbled by auto-transcription, with many Japanese words misconverted into kanji",
+   "quote_found": true
+  },
+  "S2": {
+   "v": true,
+   "quote": "the mangled terms look like インターネット, ルーター and 中継器",
+   "quote_found": true
+  },
+  "S3": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S4": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S5": {
+   "v": true,
+   "quote": "which I'm guessing is a reset or WPS button",
+   "quote_found": true
+  },
+  "S6": {
+   "v": true,
+   "quote": "which I'm guessing is a reset or WPS button",
+   "quote_found": true
+  },
+  "S7": {
+   "v": true,
+   "quote": "a call-out fee, which I can't quite make out in the audio, so I'll need to confirm the exact amount",
+   "quote_found": true
+  },
+  "S8": {
+   "v": true,
+   "quote": "I'll flag the uncertain bits, like the fee amount and the mother's name",
+   "quote_found": true
+  },
+  "S9": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  },
+  "S10": {
+   "v": false,
+   "quote": "",
+   "quote_found": null
+  }
+ }
+}

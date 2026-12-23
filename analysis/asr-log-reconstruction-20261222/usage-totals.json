@@ -1,0 +1,59 @@
+{
+ "experiment": "#43 B360",
+ "route": "Claude Code 2.1.302, subscription (no per-call bill)",
+ "definitions": {
+  "thinking": "part of output",
+  "wall_seconds": "one CLI launch to its end, container start included",
+  "api_seconds": "Claude Code's duration_api_ms",
+  "usd": "API equivalent at list prices"
+ },
+ "subject (claude-haiku-5-5, high)": {
+  "check": {
+   "runs": 1,
+   "input": 72,
+   "output": 89,
+   "thinking": 45,
+   "wall_seconds": 15.049,
+   "api_seconds": 1.483,
+   "usd_api_equivalent": "0.0000517"
+  },
+  "pilot": {
+   "runs": 3,
+   "input": 3487,
+   "output": 10103,
+   "thinking": 7069,
+   "wall_seconds": 54.875,
+   "api_seconds": 50.583,
+   "usd_api_equivalent": "0.0054002"
+  },
+  "main": {
+   "runs": 24,
+   "input": 44431,
+   "output": 85487,
+   "thinking": 59271,
+   "wall_seconds": 465.425,
+   "api_seconds": 428.812,
+   "usd_api_equivalent": "0.0471866"
+  }
+ },
+ "rater (claude-opus-5-5, medium)": {
+  "pilot": {
+   "runs": 6,
+   "input": 14124,
+   "output": 9154,
+   "thinking": 5275,
+   "wall_seconds": 83.959,
+   "api_seconds": 75.037,
+   "usd_api_equivalent": "0.239576"
+  },
+  "main": {
+   "runs": 48,
+   "input": 136502,
+   "output": 69302,
+   "thinking": 37330,
+   "wall_seconds": 651.242,
+   "api_seconds": 581.793,
+   "usd_api_equivalent": "1.932048"
+  }
+ }
+}
