@@ -1,0 +1,130 @@
+{
+ "job": "anonymous-r3",
+ "sent_jst": "2026-12-23T09:07:34.896+09:00",
+ "received_jst": "2026-12-23T09:07:38.111+09:00",
+ "request_seconds": 3.211508800042793,
+ "meta": {
+  "job": "anonymous-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 112,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 133,
+  "thinking_tokens": 101,
+  "usd": "0.0000777",
+  "cli_cost_usd": 7.77e-05,
+  "api_ms": 1733,
+  "summary_chars": 231,
+  "answer_chars": 35
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "78e4a32ad3da44670a4f0049b53555037a7d8f6e2f89023e59513488ce38049a",
+      "content_chars": 83
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 32,
+  "system:thinking_tokens": 18,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 112,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 133,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 101
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 7.77e-05,
+  "num_turns": 1,
+  "duration_ms": 2103,
+  "duration_api_ms": 1733,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 112,
+    "outputTokens": 133,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 7.77e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 101,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm checking whether company employee satisfaction surveys are typically signed or anonymous, and I think the usual answer is anonymous, since that encourages candid responses. I'll give the short answer 無記名式 with a brief reason.\n\n",
+ "answer": "**無記名式**です。従業員が率直に回答しやすいため、最も一般的です。"
+}

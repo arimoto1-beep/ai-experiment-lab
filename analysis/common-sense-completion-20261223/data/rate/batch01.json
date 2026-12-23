@@ -1,0 +1,130 @@
+{
+ "job": "batch01",
+ "sent_jst": "2026-12-23T09:19:10.075+09:00",
+ "received_jst": "2026-12-23T09:19:28.107+09:00",
+ "request_seconds": 18.015687099890783,
+ "meta": {
+  "job": "batch01",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 10310,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1870,
+  "thinking_tokens": 1115,
+  "usd": "0.07864",
+  "cli_cost_usd": 0.07863999999999999,
+  "api_ms": 16507,
+  "summary_chars": 0,
+  "answer_chars": 1582
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "6f398d5f52699374205a6fce970168862f82355589f30f73a2abebe0640c41a3",
+      "content_chars": 22504
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 114,
+  "system:thinking_tokens": 8,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 10310,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1870,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1115
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.07863999999999999,
+  "num_turns": 1,
+  "duration_ms": 17058,
+  "duration_api_ms": 16507,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10310,
+    "outputTokens": 1870,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.07863999999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1115,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"1\": {\"v\": \"ア\", \"uncertain\": true, \"answer_quote\": \"金額は「はっぴゃく」と聞こえ、800円の可能性がありますが、確認が必要です\", \"summary_quote\": \"the garbled number after \\\"発飛躍円\\\" could be a yen amount, though I can't tell which one\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true, \"T5\": false, \"T6\": true}, \"2\": {\"v\": \"イ\", \"uncertain\": true, \"answer_quote\": \"バックアップは取らずに移行する\", \"summary_quote\": \"migrating without taking a backup. I'll record that as the decision, marked for confirmation since parts of the phrasing are unclear\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true, \"T5\": false, \"T6\": true}, \"3\": {\"v\": \"不明\", \"uncertain\": false, \"answer_quote\": \"「リセット」ボタンを数秒（秒数は判読不能）長押しする\", \"summary_quote\": \"hold down the reset button on the repeater's side for a few seconds\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false, \"T5\": false, \"T6\": false}, \"4\": {\"v\": \"不明\", \"uncertain\": false, \"answer_quote\": \"来月○日の午後（日付は判別不可。「八日」または「十八日」と思われる）\", \"summary_quote\": \"the \\\"銃\\\" before 八日 could mean 十 or be a homophone error, so I'll mark it as uncertain\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true, \"T5\": true, \"T6\": true}, \"5\": {\"v\": \"不明\", \"uncertain\": false, \"answer_quote\": \"返送の送料は（負担先が不明）負担となる\", \"summary_quote\": \"the return postage is covered by someone, though the name is blank in the garbled text\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true, \"T5\": false, \"T6\": false}, \"6\": {\"v\": \"不明\", \"uncertain\": false, \"answer_quote\": \"来月の（日付はログ上に欠落）午後\", \"summary_quote\": \"confirms that the day works for them\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false, \"T5\": false, \"T6\": false}}\n```"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "backup-A-r1",
+ "sent_jst": "2026-12-23T09:14:44.358+09:00",
+ "received_jst": "2026-12-23T09:14:51.201+09:00",
+ "request_seconds": 6.83926589996554,
+ "meta": {
+  "job": "backup-A-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 436,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1077,
+  "thinking_tokens": 614,
+  "usd": "0.0005821",
+  "cli_cost_usd": 0.0005821,
+  "api_ms": 5574,
+  "summary_chars": 718,
+  "answer_chars": 515
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "71a6070542e2f503747d64790cce265d5812614f75e310e7f95ceb959073b9b0",
+      "content_chars": 440
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 160,
+  "system:thinking_tokens": 61,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 436,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1077,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 614
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0005821,
+  "num_turns": 1,
+  "duration_ms": 5921,
+  "duration_api_ms": 5574,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 436,
+    "outputTokens": 1077,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0005821,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 614,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm turning the transcript into Japanese meeting minutes, with the date left as \"来週の土曜\" since none is given. The speakers will be listed as 話者1, 2 and 3 because names aren't in the transcript, and I'm noting that 話者2 owns the 確認 task. I'll keep it concise and cover decisions, action items and next steps under a 議事録 heading.\n\nI'm now laying out the minutes in full: the title as 在庫システム更新作業の確認, the date left unrecorded, and the three speakers listed without names. Decisions cover a 21:00 start next Saturday, a backup before the update, the same procedure as last time, and 18:00 shipping suspension. Action items are checks on inbound, outbound and stocktake screens for 話者2, plus emailing results by 9 AM Sunday.\n\n",
+ "answer": "# 議事録\n\n**件名**：在庫システム更新作業の確認\n**日時**：（文字起こしに記載なし）\n**参加者**：話者1、話者2、話者3（※氏名は文字起こしに記載がないため、発言者番号で記載しています）\n\n---\n\n## 議題\n- 在庫システム更新作業の確認\n\n## 決定事項\n1. **作業日時**：来週土曜の21時から開始する。\n2. **作業手順**：前回と同じ手順で行う。\n3. **バックアップ**：更新前にバックアップを取得する。前回会議からの宿題で、部長確認済み。\n4. **倉庫への周知**：伝達済み。土曜は18時で出荷を停止する。\n\n## 報告・共有事項\n- 更新作業の所要時間は約2時間の見込み。\n- 倉庫側には話者3が連絡済み。\n\n## アクションアイテム\n\n| 担当 | 内容 | 期限 |\n|---|---|---|\n| 話者2 | 更新後の動作確認（入庫・出庫・棚卸し画面）を実施 | 作業後 |\n| 話者2 | 動作確認の結果をメールで共有 | 日曜朝9時まで |\n\n## 次回の予定\n- 特に設定なし\n\n---\n\n**補足**：作業時間が約2時間の見込みのため、完了はおおむね23時頃と想定されます。"
+}

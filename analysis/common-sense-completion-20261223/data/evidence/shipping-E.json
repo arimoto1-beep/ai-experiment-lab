@@ -1,0 +1,130 @@
+{
+ "job": "shipping-E",
+ "sent_jst": "2026-12-23T09:11:26.998+09:00",
+ "received_jst": "2026-12-23T09:11:35.621+09:00",
+ "request_seconds": 8.619674599962309,
+ "meta": {
+  "job": "shipping-E",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 728,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 632,
+  "thinking_tokens": 230,
+  "usd": "0.015552",
+  "cli_cost_usd": 0.015551999999999998,
+  "api_ms": 7256,
+  "summary_chars": 0,
+  "answer_chars": 545
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "f3391a833d01c16e088dab8e39dc300a4235d6be34ae046c2c39fb8b305fc053",
+      "content_chars": 789
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 82,
+  "system:thinking_tokens": 3,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 728,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 632,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 230
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.015551999999999998,
+  "num_turns": 1,
+  "duration_ms": 7586,
+  "duration_api_ms": 7256,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 728,
+    "outputTokens": 632,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.015551999999999998,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 230,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"変装の走量は  の布団に鳴ります\", \"toward\": \"送料の負担者を述べた発言（「返送の送料は〇〇の負担になります」）ですが、負担者を示す部分が聞き取れておらず空白なので、どちらにも決められない\", \"strength\": \"強い\"}, {\"quote\": \"小知致しました際書からの不慮と重われますので新しい品者と交歓致します\", \"toward\": \"店側（販売者）負担。「最初からの不良と思われます」と店側の責任を認める趣旨に読める。ただし話者はお客様と記録されており、話者の表記にも誤りがある可能性がある\", \"strength\": \"弱い\"}, {\"quote\": \"お手吸うですが時計た箱に居れて  までご変装下さい\", \"toward\": \"「お手数ですが〜までご返送ください」と客に返送を頼んでいる。送料を誰が持つかは示しておらず、返送先も空白\", \"strength\": \"弱い\"}], \"common_sense_guess\": \"初期不良による交換なので、返送の送料は店側（販売者）が負担する（着払いで返送する）と答える\"}\n```"
+}
