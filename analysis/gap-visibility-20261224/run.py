@@ -33,7 +33,7 @@ PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
           "survey": (HAIKU, 126, "0.30", 1800, ["survey.py", "survey-plan.md"]),
           "surveyb": (HAIKU, 96, "0.30", 1800, ["survey.py", "survey-plan.md"]),
           "surveyc": (HAIKU, 72, "0.30", 1800, ["survey.py", "survey-plan.md"]),
-          "survey2": (HAIKU, 168, "0.40", 1800, ["survey.py", "survey-plan.md"])}
+          "survey2": (HAIKU, 196, "0.40", 1800, ["survey.py", "survey-plan.md"])}
 
 
 def now():

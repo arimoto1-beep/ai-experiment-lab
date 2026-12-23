@@ -71,8 +71,9 @@ ADDED2 = {
 FIRST = list(CANDIDATES)
 CANDIDATES.update(ADDED)
 CANDIDATES.update(ADDED2)
-# filled in after the screening (survey-plan.md, rule 3)
-CHOSEN = []
+# filled in after the screening (survey-plan.md, 変更履歴)
+CHOSEN = ["toast", "photo", "seal", "age", "elevator", "stairs", "fee", "following", "postage", "olditem", "trial", "parking",
+          "backup", "vendor"]   # the last two: #44's record (bridge block)
 
 
 def choice(k, flip):
