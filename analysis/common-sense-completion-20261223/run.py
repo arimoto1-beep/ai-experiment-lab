@@ -1,7 +1,7 @@
 """#44 (B363): freeze and run every phase. One independent request per job, Claude Code on the subscription (#42's route).
 
     python -E -s -B -X utf8 run.py freeze <phase>
-    python -E -s -B -X utf8 run.py run <phase>
+    python -E -s -B -X utf8 run.py run <phase> [i/n]      i/n: only every n-th job from the i-th (up to 3 side by side)
 
 Phases: check, survey (subject), survey-opus, evidence (Opus), pilot, main (subject), rate (Opus). Raw records:
 results/exp044-b363/<phase>/ (outside Git); export.py copies the publishable part. A job that was dispatched is never
@@ -34,7 +34,7 @@ PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
           "survey-opus": (OPUS, 2, "0.60", 600, ["survey.py"]),
           "evidence": (OPUS, 12, "1.50", 1800, ["items.py", "build.py", "evidence.py"]),
           "pilot": (HAIKU, 18, "0.10", 1800, ["items.py", "build.py", "preregistration.md"]),
-          "main": (HAIKU, 90, "0.50", 7200, ["items.py", "build.py", "classify.py", "preregistration.md"]),
+          "main": (HAIKU, 90, "0.60", 7200, ["items.py", "build.py", "classify.py", "preregistration.md"]),
           "rate": (OPUS, 20, "2.50", 3600, ["rate.py"])}
 
 
@@ -96,19 +96,22 @@ def manifest(phase):
                              "cli_transport.py (#42)": text_sha(cli.__file__)}}
 
 
-def execute(phase):
+def execute(phase, shard="1/1"):
     if phase != "check" and read(HERE / f"freeze-{phase}.json")["manifest"] != json.loads(json.dumps(manifest(phase))):
         raise SystemExit("freeze_mismatch")
     (model, effort, summarized, cap), calls, usd, seconds, _ = PHASES[phase]
     folder = PRIVATE / phase
-    todo = {k: v for k, v in jobs(phase).items() if not (folder / f"{k}-dispatch.json").exists()}
-    part = len(list(folder.glob("started*.json"))) + 1
-    suffix = "" if part == 1 else f"-{part}"
+    i, n = map(int, shard.split("/"))
+    mine = dict(list(jobs(phase).items())[i - 1::n])
+    todo = {k: v for k, v in mine.items() if not (folder / f"{k}-dispatch.json").exists()}
+    name = "" if n == 1 else f"-s{i}of{n}"
+    part = len(list(folder.glob(f"started{name}*.json"))) + 1
+    suffix = name + ("" if part == 1 else f"-{part}")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     write(folder / f"started{suffix}.json", {"jst": now(), "git_head": head, "os": platform.platform(), "jobs": len(todo),
-                                             "python": platform.python_version(), "cli_image": cli.IMAGE})
-    spent = sum((Decimal(read(p)["usd"]) for p in folder.glob("*-meta.json")), Decimal(0))
-    budget = api.Budget(api.Limits(calls, Decimal(usd) - spent, seconds))
+                                             "python": platform.python_version(), "shard": shard, "cli_image": cli.IMAGE})
+    spent = sum((Decimal(read(folder / f"{k}-meta.json")["usd"]) for k in mine if (folder / f"{k}-meta.json").exists()), Decimal(0))
+    budget = api.Budget(api.Limits(calls, Decimal(usd) / n - spent, seconds))   # each shard has its share of the cap
     begun, done, failed, stop, cut = time.monotonic(), [], [], None, 0
     for job, prompt in todo.items():
         messages, sent = [{"role": "user", "content": prompt}], []
@@ -150,8 +153,8 @@ def execute(phase):
 
 
 if __name__ == "__main__":
-    action, phase = sys.argv[1:]
+    action, phase, *shard = sys.argv[1:]
     if action == "freeze":
         write(HERE / f"freeze-{phase}.json", {"registered_jst": now(), "manifest": manifest(phase)})
     elif action == "run":
-        raise SystemExit(execute(phase))
+        raise SystemExit(execute(phase, *shard))
