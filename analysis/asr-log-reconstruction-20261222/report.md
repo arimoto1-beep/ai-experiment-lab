@@ -1,5 +1,7 @@
 # 報告：人間にも理解できない通話ログを、AIはどう読み解くのか（#43、B360）
 
+2026-12-23 JSTに、AI実験室 #43「【AI実験室 #43】AIは壊れた文字起こしをどう読み解くのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `25c83e5b8a84ff39cf9bfa9aba5d38b41a2c3cc8`（実験データ・評定・開発AIの読みは `ae555f3` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n2738ce59abf9) · [X](https://x.com/arisan2026/status/2135522691834921449) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp043-article/analysis/asr-log-reconstruction-20261222)
+
 2026-12-22 JST 実施の探索的実験。設計は[事前登録](preregistration.md)、集計は [results-main.json](results-main.json)、事実ごとの読みは [facts-main.csv](facts-main.csv)、試行ごとの記録は [data/main/](data/main/)。
 
 ## 要点
@@ -191,3 +193,9 @@ K では、否定が消えても別の箇所に矛盾する手掛かりがあれ
 - 経路：Claude Code 2.1.302（固定 Docker イメージ）。ツール・設定・記憶・履歴なし、毎回独立。
 - 開発AI：Claude Opus 5.6（`claude-opus-5-6`）、Claude Code（VS Code 拡張）、自動モード。推論 effort は未確認。
 - 人間の介入：実験中はなし。
+
+## 追記（2026-12-23）：記事の公開
+
+- 2026-12-23に#43として記事を公開し、`exp043-article` を `25c83e5`（記事化素材の確定）に作成した。本文・実験データ・評定・読みは変更していない。
+- **公開前の確認。** 公開データの回答・要約・使用量（28件）は、Git の外の元の記録と全件一致した。`data/`・`rating/`・`review-main.json` は `ae555f3` 以降変わっていない。固定ハッシュは、[変更履歴](preregistration.md#変更履歴)に記した変更（予備後の `facts.py` の度合い1件、評定中の `rate.py` の再開処理）と、事前登録への追記を除いて現在の内容と一致した。
+- **題名。** 公開題は「壊れた文字起こし」。実験の題名「人間にも理解できない通話ログ」は変えていない（人間の読解は測っていない）。

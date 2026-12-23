@@ -1,5 +1,7 @@
 # #43（B360）人間にも理解できない通話ログを、AIはどう読み解くのか
 
+2026-12-23 JSTに、AI実験室 #43「【AI実験室 #43】AIは壊れた文字起こしをどう読み解くのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `25c83e5b8a84ff39cf9bfa9aba5d38b41a2c3cc8`（実験データ・評定・開発AIの読みは `ae555f3` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n2738ce59abf9) · [X](https://x.com/arisan2026/status/2135522691834921449) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp043-article/analysis/asr-log-reconstruction-20261222)
+
 架空の通話3本を人工的に壊し、Claude Haiku 5.5 に問い合わせ内容と回答内容を抽出させた探索的実験（2026-12-22）。設計は[事前登録](preregistration.md)、結果は[報告書](report.md)、記事化素材は[article-materials.md](article-materials.md)。
 
 通話・会社・製品・人物はすべて架空。認識誤りは開発AIが人工的に混入させたもので、実際の音声認識の出力ではない。
