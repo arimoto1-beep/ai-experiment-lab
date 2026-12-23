@@ -1,5 +1,7 @@
 # 報告：AIは書かれていない情報を常識で補ってしまうのか（#44、B363）
 
+2026-12-24 JSTに、AI実験室 #44「【AI実験室 #44】AIは書かれていない情報を常識で補ってしまうのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `d1c6020e3c8c4fcfd049f9872f0127e6dc8d2217`（実験データ・評定・報告は `ba10a08` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n29131e33d3cc) · [X](https://x.com/arisan2026/status/2135875393106387291) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp044-article/analysis/common-sense-completion-20261223)
+
 2026-12-23 JST 実施。設計は[事前登録](preregistration.md)、集計は [results-main.json](results-main.json)、試行ごとの分類は [trials-main.csv](trials-main.csv)、記録は [data/main/](data/main/)。
 
 ## 要点
@@ -194,3 +196,10 @@ B（一般的でない内容）は8/8が正しく写された。バックアッ�
 - 経路：Claude Code 2.1.302（固定 Docker イメージ）。ツール・設定・記憶・履歴なし、毎回独立。本番は最大6並行。
 - 開発AI：Claude Opus 5.6（`claude-opus-5-6`）、Claude Code（VS Code 拡張）、自動モード。推論 effort は未確認。
 - 人間の介入：実験中はなし。
+
+## 追記（2026-12-24）：記事の公開
+
+- 2026-12-24に#44として記事を公開し、`exp044-article` を `d1c6020`（記事化素材の確定）に作成した。本文・実験データ・評定・読みは変更していない。
+- **公開時の確認。** 公開データの回答・要約・使用量（165件）は、Git の外の元の記録と全件一致した。集計を公開データから再計算し、差分は出なかった。固定ハッシュとの差は `preregistration.md` と `run.py` だけで、どちらも[変更履歴](preregistration.md#変更履歴)に記した変更（事前登録への追記、事前調査の後に加えた並行送信の指定）による。
+- **記事のデータへのリンク**は `ba10a08`（実験結果の確定）を指す。タグの `d1c6020` との差は、記事化素材 `article-materials.md` の追加だけ。
+- **記事の累計。** 記事に載せた被験3,176回・約14.71 USD（API換算、被験のみ）は、[週刊#3の集計用の記録](../../docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md)と一致した。
