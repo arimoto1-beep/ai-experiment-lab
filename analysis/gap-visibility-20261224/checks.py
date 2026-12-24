@@ -44,7 +44,15 @@ def numbered(cell):
     return "\n".join(f"{i}. {sp}：{x}" for i, (sp, x) in enumerate(lines(cell), 1))
 
 
+REVISED = [f"change-{t}-{f}" for t in "SW" for f in "VN"] + [f"{r}-W-{f}" for r in ("swap", "repair") for f in "VN"]
+
+
 def jobs(phase):
+    if phase == "detect3":   # the eight texts changed after the second check and review
+        what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
+        return {f"{c}-d{r}": DETECT.format(what=what[form_of(c)], t=numbered(c)) for r in range(1, 6) for c in REVISED}
+    if phase == "evidence3":
+        return {f"{c}-e": EVIDENCE.format(q=ask(c), t=record(c)) for c in REVISED}
     if phase == "detect2":   # after the review: revised texts, five calls each; the bridge texts did not change
         what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
         text = lambda c: DETECT.format(what=what[form_of(c)], t=numbered(c))

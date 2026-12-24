@@ -41,7 +41,9 @@ PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
           "survey4": (HAIKU, 40, "0.30", 900, ["survey.py", "survey-plan.md"]),
           "detect2": (HAIKU, 132, "0.40", 1800, ["items.py", "build.py", "checks.py"]),
           "evidence2": (OPUS, 24, "2.20", 1800, ["items.py", "build.py", "checks.py"]),
-          "review2": (OPUS, 1, "0.60", 900, ["items.py", "build.py", "checks.py", "preregistration.md"])}
+          "review2": (OPUS, 1, "0.60", 900, ["items.py", "build.py", "checks.py", "preregistration.md"]),
+          "detect3": (HAIKU, 40, "0.30", 900, ["items.py", "build.py", "checks.py"]),
+          "evidence3": (OPUS, 8, "1.40", 900, ["items.py", "build.py", "checks.py"])}
 
 
 def now():
