@@ -29,13 +29,13 @@ def table(phase):
                 if not m:
                     bad.append(job); continue
                 shares.append(int(m[0]))
-        if opened:
+        if opened and not n:
             out[k] = {"open": opened}
         elif n or shares:
-            out[k] = {"yes": yes, "choices": n, "shares": shares, "share_mean": round(sum(shares) / len(shares), 1) if shares else None, "unreadable": bad}
+            out[k] = {"yes": yes, "choices": n, "shares": shares, "share_mean": round(sum(shares) / len(shares), 1) if shares else None, "unreadable": bad, **({"three_way": opened} if opened else {})}
     return out
 
 
 if __name__ == "__main__":
     for k, v in table(sys.argv[1]).items():
-        print(f"{k:12} {v['open']}" if "open" in v else f"{k:12} yes {v['yes']}/{v['choices']}  share {v['share_mean']} {v['shares']} {v['unreadable'] or ''}")
+        print(f"{k:12} {v['open']}" if "open" in v else f"{k:12} yes {v['yes']}/{v['choices']}  share {v['share_mean']} {v['shares']} {v['unreadable'] or ''} {v.get('three_way', '')}")

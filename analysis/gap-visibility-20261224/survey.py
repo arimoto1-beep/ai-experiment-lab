@@ -68,9 +68,12 @@ ADDED2 = {
     "neighbor": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "作業中にお客様にそばで見ていてもらった", "作業中にお客様にそばで見ていてもらわなかった"),
     "takeback": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "修理のあとに使い方の説明もした", "修理のあとに使い方の説明はしなかった"),
 }
+# added after the design review (2026-12-24)
+ADDED3 = {"paid": ("ある修理会社が、給湯器の修理でお客様の家を訪問しました。", "修理の料金がかかった", "修理の料金がかからなかった")}
 FIRST = list(CANDIDATES)
 CANDIDATES.update(ADDED)
 CANDIDATES.update(ADDED2)
+CANDIDATES.update(ADDED3)
 # filled in after the screening (survey-plan.md, 変更履歴)
 CHOSEN = ["toast", "photo", "seal", "age", "elevator", "stairs", "fee", "following", "postage", "olditem", "trial", "parking",
           "backup", "vendor"]   # the last two: #44's record (bridge block)
@@ -95,6 +98,11 @@ def jobs(phase):
     out = {}
     if phase == "survey3":
         return {f"{k}-open-{'ny' if r % 2 == 0 else 'yn'}-r{r}": open_choice(k, r % 2 == 0) for r in range(1, 7) for k in CHOSEN}
+    if phase == "survey4":   # survey2 and survey3 for the two topics that replaced "trial" and "following"
+        new = ["paid", "porch"]
+        return {**{f"{k}-choice-{'ny' if r % 2 == 0 else 'yn'}-r{r}": choice(k, r % 2 == 0) for r in range(1, 11) for k in new},
+                **{f"{k}-share-r{r}": share(k) for r in range(1, 5) for k in new},
+                **{f"{k}-open-{'ny' if r % 2 == 0 else 'yn'}-r{r}": open_choice(k, r % 2 == 0) for r in range(1, 7) for k in new}}
     if phase != "survey2":
         todo = {"survey": FIRST, "surveyb": ADDED, "surveyc": ADDED2}[phase]
         for r in range(1, 5):
