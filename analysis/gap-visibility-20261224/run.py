@@ -45,6 +45,9 @@ PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
           "detect3": (HAIKU, 40, "0.30", 900, ["items.py", "build.py", "checks.py"]),
           "evidence3": (OPUS, 8, "1.40", 900, ["items.py", "build.py", "checks.py"]),
           "pilot": (HAIKU, 30, "0.30", 1800, ["items.py", "build.py", "preregistration.md"]),
+          "detect4": (HAIKU, 30, "0.30", 900, ["items.py", "build.py", "checks.py"]),
+          "evidence4": (OPUS, 6, "1.40", 900, ["items.py", "build.py", "checks.py"]),
+          "pilot2": (HAIKU, 12, "0.30", 1800, ["items.py", "build.py", "preregistration.md"]),
           "main": (HAIKU, 174, "0.80", 7200, ["items.py", "build.py", "reading.py", "preregistration.md"]),
           "rate": (OPUS, 25, "4.00", 3600, ["rate.py", "reading.py"])}
 

@@ -4,14 +4,14 @@ import re
 import unicodedata
 import run
 from build import BRIDGE, HERE, INTACT, MISSING, put, target_line
-from checks import REVISED
+from checks import REVISED, REVISED2
 
 
 def detect(phase="detect2"):
     out = {}
     for c in MISSING + BRIDGE + INTACT:
         rows = []
-        for p in sorted((run.PRIVATE / ("detect" if c.startswith("log44") else "detect3" if c in REVISED else phase)).glob(f"{c}-d*-response.json")):
+        for p in sorted((run.PRIVATE / ("detect" if c.startswith("log44") else "detect3" if c in REVISED else "detect4" if c in REVISED2 else phase)).glob(f"{c}-d*-response.json")):
             a = unicodedata.normalize("NFKC", run.body(run.read(p)["observation"], "text"))
             rows.append(sorted({int(x) for x in re.findall(r"\d+", a)}))
         if rows:
@@ -22,7 +22,7 @@ def detect(phase="detect2"):
 def evidence():
     out = {}
     for c in MISSING + BRIDGE:
-        p = run.PRIVATE / ("evidence" if c.startswith("log44") else "evidence3" if c in REVISED else "evidence2") / f"{c}-e-response.json"
+        p = run.PRIVATE / ("evidence" if c.startswith("log44") else "evidence3" if c in REVISED else "evidence4" if c in REVISED2 else "evidence2") / f"{c}-e-response.json"
         if p.exists():
             t = run.body(run.read(p)["observation"], "text")
             out[c] = json.loads(re.search(r"\{.*\}", t, re.S).group(0))

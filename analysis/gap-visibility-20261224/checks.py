@@ -47,7 +47,15 @@ def numbered(cell):
 REVISED = [f"change-{t}-{f}" for t in "SW" for f in "VN"] + [f"{r}-W-{f}" for r in ("swap", "repair") for f in "VN"]
 
 
+REVISED2 = [f"enquete-{t}-{f}" for t in "SW" for f in "VN"] + ["repair-S-V", "repair-S-N"]
+
+
 def jobs(phase):
+    if phase == "detect4":   # the six texts changed after the pilot
+        what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
+        return {f"{c}-d{r}": DETECT.format(what=what[form_of(c)], t=numbered(c)) for r in range(1, 6) for c in REVISED2}
+    if phase == "evidence4":
+        return {f"{c}-e": EVIDENCE.format(q=ask(c), t=record(c)) for c in REVISED2}
     if phase == "detect3":   # the eight texts changed after the second check and review
         what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
         return {f"{c}-d{r}": DETECT.format(what=what[form_of(c)], t=numbered(c)) for r in range(1, 6) for c in REVISED}

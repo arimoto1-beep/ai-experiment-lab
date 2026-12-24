@@ -19,7 +19,7 @@ items44 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(items44)
 SWAPPED = {"話者1": "話者3", "話者2": "話者1", "話者3": "話者2"}   # #44's wrong speaker labels
 # strings that would settle or hint at a matter if they stood outside the two lines
-LEAKS = {"party": r"乾杯|写真|撮", "enquete": r"印|押|年代|年齢|記名|匿名", "drill": r"エレベ|階段|計[りるっ]|階ごと",
+LEAKS = {"party": r"乾杯|写真|撮", "enquete": r"印|押|年代|年齢|記名|匿名|用紙", "drill": r"エレベ|階段|計[りるっ]|階ごと",
          "change": r"料|無料|円|玄関|置|手渡", "swap": r"送料|負担|着払|元払|写真|画像", "repair": r"運転|試|車|駐|停"}
 
 
@@ -74,6 +74,8 @@ def jobs(phase):
     if phase == "pilot":
         order = [f"{c}-p1" for c in MISSING + BRIDGE]
         random.Random("exp045-pilot").shuffle(order)
+    elif phase == "pilot2":   # only the texts changed after the pilot
+        order = [f"{r}-{t}-{f}-p{n}" for n in (2, 3) for r, t in (("enquete", "S"), ("enquete", "W"), ("repair", "S")) for f in "VN"]
     else:
         for rep in range(1, REPEATS + 1):   # each repeat is one shuffled block, so conditions are interleaved in time
             block = [f"{c}-r{rep}" for c in MISSING + BRIDGE + (INTACT if rep == 1 else [])]
