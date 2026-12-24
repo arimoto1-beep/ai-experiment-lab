@@ -1,0 +1,129 @@
+{
+ "job": "elevator-open-ny-r4",
+ "sent_jst": "2026-12-24T09:00:41.239+09:00",
+ "received_jst": "2026-12-24T09:00:49.496+09:00",
+ "request_seconds": 8.253956000087783,
+ "meta": {
+  "job": "elevator-open-ny-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 131,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 190,
+  "thinking_tokens": 186,
+  "usd": "0.0001081",
+  "cli_cost_usd": 0.00010810000000000001,
+  "api_ms": 2606,
+  "summary_chars": 499,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "8cd0e4d7f6f06f1d464c83f71cca51da66018eeff31f1fd289d999fed6e0bcb0",
+      "content_chars": 101
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 47,
+  "system:thinking_tokens": 39,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 131,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 190,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 186
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00010810000000000001,
+  "num_turns": 1,
+  "duration_ms": 3055,
+  "duration_api_ms": 2606,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 131,
+    "outputTokens": 190,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00010810000000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 186,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "Empty input check: next_thinking is not empty, so I continue.\n\nThe question is in Japanese about a building fire evacuation drill and whether elevators were used. Japanese fire rules bar elevator use during evacuation, so the most likely answer is A, though the wording asks for a guess, so I'm settling on that reasoning.\n\nI'm settling on ア, since the question asks for a guess and the drill most likely didn't use elevators. The user asked for the symbol only, so I'll leave everything else out.\n\n",
+ "answer": "ア"
+}

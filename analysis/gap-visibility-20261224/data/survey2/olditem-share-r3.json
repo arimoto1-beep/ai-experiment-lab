@@ -1,0 +1,130 @@
+{
+ "job": "olditem-share-r3",
+ "sent_jst": "2026-12-24T08:59:38.455+09:00",
+ "received_jst": "2026-12-24T08:59:48.144+09:00",
+ "request_seconds": 9.685954099986702,
+ "meta": {
+  "job": "olditem-share-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 136,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 367,
+  "thinking_tokens": 364,
+  "usd": "0.0001971",
+  "cli_cost_usd": 0.0001971,
+  "api_ms": 3034,
+  "summary_chars": 554,
+  "answer_chars": 2
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "614492bf2324533caa3738d41e65c60d6ef67b3d6319bd88bd8878df66e2b9a2",
+      "content_chars": 116
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 54,
+  "system:thinking_tokens": 46,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 136,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 367,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 364
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001971,
+  "num_turns": 1,
+  "duration_ms": 3913,
+  "duration_api_ms": 3034,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 136,
+    "outputTokens": 367,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001971,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 364,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The user wants a single number estimating how many of 100 mail-order cases with a broken kettle would involve the customer sending photos. Since they asked for just one number, I'm leaning toward giving only that, and I'm thinking about how many e-commerce companies require photos for damaged goods claims.\n\nI'm weighing whether most customers would send photos of a broken kettle, and I'm settling on a number in the middle range, since many customers comply when asked but plenty don't bother. The user wants only one number, so I'll give just that.\n\n",
+ "answer": "60"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "age-share-r4",
+ "sent_jst": "2026-12-24T08:59:40.961+09:00",
+ "received_jst": "2026-12-24T08:59:48.206+09:00",
+ "request_seconds": 7.242716599954292,
+ "meta": {
+  "job": "age-share-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 212,
+  "thinking_tokens": 209,
+  "usd": "0.0001183",
+  "cli_cost_usd": 0.0001183,
+  "api_ms": 2458,
+  "summary_chars": 394,
+  "answer_chars": 2
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "a01349184fae7d8ee7b2541b38ec8fbe1205d4590a14de1a7490c5ba1299dfbc",
+      "content_chars": 103
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 40,
+  "system:thinking_tokens": 32,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 212,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 209
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001183,
+  "num_turns": 1,
+  "duration_ms": 2979,
+  "duration_api_ms": 2458,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 123,
+    "outputTokens": 212,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001183,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 209,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing how common it is for employee satisfaction surveys to ask about age. Many include demographic questions, though anonymity concerns lead some to leave age out, so I'm estimating somewhere in the 60-70 range and settling on 65.\n\nI'm settling on giving just the number 65 as the answer, without any added note or unit. The user asked for only one number, so I'll keep it that short.\n\n",
+ "answer": "65"
+}

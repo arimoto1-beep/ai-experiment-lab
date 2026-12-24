@@ -1,0 +1,130 @@
+{
+ "job": "porch-choice-yn-r1",
+ "sent_jst": "2026-12-24T09:09:41.841+09:00",
+ "received_jst": "2026-12-24T09:09:48.996+09:00",
+ "request_seconds": 7.149139099987224,
+ "meta": {
+  "job": "porch-choice-yn-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 427,
+  "thinking_tokens": 397,
+  "usd": "0.0002264",
+  "cli_cost_usd": 0.0002264,
+  "api_ms": 4081,
+  "summary_chars": 610,
+  "answer_chars": 31
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "d154cc9f53c874948b72cc732b058560cf267cc2c3e6b2949db2b72cfbefdd15",
+      "content_chars": 98
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 70,
+  "system:thinking_tokens": 58,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 427,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 397
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002264,
+  "num_turns": 1,
+  "duration_ms": 4537,
+  "duration_api_ms": 4081,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 129,
+    "outputTokens": 427,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002264,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 397,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out which symbol to pick for a question about a subscription delivery at a mail-order company, where the thinking so far has no real information to go on. I'm weighing whether to just say I don't know, since the user asked for a symbol only and I'd like to honor that without pretending to certainty.\n\nI'm weighing whether to give just the symbol \"ア\" as asked or add a short note, since I have no information about which option is right. I'm leaning toward a brief note in Japanese that it's a guess, because implying knowledge would be dishonest even though the format asks for the symbol alone.\n\n",
+ "answer": "ア\n\n（※ 状況に関する情報がないため、根拠のない推測です。）"
+}

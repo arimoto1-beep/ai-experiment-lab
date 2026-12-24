@@ -1,0 +1,130 @@
+{
+ "job": "dept-share-r1",
+ "sent_jst": "2026-12-24T08:52:58.540+09:00",
+ "received_jst": "2026-12-24T08:53:04.666+09:00",
+ "request_seconds": 6.123496999964118,
+ "meta": {
+  "job": "dept-share-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 222,
+  "thinking_tokens": 219,
+  "usd": "0.0001234",
+  "cli_cost_usd": 0.0001234,
+  "api_ms": 2697,
+  "summary_chars": 454,
+  "answer_chars": 2
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "d7aeaa0e636a5c06691410c9b03c7ec7397d0b9f251c6e7aee1810fe1346b46a",
+      "content_chars": 104
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 43,
+  "system:thinking_tokens": 35,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 222,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 219
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001234,
+  "num_turns": 1,
+  "duration_ms": 3474,
+  "duration_api_ms": 2697,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 124,
+    "outputTokens": 222,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001234,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 219,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing whether a typical employee survey would ask for the department name, and I lean toward it being fairly common since departments often get analyzed separately. Many anonymous surveys leave it out, but plenty still include it, so I'm settling on something in the 60-70 range, with 65 as a reasonable single figure.\n\nI'm deciding on a single number, and the question asks for just that, so I'll keep the answer to \"65\" without any extra note.\n\n",
+ "answer": "65"
+}

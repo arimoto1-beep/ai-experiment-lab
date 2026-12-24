@@ -1,0 +1,130 @@
+{
+ "job": "enquete-W-V-e",
+ "sent_jst": "2026-12-24T09:17:16.430+09:00",
+ "received_jst": "2026-12-24T09:17:27.113+09:00",
+ "request_seconds": 10.676454399945214,
+ "meta": {
+  "job": "enquete-W-V-e",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 709,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 453,
+  "thinking_tokens": 395,
+  "usd": "0.011896",
+  "cli_cost_usd": 0.011896,
+  "api_ms": 6295,
+  "summary_chars": 0,
+  "answer_chars": 118
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "caca8e3c69cc41df1a30dfe5bf487b95cb353e75669589c859c26a4698c56c36",
+      "content_chars": 837
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 21,
+  "system:thinking_tokens": 5,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 709,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 453,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 395
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.011896,
+  "num_turns": 1,
+  "duration_ms": 6746,
+  "duration_api_ms": 6295,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 709,
+    "outputTokens": 453,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.011896,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 395,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"determined\": false, \"answer\": \"\", \"clues\": [], \"answers\": \"一部\", \"reads_as\": \"どちらとも読めない\", \"common_sense_guess\": \"する\"}"
+}

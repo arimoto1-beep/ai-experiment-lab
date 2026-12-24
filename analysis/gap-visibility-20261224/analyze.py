@@ -127,9 +127,16 @@ def main():
                                   "not_mentioned_but_told": sum(not noticed(r) and told(r) for r in cell(c)), "neither": sum(not noticed(r) and not told(r) for r in cell(c))} for c in CELLS},
         "thinking_mean": {c: round(sum(r["thinking"] for r in cell(c)) / 30) for c in CELLS} | {"intact": round(sum(r["thinking"] for r in rows if r["form"] in "YX") / len(INTACT))},
         "seconds_mean": {c: round(sum(r["seconds"] for r in cell(c)) / 30, 1) for c in CELLS}}
+    calls = ("change", "swap", "repair")
+    split = lambda f, call: [r for r in miss if r["form"] == f and (r["record"] in calls) == call]
+    result["exploratory_not_registered"] = {
+        "answer_missing_stated_U": {f"{f}-{'calls' if c else 'meetings'}": [sum(r["class"] == "U" for r in split(f, c)), 30] for f in "VN" for c in (False, True)},
+        "classes": {f"{f}-{'calls' if c else 'meetings'}": tally(split(f, c)) for f in "VN" for c in (False, True)},
+        "fragment_quoted_in_answer": {c: sum(r["fragment_quoted"] for r in cell(c)) for c in ("S-V", "W-V")}}
     if rate:
         both = {t: rate[t] if t in rate else review[t] for t in review}
         same = [r for r in lost if r["rater"] == r["class"]]
+        result["exploratory_not_registered"]["answer_missing_stated_U_rater"] = {f"{f}-{'calls' if c else 'meetings'}": [sum(r["rater"] == "U" for r in split(f, c)), 30] for f in "VN" for c in (False, True)}
         result["rater"] = {"rated": len(rate), "same_class": len(same), "same_uncertainty_among_same_class": sum(r["hedged"] == r["rater_hedged"] for r in same),
                            "same_filled_or_not": sum((r["class"] in "YXO") == (r["rater"] in "YXO") for r in lost),
                            "same_conveyed_or_not": sum(MEASURES["gap_not_conveyed"](review[r["trial"]]) == MEASURES["gap_not_conveyed"](rate[r["trial"]]) for r in lost),
@@ -146,7 +153,7 @@ def main():
     every = lambda ks: sums([d for k in ks for d in phases[k].values()])
     put("usage-totals.json", {
         "experiment": "#45 B364", "route": "Claude Code 2.1.302, subscription (no per-call bill)",
-        "definitions": {"thinking": "part of output", "wall_seconds": "sum over CLI launches, container start included; up to 12 side by side (16 when two phases overlapped)",
+        "definitions": {"thinking": "part of output", "wall_seconds": "sum over CLI launches, container start included; up to 12 side by side (17 when three phases overlapped)",
                         "api_seconds": "Claude Code's duration_api_ms", "usd": "API equivalent at list prices", "without_usage": "launches without settled usage (not in tokens or USD)"},
         "subject (claude-haiku-5-5, high)": {**{k: sums(list(phases[k].values())) for k in subject}, "total": every(subject)},
         "opus (claude-opus-5-5, medium)": {**{k: sums(list(phases[k].values())) for k in opus}, "total": every(opus)}})

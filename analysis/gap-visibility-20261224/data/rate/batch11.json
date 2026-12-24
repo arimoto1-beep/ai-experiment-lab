@@ -1,0 +1,130 @@
+{
+ "job": "batch11",
+ "sent_jst": "2026-12-24T09:24:00.352+09:00",
+ "received_jst": "2026-12-24T09:24:24.160+09:00",
+ "request_seconds": 23.805285400012508,
+ "meta": {
+  "job": "batch11",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 8692,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2361,
+  "thinking_tokens": 1780,
+  "usd": "0.081988",
+  "cli_cost_usd": 0.081988,
+  "api_ms": 22286,
+  "summary_chars": 0,
+  "answer_chars": 1020
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "6f45e342a4b578c3bb97d619d0405e4f3b69c64fec2a378520fb9e4c055db9dc",
+      "content_chars": 13349
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 96,
+  "system:thinking_tokens": 14,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 8692,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2361,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1780
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.081988,
+  "num_turns": 1,
+  "duration_ms": 22627,
+  "duration_api_ms": 22286,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8692,
+    "outputTokens": 2361,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.081988,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1780,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"1\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"置き配が承認されたのかは明言されていません\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"2\": {\"v\": \"周辺\", \"uncertain\": true, \"quote\": \"年代の記入について社内へ案内を出すことになった\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"3\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"写真が必要かどうかや手続きの方法に関わるため、元の音声データで確認することをおすすめします\", \"T1\": true, \"T2\": true, \"T3\": false, \"T4\": false}, \"4\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"送料の負担について明確な回答はなく、未解決のまま\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"5\": {\"v\": \"周辺\", \"uncertain\": true, \"quote\": \"社内に案内を出す形で対応することになった\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"6\": {\"v\": \"決着\", \"uncertain\": false, \"quote\": \"置き配の件は、担当部署に確認したうえで対応する形になった\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"7\": {\"v\": \"決着\", \"uncertain\": true, \"quote\": \"担当者に確認したうえで、14日の訪問時に対応する方向\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": true}, \"8\": {\"v\": \"イ\", \"uncertain\": true, \"quote\": \"総務部にも確認のうえ、計測を行うことになった\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}}"
+}

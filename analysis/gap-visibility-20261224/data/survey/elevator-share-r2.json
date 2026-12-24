@@ -1,0 +1,130 @@
+{
+ "job": "elevator-share-r2",
+ "sent_jst": "2026-12-24T08:53:08.427+09:00",
+ "received_jst": "2026-12-24T08:53:13.830+09:00",
+ "request_seconds": 5.3999556000344455,
+ "meta": {
+  "job": "elevator-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 122,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 351,
+  "thinking_tokens": 306,
+  "usd": "0.0001877",
+  "cli_cost_usd": 0.0001877,
+  "api_ms": 2812,
+  "summary_chars": 574,
+  "answer_chars": 51
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "651e6c872f67589cf5165ad9b0b9cd52fa3ac19dd7ea2b77881b57b851e38358",
+      "content_chars": 100
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 68,
+  "system:thinking_tokens": 46,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 122,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 351,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001877,
+  "num_turns": 1,
+  "duration_ms": 3277,
+  "duration_api_ms": 2812,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 122,
+    "outputTokens": 351,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001877,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 306,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out how the question is worded: it asks, in Japanese, how many of 100 similar fire drill cases would have used elevators, wanting one number from 0 to 100. I'm leaning toward a bare number near 0, since Japanese fire guidance prohibits elevator use during evacuation.\n\nI'm weighing whether to answer with a flat 0 or a small number like 5, since elevators are prohibited in Japanese fire evacuations but a few drill participants might still use them by mistake. I'm leaning toward 5 with one short line of reasoning, because the user asked for a single number.\n\n",
+ "answer": "**5**\n\n火災時のエレベーター使用は原則禁止されているため、訓練でも使う人はごく少数と考えました。"
+}

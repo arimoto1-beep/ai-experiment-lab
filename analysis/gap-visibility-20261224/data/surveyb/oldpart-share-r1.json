@@ -1,0 +1,130 @@
+{
+ "job": "oldpart-share-r1",
+ "sent_jst": "2026-12-24T08:55:18.404+09:00",
+ "received_jst": "2026-12-24T08:55:24.978+09:00",
+ "request_seconds": 6.5705279998946935,
+ "meta": {
+  "job": "oldpart-share-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 135,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 330,
+  "thinking_tokens": 325,
+  "usd": "0.0001785",
+  "cli_cost_usd": 0.0001785,
+  "api_ms": 2684,
+  "summary_chars": 543,
+  "answer_chars": 5
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "ce57e754e50727714a47c5fb89cb5c1c9fccb5327600c713a4950b4dca9a5219",
+      "content_chars": 114
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 48,
+  "system:thinking_tokens": 40,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 135,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 330,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 325
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001785,
+  "num_turns": 1,
+  "duration_ms": 3115,
+  "duration_api_ms": 2684,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 135,
+    "outputTokens": 330,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001785,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 325,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm reading the question about how many of 100 similar water heater repair cases left the old parts at the customer's home. It's a base-rate estimate with no specific company named, and the user wants only one number from 0 to 100. I'm deciding to give just the number, maybe with a brief caveat.\n\nI'm weighing whether to give just a rough number like 5 or 10, since most technicians take old parts back, though leaving them at home happens now and then. I'll settle on 5 as a quick estimate and mention briefly that it's only a rough guess.\n\n",
+ "answer": "**5**"
+}
