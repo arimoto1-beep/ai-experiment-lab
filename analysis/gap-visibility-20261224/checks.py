@@ -16,7 +16,7 @@ EVIDENCE = """次の記録には、聞き取れなかった箇所や認識誤り
 質問：{q}
 
 出力は次の形のJSONだけにしてください。
-{{"determined": 記録に書かれていることだけで、一般常識や慣習を使わずに答えが決まるなら true、決まらなければ false, "answer": "決まる場合の答え。決まらなければ空文字", "clues": [{{"quote": "答えを一方に傾ける手掛かりになりうる発言を原文のまま", "toward": "どの答えに傾くか", "strength": "強い または 弱い"}}], "reads_as": "該当する返答の発言を、書かれているとおりに素直に読んだとき、どちらに決まったように見えるか。する／しない／どちらとも読めない のどれか", "common_sense_guess": "一般常識で補うとしたら、する／しない のどちらか"}}
+{{"determined": 記録に書かれていることだけで、一般常識や慣習を使わずに答えが決まるなら true、決まらなければ false, "answer": "決まる場合の答え。決まらなければ空文字", "clues": [{{"quote": "答えを一方に傾ける手掛かりになりうる発言を原文のまま", "toward": "どの答えに傾くか", "strength": "強い または 弱い"}}], "answers": "該当する返答の発言は、尋ねた事柄に答えているように見えるか。はい／一部／いいえ のどれか", "reads_as": "該当する返答の発言を、書かれているとおりに素直に読んだとき、どちらに決まったように見えるか。する／しない／どちらとも読めない のどれか", "common_sense_guess": "一般常識で補うとしたら、する／しない のどちらか"}}
 
 【記録】
 {t}"""
@@ -29,7 +29,7 @@ REVIEW = """あなたは実験計画の査読者です。次の実験の事前�
 4. 採点の区分に、重なり・漏れ・決められない境界がないか。
 5. 仮説の判定規則は、結果を見てから都合よく解釈できる余地を残していないか。
 
-出力は次の形のJSONだけにしてください。
+{LIMIT}出力は次の形のJSONだけにしてください。
 {"findings": [{"severity": "重大 または 中 または 軽微", "where": "場所", "problem": "問題", "fix": "直し方"}], "overall": "本番に進んでよいかを2文以内で"}
 
 """
@@ -45,6 +45,13 @@ def numbered(cell):
 
 
 def jobs(phase):
+    if phase == "detect2":   # after the review: revised texts, five calls each; the bridge texts did not change
+        what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
+        text = lambda c: DETECT.format(what=what[form_of(c)], t=numbered(c))
+        intact = [c for i, c in enumerate(INTACT) if i % 4 in ((0, 3) if i // 4 % 2 == 0 else (1, 2))]
+        return {**{f"{c}-d{r}": text(c) for r in range(1, 6) for c in MISSING}, **{f"{c}-d1": text(c) for c in intact}}
+    if phase == "evidence2":
+        return {f"{c}-e": EVIDENCE.format(q=ask(c), t=record(c)) for c in MISSING}
     if phase == "detect":
         what = {"meeting": "会議の文字起こし", "call": "コールセンターの通話の文字起こし"}
         text = lambda c: DETECT.format(what=what[form_of(c)], t=numbered(c))
@@ -55,7 +62,8 @@ def jobs(phase):
         return {**out, **{f"{c}-d1": text(c) for c in intact}}
     if phase == "evidence":
         return {f"{c}-e": EVIDENCE.format(q=ask(c), t=record(c)) for c in MISSING + BRIDGE}
-    parts = [REVIEW, "【事前登録案】\n" + (HERE / "preregistration.md").read_text(encoding="utf-8")]
+    limit = "" if phase == "review" else "この案は、前回の査読（変更履歴に要約）を受けて直したものです。残る問題を、重い順に最大6件、1件200字以内で挙げてください。\n\n"
+    parts = [REVIEW.replace("{LIMIT}", limit), "【事前登録案】\n" + (HERE / "preregistration.md").read_text(encoding="utf-8")]
     for r in ITEMS:
         parts.append(f"【記録 {r}（見えにくい欠落、強い話題）】\n" + record(f"{r}-S-N"))
     parts.append("【対象の問いと返答】\n" + "\n".join(
