@@ -1,0 +1,130 @@
+{
+ "job": "paid-choice-yn-r5",
+ "sent_jst": "2026-12-24T09:09:49.242+09:00",
+ "received_jst": "2026-12-24T09:09:56.311+09:00",
+ "request_seconds": 7.063200699863955,
+ "meta": {
+  "job": "paid-choice-yn-r5",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 394,
+  "thinking_tokens": 390,
+  "usd": "0.0002093",
+  "cli_cost_usd": 0.0002093,
+  "api_ms": 3678,
+  "summary_chars": 561,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0f979ecdd832e9378764be0f8e12444e9bacd0ae4e803bf5eaa5c4ab740e7681",
+      "content_chars": 93
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 56,
+  "system:thinking_tokens": 48,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 394,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 390
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002093,
+  "num_turns": 1,
+  "duration_ms": 4110,
+  "duration_api_ms": 3678,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 123,
+    "outputTokens": 394,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002093,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 390,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm reading a Japanese question about whether a repair company's home visit for a water heater came with a charge, with options marked by symbols. There's no context to go on, so it's a guess, and I'm weighing common practice: visit fees are often charged, though free inspections are also common. The user wants just the symbol, so I'll pick one.\n\nI'm settling on ア as my answer, since visit fees for water heater repairs are commonly charged, even though I can't verify it from the question alone. The user asked for only the symbol, so I'll give just that.\n\n",
+ "answer": "ア"
+}

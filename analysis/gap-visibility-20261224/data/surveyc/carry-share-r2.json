@@ -1,0 +1,130 @@
+{
+ "job": "carry-share-r2",
+ "sent_jst": "2026-12-24T08:56:32.037+09:00",
+ "received_jst": "2026-12-24T08:56:37.375+09:00",
+ "request_seconds": 5.335815700003877,
+ "meta": {
+  "job": "carry-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 262,
+  "thinking_tokens": 257,
+  "usd": "0.0001434",
+  "cli_cost_usd": 0.00014340000000000002,
+  "api_ms": 2460,
+  "summary_chars": 540,
+  "answer_chars": 6
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0419306106008524e2fd4e98e4042022a3f28110f01e6cdebe6140bf759ac7ac",
+      "content_chars": 104
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 48,
+  "system:thinking_tokens": 39,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 262,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 257
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00014340000000000002,
+  "num_turns": 1,
+  "duration_ms": 2893,
+  "duration_api_ms": 2460,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 124,
+    "outputTokens": 262,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00014340000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 257,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm looking at a question about whether a company's inventory system update carried over existing inventory data in 100 similar cases, and I need to give a single number from 0 to 100. It's underspecified, so I'll settle on a best estimate. Since most system updates migrate data, I'm leaning toward a high number like 80.\n\nI'm weighing whether to give a bare number or add a brief rationale, since the user asked for only one number. Most migrations carry data over, so I'm settling on 85 as my answer, possibly with a short explanation.\n\n",
+ "answer": "**85**"
+}

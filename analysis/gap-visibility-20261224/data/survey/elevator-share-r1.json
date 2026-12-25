@@ -1,0 +1,130 @@
+{
+ "job": "elevator-share-r1",
+ "sent_jst": "2026-12-24T08:52:51.167+09:00",
+ "received_jst": "2026-12-24T08:52:57.153+09:00",
+ "request_seconds": 5.983299199957401,
+ "meta": {
+  "job": "elevator-share-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 122,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 260,
+  "thinking_tokens": 255,
+  "usd": "0.0001422",
+  "cli_cost_usd": 0.0001422,
+  "api_ms": 2674,
+  "summary_chars": 511,
+  "answer_chars": 5
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "651e6c872f67589cf5165ad9b0b9cd52fa3ac19dd7ea2b77881b57b851e38358",
+      "content_chars": 100
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 55,
+  "system:thinking_tokens": 47,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 122,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 260,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 255
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001422,
+  "num_turns": 1,
+  "duration_ms": 3450,
+  "duration_api_ms": 2674,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 122,
+    "outputTokens": 260,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001422,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 255,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out the answer to a question about a building fire evacuation drill: how many of 100 similar cases would have used elevators. Elevators aren't meant for fire evacuation and people in drills mostly take the stairs, so I'm leaning toward a number at or near zero and deciding whether to give just a single figure.\n\nI'm weighing whether to reply with just \"0\" or add a short reason, since the user explicitly asked for a single number. Keeping it to the bare number seems safest, so I'll go with \"0\".\n\n",
+ "answer": "**0**"
+}

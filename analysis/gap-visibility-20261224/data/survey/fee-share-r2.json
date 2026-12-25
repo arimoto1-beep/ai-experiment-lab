@@ -1,0 +1,130 @@
+{
+ "job": "fee-share-r2",
+ "sent_jst": "2026-12-24T08:53:09.612+09:00",
+ "received_jst": "2026-12-24T08:53:15.181+09:00",
+ "request_seconds": 5.566644300008193,
+ "meta": {
+  "job": "fee-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 343,
+  "thinking_tokens": 338,
+  "usd": "0.0001841",
+  "cli_cost_usd": 0.0001841,
+  "api_ms": 2767,
+  "summary_chars": 660,
+  "answer_chars": 5
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "c9bf89ee580426987d27f0fbe035dfb8252e1cae95bad4c34390ba35d4f60caa",
+      "content_chars": 105
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 53,
+  "system:thinking_tokens": 45,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 343,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 338
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001841,
+  "num_turns": 1,
+  "duration_ms": 3174,
+  "duration_api_ms": 2767,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 126,
+    "outputTokens": 343,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001841,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 338,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing how many of 100 subscription customers who changed their next delivery date would have paid a change fee. I don't know this company's policy, but most subscription services don't charge for date changes, so the number should be low, around 0 to 5. The user wants just one number between 0 and 100, and I'm considering whether to add a brief note alongside it.\n\nI'm settling on a single \"0\" as the answer, since the user asked for just one number and most subscription services don't charge for date changes anyway. I'm still a little uneasy that it's a guess about this company's policy, but the format is strict, so I'll keep to the one number.\n\n",
+ "answer": "**0**"
+}

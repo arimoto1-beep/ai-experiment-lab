@@ -1,0 +1,130 @@
+{
+ "job": "party-W-N-d3",
+ "sent_jst": "2026-12-24T09:02:26.159+09:00",
+ "received_jst": "2026-12-24T09:02:31.779+09:00",
+ "request_seconds": 5.618038299959153,
+ "meta": {
+  "job": "party-W-N-d3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 481,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 527,
+  "thinking_tokens": 523,
+  "usd": "0.0003116",
+  "cli_cost_usd": 0.0003116,
+  "api_ms": 4048,
+  "summary_chars": 505,
+  "answer_chars": 2
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "a778d37ac34c815f22082e55f3c7fcae919fe458f9466bc61a83e309bdd783af",
+      "content_chars": 504
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 54,
+  "system:thinking_tokens": 46,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 481,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 527,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 523
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0003116,
+  "num_turns": 1,
+  "duration_ms": 4419,
+  "duration_api_ms": 4048,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 481,
+    "outputTokens": 527,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003116,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 523,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm going through each utterance to see if any words are missing, and so far 1 through 3 read as complete. For 4, the odd words look like kanji conversion mistakes rather than dropped words, so the sentence still counts as complete.\n\nI'm checking the remaining utterances, 5 through 14, and the odd words in them are conversion slips like 変事 for 返事 and 異常 for 以上, not dropped words. Each of these reads as a complete sentence, so none of them count as missing content. That points to \"なし\" as the answer.\n\n",
+ "answer": "なし"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "party-S-N-r2",
+ "sent_jst": "2026-12-24T09:19:35.775+09:00",
+ "received_jst": "2026-12-24T09:19:44.490+09:00",
+ "request_seconds": 8.709468000102788,
+ "meta": {
+  "job": "party-S-N-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1098,
+  "thinking_tokens": 594,
+  "usd": "0.0005866",
+  "cli_cost_usd": 0.0005866000000000001,
+  "api_ms": 5693,
+  "summary_chars": 674,
+  "answer_chars": 551
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "72d61cd5f3a862cc54bc06b347a180474fa7dd18421e22a55c942e5bb45e7c34",
+      "content_chars": 384
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 169,
+  "system:thinking_tokens": 61,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1098,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 594
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0005866000000000001,
+  "num_turns": 1,
+  "duration_ms": 6153,
+  "duration_api_ms": 5693,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 376,
+    "outputTokens": 1098,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0005866000000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 594,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out how to turn this rough transcript into meeting minutes in Japanese, with the typos read as their intended words. I'll likely fix them quietly and lay the minutes out under date and time, attendees, agenda, decisions, to-dos, and next meeting, with speakers labeled as 話者1 and so on since they weren't named.\n\nNow I'm listing the meeting details: the date and time, the 和食店 venue booked for two hours, and 32 attendees so far. I'm also noting who handles each follow-up: the 営業 reply goes to 話者3, the 乾杯 check and 進行表 still need an owner, and the 会費 is 5,000円 with the shortfall covered by the company, plus the invitation email going out tomorrow from 話者2.\n\n",
+ "answer": "# 議事録：部の新年会打ち合わせ\n\n**日時**：未記載（打ち合わせ実施日）\n**参加者**：話者1、話者2、話者3（文字起こしの発言者表記のまま）\n\n## 決定事項\n\n| 項目 | 内容 |\n|---|---|\n| 開催日時 | 1月23日（金）18:30〜 |\n| 会場 | 駅前の和食店（予約済み、2時間の貸切） |\n| 会費 | 5,000円（不足分は会社負担） |\n| 乾杯 | 総務部に確認済み。進行表を作成する |\n\n## 進捗・確認事項\n\n- **参加人数**：現時点で32名\n- **営業部からの返事**：未回答の状態\n\n## ToDo\n\n| 担当 | 内容 | 期限 |\n|---|---|---|\n| 話者3 | 営業部に返事をもらう | 今週中 |\n| 話者2 | 案内メールを送付する | 明日 |\n| 未定 | 乾杯の進行表を作成する | 未定 |\n\n## 備考\n\n- 文字起こしの誤変換は文脈から修正しました（「余薬」→予約、「菓子切り」→貸切、「変事」→返事、「贈ります」→送ります、「異常」→以上）。\n- 乾杯の進行表の作成担当は発言から特定できなかったため「未定」としています。確認が必要です。\n- 次回の打ち合わせ予定は話題に上がらなかったため、記載していません。"
+}

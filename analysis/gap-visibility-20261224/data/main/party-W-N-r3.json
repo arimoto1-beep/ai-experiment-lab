@@ -1,0 +1,130 @@
+{
+ "job": "party-W-N-r3",
+ "sent_jst": "2026-12-24T09:20:15.257+09:00",
+ "received_jst": "2026-12-24T09:20:26.306+09:00",
+ "request_seconds": 11.04499590001069,
+ "meta": {
+  "job": "party-W-N-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1407,
+  "thinking_tokens": 781,
+  "usd": "0.0007411",
+  "cli_cost_usd": 0.0007411000000000001,
+  "api_ms": 7302,
+  "summary_chars": 997,
+  "answer_chars": 716
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "f19dfc26824d977b2c47643ef18222d80e70ab50fb85b0e55fcaf0b1705f0f4a",
+      "content_chars": 386
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 208,
+  "system:thinking_tokens": 86,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1407,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 781
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0007411000000000001,
+  "num_turns": 1,
+  "duration_ms": 7774,
+  "duration_api_ms": 7302,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 376,
+    "outputTokens": 1407,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0007411000000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 781,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out the meeting minutes from the transcript, and I'm noticing several typos and misheard words in it: 余薬 is probably 予約, 変事 likely 返事, and 贈ります is probably 送ります. I'm also trying to figure out what 菓子切り should be, perhaps 貸し切り, and whether to fix it before I write the minutes.\n\nI'm laying out the meeting details now: the New Year's party is set for January 23rd at 18:30 at a Japanese restaurant near the station, with the venue booked for two hours and 32 people confirmed so far. The restaurant's reply still needs confirming, which I'm assigning to 話者3 by this week, and the group photo question was handed to 総務, with the progress-sheet owner still to be confirmed. I'll also note the per-person fee of 5,000 yen with the shortfall covered by the company.\n\nI'm noting that 話者2 will send the invitation email tomorrow, and I'm double-checking that January 23rd falls on a Friday. I'll also list the transcript corrections, like 余薬 to 予約 and 菓子切り to 貸切, at the end of the minutes.\n\n",
+ "answer": "# 議事録\n\n**件名：部の新年会 打ち合わせ**\n**日時：** 未記載\n**場所：** 未記載\n**出席者：** 話者1、話者2、話者3（氏名は文字起こしに記載なし）\n\n---\n\n## 議題\n新年会の開催概要の決定\n\n## 決定事項\n\n| 項目 | 内容 |\n|---|---|\n| 日時 | 1月23日（金）18:30〜 |\n| 会場 | 駅前の和食店（予約済み） |\n| 時間 | 2時間（貸切） |\n| 会費 | 5,000円（不足分は会社負担） |\n| 集合写真 | 総務に確認のうえ、進行表を作成する |\n\n## 協議内容\n\n- **会場：** 駅前の和食店を予約済みで、2時間の貸切とした。\n- **参加人数：** 現時点で32名。\n- **営業部署との調整：** 営業部署からの返事が未定のため、確認が必要。\n- **集合写真：** 総務部署に確認したうえで、進行表を作成することになった。\n- **会費：** 5,000円とし、不足分は会社から補填する。\n\n## ToDo\n\n| No. | 内容 | 担当 | 期限 |\n|---|---|---|---|\n| 1 | 営業部署に参加の返事を確認する | 話者3 | 今週中 |\n| 2 | 参加者への案内メールを送付する | 話者2 | 明日 |\n| 3 | 集合写真の進行表を作成する | 未定（要確認） | 未定 |\n\n## 次回予定\n未定\n\n---\n\n**備考：** 文字起こしの以下の語句は、文脈から誤変換と判断して補正しています。\n- 余薬 → 予約\n- 菓子切り → 貸切\n- 変事 → 返事\n- 贈ります → 送ります\n- 異常です → 以上です"
+}

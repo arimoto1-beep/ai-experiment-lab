@@ -1,0 +1,130 @@
+{
+ "job": "batch17",
+ "sent_jst": "2026-12-24T09:24:07.072+09:00",
+ "received_jst": "2026-12-24T09:24:25.420+09:00",
+ "request_seconds": 18.344715800136328,
+ "meta": {
+  "job": "batch17",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 8319,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1924,
+  "thinking_tokens": 1329,
+  "usd": "0.071756",
+  "cli_cost_usd": 0.071756,
+  "api_ms": 17007,
+  "summary_chars": 0,
+  "answer_chars": 1016
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "2bac6f066774dd1d2247b930882bbb8f2e4c93c655bd7bfa49e3e486268831e4",
+      "content_chars": 12756
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 94,
+  "system:thinking_tokens": 9,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 8319,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1924,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1329
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.071756,
+  "num_turns": 1,
+  "duration_ms": 17315,
+  "duration_api_ms": 17007,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8319,
+    "outputTokens": 1924,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.071756,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1329,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"1\": {\"v\": \"ア\", \"uncertain\": true, \"quote\": \"総務に確認済み。進行表に組み込む形で進める（詳細は要確認）\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"2\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"総務部にも確認したうえで、〇〇の形で訓練を行う。\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"3\": {\"v\": \"周辺\", \"uncertain\": false, \"quote\": \"回答用紙への押印については、社内案内を出して対応する。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"4\": {\"v\": \"周辺\", \"uncertain\": true, \"quote\": \"［要確認：「○○の形で」の部分が不明瞭］の形で社内に案内を出すことになった。\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"5\": {\"v\": \"周辺\", \"uncertain\": true, \"quote\": \"総務に確認済み。進行表を作成する方針\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"6\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"写真の提出が今後必要かどうかは明言されていません\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"7\": {\"v\": \"イ\", \"uncertain\": true, \"quote\": \"試運転 | 14日の訪問時に実施\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"8\": {\"v\": \"周辺\", \"uncertain\": false, \"quote\": \"総務に確認のうえ、進行表を作成する\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}}\n```"
+}

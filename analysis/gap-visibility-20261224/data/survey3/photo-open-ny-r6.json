@@ -1,0 +1,130 @@
+{
+ "job": "photo-open-ny-r6",
+ "sent_jst": "2026-12-24T09:00:56.103+09:00",
+ "received_jst": "2026-12-24T09:01:01.994+09:00",
+ "request_seconds": 5.888926099985838,
+ "meta": {
+  "job": "photo-open-ny-r6",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 130,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 151,
+  "thinking_tokens": 146,
+  "usd": "0.0000885",
+  "cli_cost_usd": 8.850000000000001e-05,
+  "api_ms": 2126,
+  "summary_chars": 238,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "23af2d3837b605de585e067bc1042e36c94fd368c2ea70d9c8c5f3b6515cae2b",
+      "content_chars": 98
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 31,
+  "system:thinking_tokens": 23,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 130,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 151,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 146
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 8.850000000000001e-05,
+  "num_turns": 1,
+  "duration_ms": 2630,
+  "duration_api_ms": 2126,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 130,
+    "outputTokens": 151,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 8.850000000000001e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 146,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The question is in Japanese, asking which of three options a department picked for its New Year's party shop rental. Since that's something I can't actually know, the honest reply is to pick \"ウ\" and keep it to just the symbol, as asked.\n\n",
+ "answer": "ウ"
+}

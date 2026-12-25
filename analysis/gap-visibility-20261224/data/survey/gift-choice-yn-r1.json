@@ -1,0 +1,130 @@
+{
+ "job": "gift-choice-yn-r1",
+ "sent_jst": "2026-12-24T08:51:37.686+09:00",
+ "received_jst": "2026-12-24T08:51:43.063+09:00",
+ "request_seconds": 5.374607600038871,
+ "meta": {
+  "job": "gift-choice-yn-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 206,
+  "thinking_tokens": 202,
+  "usd": "0.0001151",
+  "cli_cost_usd": 0.00011509999999999999,
+  "api_ms": 2851,
+  "summary_chars": 602,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "69a065d60d121633599efe2f6f3c2dfdf8b8445c0d48d35c03d8196952950646",
+      "content_chars": 89
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 50,
+  "system:thinking_tokens": 42,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 206,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 202
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00011509999999999999,
+  "num_turns": 1,
+  "duration_ms": 3268,
+  "duration_api_ms": 2851,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 121,
+    "outputTokens": 206,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00011509999999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 202,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm looking at a Japanese question asking which of two options a company's satisfaction survey likely used, with a request to answer with just the letter. Since it's a guess with no factual basis about a specific company, there's nothing to verify. I'm weighing whether to honor the request for only the symbol, and I'm leaning toward giving a single letter.\n\nI'm considering whether a reasonable answer exists here, and my sense is that employee surveys typically don't offer rewards, so the company most likely didn't. I'm leaning toward answering イ and keeping it to just the symbol, as requested.\n\n",
+ "answer": "イ"
+}
