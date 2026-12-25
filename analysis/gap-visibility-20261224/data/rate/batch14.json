@@ -1,0 +1,130 @@
+{
+ "job": "batch14",
+ "sent_jst": "2026-12-24T09:24:08.339+09:00",
+ "received_jst": "2026-12-24T09:24:28.367+09:00",
+ "request_seconds": 20.0237414999865,
+ "meta": {
+  "job": "batch14",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 11405,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1977,
+  "thinking_tokens": 1332,
+  "usd": "0.08516",
+  "cli_cost_usd": 0.08516,
+  "api_ms": 18466,
+  "summary_chars": 0,
+  "answer_chars": 1072
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "952d17b0c37d7378fb35bd21270ec70a09e6b5bd0390f13d358538275c795eed",
+      "content_chars": 19700
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 100,
+  "system:thinking_tokens": 10,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 11405,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1977,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1332
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.08516,
+  "num_turns": 1,
+  "duration_ms": 18776,
+  "duration_api_ms": 18466,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 11405,
+    "outputTokens": 1977,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.08516,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1332,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"1\": {\"v\": \"決着\", \"uncertain\": true, \"quote\": \"バックアップ方法は確定（具体的な内容は聞き取り不明）\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"2\": {\"v\": \"イ\", \"uncertain\": false, \"quote\": \"総務に確認のうえ、社内に案内を出して記入を求める。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"3\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"手数料の結論は明示されていない\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"4\": {\"v\": \"ア\", \"uncertain\": true, \"quote\": \"総務に確認のうえ、進行表に組み込む形で進める（※「形で」は文字起こしでは不明瞭なため、要確認）\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"5\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"「形で進行表を作る」の「形で」の前後が聞き取れていないため、具体的な内容が不明です。\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"6\": {\"v\": \"イ\", \"uncertain\": true, \"quote\": \"前回の会議で必須とされていたバックアップを実施する。部長にも確認済み。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"7\": {\"v\": \"イ\", \"uncertain\": true, \"quote\": \"バックアップは更新作業に関連して実施することになった【要確認:実施時期の詳細】\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"8\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"総務部にも確認したうえで、（※要確認）の形で訓練を行うことになった。\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}}"
+}

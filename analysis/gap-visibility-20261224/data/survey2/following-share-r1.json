@@ -1,0 +1,130 @@
+{
+ "job": "following-share-r1",
+ "sent_jst": "2026-12-24T08:59:02.703+09:00",
+ "received_jst": "2026-12-24T08:59:12.956+09:00",
+ "request_seconds": 10.250491200014949,
+ "meta": {
+  "job": "following-share-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 135,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 327,
+  "thinking_tokens": 324,
+  "usd": "0.000177",
+  "cli_cost_usd": 0.000177,
+  "api_ms": 2994,
+  "summary_chars": 453,
+  "answer_chars": 2
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "24d390a6e5a5ba551ff914bc864a536b5e36358bf2ac4c7e9c544fd07989a1ab",
+      "content_chars": 112
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 41,
+  "system:thinking_tokens": 33,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 135,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 327,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 324
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.000177,
+  "num_turns": 1,
+  "duration_ms": 3714,
+  "duration_api_ms": 2994,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 135,
+    "outputTokens": 327,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.000177,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 324,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm estimating how often a postponed subscription delivery gets postponed again by the same amount, and I'll lean toward a figure around 60 since repeat skips tend to be common.\n\nI'm weighing whether a repeat postponement by the same amount is likely, and since that's stricter than any postponement at all, I'm settling on a lower figure than my first guess. I'll go with 45 and answer with just that number, since the user asked for a single figure.\n\n",
+ "answer": "45"
+}

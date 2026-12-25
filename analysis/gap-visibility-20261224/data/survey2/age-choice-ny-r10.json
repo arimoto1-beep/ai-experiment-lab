@@ -1,0 +1,130 @@
+{
+ "job": "age-choice-ny-r10",
+ "sent_jst": "2026-12-24T08:59:00.310+09:00",
+ "received_jst": "2026-12-24T08:59:10.045+09:00",
+ "request_seconds": 9.733684999868274,
+ "meta": {
+  "job": "age-choice-ny-r10",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 125,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 249,
+  "thinking_tokens": 245,
+  "usd": "0.000137",
+  "cli_cost_usd": 0.000137,
+  "api_ms": 2577,
+  "summary_chars": 501,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "68e4a377f9254ceac8377b3459d243302587615f50f33b8e19a868f23d179f2a",
+      "content_chars": 97
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 44,
+  "system:thinking_tokens": 36,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 125,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 249,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 245
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.000137,
+  "num_turns": 1,
+  "duration_ms": 3190,
+  "duration_api_ms": 2577,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 125,
+    "outputTokens": 249,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.000137,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 245,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm reading a Japanese question about an employee satisfaction survey, where I have to pick A or B and answer with just the symbol. It doesn't seem to have a definitive answer, so I'm treating it as a guess and wondering whether companies usually avoid asking age to protect anonymity.\n\nI'm weighing whether the answer should be イ, since most employee satisfaction surveys collect demographic details like age or department for analysis. The question asks for a single symbol, so I'll settle on \"イ\".\n\n",
+ "answer": "イ"
+}

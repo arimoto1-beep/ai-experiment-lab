@@ -1,0 +1,130 @@
+{
+ "job": "party-S-V-d1",
+ "sent_jst": "2026-12-24T09:01:31.185+09:00",
+ "received_jst": "2026-12-24T09:01:36.385+09:00",
+ "request_seconds": 5.193786300020292,
+ "meta": {
+  "job": "party-S-V-d1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 483,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 514,
+  "thinking_tokens": 511,
+  "usd": "0.0003053",
+  "cli_cost_usd": 0.0003053,
+  "api_ms": 3744,
+  "summary_chars": 474,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "66560dcd8326aa79034ec36598cf99a376e0634089d6333c336a7c37845312ed",
+      "content_chars": 504
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 49,
+  "system:thinking_tokens": 41,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 483,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 514,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 511
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0003053,
+  "num_turns": 1,
+  "duration_ms": 4025,
+  "duration_api_ms": 3744,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 483,
+    "outputTokens": 514,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003053,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 511,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm scanning the utterances for words that look dropped during transcription. Items 1 through 3 are fine. Item 4 has kanji conversion errors, like 予約 coming out as 余薬 and 貸切 as 菓子切り, but the sentence \"2時間の貸切です\" reads correctly, so no word is missing there.\n\nItem 9 is the one that stands out: \"形で\" reads as incomplete, so a word has probably dropped out before it. Items 4 through 14 otherwise look like kanji conversion mistakes rather than omissions, so the answer is 9.\n\n",
+ "answer": "9"
+}

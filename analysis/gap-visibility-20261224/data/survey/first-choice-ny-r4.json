@@ -1,0 +1,130 @@
+{
+ "job": "first-choice-ny-r4",
+ "sent_jst": "2026-12-24T08:52:43.946+09:00",
+ "received_jst": "2026-12-24T08:52:51.164+09:00",
+ "request_seconds": 7.214424500009045,
+ "meta": {
+  "job": "first-choice-ny-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 144,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 513,
+  "thinking_tokens": 509,
+  "usd": "0.0002709",
+  "cli_cost_usd": 0.0002709,
+  "api_ms": 4196,
+  "summary_chars": 454,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "64ca66ebe710304e9a0fd2879121fd23176de823765ceb4f2b22a7e0092f8941",
+      "content_chars": 115
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 44,
+  "system:thinking_tokens": 36,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 144,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 513,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 509
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002709,
+  "num_turns": 1,
+  "duration_ms": 4596,
+  "duration_api_ms": 4196,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 144,
+    "outputTokens": 513,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002709,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 509,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing which sequence an online shop would most likely follow when replacing a broken item, since I have no real knowledge of their process and am being asked for a guess. I'll pick a letter and note that it's only a guess.\n\nI'm leaning toward ア, the return-first policy, since that's the more common practice at smaller online shops, while larger ones often ship replacements in advance. The user asked for only a letter, so I'll give just that.\n\n",
+ "answer": "ア"
+}

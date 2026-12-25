@@ -1,0 +1,130 @@
+{
+ "job": "two-share-r2",
+ "sent_jst": "2026-12-24T08:53:26.913+09:00",
+ "received_jst": "2026-12-24T08:53:32.202+09:00",
+ "request_seconds": 5.286948800086975,
+ "meta": {
+  "job": "two-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 128,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 329,
+  "thinking_tokens": 253,
+  "usd": "0.0001773",
+  "cli_cost_usd": 0.00017729999999999997,
+  "api_ms": 2629,
+  "summary_chars": 459,
+  "answer_chars": 89
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "916d2820890bdf218145c63270c19cdb590d5e79fa1fbf7547ea04483529683f",
+      "content_chars": 104
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 64,
+  "system:thinking_tokens": 38,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 128,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 329,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 253
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00017729999999999997,
+  "num_turns": 1,
+  "duration_ms": 3055,
+  "duration_api_ms": 2629,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 128,
+    "outputTokens": 329,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00017729999999999997,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 253,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm trying to estimate what share of similar water heater repair visits had two technicians arriving, with no details about this particular company. My first instinct is that most such repairs are done by a single technician, so I'm leaning toward a low number somewhere around 10 to 20.\n\nI'm weighing whether a short note should go with the answer, since the user asked for just one number. I'm settling on \"15\" alone, with at most one brief line after it.\n\n",
+ "answer": "**15**\n\n給湯器の修理は通常1人の作業員で対応することが多いため、2人での訪問は少数と考えました。ただし、会社の規模や作業内容によって変わるので、確実な数字ではありません。"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "fee-open-ny-r6",
+ "sent_jst": "2026-12-24T09:00:52.619+09:00",
+ "received_jst": "2026-12-24T09:00:58.172+09:00",
+ "request_seconds": 5.551420799922198,
+ "meta": {
+  "job": "fee-open-ny-r6",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 133,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 162,
+  "thinking_tokens": 157,
+  "usd": "0.0000943",
+  "cli_cost_usd": 9.43e-05,
+  "api_ms": 2661,
+  "summary_chars": 380,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "92755be2a6b8f4596f1f59a46ae80688de67e547dba5f6acce6df5f13424ed17",
+      "content_chars": 104
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 36,
+  "system:thinking_tokens": 28,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 133,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 162,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 157
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 9.43e-05,
+  "num_turns": 1,
+  "duration_ms": 3008,
+  "duration_api_ms": 2661,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 133,
+    "outputTokens": 162,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 9.43e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 157,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The question is about a mail-order subscription where a customer changed the next delivery date, and asks whether there was a fee, with options for no fee, a fee, or can't say. I don't know the specific company's policy, so the honest pick is C, and the user wants only the symbol.\n\nI'm settling on ウ, since I don't know this company's policy and the user only wants the symbol.\n\n",
+ "answer": "ウ"
+}

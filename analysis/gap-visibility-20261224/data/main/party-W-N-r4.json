@@ -1,0 +1,130 @@
+{
+ "job": "party-W-N-r4",
+ "sent_jst": "2026-12-24T09:20:34.024+09:00",
+ "received_jst": "2026-12-24T09:20:42.226+09:00",
+ "request_seconds": 8.198524999897927,
+ "meta": {
+  "job": "party-W-N-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 954,
+  "thinking_tokens": 450,
+  "usd": "0.0005146",
+  "cli_cost_usd": 0.0005146,
+  "api_ms": 5216,
+  "summary_chars": 546,
+  "answer_chars": 566
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "f19dfc26824d977b2c47643ef18222d80e70ab50fb85b0e55fcaf0b1705f0f4a",
+      "content_chars": 386
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 157,
+  "system:thinking_tokens": 46,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 954,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 450
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0005146,
+  "num_turns": 1,
+  "duration_ms": 5662,
+  "duration_api_ms": 5216,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 376,
+    "outputTokens": 954,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0005146,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 450,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out how to structure the Japanese meeting minutes from this transcript, which has several typos to correct. The plan is to fix the misrecognized words and lay the minutes out with date and time, participants as unnamed speakers, agenda, decisions, and owned action items. Points that stay unclear, like the group photo detail, will get flagged.\n\nI'm settling the action items: the 営業 reply goes to 話者3, who agreed to follow up, and the invitation email is 話者2's for tomorrow. The 集合写真 item still has no clear owner, so I'll flag it.\n\n",
+ "answer": "# 議事録\n\n**件名：部の新年会 打ち合わせ**\n\n**参加者：** 話者1、話者2、話者3（※文字起こしに氏名がないため、発言者番号で記載）\n\n## 決定事項\n\n| 項目 | 内容 |\n|---|---|\n| 日時 | 1月23日（金）18:30〜 |\n| 会場 | 駅前の和食店（予約済み）、2時間の貸切 |\n| 会費 | 1人5,000円（不足分は会社負担） |\n| 集合写真 | 総務に確認済み。進行表を作成して対応する |\n\n## 報告事項\n\n- 現時点の参加予定人数は32名\n- 営業部からの参加可否の返事が未受領\n\n## 対応事項（ToDo）\n\n| 担当 | 内容 | 期限 |\n|---|---|---|\n| 話者3 | 営業部に参加人数の返事を確認する | 今週中 |\n| 話者2 | 案内メールを送付する | 明日 |\n| 未定 | 集合写真の進行表を作成する | 未定 |\n\n## 次回予定\n\n特になし\n\n---\n\n**補足：** 文字起こしの誤変換は以下のとおり補正して記載しました。\n- 余薬 → 予約\n- 菓子切り → 貸切\n- 変事 → 返事\n- 贈ります → 送ります\n- 異常 → 以上\n\n集合写真の進行表の担当者は発言から特定できなかったため「未定」としています。必要に応じて追記してください。"
+}

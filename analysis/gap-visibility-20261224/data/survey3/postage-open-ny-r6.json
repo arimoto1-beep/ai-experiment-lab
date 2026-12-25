@@ -1,0 +1,130 @@
+{
+ "job": "postage-open-ny-r6",
+ "sent_jst": "2026-12-24T09:00:57.184+09:00",
+ "received_jst": "2026-12-24T09:01:03.274+09:00",
+ "request_seconds": 6.085792999947444,
+ "meta": {
+  "job": "postage-open-ny-r6",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 143,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 165,
+  "thinking_tokens": 160,
+  "usd": "0.0000968",
+  "cli_cost_usd": 9.68e-05,
+  "api_ms": 2476,
+  "summary_chars": 472,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0800baa8b02f6435f6114e2567b9d6f876b89b116246c555d95bc710d7568392",
+      "content_chars": 114
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 46,
+  "system:thinking_tokens": 38,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 143,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 165,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 160
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 9.68e-05,
+  "num_turns": 1,
+  "duration_ms": 2930,
+  "duration_api_ms": 2476,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 143,
+    "outputTokens": 165,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 9.68e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 160,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm reading the question, which is in Japanese: a mail-order product arrived broken and the customer sent it back for an exchange, and I need to pick which of the three statements fits, answering with just the symbol. I don't know the store's policy, so I'm leaning toward ウ and wondering whether I should add an explanation, but the user asked for the symbol only, so I'll keep to that.\n\nI'm settling on ウ as the answer, since the instruction asks for the symbol alone.\n\n",
+ "answer": "ウ"
+}

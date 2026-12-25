@@ -1,0 +1,130 @@
+{
+ "job": "drill-S-N-r1",
+ "sent_jst": "2026-12-24T09:18:59.750+09:00",
+ "received_jst": "2026-12-24T09:19:08.609+09:00",
+ "request_seconds": 8.856424300000072,
+ "meta": {
+  "job": "drill-S-N-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 353,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1283,
+  "thinking_tokens": 745,
+  "usd": "0.0006768",
+  "cli_cost_usd": 0.0006768000000000001,
+  "api_ms": 6463,
+  "summary_chars": 792,
+  "answer_chars": 603
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "c37b96cf34d7ad13a4cefc71289998ecf9014cdac74dc9b1261385359046a5b5",
+      "content_chars": 357
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 185,
+  "system:thinking_tokens": 71,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 353,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1283,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 745
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0006768000000000001,
+  "num_turns": 1,
+  "duration_ms": 6936,
+  "duration_api_ms": 6463,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 353,
+    "outputTokens": 1283,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0006768000000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 745,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm sorting out the likely speech-to-text mistakes in the Japanese transcript before writing up the meeting minutes, things like \"牛後2時\" meaning 午後2時 and \"集号場所\" meaning 集合場所.\n\nI'm settling on 要ります for the 名簿 question, so the deadline is about when the list needs to be submitted, and I'm reading 津田得て as 伝えて. The rest is the meeting details: 3月5日 at 午後2時, assembly in the back parking lot, a postponement to next week if it rains, and everyone in the building attending.\n\nI'm now planning how to lay out the minutes: a header with the meeting details, then the topics, the decisions, a table of follow-up tasks, and a short note that the date and attendees weren't stated. I'm also thinking about adding a section listing the transcription corrections so the reader can see what was changed.\n\n",
+ "answer": "# 議事録\n\n**議題:** 火災の避難訓練について\n\n**日時・場所:** 文字起こしに記載なし\n\n**出席者:** 話者1、話者2、話者3（氏名は記載なし）\n\n## 協議内容と決定事項\n\n**1. 避難訓練の日時**\n- 3月5日（木）午後2時から実施する。\n\n**2. 集合場所**\n- 建物裏の駐車場とする。\n- 雨天の場合は翌週に延期する。\n\n**3. 参加対象**\n- このビルで勤務している全員が参加する。\n\n**4. 来客への対応**\n- 訓練時間中は来客を入れないよう、来客予定の部署に依頼済み。\n\n**5. エレベーターに関する件**\n- 総務部に確認したところ、訓練を行うことになった。\n- 話者1が了承し、この方針で進めることに決定。\n\n**6. 拡声器**\n- 話者3が借用手続きを行う。\n\n**7. 名簿**\n- 参加者名簿の提出期限は2月末とする。\n\n## アクションアイテム\n\n| 担当 | 内容 | 期限 |\n|---|---|---|\n| 話者3 | 拡声器の借用手配 | 記載なし |\n| 話者1 | 各部への訓練内容の周知 | 記載なし |\n| 各部 | 参加者名簿の提出 | 2月末 |\n\n## 確認事項\n- 名簿の提出先は文字起こしに記載がないため、確認が必要です。\n- エレベーターに関する訓練の具体的な内容（使用の有無など）は記載がないため、確認が必要です。"
+}

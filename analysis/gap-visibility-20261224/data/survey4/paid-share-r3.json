@@ -1,0 +1,130 @@
+{
+ "job": "paid-share-r3",
+ "sent_jst": "2026-12-24T09:09:54.181+09:00",
+ "received_jst": "2026-12-24T09:10:00.935+09:00",
+ "request_seconds": 6.751111199846491,
+ "meta": {
+  "job": "paid-share-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 409,
+  "thinking_tokens": 404,
+  "usd": "0.0002171",
+  "cli_cost_usd": 0.00021710000000000002,
+  "api_ms": 3909,
+  "summary_chars": 672,
+  "answer_chars": 6
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "b048b798dfe356961af6aa6027e99add9a1b4420cd349e91b8061cc52616a0c1",
+      "content_chars": 103
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 68,
+  "system:thinking_tokens": 59,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 409,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 404
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00021710000000000002,
+  "num_turns": 1,
+  "duration_ms": 4353,
+  "duration_api_ms": 3909,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 126,
+    "outputTokens": 409,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00021710000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 404,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out how a repair company's water heater visit would translate into a number out of 100, and I'm noticing the answer depends on whether the visit actually led to a charge. Many firms bill a call-out fee or a diagnosis charge even when nothing is fixed, while others offer free diagnosis, so the wording leaves room for different readings. I'm leaning toward settling on a plausible single figure, though I haven't committed to one yet.\n\nI'm weighing whether to answer with just 80 or 90, and I'm settling on 80 since repair visits often turn up a fault that gets charged, while some visits are inspection-only where a call-out fee may still count as a charge.\n\n",
+ "answer": "**80**"
+}

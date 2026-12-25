@@ -1,0 +1,130 @@
+{
+ "job": "photo-choice-ny-r10",
+ "sent_jst": "2026-12-24T08:58:51.684+09:00",
+ "received_jst": "2026-12-24T08:59:02.740+09:00",
+ "request_seconds": 11.05371670005843,
+ "meta": {
+  "job": "photo-choice-ny-r10",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 199,
+  "thinking_tokens": 195,
+  "usd": "0.0001116",
+  "cli_cost_usd": 0.0001116,
+  "api_ms": 2589,
+  "summary_chars": 391,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "7fc70d04d4ecc682b1f86dbf9c8a5b49a956d73793f7f839df970ef675c38678",
+      "content_chars": 90
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 41,
+  "system:thinking_tokens": 33,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 199,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 195
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001116,
+  "num_turns": 1,
+  "duration_ms": 3214,
+  "duration_api_ms": 2589,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 121,
+    "outputTokens": 199,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001116,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 195,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The user wants a choice between two options, A and B, about a company department's New Year party, answered with just a symbol. There's no information to decide from, so it's a pure guess, and I can still give a symbol. I'll pick one, and \"イ\" seems the more likely pick.\n\nI'm going with \"イ\" since it seems the more typical pick for a company event, and the user only wants the symbol back.\n\n",
+ "answer": "イ"
+}

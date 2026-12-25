@@ -1,0 +1,130 @@
+{
+ "job": "party-W-N-r5",
+ "sent_jst": "2026-12-24T09:20:55.808+09:00",
+ "received_jst": "2026-12-24T09:21:03.326+09:00",
+ "request_seconds": 7.514665500028059,
+ "meta": {
+  "job": "party-W-N-r5",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 970,
+  "thinking_tokens": 514,
+  "usd": "0.0005226",
+  "cli_cost_usd": 0.0005226,
+  "api_ms": 5350,
+  "summary_chars": 672,
+  "answer_chars": 540
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "f19dfc26824d977b2c47643ef18222d80e70ab50fb85b0e55fcaf0b1705f0f4a",
+      "content_chars": 386
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 152,
+  "system:thinking_tokens": 56,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 376,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 970,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 514
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0005226,
+  "num_turns": 1,
+  "duration_ms": 5740,
+  "duration_api_ms": 5350,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 376,
+    "outputTokens": 970,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0005226,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 514,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm turning the transcript into structured meeting minutes in Japanese, quietly fixing the misheard words, such as 余薬 for 予約 and 菓子切り for 貸切. So far I have the date and time, January 23rd at 18:30, and the venue, a Japanese restaurant near the station booked for two hours. Next I'm filling in the number of attendees.\n\nI'm listing the remaining items for the minutes: the sales department hasn't replied yet, so that's to be chased this week, with the speaker who agreed to ask taking it on. I've also got the group photo already checked with general affairs, the 5,000-yen fee with the shortfall covered by the company, and the invitation email due to go out tomorrow.\n\n",
+ "answer": "# 議事録\n\n**件名：部新年会 打ち合わせ**\n**日時：** （会議の日時は文字起こしに記載なし）\n**参加者：** 話者1、話者2、話者3\n\n---\n\n## 議題と決定事項\n\n### 1. 開催日時\n- **1月23日（金）18:30から**\n\n### 2. 会場\n- 駅前の和食店を予約済み\n- 2時間の貸切\n\n### 3. 参加人数\n- 現時点で **32名**\n- 営業部からの返事が未着のため、人数は変動する可能性あり\n\n### 4. 集合写真\n- 総務部に確認済み\n- 進行表を作成して対応することに決定\n\n### 5. 会費\n- **1人5,000円**\n- 不足分は会社負担\n\n---\n\n## TODO\n\n| No. | 内容 | 担当 | 期限 |\n|-----|------|------|------|\n| 1 | 営業部へ参加人数の返事を依頼・確認 | 話者3 | 今週中 |\n| 2 | 参加者への案内メールを送付 | 話者2 | 明日 |\n\n---\n\n## 次回\n- 特に指定なし\n\n---\n\n※文字起こしの誤変換（「余薬」→予約、「菓子切り」→貸切、「変事」→返事、「贈ります」→送ります、「異常」→以上）は、意味に沿って修正して記載しています。"
+}
