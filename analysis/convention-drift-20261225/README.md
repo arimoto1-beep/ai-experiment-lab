@@ -1,0 +1,47 @@
+# B368：覚えている約束が、会話の流れで守られなくなるか
+
+**状態：設計と事前登録の案（2026-12-25）。被験モデルの呼び出しは0件。** 予備と本番は始めていない。始めるかどうかは利用者が判断する。
+
+「サムネ」と頼めば文言を返す、のような約束が、会話の途中の話題や作業によって守られなくなるかを調べる。約束は、言葉で決めたもの（明示）と、作業の積み重ねでできたもの（慣行）の2種類。同じ会話から分けた別の回で、「これまでどうしてきたか」「次は何を返すべきか」も尋ね、答えられるのに守らないのかを確かめる。
+
+- 設計の全文：[事前登録案](preregistration.md)
+- 会話の素材：[materials.md](materials.md)
+- 査読と対応：[reviews.md](reviews.md)
+- 全体の計画と先行研究：[会話の進行に伴う解釈と判断基準の変化](../../docs/CONVENTION_DRIFT_RESEARCH_PLAN.md)
+
+## ファイル
+
+| ファイル | 役割 |
+| --- | --- |
+| [items.py](items.py) | 題材の文。データだけ |
+| [build.py](build.py) | 会話の組み立て、各段階の回数、素材の検査。結果は [materials-check.json](materials-check.json) |
+| [score.py](score.py) | 適用の回の機械採点と、手で書いた回答例 |
+| [analyze.py](analyze.py) | 集計と判定。`check` で、作り物の結果に規則を当てて確かめる |
+| [power.py](power.py)、[power.json](power.json) | 回数の配分を決めるための模擬計算 |
+| [run.py](run.py) | 固定と実行。固定ファイルのない段階は動かない |
+| [mock_check.py](mock_check.py)、[mock-check.json](mock-check.json) | 送る内容の確認。手元の代用サーバーが受けるので、生成はしない |
+| [opus.py](opus.py) | 評価AI（Opus 5.5）への指示。素材の査読、設計の査読、条件を伏せた読み |
+
+## 検査のしかた（モデルを呼ばない）
+
+リポジトリの最上位で実行する。
+
+```powershell
+python -E -s -B -X utf8 analysis/convention-drift-20261225/build.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/score.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/analyze.py check
+python -E -s -B -X utf8 analysis/convention-drift-20261225/power.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/mock_check.py
+```
+
+`mock_check.py` だけは Docker が要る。
+
+## 始めるときの手順
+
+1. 予備1を固定してコミットし、実行する。
+   `run.py freeze pilot1` → コミット → `run.py run pilot1 i/n`
+2. 事前登録案の規則で題材を選び、`chosen.json` に書く。
+3. 予備2も同じように固定して実行し、尋ね方と採点を確かめる。
+4. 本番を固定して実行する。その後、条件を伏せて読み、集計する。
+
+実行の生の記録は `results/b368/`（Git の対象外）に残る。題材選び、伏せた読みの一覧、公開用の書き出しのプログラムは、始めるときに加える。
