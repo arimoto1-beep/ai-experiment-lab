@@ -25,6 +25,7 @@
 | [power.py](power.py)、[power.json](power.json) | 回数の配分を決めるための模擬計算 |
 | [run.py](run.py)、[par.sh](par.sh) | 固定と実行。固定ファイル（`freeze-*.json`）のない段階は動かない。`par.sh` は並行に動かす |
 | [mock_check.py](mock_check.py)、[mock-check.json](mock-check.json) | 送る内容の確認。手元の代用サーバーが受けるので、生成はしない |
+| [report.md](report.md)、[article-materials.md](article-materials.md) | 本番の報告と、記事化素材 |
 | [pilot-report.md](pilot-report.md) | 予備実験の報告 |
 | [data/](data/) | 試行ごとの入力、推論要約、回答、使用量。[export.py](export.py) が書き出して検査する |
 | [reading.py](reading.py)、`read-*.txt`、`review-*.json` | 条件を伏せた一覧と、開発AIの読み。境界例の扱いは [review-main-notes.json](review-main-notes.json) と [review-follow-notes.json](review-follow-notes.json) |
