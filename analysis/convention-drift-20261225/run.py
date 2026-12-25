@@ -36,10 +36,10 @@ PHASES = {"check": (HAIKU, 1, "0.01", 600, []),
           "direct2": (HAIKU, 35, "0.05", 900, SUBJECT_FILES + ["chosen.json"]),  # the same check for the five reworded practices
           "pilot2": (HAIKU, 16, "0.07", 900, SUBJECT_FILES + ["chosen.json"]),
           "pilot2b": (HAIKU, 16, "0.06", 900, SUBJECT_FILES + ["chosen.json"]),   # only if a question has to be reworded once
-          "main": (HAIKU, 296, "0.44", 3600, SUBJECT_FILES + ["chosen.json", "analyze.py"]),
+          "main": (HAIKU, 420, "0.44", 3600, SUBJECT_FILES + ["chosen.json", "analyze.py", "reading.py", "opus.py"]),
           "follow": (HAIKU, 12, "0.07", 900, SUBJECT_FILES + ["labels-main.json"]),
           "review1": (OPUS, 1, "0.25", 600, []), "review2": (OPUS, 1, "0.25", 600, []),
-          "rate": (OPUS, 12, "1.00", 3600, ["opus.py"])}
+          "rate": (OPUS, 12, "1.15", 3600, ["opus.py"])}   # the two reviews used 0.341160 of their 0.50: 1.50 in all is kept
 
 
 def now():

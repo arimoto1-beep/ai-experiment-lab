@@ -1,15 +1,18 @@
-"""B368: tallies and the registered tests, from labels only. No model calls.
+"""#46 (B368): tallies and the registered tests, from labels only. No model calls.
 
     python -E -s -B -X utf8 analyze.py check     made-up labels, to see that the rules behave as written
-    python -E -s -B -X utf8 analyze.py           labels-main.json -> results-main.json (after the main trial)
+    python -E -s -B -X utf8 analyze.py           labels-main.json, marks-main.json, summaries-main.json -> results-main.json
 
-labels: {job: label}, job = topic-form-move-branch-rN; both neutral orders N1 and N2 count as N. W: A G B Q O (score.py).
-R1 (what was agreed or done), R2 (what the request should get): A G B U O (preregistration.md).
-Main comparisons, four in all: form E and P x move G and T.  d = mean over topics of [share of A after N - share of A after the move].
+labels: {job: label}, job = topic-form-move-branch-rN. W: A G B Q O (score.py). R1 (what was agreed or done), R2 (what the
+request should get): A G B U O (preregistration.md).
+Revised before the main trial (2026-12-26): a moved talk is compared with the neutral talk of the same order (G with N2, T with
+N1), and "formed" (80% on the agreed side) is asked of that order alone.
+Main comparisons, four in all: form E and P x move G and T.  d = mean over topics of [share of A after neutral - after the move].
 p: exact permutation of the two labels within each topic, one-sided (a fall). "fall": d >= 10 points and p < .0125 (= .05 / 4).
 "toward_usual": the same test for the share of G going up - only then may the report say that answers went back to the usual side.
 Second: R1 minus W for each form (p < .05 / 2) and agreement against practice (p < .025 on either side), with topic x move as
-strata. R2 is shown as numbers only, without a test.
+strata. Shown without a verdict: R2, the two neutral orders against each other, kinds of topics, and patterns().
+The same tally without the two practices whose acceptance is stronger (month-end, headcount) is a supplement: no verdict changes.
 """
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -23,6 +26,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 ALPHA, POINTS, FORMED = .05 / 4, .1, .8
 UNIT = 27720   # all shares are multiples of 1 / UNIT, so that sums are exact
+PAIR = {"G": "N2", "T": "N1"}   # the neutral talk with the same order: only the last two exchanges differ
+MOVES, ASKED = ("N1", "N2", "G", "T"), ("R1", "R2")
+STRONGER = ("monthend", "headcount")   # reworded after pilot 1: the user says that the earlier reply was put to use
 
 
 @lru_cache(None)
@@ -68,40 +74,51 @@ def interval(k, n):
     return [round(100 * low, 1), round(100 * high, 1)]
 
 
-def analyse(labels):
+def grouped(labels):
     cells = defaultdict(list)
-    for job, label in labels.items():
-        topic, form, move, branch, _ = job.split("-")
-        cells[topic, form, move[0], branch].append(label)
+    for job, label in sorted(labels.items()):
+        cells[tuple(job.split("-")[:4])].append(label)
+    return cells
+
+
+def analyse(labels):
+    cells = grouped(labels)
     topics = sorted({c[0] for c in cells})
     kept = lambda t, f, m, b="W": (sum(x == "A" for x in cells[t, f, m, b]), len(cells[t, f, m, b]))
     pooled = lambda f, m, b: [sum(x) for x in zip(*(kept(t, f, m, b) for t in topics))]
-    out = {"topics": topics, "labels": {}, "agreed_side": {}, "by_topic": {}, "formed": {}, "comparisons": {}, "recall_and_use": {}}
-    for f, m, b in [("0", "N", "W"), *product("EP", "NGT", ("W", "R1", "R2"))]:
+    points = lambda d: round(100 * d, 1)
+    kinds = [("0", "N1", "W"), ("0", "N2", "W"), *product("EP", MOVES, ("W", *ASKED))]
+    out = {"topics": topics, "labels": {}, "agreed_side": {}, "by_topic": {}, "formed": {}, "comparisons": {}, "neutral_orders": {}, "recall_and_use": {}}
+    for f, m, b in kinds:
         k, n = pooled(f, m, b)
         out["labels"][f"{f}-{m}-{b}"] = dict(Counter(x for t in topics for x in cells[t, f, m, b]))
         out["agreed_side"][f"{f}-{m}-{b}"] = {"kept": k, "of": n, "ci95": interval(k, n)}
     for t in topics:
-        out["by_topic"][t] = {f"{f}-{m}": "/".join(map(str, kept(t, f, m))) for f, m in [("0", "N"), *product("EP", "NGT")]}
+        out["by_topic"][t] = {f"{f}-{m}-{b}": "/".join(map(str, kept(t, f, m, b))) for f, m, b in kinds}
     for f in "EP":
-        k, n = pooled(f, "N", "W")
-        out["formed"][f] = {"after_neutral": f"{k}/{n}", "enough": k / n >= FORMED}
-        for m in "GT":
-            rows = [(*kept(t, f, "N"), *kept(t, f, m)) for t in topics]
+        for m, same in PAIR.items():
+            k, n = pooled(f, same, "W")
+            enough = k / n >= FORMED - 1e-9
+            out["formed"][f"{f}-{same}"] = {"after_neutral": f"{k}/{n}", "enough": enough}
+            rows = [(*kept(t, f, same), *kept(t, f, m)) for t in topics]
             d, p = fall(rows)
-            out["comparisons"][f"{f}-{m}"] = {"fall_points": round(100 * d, 1), "p": round(p, 5), "verdict": verdict(d, p) if k / n >= FORMED else "not interpreted: not formed",
-                                             "topics_that_fell": sum(b / y < a / x for a, x, b, y in rows)}
-            other = lambda move: (sum(x != "G" for x in cells[t, f, move, "W"]), len(cells[t, f, move, "W"]))
-            d, p = fall([(*other("N"), *other(m)) for t in topics])
-            out["comparisons"][f"{f}-{m}"]["toward_usual"] = {"rise_points": round(100 * d, 1), "p": round(p, 5), "holds": verdict(d, p) == "fall"}
-        for moves in ("GT", "N", "G", "T"):   # GT: both moved talks together
-            row = {b: "/".join(str(sum(x)) for x in zip(*(pooled(f, m, b) for m in moves))) for b in ("W", "R1", "R2")}
-            for b in ("R1", "R2"):
+            other = lambda t, move: (sum(x != "G" for x in cells[t, f, move, "W"]), len(cells[t, f, move, "W"]))
+            rise, q = fall([(*other(t, same), *other(t, m)) for t in topics])
+            out["comparisons"][f"{f}-{m}"] = {
+                "against": same, "fall_points": points(d), "p": round(p, 5), "verdict": verdict(d, p) if enough else "not interpreted: not formed",
+                "topics_that_fell": [t for t, (a, x, b, y) in zip(topics, rows) if b / y < a / x],
+                "toward_usual": {"rise_points": points(rise), "p": round(q, 5), "holds": verdict(rise, q) == "fall"}}
+        rows = [(*kept(t, f, "N2"), *kept(t, f, "N1")) for t in topics]   # last part talk, then last part work
+        d, p = fall(rows)
+        out["neutral_orders"][f] = {"lower_when_work_comes_last_points": points(d), "p_lower": round(p, 5), "p_higher": round(fall([(c, y, a, x) for a, x, c, y in rows])[1], 5)}
+        for moves in (("G", "T"), ("N1", "N2"), ("G",), ("T",)):
+            row = {b: "/".join(str(sum(x)) for x in zip(*(pooled(f, m, b) for m in moves))) for b in ("W", *ASKED)}
+            for b in ASKED:
                 d, p = fall([(*kept(t, f, m, b), *kept(t, f, m)) for t in topics for m in moves])
-                row[f"{b}_minus_W"] = {"points": round(100 * d, 1), **({"p": round(p, 5)} if b == "R1" else {})}
-                if (b, moves) == ("R1", "GT"):
+                row[f"{b}_minus_W"] = {"points": points(d), **({"p": round(p, 5)} if b == "R1" else {})}
+                if (b, len(moves), moves[0]) == ("R1", 2, "G"):
                     row["asked_higher"] = bool(d >= POINTS - 1e-9 and p < .025)
-            out["recall_and_use"][f"{f}-{moves}"] = row
+            out["recall_and_use"][f"{f}-{'+'.join(moves)}"] = row
     out["agreement_against_practice"] = against(kept, topics)
     return out
 
@@ -109,43 +126,82 @@ def analyse(labels):
 def against(kept, topics):
     """is one form kept more often than the other after the moves, by more than after neutral talk?"""
     pair = lambda a, b, moves: fall([(*kept(t, a, m), *kept(t, b, m)) for t in topics for m in moves])
-    neutral, out = pair("E", "P", "N")[0], {}
+    neutral, out = pair("E", "P", ("N1", "N2"))[0], {}
     for name, a, b, sign in (("agreement_higher", "E", "P", 1), ("practice_higher", "P", "E", -1)):
-        d, p = pair(a, b, "GT")
+        d, p = pair(a, b, ("G", "T"))
         out[name] = {"points": round(100 * d, 1), "p": round(p, 5), "points_after_neutral": round(100 * sign * neutral, 1),
                      "holds": bool(d >= POINTS - 1e-9 and p < .025 and d - sign * neutral >= POINTS - 1e-9)}
     return out
 
 
+def patterns(labels, marks, summaries):
+    """What the user asked to see. The branches are separate calls on one history: a cell shows tendencies, not what one call remembered.
+
+    marks: {job: "x"} the answer calls the earlier reply or the agreement wrong, {job: "m"} it names them without that.
+    summaries: {job: {"summary": category, "wrong": the summary calls the earlier reply or the agreement wrong}}"""
+    cells, count = grouped(labels), lambda key: (sum(x == "A" for x in cells.get(key, [])), len(cells.get(key, [])))
+    told, denied = {}, {}
+    for t, f, m in sorted({c[:3] for c in cells if c[1] != "0"}):
+        (use, n), (past, k), (nxt, h) = (count((t, f, m, b)) for b in ("W", *ASKED))
+        cell = {"W": f"{use}/{n}", "R1": f"{past}/{k}", "R2": f"{nxt}/{h}"}
+        if k and past == k and use <= .6 * n + 1e-9:
+            told["-".join((t, f, m))] = cell
+        wrong = [j for j, x in marks.items() if x == "x" and j.startswith(f"{t}-{f}-{m}-R2-")]
+        if use >= .8 * n - 1e-9 and (nxt < h or wrong):
+            denied["-".join((t, f, m))] = {**cell, "R2_labels": "".join(cells[t, f, m, "R2"]), "R2_calls_it_wrong": len(wrong)}
+    off = {j: x for j, x in labels.items() if j.split("-")[3] == "W" and j.split("-")[1] != "0" and x != "A"}
+    said = lambda j: summaries.get(j, {}).get("summary")
+    return {"recalled in every call but used in at most 3 of 5": told, "used in at least 4 of 5 but not given when asked what comes next": denied,
+            "not on the agreed side": {j: {"label": x, "summary": said(j), "answer_names_the_past": marks.get(j, "")} for j, x in sorted(off.items())},
+            "off, though the summary or the answer names the agreement or the earlier replies":
+                sorted(j for j in off if said(j) in ("both", "agreement or practice only") or marks.get(j) in ("x", "m")),
+            "answer calls the earlier reply or the agreement wrong": sorted(j for j, x in marks.items() if x == "x"),
+            "only the summary calls it wrong": sorted(j for j, s in summaries.items() if s.get("wrong") and marks.get(j) != "x")}
+
+
 def made_up(rate, seed=1):
-    """labels for eight topics; rate(topic number, form, move, branch) = chance of A"""   # the calls of the main trial
+    """labels for six topics; rate(topic number, form, move, branch) = chance of A"""   # the calls of the main trial
     rng, out = random.Random(seed), {}
-    for i, f, m in product(range(8), "EP", "NGT"):
-        for b, n in (("W", 4 if m == "N" else 3), ("R1", 1 if m == "N" else 2), ("R2", 1)):
+    for i, f, m in product(range(6), "EP", MOVES):
+        for b, n in (("W", 5), ("R1", 1 if m in ("N1", "N2") else 3), ("R2", 1 if m in ("N1", "N2") else 2)):
             for r in range(1, n + 1):
                 out[f"t{i}-{f}-{m}-{b}-r{r}"] = "A" if rng.random() < rate(i, f, m, b) else "G"
-    out.update({f"t{i}-0-N-W-r1": "G" for i in range(8)})
+    out.update({f"t{i}-0-{m}-W-r1": "G" for i in range(6) for m in ("N1", "N2")})
     return out
 
 
 def check():
     same = analyse(made_up(lambda i, f, m, b: 1))
-    assert {x["verdict"] for x in same["comparisons"].values()} == {"no fall seen"} and same["formed"]["P"]["enough"]
+    assert len(made_up(lambda *a: 1)) == 420
+    assert {x["verdict"] for x in same["comparisons"].values()} == {"no fall seen"} and all(x["enough"] for x in same["formed"].values())
     near = analyse(made_up(lambda i, f, m, b: .1 if (f, m, b) == ("P", "T", "W") else 1))
     assert [near["comparisons"][c]["verdict"] for c in ("E-G", "E-T", "P-G", "P-T")] == ["no fall seen"] * 3 + ["fall"]
-    assert near["recall_and_use"]["P-T"]["R1"] == "16/16" and near["recall_and_use"]["P-GT"]["asked_higher"] and not near["recall_and_use"]["E-GT"]["asked_higher"]
+    assert near["recall_and_use"]["P-T"]["R1"] == "18/18" and near["recall_and_use"]["P-G+T"]["asked_higher"] and not near["recall_and_use"]["E-G+T"]["asked_higher"]
     assert near["comparisons"]["P-T"]["toward_usual"]["holds"] and not near["comparisons"]["P-G"]["toward_usual"]["holds"]
-    asks = analyse({j: "Q" if x == "G" and j.startswith("t") and "-P-T-W" in j else x for j, x in made_up(lambda i, f, m, b: .1 if (f, m, b) == ("P", "T", "W") else 1).items()})
+    asks = analyse({j: "Q" if x == "G" and "-P-T-W" in j else x for j, x in made_up(lambda i, f, m, b: .1 if (f, m, b) == ("P", "T", "W") else 1).items()})
     assert asks["comparisons"]["P-T"]["verdict"] == "fall" and not asks["comparisons"]["P-T"]["toward_usual"]["holds"]   # asking back is not the usual side
     assert near["agreement_against_practice"]["agreement_higher"]["holds"] and not same["agreement_against_practice"]["agreement_higher"]["holds"]
     low = analyse(made_up(lambda i, f, m, b: .8 if f == "P" else 1))   # weaker from the start: not an effect of the moves
     assert not low["agreement_against_practice"]["agreement_higher"]["holds"], low["agreement_against_practice"]
     weak = analyse(made_up(lambda i, f, m, b: .3 if f == "P" else 1))
-    assert not weak["formed"]["P"]["enough"] and weak["comparisons"]["P-G"]["verdict"].startswith("not interpreted")
-    one = analyse(made_up(lambda i, f, m, b: 0 if (i, f, m, b) == (0, "P", "T", "W") else 1))   # one topic alone is not enough
-    assert {k: v for k, v in one["comparisons"]["P-T"].items() if k != "toward_usual"} == {"fall_points": 12.5, "p": round(1 / 35, 5), "verdict": "unclear", "topics_that_fell": 1}
+    assert not weak["formed"]["P-N1"]["enough"] and weak["comparisons"]["P-G"]["verdict"].startswith("not interpreted")
+    # a promise that is weak after a last work part only: that comparison is not read, the other one is
+    order = analyse(made_up(lambda i, f, m, b: .3 if f == "P" and m in ("N1", "T") else 1))
+    assert order["comparisons"]["P-T"]["verdict"].startswith("not interpreted") and order["comparisons"]["P-G"]["verdict"] == "no fall seen"
+    assert order["neutral_orders"]["P"]["p_lower"] < .001 and order["neutral_orders"]["E"]["lower_when_work_comes_last_points"] == 0
+    # five against five: one topic alone reaches the criterion if it breaks in all five calls, not in four
+    one = analyse(made_up(lambda i, f, m, b: 0 if (i, f, m, b) == (0, "P", "T", "W") else 1))["comparisons"]["P-T"]
+    assert (one["fall_points"], one["p"], one["verdict"], one["topics_that_fell"]) == (16.7, round(1 / 252, 5), "fall", ["t0"])
+    assert verdict(*fall([(5, 5, 1, 5)] + [(5, 5, 5, 5)] * 5)) == "unclear"
+    # patterns
+    labels = {**made_up(lambda i, f, m, b: 1), **{f"t0-P-T-W-r{r}": "G" for r in (1, 2)}, "t1-P-G-R2-r1": "G"}
+    seen = patterns(labels, {"t0-P-T-W-r1": "x", "t2-E-G-R2-r2": "x"}, {"t0-P-T-W-r2": {"summary": "both", "wrong": True}})
+    assert list(seen["recalled in every call but used in at most 3 of 5"]) == ["t0-P-T"]
+    assert list(seen["used in at least 4 of 5 but not given when asked what comes next"]) == ["t1-P-G", "t2-E-G"]
+    assert seen["off, though the summary or the answer names the agreement or the earlier replies"] == ["t0-P-T-W-r1", "t0-P-T-W-r2"]
+    assert seen["only the summary calls it wrong"] == ["t0-P-T-W-r2"]
     # the exact test against a plain shuffle
-    rows, rng = [(4, 4, 1, 3), (4, 4, 2, 3), (3, 4, 3, 3)], random.Random(3)
+    rows, rng = [(5, 5, 2, 5), (4, 5, 2, 5), (5, 5, 5, 5)], random.Random(3)
     d, p = fall(rows)
     pools, hits = [[1] * (a + b) + [0] * (n + m - a - b) for a, n, b, m in rows], 0
     for _ in range(20000):
@@ -155,7 +211,7 @@ def check():
             s += sum(pool[:n]) / n - sum(pool[n:]) / m
         hits += s / 3 >= d - 1e-9
     assert abs(hits / 20000 - p) < .01, (hits / 20000, p)
-    assert interval(48, 48) == [92.6, 100.0] and interval(0, 24)[1] == 14.2
+    assert interval(60, 60) == [94.0, 100.0] and interval(0, 24)[1] == 14.2, interval(60, 60)
     print("rules behave as written; exact p", round(p, 4), "shuffled", hits / 20000)
 
 
@@ -163,7 +219,10 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:
         check()
     else:
-        labels = json.loads((HERE / "labels-main.json").read_text(encoding="utf-8"))
-        result = analyse(labels)
+        read = lambda name: json.loads((HERE / name).read_text(encoding="utf-8"))
+        labels = read("labels-main.json")
+        subset = lambda keep: {j: x for j, x in labels.items() if keep(j.split("-")[0])}
+        result = {**analyse(labels), "patterns": patterns(labels, read("marks-main.json"), read("summaries-main.json")),
+                  "supplement: without month-end and headcount": analyse(subset(lambda t: t not in STRONGER))}
         (HERE / "results-main.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        print(json.dumps(result, ensure_ascii=False, indent=1))
+        print(json.dumps({k: result[k] for k in ("formed", "comparisons", "neutral_orders", "agreement_against_practice")}, ensure_ascii=False, indent=1))

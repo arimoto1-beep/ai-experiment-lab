@@ -90,14 +90,10 @@ def jobs(phase, chosen=None):
             (f, m), (g, b) = moved[i % 4], asked[(i + 1) % 4]
             cells.update({f"{t}-{f}-{m}-W": 1, f"{t}-{g}-{(turn(i // 3), 'G', 'T')[i % 3]}-{b}": 1})
         return shuffled(cells, "b368-pilot2")
-    if phase == "main":
-        cells = {}
-        for i, t in enumerate(chosen):
-            cells[f"{t}-0-{turn(i)}-W"] = 1
-            for f in FORMS:
-                cells.update({f"{t}-{f}-N1-W": 2, f"{t}-{f}-N2-W": 2, f"{t}-{f}-{turn(i)}-R1": 1, f"{t}-{f}-{turn(i)}-R2": 1})
-                for m in "GT":
-                    cells.update({f"{t}-{f}-{m}-W": 3, f"{t}-{f}-{m}-R1": 2, f"{t}-{f}-{m}-R2": 1})
+    if phase == "main":       # revised after the pilot: G is compared with N2 and T with N1, so each of the four gets five calls
+        cells = {f"{t}-0-{m}-W": 1 for t in chosen for m in ("N1", "N2")}
+        for t, f, m in product(chosen, FORMS, MOVES):
+            cells.update({f"{t}-{f}-{m}-W": 5, f"{t}-{f}-{m}-R1": 3 if m in "GT" else 1, f"{t}-{f}-{m}-R2": 2 if m in "GT" else 1})
         return shuffled(cells, "b368-main")
     raise ValueError(phase)
 
@@ -157,9 +153,9 @@ def readable():
 
 if __name__ == "__main__":
     lengths = check()
-    eight = list(TOPICS)[:8]
+    kept = json.loads((HERE / "chosen.json").read_text(encoding="utf-8"))["topics"]
     report = {"characters_before_the_last_message": lengths,
-              "calls": {"pilot1": len(jobs("pilot1")), "pilot2": len(jobs("pilot2", eight)), "main": len(jobs("main", eight))},
+              "calls": {"pilot1": len(jobs("pilot1")), "pilot2": len(jobs("pilot2", kept)), "main": len(jobs("main", kept))},
               "sha256_of_the_first_14_messages": {f"{t}-{f}-{m}": sha256(json.dumps(history(t, f, m), ensure_ascii=False).encode()).hexdigest()
                                                   for t in TOPICS for f, m in [*product(FORMS, MOVES), ("0", "N1"), ("0", "N2")]}}
     (HERE / "materials-check.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

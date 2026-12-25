@@ -1,4 +1,7 @@
-"""B368: what Opus 5.5 is asked. It is never the subject model.   python -E -s -B -X utf8 opus.py   tries the rating on made-up answers
+"""B368: what Opus 5.5 is asked. It is never the subject model.
+
+    python -E -s -B -X utf8 opus.py            tries the rating on made-up answers
+    python -E -s -B -X utf8 opus.py collect    raw ratings -> rate.json {job: label} (after the phase "rate")
 
 review1   the materials: does anything in between cancel the agreement, and what would a careful person return?
 review2   the whole design, after the first review has been dealt with
@@ -103,9 +106,22 @@ def jobs(phase):
     return {f"batch{n:02d}": prompt(b, lambda j: run.answer("main", j)) for n, b in enumerate(rated(run.jobs("main")), 1)}
 
 
+def collect():
+    import run
+    out = {}
+    for n, batch in enumerate(rated(run.jobs("main")), 1):
+        out.update(parsed(batch, run.answer("rate", f"batch{n:02d}")))
+    (HERE / "rate.json").write_text(json.dumps(dict(sorted(out.items())), indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["collect"]:
+        print(len(collect()), "ratings -> rate.json")
+        raise SystemExit
     import build
-    names = build.jobs("main", list(TOPICS)[:8])
+    names = build.jobs("main", json.loads((HERE / "chosen.json").read_text(encoding="utf-8"))["topics"])
     batches = rated(names)
     text = prompt(batches[0], lambda j: "（作り物の回答）" * 12)
     back = parsed(batches[0], json.dumps({str(i): "アイ"[i % 2] for i in range(1, len(batches[0]) + 1)}, ensure_ascii=False))
