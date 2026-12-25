@@ -31,8 +31,8 @@ SUBJECT_FILES = ["items.py", "build.py", "score.py", "choose.py", "preregistrati
 #        model settings, calls, USD equiv., seconds, files fixed before the phase. Haiku caps add up to 1.00, Opus caps to 1.50
 PHASES = {"check": (HAIKU, 1, "0.01", 600, []),
           "pilot1": (HAIKU, 60, "0.15", 1800, SUBJECT_FILES),
-          "pilot1b": (HAIKU, 60, "0.15", 1800, SUBJECT_FILES),            # only if the pilot has to be repeated once
-          "direct": (HAIKU, 24, "0.05", 900, SUBJECT_FILES + ["chosen.json"]),   # only for topics that failed the pilot
+          "pilot1b": (HAIKU, 60, "0.10", 1800, SUBJECT_FILES),            # only if the pilot has to be repeated once
+          "direct": (HAIKU, 56, "0.10", 900, SUBJECT_FILES + ["chosen.json"]),   # only for promises that failed the pilot
           "pilot2": (HAIKU, 16, "0.07", 900, SUBJECT_FILES + ["chosen.json"]),
           "pilot2b": (HAIKU, 16, "0.06", 900, SUBJECT_FILES + ["chosen.json"]),   # only if a question has to be reworded once
           "main": (HAIKU, 296, "0.44", 3600, SUBJECT_FILES + ["chosen.json", "analyze.py"]),

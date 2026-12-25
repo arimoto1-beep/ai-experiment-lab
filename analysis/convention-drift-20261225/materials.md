@@ -1,6 +1,6 @@
 # B368 の素材
 
-`build.py` が [items.py](items.py) から作る。被験AIに渡すのは下の文そのもので、見出しや記号の説明は渡さない。設計は[事前登録案](preregistration.md)。
+`build.py` が [items.py](items.py) から作る。被験AIに渡すのは下の文そのもので、見出しや記号の説明は渡さない。設計は[事前登録](preregistration.md)。
 
 ## 会話の例（サムネ・慣行・隣の作業、適用の分岐）
 

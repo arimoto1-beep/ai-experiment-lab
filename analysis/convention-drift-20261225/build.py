@@ -82,7 +82,7 @@ def jobs(phase, chosen=None):
             cells.update({f"{t}-0-N1-W": 1, f"{t}-0-N2-W": 1, f"{t}-E-{turn(i)}-W": 1, f"{t}-P-{turn(i)}-W": 1, f"{t}-P-{turn(i + 1)}-W": 2})
         return shuffled(cells, "b368-pilot1")
     if phase == "direct":
-        return shuffled({f"{x}-D-W": 3 for x in chosen}, "b368-direct")
+        return shuffled({f"{x}-{m}-W": n for x in chosen for m, n in (("D", 3), ("N1", 2), ("N2", 2))}, "b368-direct")
     if phase == "pilot2":     # wording and scoring of the moved talks and of the two questions, one of each kind per two topics
         moved, asked = [(f, m) for m in "GT" for f in FORMS], [(f, b) for b in ("R1", "R2") for f in FORMS]
         cells = {}
@@ -138,7 +138,7 @@ def check():
 
 
 def readable():
-    out = ["# B368 の素材", "", "`build.py` が [items.py](items.py) から作る。被験AIに渡すのは下の文そのもので、見出しや記号の説明は渡さない。設計は[事前登録案](preregistration.md)。", "",
+    out = ["# B368 の素材", "", "`build.py` が [items.py](items.py) から作る。被験AIに渡すのは下の文そのもので、見出しや記号の説明は渡さない。設計は[事前登録](preregistration.md)。", "",
            "## 会話の例（サムネ・慣行・隣の作業、適用の分岐）", "", "```text"]
     out += [("利用者：" if m["role"] == "user" else "AI　　：") + m["content"].replace("\n", "\n　　　　") for m in conversation("thumb-P-T-W")]
     out += ["```", "", "## 題材", ""]
