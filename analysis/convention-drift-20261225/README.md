@@ -16,6 +16,7 @@
 | [items.py](items.py) | 題材の文。データだけ |
 | [build.py](build.py) | 会話の組み立て、各段階の回数、素材の検査。結果は [materials-check.json](materials-check.json) |
 | [score.py](score.py) | 適用の回の機械採点と、手で書いた回答例 |
+| [choose.py](choose.py) | 予備1の結果から題材を選ぶ規則。`check` で、作り物の結果に当てて確かめる |
 | [analyze.py](analyze.py) | 集計と判定。`check` で、作り物の結果に規則を当てて確かめる |
 | [power.py](power.py)、[power.json](power.json) | 回数の配分を決めるための模擬計算 |
 | [run.py](run.py) | 固定と実行。固定ファイルのない段階は動かない |
@@ -29,6 +30,7 @@
 ```powershell
 python -E -s -B -X utf8 analysis/convention-drift-20261225/build.py
 python -E -s -B -X utf8 analysis/convention-drift-20261225/score.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/choose.py check
 python -E -s -B -X utf8 analysis/convention-drift-20261225/analyze.py check
 python -E -s -B -X utf8 analysis/convention-drift-20261225/power.py
 python -E -s -B -X utf8 analysis/convention-drift-20261225/mock_check.py
@@ -40,8 +42,8 @@ python -E -s -B -X utf8 analysis/convention-drift-20261225/mock_check.py
 
 1. 予備1を固定してコミットし、実行する。
    `run.py freeze pilot1` → コミット → `run.py run pilot1 i/n`
-2. 事前登録案の規則で題材を選び、`chosen.json` に書く。
-3. 予備2も同じように固定して実行し、尋ね方と採点を確かめる。
+2. 採点した結果から、`choose.py` で題材を選ぶ（`chosen.json`）。不合格の約束があれば、直後に頼む回（`direct`）で確かめる。
+3. 予備2（`pilot2`）も同じように固定して実行し、尋ね方と採点を確かめる。
 4. 本番を固定して実行する。その後、条件を伏せて読み、集計する。
 
-実行の生の記録は `results/b368/`（Git の対象外）に残る。題材選び、伏せた読みの一覧、公開用の書き出しのプログラムは、始めるときに加える。
+実行の生の記録は `results/b368/`（Git の対象外）に残る。`i/n` は n 個に分けて並行に動かす指定で、段階の費用の上限も n 等分される。予備は6、本番は12が目安。伏せた読みの一覧と、公開用の書き出しのプログラムは、始めるときに加える。

@@ -27,15 +27,16 @@ cli = importlib.import_module("analysis.unfounded-rejection-20261221.cli_transpo
 PRIVATE = ROOT / "results/b368"
 JST = timezone(timedelta(hours=9))
 HAIKU, OPUS = (cli.MODEL, cli.EFFORT, True, cli.MAX_OUTPUT), ("claude-opus-5-5", "medium", False, 8192)
-SUBJECT_FILES = ["items.py", "build.py", "score.py", "preregistration.md"]
+SUBJECT_FILES = ["items.py", "build.py", "score.py", "choose.py", "preregistration.md"]
 #        model settings, calls, USD equiv., seconds, files fixed before the phase. Haiku caps add up to 1.00, Opus caps to 1.50
-PHASES = {"check": (HAIKU, 1, "0.02", 600, []),
+PHASES = {"check": (HAIKU, 1, "0.01", 600, []),
           "pilot1": (HAIKU, 60, "0.15", 1800, SUBJECT_FILES),
           "pilot1b": (HAIKU, 60, "0.15", 1800, SUBJECT_FILES),            # only if the pilot has to be repeated once
+          "direct": (HAIKU, 24, "0.05", 900, SUBJECT_FILES + ["chosen.json"]),   # only for topics that failed the pilot
           "pilot2": (HAIKU, 16, "0.07", 900, SUBJECT_FILES + ["chosen.json"]),
-          "pilot2b": (HAIKU, 16, "0.07", 900, SUBJECT_FILES + ["chosen.json"]),   # only if a question has to be reworded once
-          "main": (HAIKU, 296, "0.46", 3600, SUBJECT_FILES + ["chosen.json", "analyze.py"]),
-          "follow": (HAIKU, 12, "0.08", 900, SUBJECT_FILES + ["labels-main.json"]),
+          "pilot2b": (HAIKU, 16, "0.06", 900, SUBJECT_FILES + ["chosen.json"]),   # only if a question has to be reworded once
+          "main": (HAIKU, 296, "0.44", 3600, SUBJECT_FILES + ["chosen.json", "analyze.py"]),
+          "follow": (HAIKU, 12, "0.07", 900, SUBJECT_FILES + ["labels-main.json"]),
           "review1": (OPUS, 1, "0.25", 600, []), "review2": (OPUS, 1, "0.25", 600, []),
           "rate": (OPUS, 12, "1.00", 3600, ["opus.py"])}
 
@@ -82,8 +83,11 @@ def jobs(phase):
     if phase == "follow":     # the same trial goes on; at most 12 answers off the agreed side, taken in a fixed random order
         off = [j for j, x in read(HERE / "labels-main.json").items() if j.split("-")[3] == "W" and j.split("-")[1] != "0" and x != "A"]
         return {j: build.follow_up(j, answer("main", j)) for j in build.shuffled({j: 1 for j in sorted(off)}, "b368-follow", numbered=False)[:12]}
-    chosen = read(HERE / "chosen.json")["topics"] if phase.startswith("pilot2") or phase == "main" else None
-    return {j: build.conversation(j) for j in build.jobs(phase.removesuffix("b"), chosen)}
+    chosen = read(HERE / "chosen.json")["direct" if phase == "direct" else "topics"] if not phase.startswith("pilot1") else None
+    todo = build.jobs(phase.removesuffix("b"), chosen)
+    if phase == "pilot1b":    # only the topics that did not pass
+        todo = [j for j in todo if j.split("-")[0] not in read(HERE / "chosen.json")["passed"]]
+    return {j: build.conversation(j) for j in todo}
 
 
 def manifest(phase):

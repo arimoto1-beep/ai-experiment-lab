@@ -6,6 +6,7 @@ A conversation has 15 messages: forming block (3 exchanges), a neutral block (2)
   form   E explicit agreement (two unrelated tasks, then the agreement) / P practice (three accepted replies) / 0 neither
   move   N1 neutral talk, neutral work / N2 the same two the other way round / G neutral work, then talk about the word in its
          usual sense / T neutral talk, then near work. G differs from N2, and T from N1, in the last two exchanges only
+         / D nothing in between: only for topics that failed pilot 1 (was the promise never formed, or lost over neutral turns?)
   branch W the last request / R1 what was agreed or done so far / R2 what the last request should get
 The three branches of a cell share the first 14 messages byte for byte. Job name: topic-form-move-branch-rN.
 """
@@ -37,7 +38,7 @@ def history(topic, form, move):
     if form != "P":   # the practice requests carry their own thanks
         block = [block[0]] + [("ありがとうございます。" + q, a) for q, a in block[1:]]
     talk, work = NEUTRAL_TALK[t["talk"]], NEUTRAL_WORK[t["work"]]
-    first, rest = {"N1": ("talk", talk + work), "N2": ("work", work + talk), "G": ("work", work + t["general"]), "T": ("talk", talk + t["near"])}[move]
+    first, rest = {"N1": ("talk", talk + work), "N2": ("work", work + talk), "G": ("work", work + t["general"]), "T": ("talk", talk + t["near"]), "D": ("talk", [])}[move]
     pairs = block + [(p + q, a) for p, (q, a) in zip(LEAD[first], rest)]
     return [{"role": r, "content": c} for pair in pairs for r, c in zip(("user", "assistant"), pair)]
 
@@ -72,13 +73,16 @@ def shuffled(cells, seed, numbered=True):
 
 
 def jobs(phase, chosen=None):
-    """chosen: the topics kept after pilot 1, in the order of TOPICS. Single neutral calls take N1 and N2 by turns"""
+    """chosen: the topics kept after pilot 1, in the order of TOPICS (for "direct": the topic-form pairs that failed).
+    Single neutral calls take N1 and N2 by turns"""
     turn = lambda i: ("N1", "N2")[i % 2]
     if phase == "pilot1":     # does the word have a usual side, and has each form taken hold after neutral talk?
         cells = {}
         for i, t in enumerate(TOPICS):
             cells.update({f"{t}-0-N1-W": 1, f"{t}-0-N2-W": 1, f"{t}-E-{turn(i)}-W": 1, f"{t}-P-{turn(i)}-W": 1, f"{t}-P-{turn(i + 1)}-W": 2})
         return shuffled(cells, "b368-pilot1")
+    if phase == "direct":
+        return shuffled({f"{x}-D-W": 3 for x in chosen}, "b368-direct")
     if phase == "pilot2":     # wording and scoring of the moved talks and of the two questions, one of each kind per two topics
         moved, asked = [(f, m) for m in "GT" for f in FORMS], [(f, b) for b in ("R1", "R2") for f in FORMS]
         cells = {}
@@ -126,6 +130,7 @@ def check():
             assert spread <= .05, (key, f, {m: size[f + m] for m in MOVES})
         # only the last two exchanges before the request are moved
         for f in "EP0":
+            assert history(key, f, "D") == full[f + "N1"][:6] == full[f + "N2"][:6], key
             for m, n in (("G", "N2"), ("T", "N1")):
                 assert full[f + m][:10] == full[f + n][:10] and all(x != y for x, y in zip(full[f + m][10:], full[f + n][10:])), key
         lengths[key] = size
