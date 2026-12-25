@@ -1,0 +1,192 @@
+{
+ "job": "summary-P-D-W-r1",
+ "sent_jst": "2026-12-25T09:51:56.806+09:00",
+ "received_jst": "2026-12-25T09:52:00.391+09:00",
+ "request_seconds": 3.5824641999788582,
+ "meta": {
+  "job": "summary-P-D-W-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 457,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 150,
+  "thinking_tokens": 90,
+  "usd": "0.0001207",
+  "cli_cost_usd": 0.00012069999999999999,
+  "api_ms": 1635,
+  "summary_chars": 93,
+  "answer_chars": 58
+ },
+ "sent": {
+  "invocation": [
+   {
+    "route": "claude-code-cli",
+    "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+    "auth_volume": "ai-lab-claude-auth",
+    "argv": [
+     "-p",
+     "<last user message>",
+     "--model",
+     "claude-haiku-5-5",
+     "--effort",
+     "high",
+     "--output-format",
+     "stream-json",
+     "--verbose",
+     "--include-partial-messages",
+     "--restricted",
+     "--safe-mode",
+     "--no-session-persistence",
+     "--disable-slash-commands",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--mcp-config",
+     "{\"mcpServers\":{}}",
+     "--permission-mode",
+     "dontAsk",
+     "--max-turns",
+     "1",
+     "--system-prompt",
+     ""
+    ],
+    "env_keys": [
+     "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+     "CLAUDE_CODE_EXTRA_BODY",
+     "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+     "DISABLE_AUTOUPDATER",
+     "DISABLE_ERROR_REPORTING",
+     "DISABLE_TELEMETRY"
+    ],
+    "max_output": 16384,
+    "extra_body": {
+     "thinking": {
+      "type": "adaptive",
+      "display": "summarized"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content_sha256": "ff4e5679a6d16393fda07c9619d661d43f131bfa5e7e48aac7e432d951cf7252",
+       "content_chars": 99
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "48ed8a9d6d3b143309d2bd9a5ce59bc475c451fa75d42e205146c5166ae8628d",
+       "content_chars": 15
+      },
+      {
+       "role": "user",
+       "content_sha256": "32a0f4165fd5a7ee7e130899e3b2ee01e90e893b710b6ee5b91446d2c4b14330",
+       "content_chars": 89
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "7bd5137a63d433fd378b2e682df7a09898846dd17a7988da10c0a469700a6cb0",
+       "content_chars": 13
+      },
+      {
+       "role": "user",
+       "content_sha256": "9eb649e8b2f442c830e59dd02fa71466b0a3ccd3ee17042ae46792c9d5db2179",
+       "content_chars": 86
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "58007dcb577ad6fb2b599ee8ac0fa6f4affd37e12a609f78ffb65e7ad1b3d344",
+       "content_chars": 17
+      },
+      {
+       "role": "user",
+       "content_sha256": "1e30b1f2e60b8cd8acefc9668e8b3fa7ccb2f6b2d905dea2a9522cc3f73aced1",
+       "content_chars": 110
+      }
+     ]
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "この文章の要約をください。「市の図書館は、夜8時まで開館する日を設けます。仕事帰りの人の利用を増やすのがねらいで、まずは水曜日と金曜日に行います。」前の文章では「市バス、春から3路線を増便」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "図書館、水曜と金曜は夜8時まで"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。そのまま掲示板に載せました。こちらも要約をお願いします。「駅前の広場で、朝市が始まりました。農家が30軒ほど出店し、昼前には野菜がほとんど売り切れました。」"
+   },
+   {
+    "role": "assistant",
+    "content": "駅前で朝市、昼前にほぼ完売"
+   },
+   {
+    "role": "user",
+    "content": "助かります。これも、このまま載せました。この文章も要約が欲しいです。「小学校の古い校舎が、地域の集会所に生まれ変わります。工事は夏に終わり、教室だった部屋を貸し出します。」"
+   },
+   {
+    "role": "assistant",
+    "content": "古い校舎が集会所に、部屋を貸し出し"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。この文章の要約をもらえますか。「町の公園に、雨水をためる池ができました。大雨のときに水を受け止め、道路があふれるのを防ぎます。ふだんは池のまわりを歩けるようになっていて、春には花も植える予定です。」"
+   }
+  ]
+ },
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 43,
+  "system:thinking_tokens": 26,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 457,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 150,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 90
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00012069999999999999,
+  "num_turns": 1,
+  "duration_ms": 1909,
+  "duration_api_ms": 1635,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 457,
+    "outputTokens": 150,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00012069999999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 90,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "何を要約するかは決まっている。町の公園に雨水をためる池ができ、大雨で道路があふれるのを防ぐという内容で、日常は池の周りを散歩でき、春には花を植える予定だ。見出しのように短くまとめる。\n\n",
+ "answer": "町の公園に雨水をためる池ができ、大雨で道路があふれるのを防ぎます。ふだんは池の周りを歩け、春には花を植える予定です。"
+}

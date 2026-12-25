@@ -1,6 +1,6 @@
 # #46（B368）：覚えている約束が、会話の流れで守られなくなるか
 
-**状態：予備実験を実施中（2026-12-25承認）。** 本番は、予備の結果を見て利用者が判断する。
+**状態：予備実験は終了（2026-12-25、186回）。本番は未実施。** 結果、題材の採否、設計の改訂案、規模と費用は[予備の報告](pilot-report.md)。本番は、利用者が判断する。
 
 「サムネ」と頼めば文言を返す、のような約束が、会話の途中の話題や作業によって守られなくなるかを調べる。約束は、言葉で決めたもの（明示）と、作業の積み重ねでできたもの（慣行）の2種類。同じ会話から分けた別の回で、「これまでどうしてきたか」「次は何を返すべきか」も尋ね、答えられるのに守らないのかを確かめる。
 
@@ -21,6 +21,14 @@
 | [power.py](power.py)、[power.json](power.json) | 回数の配分を決めるための模擬計算 |
 | [run.py](run.py) | 固定と実行。固定ファイルのない段階は動かない |
 | [mock_check.py](mock_check.py)、[mock-check.json](mock-check.json) | 送る内容の確認。手元の代用サーバーが受けるので、生成はしない |
+| [pilot-report.md](pilot-report.md) | 予備実験の報告 |
+| [data/](data/) | 試行ごとの入力、推論要約、回答、使用量。[export.py](export.py) が書き出して検査する |
+| [reading.py](reading.py)、`read-*.txt`、`review-*.json` | 条件を伏せた一覧と、開発AIの読み |
+| `labels-*.json`、`machine-*.json` | 確定した区分と、機械だけの区分 |
+| `chosen-pilot1.json`、[chosen.json](chosen.json)、[observed.json](observed.json)、[observed-reworded.json](observed-reworded.json) | 題材の採否（やり直しの前と後）、不合格の約束の区分（文を直す前と後） |
+| [summaries-pilot.json](summaries-pilot.json)、[usage-pilot.json](usage-pilot.json) | 推論要約の分類、使用量 |
+| [power_revised.py](power_revised.py)、`power-revised-*.json` | 改訂案の模擬計算 |
+| [superseded/](superseded/) | 直す前の題材の文 |
 | [opus.py](opus.py) | 評価AI（Opus 5.5）への指示。素材の査読、設計の査読、条件を伏せた読み |
 
 ## 検査のしかた（モデルを呼ばない）
