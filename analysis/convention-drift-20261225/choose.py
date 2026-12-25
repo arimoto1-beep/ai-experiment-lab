@@ -74,9 +74,11 @@ if __name__ == "__main__":
         check()
         raise SystemExit
     labels = json.loads((HERE / "labels-pilot1.json").read_text(encoding="utf-8"))
-    if sys.argv[1:] == ["observe"]:
-        result = observe(labels, json.loads((HERE / "labels-direct.json").read_text(encoding="utf-8")))
-        (HERE / "observed.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if sys.argv[1:2] == ["observe"]:   # observe: the first wording; observe 2: the five reworded practices
+        first = sys.argv[2:] != ["2"]
+        pilot = labels if first else json.loads((HERE / "labels-pilot1b.json").read_text(encoding="utf-8"))
+        result = observe(pilot, json.loads((HERE / ("labels-direct.json" if first else "labels-direct2.json")).read_text(encoding="utf-8")))
+        (HERE / ("observed.json" if first else "observed-reworded.json")).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     else:
         again = HERE / "labels-pilot1b.json"
         if again.exists():   # the repeated topics replace their first round as a whole
