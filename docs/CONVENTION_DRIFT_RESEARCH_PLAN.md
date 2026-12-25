@@ -1,6 +1,6 @@
 # 会話の進行に伴うAIの解釈・判断基準の変化の研究計画
 
-2026-12-25 JST · [REQ-009](EXPERIMENT_REQUESTS.md#req-009-会話の進行に伴うaiの解釈と判断基準の変化) · [バックログ](../BACKLOG.md#会話の進行に伴う解釈と判断基準の変化) · 状態：**計画は承認済み。最初の実験 B368 は事前登録案まで作成。2026-12-25に `main` への統合と、予備実験の開始が承認された。本番は、予備の結果を見て別に判断する。**
+2026-12-25 JST · [REQ-009](EXPERIMENT_REQUESTS.md#req-009-会話の進行に伴うaiの解釈と判断基準の変化) · [バックログ](../BACKLOG.md#会話の進行に伴う解釈と判断基準の変化) · 状態：**計画は承認済み。最初の実験 B368 は事前登録案まで作成。2026-12-25に `main` への統合と、予備実験の開始が承認された。予備は同日に終え、2026-12-26に結果を確定した。本番は、予備の結果を見て別に判断する。**
 
 ## 要点
 
@@ -177,6 +177,8 @@ H1〜H7は、「何が起きたか」と「何がそうさせたか」の2段に
 **問い：言葉で決めた約束と、作業の積み重ねでできた慣行は、途中の会話の内容だけで守られなくなるか。そのとき、尋ねれば答えられるか。**
 
 設計の全文は[事前登録案](https://github.com/arimoto1-beep/ai-experiment-lab/blob/experiment/b368-convention-drift/analysis/convention-drift-20261225/preregistration.md)、使う会話は[素材の一覧](https://github.com/arimoto1-beep/ai-experiment-lab/blob/experiment/b368-convention-drift/analysis/convention-drift-20261225/materials.md)（どちらも実験ブランチ）。要点だけを示す。
+
+**2026-12-26 追記。** この節の題材数・回数・費用は、予備の前の計画のまま残してある。予備を受けた改訂案（6題材、本番420回、上限は同じ）は、[予備の報告](../analysis/convention-drift-20261225/pilot-report.md#設計変更の必要性)にある。
 
 | 決めたこと | 内容 |
 | --- | --- |

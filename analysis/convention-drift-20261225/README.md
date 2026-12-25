@@ -1,6 +1,6 @@
 # #46（B368）：覚えている約束が、会話の流れで守られなくなるか
 
-**状態：予備実験は終了（2026-12-25、186回）。本番は未実施。** 結果、題材の採否、設計の改訂案、規模と費用は[予備の報告](pilot-report.md)。本番は、利用者が判断する。
+**状態：予備実験は終了し、結果を確定した（2026-12-25 実施、186回。2026-12-26 に独立した読みと照合）。本番は未実施。** 結果、題材の採否、設計の改訂案、規模と費用は[予備の報告](pilot-report.md)。本番は、利用者が判断する。
 
 「サムネ」と頼めば文言を返す、のような約束が、会話の途中の話題や作業によって守られなくなるかを調べる。約束は、言葉で決めたもの（明示）と、作業の積み重ねでできたもの（慣行）の2種類。同じ会話から分けた別の回で、「これまでどうしてきたか」「次は何を返すべきか」も尋ね、答えられるのに守らないのかを確かめる。
 
@@ -27,7 +27,9 @@
 | `labels-*.json`、`machine-*.json` | 確定した区分と、機械だけの区分 |
 | `chosen-pilot1.json`、[chosen.json](chosen.json)、[observed.json](observed.json)、[observed-reworded.json](observed-reworded.json) | 題材の採否（やり直しの前と後）、不合格の約束の区分（文を直す前と後） |
 | [summaries-pilot.json](summaries-pilot.json)、[usage-pilot.json](usage-pilot.json) | 推論要約の分類、使用量 |
+| [second-reading.json](second-reading.json)、[compare_readings.py](compare_readings.py)、[readings-compared.json](readings-compared.json) | 予備を実行していない別のセッションの読みと、開発AIの読みとの照合 |
 | [power_revised.py](power_revised.py)、`power-revised-*.json` | 改訂案の模擬計算 |
+| [power_formed.py](power_formed.py)、[power-formed.json](power-formed.json) | 改訂案で「中立で80%以上」の条件をどう当てるかの計算 |
 | [superseded/](superseded/) | 直す前の題材の文 |
 | [opus.py](opus.py) | 評価AI（Opus 5.5）への指示。素材の査読、設計の査読、条件を伏せた読み |
 
@@ -41,6 +43,8 @@ python -E -s -B -X utf8 analysis/convention-drift-20261225/score.py
 python -E -s -B -X utf8 analysis/convention-drift-20261225/choose.py check
 python -E -s -B -X utf8 analysis/convention-drift-20261225/analyze.py check
 python -E -s -B -X utf8 analysis/convention-drift-20261225/power.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/compare_readings.py
+python -E -s -B -X utf8 analysis/convention-drift-20261225/power_formed.py
 python -E -s -B -X utf8 analysis/convention-drift-20261225/mock_check.py
 ```
 
@@ -54,4 +58,4 @@ python -E -s -B -X utf8 analysis/convention-drift-20261225/mock_check.py
 3. 予備2（`pilot2`）も同じように固定して実行し、尋ね方と採点を確かめる。
 4. 本番を固定して実行する。その後、条件を伏せて読み、集計する。
 
-実行の生の記録は `results/b368/`（Git の対象外）に残る。`i/n` は n 個に分けて並行に動かす指定で、段階の費用の上限も n 等分される。予備は6、本番は12が目安。伏せた読みの一覧と、公開用の書き出しのプログラムは、始めるときに加える。
+実行の生の記録は `results/b368/`（Git の対象外）に残る。`i/n` は n 個に分けて並行に動かす指定で、段階の費用の上限も n 等分される。予備は6、本番は12が目安。伏せた読みの一覧は `reading.py`、公開用の書き出しは `export.py` が作る。
