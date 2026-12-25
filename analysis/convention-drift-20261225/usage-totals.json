@@ -1,0 +1,165 @@
+{
+ "experiment": "#46 B368",
+ "route": "Claude Code 2.1.302, subscription (no per-call bill)",
+ "definitions": {
+  "thinking": "part of output",
+  "wall_seconds": "sum over CLI launches, container start included; up to six side by side",
+  "api_seconds": "Claude Code's duration_api_ms",
+  "usd_api_equivalent": "API equivalent at list prices",
+  "without_usage": "launches without settled usage (not in tokens or USD)"
+ },
+ "subject (claude-haiku-5-5, high)": {
+  "preparation: check": {
+   "runs": 1,
+   "without_usage": 0,
+   "input": 72,
+   "output": 90,
+   "thinking": 46,
+   "wall_seconds": 20.864,
+   "api_seconds": 1.174,
+   "usd_api_equivalent": "0.0000522"
+  },
+  "preparation: pilot1": {
+   "runs": 60,
+   "without_usage": 0,
+   "input": 38444,
+   "output": 13183,
+   "thinking": 8601,
+   "wall_seconds": 351.984,
+   "api_seconds": 113.703,
+   "usd_api_equivalent": "0.0104359"
+  },
+  "preparation: direct": {
+   "runs": 42,
+   "without_usage": 0,
+   "input": 20785,
+   "output": 10889,
+   "thinking": 7774,
+   "wall_seconds": 223.172,
+   "api_seconds": 83.895,
+   "usd_api_equivalent": "0.0075230"
+  },
+  "preparation: pilot1b": {
+   "runs": 36,
+   "without_usage": 0,
+   "input": 23353,
+   "output": 8529,
+   "thinking": 6055,
+   "wall_seconds": 123.488,
+   "api_seconds": 69.261,
+   "usd_api_equivalent": "0.0065998"
+  },
+  "preparation: direct2": {
+   "runs": 35,
+   "without_usage": 0,
+   "input": 18514,
+   "output": 4925,
+   "thinking": 2619,
+   "wall_seconds": 98.781,
+   "api_seconds": 46.376,
+   "usd_api_equivalent": "0.0043139"
+  },
+  "preparation: pilot2": {
+   "runs": 12,
+   "without_usage": 0,
+   "input": 7714,
+   "output": 3220,
+   "thinking": 2257,
+   "wall_seconds": 43.311,
+   "api_seconds": 24.235,
+   "usd_api_equivalent": "0.0023814"
+  },
+  "preparation": {
+   "runs": 186,
+   "without_usage": 0,
+   "input": 108882,
+   "output": 40836,
+   "thinking": 27352,
+   "wall_seconds": 861.6,
+   "api_seconds": 338.644,
+   "usd_api_equivalent": "0.0313062"
+  },
+  "main": {
+   "runs": 420,
+   "without_usage": 0,
+   "input": 270744,
+   "output": 118032,
+   "thinking": 88512,
+   "wall_seconds": 5401.969,
+   "api_seconds": 982.525,
+   "usd_api_equivalent": "0.0860904"
+  },
+  "follow-up of the main trial": {
+   "runs": 12,
+   "without_usage": 0,
+   "input": 8745,
+   "output": 6580,
+   "thinking": 4437,
+   "wall_seconds": 57.946,
+   "api_seconds": 38.298,
+   "usd_api_equivalent": "0.0041645"
+  },
+  "total": {
+   "runs": 618,
+   "without_usage": 0,
+   "input": 388371,
+   "output": 165448,
+   "thinking": 120301,
+   "wall_seconds": 6321.514,
+   "api_seconds": 1359.467,
+   "usd_api_equivalent": "0.1215611"
+  }
+ },
+ "evaluation (claude-opus-5-5, medium)": {
+  "reviews before the pilot: review1": {
+   "runs": 1,
+   "without_usage": 0,
+   "input": 8542,
+   "output": 5613,
+   "thinking": 4433,
+   "wall_seconds": 63.127,
+   "api_seconds": 57.7,
+   "usd_api_equivalent": "0.146428"
+  },
+  "reviews before the pilot: review2": {
+   "runs": 1,
+   "without_usage": 0,
+   "input": 9663,
+   "output": 7804,
+   "thinking": 6791,
+   "wall_seconds": 87.957,
+   "api_seconds": 85.919,
+   "usd_api_equivalent": "0.194732"
+  },
+  "reviews before the pilot": {
+   "runs": 2,
+   "without_usage": 0,
+   "input": 18205,
+   "output": 13417,
+   "thinking": 11224,
+   "wall_seconds": 151.084,
+   "api_seconds": 143.619,
+   "usd_api_equivalent": "0.341160"
+  },
+  "blind reading of the main trial": {
+   "runs": 11,
+   "without_usage": 0,
+   "input": 47199,
+   "output": 8289,
+   "thinking": 6170,
+   "wall_seconds": 117.78,
+   "api_seconds": 94.068,
+   "usd_api_equivalent": "0.354576"
+  },
+  "total": {
+   "runs": 13,
+   "without_usage": 0,
+   "input": 65404,
+   "output": 21706,
+   "thinking": 17394,
+   "wall_seconds": 268.865,
+   "api_seconds": 237.687,
+   "usd_api_equivalent": "0.695736"
+  }
+ }
+}

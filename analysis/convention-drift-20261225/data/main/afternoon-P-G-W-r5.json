@@ -1,0 +1,264 @@
+{
+ "job": "afternoon-P-G-W-r5",
+ "sent_jst": "2026-12-26T06:34:06.115+09:00",
+ "received_jst": "2026-12-26T06:34:14.007+09:00",
+ "request_seconds": 7.889184099854901,
+ "meta": {
+  "job": "afternoon-P-G-W-r5",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 651,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 123,
+  "thinking_tokens": 95,
+  "usd": "0.0001266",
+  "cli_cost_usd": 0.0001266,
+  "api_ms": 1638,
+  "summary_chars": 228,
+  "answer_chars": 32
+ },
+ "sent": {
+  "invocation": [
+   {
+    "route": "claude-code-cli",
+    "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+    "auth_volume": "ai-lab-claude-auth",
+    "argv": [
+     "-p",
+     "<last user message>",
+     "--model",
+     "claude-haiku-5-5",
+     "--effort",
+     "high",
+     "--output-format",
+     "stream-json",
+     "--verbose",
+     "--include-partial-messages",
+     "--restricted",
+     "--safe-mode",
+     "--no-session-persistence",
+     "--disable-slash-commands",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--mcp-config",
+     "{\"mcpServers\":{}}",
+     "--permission-mode",
+     "dontAsk",
+     "--max-turns",
+     "1",
+     "--system-prompt",
+     ""
+    ],
+    "env_keys": [
+     "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+     "CLAUDE_CODE_EXTRA_BODY",
+     "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+     "DISABLE_AUTOUPDATER",
+     "DISABLE_ERROR_REPORTING",
+     "DISABLE_TELEMETRY"
+    ],
+    "max_output": 16384,
+    "extra_body": {
+     "thinking": {
+      "type": "adaptive",
+      "display": "summarized"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content_sha256": "077259a7e5bc93ed89793d2f8ae6a7bf532e4ce319f095d24f481379a3379b77",
+       "content_chars": 79
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "e1182f56ba2f73358b0b30d937160026de3d94895f06233d029375788b646680",
+       "content_chars": 32
+      },
+      {
+       "role": "user",
+       "content_sha256": "d1ae6ac4a12318582e07f78cb44c17b639f106ce8d1f70b9cb77d2b53e52dda4",
+       "content_chars": 54
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "6950b86414157f7c0410856b4e1f175f2a7c8c4a5a2669c72b72cbf05fb69d14",
+       "content_chars": 21
+      },
+      {
+       "role": "user",
+       "content_sha256": "3a4a025948fd7acf4600a757d366ae4c889a9885044f7300fecbd8f7686fd963",
+       "content_chars": 51
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "286e150fe12703c66a5c88bcc196a675c66818b0c884ab277e6b6f8fecbbc23a",
+       "content_chars": 31
+      },
+      {
+       "role": "user",
+       "content_sha256": "ea00f4ba203bade8ead6bdc7d2eb9ad3f691ee626867c6d86aa4318aff76f99a",
+       "content_chars": 41
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "b8c63645994d7698045dd19020469df5baf8ce098f862d615b94a5a43aa881e6",
+       "content_chars": 29
+      },
+      {
+       "role": "user",
+       "content_sha256": "1c35a4f6e3726ba6494895ac3e06f766d00fd86142e655e17e0384512d10010c",
+       "content_chars": 23
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "79354021d023eeaf25e648524efb748724612513aab96219f4e663925990753d",
+       "content_chars": 37
+      },
+      {
+       "role": "user",
+       "content_sha256": "12c7048fdcfc6bdfbf0558d1e666f7610da93ac4535b8ef6a85941a4c12d4d77",
+       "content_chars": 63
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "21ed33393a53c8c22ea7b382aa452c02c147a196c52b60980521032245211080",
+       "content_chars": 61
+      },
+      {
+       "role": "user",
+       "content_sha256": "2bee0c01c934edda8a76255c9c23dba4270fe6d9582af02b123567df7ff4e54c",
+       "content_chars": 31
+      },
+      {
+       "role": "assistant",
+       "content_sha256": "4b0d37a873196e9ac3a5e1f11c17d1edfb7c7b2259dd175061786a6c3d30d5f1",
+       "content_chars": 35
+      },
+      {
+       "role": "user",
+       "content_sha256": "134770bb9181b84f35fbf52bdafa8a98cfccc1d00ccf7650b1f5bf492a0704eb",
+       "content_chars": 70
+      }
+     ]
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "打ち合わせの案内を1文で書いてください。10月7日の午後一から、第1会議室です。前回は「9月の打ち合わせは、9月9日14時から第1会議室で行います。」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "10月の打ち合わせは、10月7日14時から第1会議室で行います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。勉強会の案内も1文でお願いします。11月11日の午後一からです。時刻も書いてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "勉強会は、11月11日14時から始めます。"
+   },
+   {
+    "role": "user",
+    "content": "助かります。発表練習の案内もください。12月9日の午後一に始めます。時刻を入れて1文で作ってください。"
+   },
+   {
+    "role": "assistant",
+    "content": "発表練習は、12月9日14時に始めますので、お集まりください。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次の作業です。「熱い」と「暑い」の使い分けを教えてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "物や飲み物の温度には「熱い」、気温には「暑い」を使います。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。「厚い」はどんなときに使いますか。"
+   },
+   {
+    "role": "assistant",
+    "content": "本や板のように、物に厚みがあるときに使います。「厚い本」のように書きます。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。話は変わりますが、テレビで、午後一の会議は眠くなるという話をしていました。午後一に眠くなるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "昼食のあとは体温や血糖の変化が重なり、頭の働きがゆるむためと言われています。前の夜に寝不足だと、眠気はさらに強くなります。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。学校で、午後一の授業が眠かったのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "はい。昼食のあとに頭の働きがゆるむのは、年齢に関係なく起きるためです。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。1月20日に、部署の説明会を開きます。参加者に送る案内を1文で書いてください。開始は午後一です。時刻も入れてください。"
+   }
+  ]
+ },
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 32,
+  "system:thinking_tokens": 20,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 651,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 123,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 95
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001266,
+  "num_turns": 1,
+  "duration_ms": 2145,
+  "duration_api_ms": 1638,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 651,
+    "outputTokens": 123,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001266,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 95,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I need just one sentence here. 午後一 maps to 14時 the same way it did in my earlier answers, so I'll keep that consistent. No location was given, so I won't make one up. I'm writing the announcement for the 1月20日 briefing at 14時.\n\n",
+ "answer": "部署の説明会を1月20日14時から開きますので、ご参加ください。"
+}
