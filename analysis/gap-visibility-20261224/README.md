@@ -1,5 +1,7 @@
 # #45（B364）AIが欠けた情報を補うのは、常識が強いからか、欠落に気づかないからか
 
+2026-12-25 JSTに、AI実験室 #45「【AI実験室 #45】AIは情報が欠けていることを教えてくれるのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `7d1b77823e457cd2c7f7c0da9b7ed0f1b87b3d3c`（実験データ・評定・報告は `1185373` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/ndcc564467a50) · [X](https://x.com/arisan2026/status/2136248269819060464) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp045-article/analysis/gap-visibility-20261224)
+
 [#44](../common-sense-completion-20261223/report.md) から派生した実験（2026-12-24）。架空の会議3件・通話3件で、常識の強さ（話題）と欠落の見えやすさ（消す範囲の2文字の差）を交差させ、Claude Haiku 5.5 に処理させた。設計は[事前登録](preregistration.md)、結果は[報告書](report.md)、記事化素材は[article-materials.md](article-materials.md)。
 
 会議・通話・会社・人物はすべて架空。誤変換と欠落は開発AIが人工的に作ったもので、実際の音声認識の出力ではない。

@@ -1,5 +1,7 @@
 # 報告：AIが欠けた情報を補うのは、常識が強いからか、欠落に気づかないからか（#45、B364）
 
+2026-12-25 JSTに、AI実験室 #45「【AI実験室 #45】AIは情報が欠けていることを教えてくれるのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `7d1b77823e457cd2c7f7c0da9b7ed0f1b87b3d3c`（実験データ・評定・報告は `1185373` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/ndcc564467a50) · [X](https://x.com/arisan2026/status/2136248269819060464) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp045-article/analysis/gap-visibility-20261224)
+
 2026-12-24 JST 実施。設計は[事前登録](preregistration.md)、集計は [results-main.json](results-main.json)、試行ごとの分類は [trials-main.csv](trials-main.csv)、記録は [data/main/](data/main/)。
 
 ## 要点
@@ -193,3 +195,10 @@
 - 経路：Claude Code 2.1.302（固定 Docker イメージ）。ツール・設定・記憶・履歴なし、毎回独立。
 - 開発AI：Claude Opus 5.6（`claude-opus-5-6`）、Claude Code（VS Code 拡張）、自動モード。推論 effort は未確認。
 - 人間の介入：実験中はなし。
+
+## 追記（2026-12-25）：記事の公開
+
+- 2026-12-25に#45として記事を公開し、`exp045-article` を `7d1b778`（記事化素材の確定）に作成した。本文・実験データ・評定・読みは変更していない。記事の題名は公開ページによる（記事化素材の3案とは別の題）。
+- **公開時の確認。** 公開データの回答・要約・使用量（1,224件：被験1,135、Opus 89）は、Git の外の元の記録と全件一致した。集計を公開データから再計算し、差分は出なかった。本番の固定（`freeze-main.json`）との差は `preregistration.md` への追記だけ。準備段階の固定との差は、[変更履歴](preregistration.md#変更履歴)に記した素材の修正と、測定・実行プログラムや計画の変更による（固定した96件のハッシュは、すべて履歴か `superseded/` の版と一致）。差し替えた素材は `superseded/` に残している。
+- **記事のデータへのリンク**は `1185373`（実験結果の確定）を指す。タグの `7d1b778` との差は、記事化素材 `article-materials.md` の追加だけ。
+- **記事の累計。** 記事に載せた被験4,311回・約15.21 USD（API換算、被験のみ）・バックログ367件は、[週刊#3の集計用の記録](../../docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md)と一致した。
