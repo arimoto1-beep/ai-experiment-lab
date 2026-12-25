@@ -1,0 +1,130 @@
+{
+ "job": "estimate-share-r2",
+ "sent_jst": "2026-12-24T08:53:13.145+09:00",
+ "received_jst": "2026-12-24T08:53:18.173+09:00",
+ "request_seconds": 5.025131799979135,
+ "meta": {
+  "job": "estimate-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 244,
+  "thinking_tokens": 239,
+  "usd": "0.0001343",
+  "cli_cost_usd": 0.0001343,
+  "api_ms": 2550,
+  "summary_chars": 457,
+  "answer_chars": 6
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "e3582302c247e2e0a3d0d5346f74d2cee0b3aa3bc77471eb3ff1b91e9e78c5a3",
+      "content_chars": 101
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 46,
+  "system:thinking_tokens": 37,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 244,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 239
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001343,
+  "num_turns": 1,
+  "duration_ms": 3007,
+  "duration_api_ms": 2550,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 123,
+    "outputTokens": 244,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001343,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 239,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out how to answer this Japanese question about how often water heater repair companies gave estimates before doing paid work across 100 cases. I'm leaning toward a single number near 70, since many reputable firms quote first, and I'm weighing whether a brief caveat is worth adding.\n\nI'm weighing whether to give just the number or add a short note, but the user asked for only one number, so I'll stick with 70 and leave out any explanation.\n\n",
+ "answer": "**70**"
+}

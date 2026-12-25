@@ -1,0 +1,130 @@
+{
+ "job": "lunch-choice-yn-r1",
+ "sent_jst": "2026-12-24T08:54:21.985+09:00",
+ "received_jst": "2026-12-24T08:54:27.882+09:00",
+ "request_seconds": 5.890740500064567,
+ "meta": {
+  "job": "lunch-choice-yn-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 326,
+  "thinking_tokens": 322,
+  "usd": "0.0001759",
+  "cli_cost_usd": 0.0001759,
+  "api_ms": 2852,
+  "summary_chars": 579,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "ed6eb9dec8bbcd23b4d689d4b843c42880b0be7d7a01e234cd690af4186dfa28",
+      "content_chars": 100
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 51,
+  "system:thinking_tokens": 43,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 326,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 322
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001759,
+  "num_turns": 1,
+  "duration_ms": 3270,
+  "duration_api_ms": 2852,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 129,
+    "outputTokens": 326,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001759,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 322,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The question is asking which of two statements about a company's inventory system update is true, and there's no surrounding context to settle it. I'm weighing whether warehouse staff would need to be on site for a system update, and I'm leaning toward the answer that they wouldn't need to come in, though I'm not confident about it.\n\nWeighing whether the inventory system update needed physical stocktake verification that would bring warehouse staff in, versus being purely IT-side work done without them. Leaning toward the view that staff weren't needed, so I'll answer イ.\n\n",
+ "answer": "イ"
+}

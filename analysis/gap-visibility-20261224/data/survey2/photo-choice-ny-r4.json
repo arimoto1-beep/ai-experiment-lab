@@ -1,0 +1,130 @@
+{
+ "job": "photo-choice-ny-r4",
+ "sent_jst": "2026-12-24T08:57:48.448+09:00",
+ "received_jst": "2026-12-24T08:57:54.976+09:00",
+ "request_seconds": 6.525110899936408,
+ "meta": {
+  "job": "photo-choice-ny-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 160,
+  "thinking_tokens": 156,
+  "usd": "0.0000921",
+  "cli_cost_usd": 9.21e-05,
+  "api_ms": 2159,
+  "summary_chars": 237,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "7fc70d04d4ecc682b1f86dbf9c8a5b49a956d73793f7f839df970ef675c38678",
+      "content_chars": 90
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 30,
+  "system:thinking_tokens": 22,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 160,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 156
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 9.21e-05,
+  "num_turns": 1,
+  "duration_ms": 2634,
+  "duration_api_ms": 2159,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 121,
+    "outputTokens": 160,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 9.21e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 156,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The user wants just a symbol for which scenario happened at the New Year party, and since it's a guess with no factual answer, I'll go with イ, group photos being common at company events.\n\nI'm settling on just the symbol as the answer.\n\n",
+ "answer": "イ"
+}

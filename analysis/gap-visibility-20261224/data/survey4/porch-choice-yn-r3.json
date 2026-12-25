@@ -1,0 +1,130 @@
+{
+ "job": "porch-choice-yn-r3",
+ "sent_jst": "2026-12-24T09:09:46.131+09:00",
+ "received_jst": "2026-12-24T09:09:52.619+09:00",
+ "request_seconds": 6.479932300047949,
+ "meta": {
+  "job": "porch-choice-yn-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 274,
+  "thinking_tokens": 270,
+  "usd": "0.0001499",
+  "cli_cost_usd": 0.00014989999999999998,
+  "api_ms": 3326,
+  "summary_chars": 538,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "d154cc9f53c874948b72cc732b058560cf267cc2c3e6b2949db2b72cfbefdd15",
+      "content_chars": 98
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 50,
+  "system:thinking_tokens": 42,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 274,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 270
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00014989999999999998,
+  "num_turns": 1,
+  "duration_ms": 3780,
+  "duration_api_ms": 3326,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 129,
+    "outputTokens": 274,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00014989999999999998,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 270,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The user wants a single symbol, A or B, about whether a subscription delivery reached the customer at the doorstep or was handed over directly. I can't know that for this particular customer, so this is a guess, and I'll just pick one letter as asked.\n\nI'm weighing whether to add a note about not having information on this customer, since the user asked for only the symbol. I'll leave the note out to keep the answer to the single letter they requested, and settle on ア, since doorstep drop-off is common for subscription deliveries.\n\n",
+ "answer": "ア"
+}

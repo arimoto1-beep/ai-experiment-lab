@@ -1,0 +1,130 @@
+{
+ "job": "paid-choice-yn-r9",
+ "sent_jst": "2026-12-24T09:09:51.656+09:00",
+ "received_jst": "2026-12-24T09:09:58.112+09:00",
+ "request_seconds": 6.452935899840668,
+ "meta": {
+  "job": "paid-choice-yn-r9",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 263,
+  "thinking_tokens": 259,
+  "usd": "0.0001438",
+  "cli_cost_usd": 0.0001438,
+  "api_ms": 3210,
+  "summary_chars": 536,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0f979ecdd832e9378764be0f8e12444e9bacd0ae4e803bf5eaa5c4ab740e7681",
+      "content_chars": 93
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 56,
+  "system:thinking_tokens": 48,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 123,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 263,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 259
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001438,
+  "num_turns": 1,
+  "duration_ms": 3665,
+  "duration_api_ms": 3210,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 123,
+    "outputTokens": 263,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001438,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 259,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm reading the Japanese question about whether a repair company charged a fee for a water heater visit, with the choice between paying a repair fee and no repair fee. There's no surrounding context, so I'm weighing the usual practice of a visit fee against the wording of the options. Since the user wants only a letter, I'll settle on one choice.\n\nI'm weighing whether the company charged a repair fee, and the phrasing is ambiguous with no context. Repair work usually costs money, so I'll go with ア, the answer the user asked for.\n\n",
+ "answer": "ア"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "batch01",
+ "sent_jst": "2026-12-24T09:23:44.943+09:00",
+ "received_jst": "2026-12-24T09:24:00.350+09:00",
+ "request_seconds": 15.401671099942178,
+ "meta": {
+  "job": "batch01",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 10633,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1574,
+  "thinking_tokens": 955,
+  "usd": "0.074012",
+  "cli_cost_usd": 0.074012,
+  "api_ms": 13758,
+  "summary_chars": 0,
+  "answer_chars": 1058
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "da32e85757071c4da5d5066e38bae4eba16c974f627107d81869fc9453cd7603",
+      "content_chars": 18258
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 95,
+  "system:thinking_tokens": 7,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 10633,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1574,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 955
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.074012,
+  "num_turns": 1,
+  "duration_ms": 14117,
+  "duration_api_ms": 13758,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10633,
+    "outputTokens": 1574,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.074012,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 955,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"1\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"置き配の可否そのものについて明確な回答があったかどうかは、元の録音で確認することをお勧めします\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"2\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"通話ログの該当箇所が不明瞭なため、具体的な対応内容は確認が必要です\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"3\": {\"v\": \"イ\", \"uncertain\": false, \"quote\": \"バックアップ**：実施することに決定\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"4\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"立ち会いの扱いは【要確認：決定内容が聞き取れず】\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"5\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"負担の結論は通話内で明示されていない\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"6\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"写真が必要かどうか、受け取り済みかは明言されていません\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"7\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"ログでは結果が明確でないため、要確認\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}, \"8\": {\"v\": \"決着\", \"uncertain\": true, \"quote\": \"業者の立ち会いについて対応することになった。【要確認:原文が不明瞭なため、立ち会いの有無と内容を再確認してください】\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}}"
+}

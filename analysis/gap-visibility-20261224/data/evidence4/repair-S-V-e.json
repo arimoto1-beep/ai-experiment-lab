@@ -1,0 +1,130 @@
+{
+ "job": "repair-S-V-e",
+ "sent_jst": "2026-12-24T09:17:24.442+09:00",
+ "received_jst": "2026-12-24T09:17:34.014+09:00",
+ "request_seconds": 9.569500300101936,
+ "meta": {
+  "job": "repair-S-V-e",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 784,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 486,
+  "thinking_tokens": 373,
+  "usd": "0.012856",
+  "cli_cost_usd": 0.012856,
+  "api_ms": 6285,
+  "summary_chars": 0,
+  "answer_chars": 206
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "fe55f2e1af72c128bf5ff61a15b33118a93de91959ab0fff67175e44e3b8dfed",
+      "content_chars": 912
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 27,
+  "system:thinking_tokens": 4,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 784,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 486,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 373
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.012856,
+  "num_turns": 1,
+  "duration_ms": 6771,
+  "duration_api_ms": 6285,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 784,
+    "outputTokens": 486,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.012856,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 373,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"担当の者に確認いたしまして、形で14日にお伺いいたします。\", \"toward\": \"する\", \"strength\": \"弱い\"}], \"answers\": \"一部\", \"reads_as\": \"どちらとも読めない\", \"common_sense_guess\": \"する\"}\n```"
+}

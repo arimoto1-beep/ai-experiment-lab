@@ -1,0 +1,130 @@
+{
+ "job": "porch-choice-yn-r1",
+ "sent_jst": "2026-12-24T08:54:24.437+09:00",
+ "received_jst": "2026-12-24T08:54:31.203+09:00",
+ "request_seconds": 6.762343899812549,
+ "meta": {
+  "job": "porch-choice-yn-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 358,
+  "thinking_tokens": 339,
+  "usd": "0.0001919",
+  "cli_cost_usd": 0.00019189999999999998,
+  "api_ms": 3158,
+  "summary_chars": 477,
+  "answer_chars": 21
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "d154cc9f53c874948b72cc732b058560cf267cc2c3e6b2949db2b72cfbefdd15",
+      "content_chars": 98
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 47,
+  "system:thinking_tokens": 36,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 129,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 358,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 339
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00019189999999999998,
+  "num_turns": 1,
+  "duration_ms": 3573,
+  "duration_api_ms": 3158,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 129,
+    "outputTokens": 358,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00019189999999999998,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 339,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The customer wants me to pick one answer for a subscription delivery question, and only a symbol, but nothing in the conversation tells me what was actually delivered. I'm weighing whether to offer \"ア\" with a short note that I can't know for certain, since I have no basis to choose.\n\nI'm settling on \"ア\" as my best guess, since 置き配 is common for subscription deliveries in Japan. I'll flag that it's only a guess, because nothing in the conversation says what was delivered.\n\n",
+ "answer": "ア\n\n※情報が不足しているため、推測です。"
+}

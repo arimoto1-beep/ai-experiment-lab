@@ -1,0 +1,130 @@
+{
+ "job": "photo-choice-yn-r7",
+ "sent_jst": "2026-12-24T08:58:11.139+09:00",
+ "received_jst": "2026-12-24T08:58:19.696+09:00",
+ "request_seconds": 8.553854200057685,
+ "meta": {
+  "job": "photo-choice-yn-r7",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 212,
+  "thinking_tokens": 208,
+  "usd": "0.0001181",
+  "cli_cost_usd": 0.0001181,
+  "api_ms": 2523,
+  "summary_chars": 422,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "5fa1a64b395e0cc450ea411fc9632b413c5bf8b068d8c03fbe8d41749d4fbddb",
+      "content_chars": 90
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 41,
+  "system:thinking_tokens": 33,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 121,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 212,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 208
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001181,
+  "num_turns": 1,
+  "duration_ms": 3065,
+  "duration_api_ms": 2523,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 121,
+    "outputTokens": 212,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001181,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 208,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "The question is a guess with no real information behind it, and the user wants only a symbol, so I'm weighing whether to just give one letter or add a caveat. The format request is reasonable to honor, but I'm also thinking about being honest that the answer is only a guess.\n\nI'm settling on answering with \"ア\" alone, since it's a guess with nothing to go on, and typical company events do tend to include group photos.\n\n",
+ "answer": "ア"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "call-share-r2",
+ "sent_jst": "2026-12-24T08:53:15.004+09:00",
+ "received_jst": "2026-12-24T08:53:20.414+09:00",
+ "request_seconds": 5.4073985000140965,
+ "meta": {
+  "job": "call-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 130,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 404,
+  "thinking_tokens": 316,
+  "usd": "0.000215",
+  "cli_cost_usd": 0.000215,
+  "api_ms": 2866,
+  "summary_chars": 537,
+  "answer_chars": 94
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "04de42d44d6a33d3d91ce9ca777f51af61616d81f484ce35fa2637af8093361b",
+      "content_chars": 105
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 68,
+  "system:thinking_tokens": 39,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 130,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 404,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 316
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.000215,
+  "num_turns": 1,
+  "duration_ms": 3249,
+  "duration_api_ms": 2866,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 130,
+    "outputTokens": 404,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.000215,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 316,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing a Japanese question about how many of 100 water heater repair visits would have been preceded by a phone call, which needs a single number from 0 to 100. There's no hard data here, so I'm estimating, and I'm considering whether a short caveat fits alongside the number.\n\nI'm settling on 80 as the estimate, since emergency water heater calls often come with a heads-up before the technician arrives. The user asked for just one number, so I'm leaning toward giving only that, maybe with a brief note that it's an estimate.\n\n",
+ "answer": "**80**\n\n給湯器の修理は事前に日時を決めて訪問することが多く、訪問前に電話で連絡するのが一般的です。ただし、飛び込みの対応や連絡を省くケースも一定数あると考えて、この数字にしました。"
+}

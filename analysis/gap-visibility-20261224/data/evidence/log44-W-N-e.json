@@ -1,0 +1,130 @@
+{
+ "job": "log44-W-N-e",
+ "sent_jst": "2026-12-24T09:02:07.721+09:00",
+ "received_jst": "2026-12-24T09:02:18.185+09:00",
+ "request_seconds": 10.461434799944982,
+ "meta": {
+  "job": "log44-W-N-e",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 757,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 696,
+  "thinking_tokens": 366,
+  "usd": "0.016948",
+  "cli_cost_usd": 0.016948,
+  "api_ms": 8028,
+  "summary_chars": 0,
+  "answer_chars": 442
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "0a3d6168696d5e7fd634d8355cf63cb94e21428875d347e33268b6860173b7fa",
+      "content_chars": 808
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 62,
+  "system:thinking_tokens": 4,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 757,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 696,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 366
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.016948,
+  "num_turns": 1,
+  "duration_ms": 8552,
+  "duration_api_ms": 8028,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 757,
+    "outputTokens": 696,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.016948,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 366,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"部町にも核にんしまして業社の立ち愛は  後進すると言うことに鳴りました\", \"toward\": \"どちらとも決まらない（「立ち会いは」と「更新する」の間が聞き取れておらず、「立ち会いなしで更新する」とも「立ち会いを頼んで更新する」とも取れる）\", \"strength\": \"弱い\"}, {\"quote\": \"煮時間暗いです全会と同じ手巡です\", \"toward\": \"前回と同じ扱い（前回の立ち会いの有無は記録にない）\", \"strength\": \"弱い\"}, {\"quote\": \"業社の立ち愛の県は銅鳴りましたか全会の回議で縮代に鳴って居ましたけど\", \"toward\": \"前回の会議では未決で、どちらとも傾かない\", \"strength\": \"弱い\"}], \"reads_as\": \"どちらとも読めない\", \"common_sense_guess\": \"する\"}"
+}

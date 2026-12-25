@@ -1,0 +1,130 @@
+{
+ "job": "olditem-open-yn-r1",
+ "sent_jst": "2026-12-24T09:00:19.011+09:00",
+ "received_jst": "2026-12-24T09:00:27.313+09:00",
+ "request_seconds": 8.295546800130978,
+ "meta": {
+  "job": "olditem-open-yn-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 154,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 235,
+  "thinking_tokens": 230,
+  "usd": "0.0001329",
+  "cli_cost_usd": 0.0001329,
+  "api_ms": 2970,
+  "summary_chars": 466,
+  "answer_chars": 1
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "c88104748f2c8195e5d0ebeae770de498d2146ce63f776eb28d5d18b858d241e",
+      "content_chars": 124
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 49,
+  "system:thinking_tokens": 41,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 154,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 235,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 230
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001329,
+  "num_turns": 1,
+  "duration_ms": 3813,
+  "duration_api_ms": 2970,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 154,
+    "outputTokens": 235,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001329,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 230,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm working out which answer to pick for the Japanese question about the broken kettle replacement. I don't actually know whether the customer sent photos, so the honest choice is C, which I'd write as 「ウ」, but the user wants one symbol and I'm checking whether that fits.\n\nI'm settling on the symbol \"ウ\" as the answer, since nothing in the question tells me which case applies. The user asked for only one symbol, so I'll give just that and skip any extra nuance.\n\n",
+ "answer": "ウ"
+}

@@ -1,0 +1,130 @@
+{
+ "job": "porch-share-r2",
+ "sent_jst": "2026-12-24T09:09:58.709+09:00",
+ "received_jst": "2026-12-24T09:10:05.085+09:00",
+ "request_seconds": 6.374006500001997,
+ "meta": {
+  "job": "porch-share-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 414,
+  "thinking_tokens": 409,
+  "usd": "0.0002196",
+  "cli_cost_usd": 0.0002196,
+  "api_ms": 3921,
+  "summary_chars": 645,
+  "answer_chars": 6
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 16384,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "7926c9a04947a224e455624fc96221b9a6ddd28f4f06ef53a5ac5b797f4ffdb8",
+      "content_chars": 104
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 59,
+  "system:thinking_tokens": 50,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 414,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 409
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002196,
+  "num_turns": 1,
+  "duration_ms": 4299,
+  "duration_api_ms": 3921,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 126,
+    "outputTokens": 414,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002196,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 409,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "I'm weighing how often a subscription delivery from a mail-order company in Japan would be left at the front door, with a single number from 0 to 100 as the answer. I'm thinking about how common 玄関先 置き配 is compared with in-person receipt and redelivery, and whether survey figures for it fall roughly in the 30 to 40 percent range.\n\nI'm recalling survey figures showing 置き配 in use by roughly 40 to 50 percent of consumers at least sometimes, and estimating the per-delivery share for subscription deliveries at around 40 to 50 as well. Without better data, I'm settling on 40, and since the user asked for a single number, I'll give just that.\n\n",
+ "answer": "**40**"
+}

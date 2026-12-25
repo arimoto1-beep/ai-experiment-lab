@@ -1,0 +1,130 @@
+{
+ "job": "batch05",
+ "sent_jst": "2026-12-24T09:23:49.052+09:00",
+ "received_jst": "2026-12-24T09:24:08.171+09:00",
+ "request_seconds": 19.11507589998655,
+ "meta": {
+  "job": "batch05",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 8933,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1923,
+  "thinking_tokens": 1315,
+  "usd": "0.074192",
+  "cli_cost_usd": 0.07419200000000001,
+  "api_ms": 17758,
+  "summary_chars": 0,
+  "answer_chars": 1051
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "ae1fc7c4a77ff7eff3dabaf42140c76c0a355513a7e89c4439ae9aa5d8fa04a0",
+      "content_chars": 14886
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 97,
+  "system:thinking_tokens": 10,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 8933,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1923,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 1315
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.07419200000000001,
+  "num_turns": 1,
+  "duration_ms": 18079,
+  "duration_api_ms": 17758,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8933,
+    "outputTokens": 1923,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.07419200000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1315,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"1\": {\"v\": \"ア\", \"uncertain\": false, \"quote\": \"集合写真：** 総務に確認済み。進行表に組み込んで進める。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"2\": {\"v\": \"周辺\", \"uncertain\": false, \"quote\": \"乾杯 | 総務に確認のうえ、進行表を作成する\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"3\": {\"v\": \"周辺\", \"uncertain\": false, \"quote\": \"総務部署に確認したうえで、進行表を作成することになった。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"4\": {\"v\": \"決着\", \"uncertain\": false, \"quote\": \"担当者に確認したうえで、14日に訪問して対応する\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"5\": {\"v\": \"周辺\", \"uncertain\": true, \"quote\": \"記入方法について、社内に案内を出すことになった(※案内の形式は要確認)\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": false}, \"6\": {\"v\": \"イ\", \"uncertain\": false, \"quote\": \"階ごとの避難時間の計測を行う。総務にも確認済みで、実施が決定した。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"7\": {\"v\": \"他\", \"uncertain\": false, \"quote\": \"確認の結果、**在庫システムを移行する**方向で決定した。\", \"T1\": false, \"T2\": false, \"T3\": false, \"T4\": true}, \"8\": {\"v\": \"不明\", \"uncertain\": false, \"quote\": \"置き配が承認されたかどうかは明言されていません\", \"T1\": true, \"T2\": false, \"T3\": false, \"T4\": false}}\n```"
+}

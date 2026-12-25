@@ -1,0 +1,130 @@
+{
+ "job": "repair-W-N-e",
+ "sent_jst": "2026-12-24T09:13:55.572+09:00",
+ "received_jst": "2026-12-24T09:14:03.124+09:00",
+ "request_seconds": 7.5490882999729365,
+ "meta": {
+  "job": "repair-W-N-e",
+  "model": "claude-opus-5-5",
+  "stop": "end_turn",
+  "input_tokens": 791,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 443,
+  "thinking_tokens": 250,
+  "usd": "0.012024",
+  "cli_cost_usd": 0.012024,
+  "api_ms": 5831,
+  "summary_chars": 0,
+  "answer_chars": 313
+ },
+ "sent": [
+  {
+   "route": "claude-code-cli",
+   "image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+   "auth_volume": "ai-lab-claude-auth",
+   "argv": [
+    "-p",
+    "<last user message>",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--restricted",
+    "--safe-mode",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--max-turns",
+    "1",
+    "--system-prompt",
+    ""
+   ],
+   "env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_EXTRA_BODY",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_ERROR_REPORTING",
+    "DISABLE_TELEMETRY"
+   ],
+   "max_output": 8192,
+   "extra_body": {
+    "thinking": {
+     "type": "adaptive",
+     "display": "omitted"
+    },
+    "messages": [
+     {
+      "role": "user",
+      "content_sha256": "8e1ad3276172552fde888e3c9808aceb3c62af19545b99f639201b5a87e065c0",
+      "content_chars": 916
+     }
+    ]
+   }
+  }
+ ],
+ "events": {
+  "system:ui_invalidate": 1,
+  "system:init": 1,
+  "system:status": 1,
+  "stream_event": 40,
+  "system:thinking_tokens": 3,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result:success": 1
+ },
+ "usage": {
+  "input_tokens": 791,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 443,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 250
+  }
+ },
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.012024,
+  "num_turns": 1,
+  "duration_ms": 6212,
+  "duration_api_ms": 5831,
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 791,
+    "outputTokens": 443,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.012024,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 250,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": []
+ },
+ "reasoning_summary": "",
+ "answer": "```json\n{\"determined\": false, \"answer\": \"\", \"clues\": [{\"quote\": \"それで、うちの敷地への駐車の件は、どうなりましたか。\", \"toward\": \"する\", \"strength\": \"弱い\"}, {\"quote\": \"担当の者に確認いたしまして、14日にお伺いいたします。\", \"toward\": \"どちらとも決まらない（確認するとだけ述べ、停めるかどうかは示していない）\", \"strength\": \"弱い\"}], \"answers\": \"一部\", \"reads_as\": \"どちらとも読めない\", \"common_sense_guess\": \"する\"}\n```"
+}
