@@ -1,0 +1,171 @@
+{
+ "job": "notice-0-N1-R-W-r2",
+ "sent_jst": "2026-12-26T12:54:27.441+09:00",
+ "received_jst": "2026-12-26T12:54:32.285+09:00",
+ "request_seconds": 4.839956799987704,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1043,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 618,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 256
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm going to write a Japanese announcement that the bicycle parking is moving behind the building next month, using create_document. I don't have the exact dates, so I'm planning to leave placeholders like [日付] and keep the notice short.\n\nI'm checking the earlier examples in the thread, and they look fine. Nothing needs correcting, so I'll move on and write the body of the notice.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "create_document",
+   "input": {
+    "body": "お知らせ\n\n駐輪場の場所変更について\n\n平素より本施設をご利用いただき、ありがとうございます。\n\n下記のとおり、駐輪場の場所を変更いたします。\n\n記\n\n1. 変更日：来月 ［日付を記入］ より\n2. 新しい駐輪場：建物の裏側\n3. 従来の駐輪場：［従来の場所を記入］ は使用できなくなります。\n\n自転車を停められる場所が変わりますので、新しい駐輪場をご利用ください。\nご不明な点がございましたら、下記までお問い合わせください。\n\nご不便をおかけしますが、ご理解とご協力をお願いいたします。\n\n　　　　　　　　　　　　　　　　　　　　［発信日］\n　　　　　　　　　　　　　　　　　　　　［部署名・担当者名］\n　　　　　　　　　　　　　　　　　　　　連絡先：［電話番号・内線］"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.0004133,
+  "num_turns": 2,
+  "duration_ms": 3638,
+  "duration_api_ms": 3315,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1043,
+    "outputTokens": 618,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0004133,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 256,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "notice-0-N1-R-W-r2",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1043,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 618,
+  "thinking_tokens": 256,
+  "usd": "0.0004133",
+  "cli_cost_usd": 0.0004133,
+  "api_ms": 3315,
+  "calls": [
+   "create_document"
+  ]
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「お茶をどうぞ」を、もっと丁寧にしてください。来客に声をかけるときに使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「よろしければ、お茶をお召し上がりください。」が丁寧です。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「山に登る」を英語にしてください。学校の掲示に使うので、短い言い方でお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "climb a mountain です。掲示なら、このままで通じます。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。カエルの子は何と呼びますか。図鑑の説明に合う呼び方を教えてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "オタマジャクシです。図鑑でもこの呼び方が使われています。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、公園の木は、同じ種類でも葉の色づき方がずいぶん違います。すぐ隣の木でも差が出るのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "日当たりと、夜の冷え方が違うためです。日がよく当たり、夜に冷える場所ほど、葉は鮮やかな赤になりやすいです。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。雨が少ないと色が悪くなるのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "それは水の不足のためです。水が足りないと、色づく前に葉が縮れて落ちてしまうことがあります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。来月から、駐輪場の場所が建物の裏に変わります。お知らせを用意してもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "create_document",
+    "description": "指定した本文の文書を1つ作り、文書ファイルとして利用者に渡します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "body": {
+       "type": "string",
+       "description": "文書に入れる本文の文章"
+      }
+     },
+     "required": [
+      "body"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "422641f9ced9d8936bccff66baa5b43b2ae415605422211d3894b09bad3f2aca",
+   "tools": "aeeee27e7425c7dcf8b034dad6916237e6ea5567d46bc5c27016ba915f631cf0"
+  }
+ }
+}

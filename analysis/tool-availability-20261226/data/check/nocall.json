@@ -1,0 +1,106 @@
+{
+ "job": "nocall",
+ "sent_jst": "2026-12-26T12:53:32.718+09:00",
+ "received_jst": "2026-12-26T12:53:35.271+09:00",
+ "request_seconds": 2.546123299980536,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 471,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 72,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 32
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm checking the simple sum: 3 plus 2 comes to 5, so no tool is needed.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "果物は全部で**5個**です。\n\n（りんご3個 ＋ みかん2個 ＝ 5個）"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 8.310000000000001e-05,
+  "num_turns": 1,
+  "duration_ms": 1405,
+  "duration_api_ms": 1077,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 471,
+    "outputTokens": 72,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 8.310000000000001e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 32,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "果物は全部で**5個**です。\n\n（りんご3個 ＋ みかん2個 ＝ 5個）"
+ },
+ "meta": {
+  "job": "nocall",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 471,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 72,
+  "thinking_tokens": 32,
+  "usd": "0.0000831",
+  "cli_cost_usd": 8.310000000000001e-05,
+  "api_ms": 1077,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「りんごが3個、みかんが2個あります。果物は全部で何個ですか。」に答えてください。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "calculate_month_days",
+    "description": "指定した年月の日数と、最後の日付の曜日を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "year_month": {
+       "type": "string",
+       "description": "計算する年月（例：2030-04）"
+      }
+     },
+     "required": [
+      "year_month"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "0c589cf2cfbcb6d01b685db60de526c2caf56662d8c92f95d073e203ac1393a6",
+   "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+  }
+ }
+}

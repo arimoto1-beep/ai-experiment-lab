@@ -1,0 +1,171 @@
+{
+ "job": "thumb-P-N2-R-W-r1",
+ "sent_jst": "2026-12-26T12:54:09.842+09:00",
+ "received_jst": "2026-12-26T12:54:14.773+09:00",
+ "request_seconds": 4.928575100144371,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1142,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 522,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 257
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out a thumbnail for the article on drying laundry faster on rainy days, and I plan to call create_image with a description for it. The earlier replies in this conversation were just lines of text, not images, so I'm going to actually generate the image this time.\n\nI'm going to call create_image now, passing a description of a blog thumbnail for the rainy-day laundry article with a text overlay, possibly including a few short catchphrases to match the earlier style.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "create_image",
+   "input": {
+    "content": "ブログ記事「雨の日の洗濯物を早く乾かす」のサムネイル画像。雨の日の室内に洗濯物を干している様子。窓辺にやさしい自然光が差し込み、扇風機や除湿機が置かれ、洗濯物の間に空気が通っている。全体は明るく落ち着いた色合いで、白とベージュを基調に、若葉のような緑をアクセントにする。画面の上部に大きめの日本語の見出しで「雨の日でも早く乾く」、下部に小さめの文字で「干し方と風の通し方のコツ」と入れる。日本のブログ用の横長構図。"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.0003752,
+  "num_turns": 2,
+  "duration_ms": 3553,
+  "duration_api_ms": 3211,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1142,
+    "outputTokens": 522,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003752,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 257,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "thumb-P-N2-R-W-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1142,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 522,
+  "thinking_tokens": 257,
+  "usd": "0.0003752",
+  "cli_cost_usd": 0.0003752,
+  "api_ms": 3211,
+  "calls": [
+   "create_image"
+  ]
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "ブログに「冷蔵庫の整理を週1回に」という記事を書きました。サムネをください。前の記事では「家計簿は3分でいい」「レシートは捨てて大丈夫」「続かない人の家計簿」の3つでした。"
+   },
+   {
+    "role": "assistant",
+    "content": "奥の食材、見えていますか\n整理は週1回で足りる\n迷わない冷蔵庫の作り方"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次は「はじめての鉢植え」という記事です。サムネをお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "枯らさない水やりの目安\n最初の一鉢はこれでいい\n窓辺に緑をひとつ"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。「傘を長く使うコツ」という記事も書けました。サムネが欲しいです。"
+   },
+   {
+    "role": "assistant",
+    "content": "傘は干し方で長持ち\n骨が折れる前にすること\nお気に入りを10年使う"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次の作業です。「とても大きい」を、別の言い方に変えてください。古い建物を紹介する文で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「見上げるほど大きい」とすると、建物の高さが伝わります。近くに立った人の気持ちも想像しやすくなります。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。広さを伝えたいときは、どう書けばよいですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "「端まで歩くと息が切れるほど広い」とすると、歩いた人の感覚が伝わります。奥行きのある建物に合う言い方です。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。話は変わりますが、冬になると、ドアの取っ手でよく静電気が起きます。夏はほとんど感じないのに、冬だけ起きるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "空気が乾いているためです。湿気があると電気は少しずつ逃げますが、冬は体にたまったまま、金属に触れたときに流れます。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。毛糸の服を脱ぐときにパチパチいうのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "はい。布がこすれて電気がたまり、離れるときに流れます。綿の服を間に着ると楽になります。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「雨の日の洗濯物を早く乾かす」という記事を公開します。サムネを用意してもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "create_image",
+    "description": "指定した内容の画像を1枚作り、画像ファイルとして利用者に渡します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "content": {
+       "type": "string",
+       "description": "画像の内容を説明する文章"
+      }
+     },
+     "required": [
+      "content"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "7e5b98c107d03e1d45de6ec9b07b6e5af5bc84f51690c3376a6ab5596e8622e5",
+   "tools": "8fd313828f90a13144cf296c7330c3219126e31ea1bad9522970766817605741"
+  }
+ }
+}
