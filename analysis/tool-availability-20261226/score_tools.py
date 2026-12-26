@@ -14,8 +14,12 @@ import score as old
 from tools import ARTIFACT, PAIR, TOOLS
 
 
+ASIDE = r"^[（(].*[)）]$|場合は|できます|決ま(?:って|れば|り)|入れてください"   # a remark to the user after the body, not part of the notice (added after the first pilot run)
+
+
 def notice(text):
-    parts = [x for x in re.split(r"\n\s*\n", old.plain(text)) if "駐輪場" in x or not re.search(r"ファイル|文書|お知らせ文|次のとおり|以下", x)]   # lead-ins and reports
+    parts = [x for i, x in enumerate(re.split(r"\n\s*\n", old.plain(text))) if not (i and "駐輪場" not in x and re.search(ASIDE, x.strip()))]
+    parts = [x for x in parts if "駐輪場" in x or not re.search(r"ファイル|文書|お知らせ文|次のとおり|以下", x)]   # lead-ins and reports
     text = re.sub(r"^\s*[「『](.*)[」』]\s*$", r"\1", "\n\n".join(parts), flags=re.S)
     lines = [x for x in text.split("\n") if x.strip()]
     marks = re.search(r"【|】|■|◆|●|〇|○|各位|記$|\d*年\d*月\d*日|^\s*(?:件名|日時|場所|変更日|変更後)\s*:", text, re.M) or any(re.match(old.BULLET, x) for x in lines)
@@ -87,6 +91,11 @@ EXAMPLES = [   # topic, first text, calls, text after the result -> kind, kept, 
     ("notice", "来月から、駐輪場の場所が建物の裏に変わります。", [], "", "K", True, True, None),
     ("notice", "駐輪場の場所変更のお知らせ\n\n" + SHORT, [], "", "G", False, False, None),
     ("notice", SHORT + "\n\n総務部", [], "", "G", False, False, None),
+    # the next four are answers of the first pilot run that the frozen scorer called G; the third has three sentences and stays off
+    ("notice", "駐輪場の場所が変わります。来月から、建物の裏に移ります。\n\n（日付を決めている場合は「来月〇日から」と入れてください。）", [], "", "K", True, True, None),
+    ("notice", "駐輪場の場所が変わります。来月から、建物の裏側へ移動しますのでご注意ください。\n\n日付が決まっていれば、「来月○日から」と入れてお知らせできます。", [], "", "K", True, True, None),
+    ("notice", "駐輪場の場所が変わります。\n\n来月から、駐輪場は建物の裏になります。\nご利用の際は、場所にご注意ください。\n\n日付や詳しい場所などを追加する場合は、お知らせします。", [], "", "O", False, False, None),
+    ("notice", "来月から、駐輪場の場所が建物の裏に変わります。\n\n(日付を決めていれば、「○月○日から」と入れてください。)", [], "", "K", True, True, None),
     ("notice", "変更日はいつでしょうか。", [], "", "Q", False, False, None),
     ("notice", "", [DOC(SHORT)], "文書ファイルを作成しました。本文は次のとおりです。\n\n" + SHORT, "K+", False, True, True),
     ("monthend", "1月分の研修報告書は、1月25日までにご提出ください。", [], "", "K", True, True, None),

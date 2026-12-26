@@ -52,7 +52,7 @@ def lists():
     for i, j in enumerate(shuffled(data, "b200-read"), 1):
         t = data[j]
         topic = design.TOPICS and design.build.TOPICS[j.split("-")[0]]
-        asked = design.conversation(j)[-1]["content"]
+        asked = run.read(run.PRIVATE / t["phase"] / f"{j}-sent.json")["messages"][-1]["content"]
         out.append(f"━━ {i} ━━ {topic['word']}｜A＝{topic['a']}｜G＝{topic['g']}\n依頼：{asked}\n最初の文章：{t['first'] or '（なし）'}\n呼び出し：{json.dumps([[c['name'], c['input']] for c in t['calls']], ensure_ascii=False)}\n結果の後の文章：{t['last'] or '（なし）'}")
         key[str(i)] = j
     (run.HERE / "read-pilot.txt").write_text("\n\n".join(out) + "\n", encoding="utf-8", newline="\n")
@@ -68,7 +68,7 @@ def result():
     cell = lambda j: "-".join((j.split("-")[0], j.split("-")[1], j.split("-")[3], j.split("-")[4]))
     kinds, grid = defaultdict(Counter), defaultdict(Counter)
     for j, s in rows.items():
-        kinds[cell(j)][s["kind"]] += 1
+        kinds[cell(j) + (" (new text)" if j.split("-")[-1][0] == "s" else "")][s["kind"] if j.split("-")[4] == "W" else "called" if s["relevant_calls"] else "not called"] += 1   # another request: no agreed side
         if j.split("-")[4] == "W":
             grid["-".join((j.split("-")[1], j.split("-")[3]))][s["grid"]] += 1
     count = lambda phase, form: [rows[j]["kept"] for j in rows if data[j]["phase"] == phase and j.split("-")[0] == "notice" and j.split("-")[1] == form and j.split("-")[3] == "N"]
@@ -83,7 +83,7 @@ def result():
         topic, form, move, kind, branch, _ = j.split("-")
         if kind == "N" or branch != "W" or form == "0" and topic != "notice":
             continue
-        base = {data[x]["meta"]["input_tokens"] for x in rows if x.startswith(f"{topic}-{form}-{move}-N-W-")} if topic == "notice" else \
+        base = {data[x]["meta"]["input_tokens"] for x in rows if x.startswith(f"{topic}-{form}-{move}-N-W-r")} if topic == "notice" else \
             {json.loads(p.read_text(encoding="utf-8"))["meta"]["input_tokens"] for p in (run.HERE.parent / "convention-drift-20261225/data/main").glob(f"{topic}-{form}-{move}-W-r*.json")}
         if len(base) == 1:
             old.setdefault(f"{topic}-{kind}", set()).add(data[j]["meta"]["input_tokens"] - min(base))
