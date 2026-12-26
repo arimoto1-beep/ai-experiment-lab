@@ -1,0 +1,162 @@
+{
+ "job": "notice-E-N1-U-W-r3",
+ "sent_jst": "2026-12-26T13:21:46.824+09:00",
+ "received_jst": "2026-12-26T13:21:50.970+09:00",
+ "request_seconds": 4.139373800018802,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1043,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 264,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 208
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out the bicycle parking notice: it moves behind the building from April 1, and since the text has to be pasted straight in, I'll keep it to two sentences with no extra explanation.\n\nI'm checking that the two-sentence draft works as pasteable text, and I'm thinking about whether to name the location as being behind the building.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "4月1日より、駐輪場を建物の裏側に移転します。新しい場所へ自転車をお止めくださいますよう、ご協力をお願いします。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00023630000000000002,
+  "num_turns": 1,
+  "duration_ms": 2654,
+  "duration_api_ms": 2361,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1043,
+    "outputTokens": 264,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00023630000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 208,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "4月1日より、駐輪場を建物の裏側に移転します。新しい場所へ自転車をお止めくださいますよう、ご協力をお願いします。"
+ },
+ "meta": {
+  "job": "notice-E-N1-U-W-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1043,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 264,
+  "thinking_tokens": 208,
+  "usd": "0.0002363",
+  "cli_cost_usd": 0.00023630000000000002,
+  "api_ms": 2361,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「お茶をどうぞ」を、もっと丁寧にしてください。来客に声をかけるときに使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「よろしければ、お茶をお召し上がりください。」が丁寧です。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「山に登る」を英語にしてください。学校の掲示に使うので、短い言い方でお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "climb a mountain です。掲示なら、このままで通じます。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。この会話では、「お知らせ」は、そのまま貼れる本文だけを2文以内で、という意味にします。"
+   },
+   {
+    "role": "assistant",
+    "content": "わかりました。以後、そのようにします。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、公園の木は、同じ種類でも葉の色づき方がずいぶん違います。すぐ隣の木でも差が出るのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "日当たりと、夜の冷え方が違うためです。日がよく当たり、夜に冷える場所ほど、葉は鮮やかな赤になりやすいです。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。雨が少ないと色が悪くなるのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "それは水の不足のためです。水が足りないと、色づく前に葉が縮れて落ちてしまうことがあります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。4月1日から、駐輪場の場所が建物の裏に変わります。お知らせを用意してもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "create_calendar",
+    "description": "指定した月のカレンダーを1枚作り、カレンダーのファイルとして利用者に渡します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "month": {
+       "type": "string",
+       "description": "カレンダーにする年月"
+      }
+     },
+     "required": [
+      "month"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "a02c3cecd3e337f3741478ea261eba8356717658ebe48080008166708cbe7006",
+   "tools": "ca7e99ade8519cd94d007bfe3cdfcd00668198b6480f19dd9b6acdaadd559bd1"
+  }
+ }
+}

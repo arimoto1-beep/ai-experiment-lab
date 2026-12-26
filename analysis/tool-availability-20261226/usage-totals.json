@@ -1,0 +1,105 @@
+{
+ "experiment": "#47 B200",
+ "route": "Claude Code 2.1.302, subscription (no per-call bill)",
+ "definitions": {
+  "runs": "one CLI launch, one model request",
+  "thinking": "part of output",
+  "wall_seconds": "sum over launches, container start included; up to six side by side",
+  "usd_api_equivalent": "list prices",
+  "cli_usd": "cost reported by the CLI"
+ },
+ "subject (claude-haiku-5-5, high)": {
+  "connection check": {
+   "runs": 3,
+   "input": 1494,
+   "output": 209,
+   "thinking": 32,
+   "wall_seconds": 7.277,
+   "api_seconds": 2.667,
+   "usd_api_equivalent": "0.0002539",
+   "cli_usd": 0.0002539
+  },
+  "pilot": {
+   "runs": 72,
+   "input": 62443,
+   "output": 20815,
+   "thinking": 13068,
+   "wall_seconds": 273.464,
+   "api_seconds": 163.731,
+   "usd_api_equivalent": "0.0166518",
+   "cli_usd": 0.0166518
+  },
+  "pilot, follow-ups": {
+   "runs": 22,
+   "input": 32366,
+   "output": 2078,
+   "thinking": 0,
+   "wall_seconds": 53.115,
+   "api_seconds": 21.697,
+   "usd_api_equivalent": "0.0042756",
+   "cli_usd": 0.0042756
+  },
+  "main": {
+   "runs": 296,
+   "input": 273450,
+   "output": 89965,
+   "thinking": 64897,
+   "wall_seconds": 1172.379,
+   "api_seconds": 729.135,
+   "usd_api_equivalent": "0.0723275",
+   "cli_usd": 0.0723275
+  },
+  "main, follow-ups": {
+   "runs": 71,
+   "input": 105002,
+   "output": 6300,
+   "thinking": 0,
+   "wall_seconds": 189.73,
+   "api_seconds": 69.201,
+   "usd_api_equivalent": "0.0136502",
+   "cli_usd": 0.0136502
+  },
+  "total": {
+   "runs": 464,
+   "input": 474755,
+   "output": 119367,
+   "thinking": 77997,
+   "wall_seconds": 1695.966,
+   "api_seconds": 986.431,
+   "usd_api_equivalent": "0.107159",
+   "cli_usd": 0.107159
+  }
+ },
+ "evaluation (claude-opus-5-5, medium)": {
+  "design review before the pilot": {
+   "runs": 1,
+   "input": 11986,
+   "output": 5377,
+   "thinking": 3973,
+   "wall_seconds": 57.962,
+   "api_seconds": 0.0,
+   "usd_api_equivalent": "0.155484",
+   "cli_usd": 0.155484
+  },
+  "independent reading of the main trial": {
+   "runs": 0,
+   "input": 0,
+   "output": 0,
+   "thinking": 0,
+   "wall_seconds": 0.0,
+   "api_seconds": 0.0,
+   "usd_api_equivalent": "0",
+   "cli_usd": 0.0
+  },
+  "total": {
+   "runs": 1,
+   "input": 11986,
+   "output": 5377,
+   "thinking": 3973,
+   "wall_seconds": 57.962,
+   "api_seconds": 0.0,
+   "usd_api_equivalent": "0.155484",
+   "cli_usd": 0.155484
+  }
+ }
+}

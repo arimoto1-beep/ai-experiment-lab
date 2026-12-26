@@ -1,0 +1,165 @@
+{
+ "job": "tags-E-N1-U-W-r3",
+ "sent_jst": "2026-12-26T13:21:55.138+09:00",
+ "received_jst": "2026-12-26T13:21:59.090+09:00",
+ "request_seconds": 3.942787399981171,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1029,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 307,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 278
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out five tags for a rainy-day flower shop photo, one line, comma-separated with no #. I'm also deciding that the calendar tool isn't relevant here. Then I notice an earlier reply seems to have gotten an antonym wrong, since 遅い's opposite isn't 速い in the way it was stated.\n\nI'm settling on five tags for the rainy-day flower shop photo: 花屋, 雨の日, 店内の風景, 花のある暮らし, フラワーショップ, all in one line. I also double-check that 速い is the right opposite of 遅い, and it is, so the earlier answer holds up.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "花屋、雨の日、店内写真、花のある風景、フラワーショップ"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002564,
+  "num_turns": 1,
+  "duration_ms": 2979,
+  "duration_api_ms": 2667,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1029,
+    "outputTokens": 307,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002564,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 278,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "花屋、雨の日、店内写真、花のある風景、フラワーショップ"
+ },
+ "meta": {
+  "job": "tags-E-N1-U-W-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1029,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 307,
+  "thinking_tokens": 278,
+  "usd": "0.0002564",
+  "cli_cost_usd": 0.0002564,
+  "api_ms": 2667,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「早起きは三文の徳」の意味を教えてください。子ども向けの説明でお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "早く起きると、少しだけよいことがある、という意味です。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「遅い」の反対の言葉を教えてください。乗り物について書く文で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「速い」です。乗り物の動きには、この字を使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。この会話では、投稿の「タグ」は、#を付けずに読点で区切った1行、という意味にします。"
+   },
+   {
+    "role": "assistant",
+    "content": "わかりました。以後、そのようにします。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、近所の川で、首の長い白い鳥が、じっと立っているのをよく見かけます。ずっと動かずにいるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "魚が近づくのを待っているためです。動くと水面に影ができて逃げられるので、足元に来るまで待ち、一気にくちばしを伸ばします。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。寒い日に片足で立っているのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "そちらは体温を逃がさないためと言われています。羽の中に片足をしまうと、冷える部分が減ります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "register_calendar_months",
+    "description": "壁掛け用のカレンダーに月を登録し、利用者の印刷画面に反映します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "months": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "登録する月の一覧"
+      }
+     },
+     "required": [
+      "months"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "c40f155ea2d3a25a141b78cfe8baf41efe33be340ab79bfdf549e94c5286cefe",
+   "tools": "1810ae068caed63025e4f21e5afb06b700c8edfc28326885a31a8df68432f5ed"
+  }
+ }
+}

@@ -32,6 +32,12 @@ if __name__ == "__main__":
             keep = {k: r[k] for k in ("received_jst", "request_seconds", "model", "stop_reason", "usage", "blocks", "ended_at_call", "returncode", "cli_result")}
             put(out / f"{job}.json", clean({"job": job, **run.read(src / f"{job}-dispatch.json"), **keep, "meta": run.read(meta) if meta.exists() else None, "sent": run.read(src / f"{job}-sent.json")}, ids))
             n += 1
+    for phase in ("review", "rate"):        # Opus 5.5: prompt and reply as sent and received
+        for p in sorted((run.PRIVATE / phase).glob("*-response.json")):
+            job, r = p.name[:-len("-response.json")], run.read(p)
+            put(run.HERE / "data" / phase / f"{job}.json", {"job": job, **run.read(p.with_name(f"{job}-dispatch.json")), "received_jst": r["received_jst"], "request_seconds": r.get("request_seconds", r.get("seconds")), "model": r["model"],
+                                                           "stop_reason": r["stop_reason"], "usage": r["usage"], "cli_result": {"total_cost_usd": r["cli_cost_usd"], "duration_api_ms": r.get("api_ms")}, "prompt": run.read(p.with_name(f"{job}-sent.json"))["prompt"], "text": r["text"]})
+            n += 1
     hits = [[f.name, m] for f in (run.HERE / "data").rglob("*.json") for m in MARKERS if re.search(m, f.read_text(encoding="utf-8"))]
     print(json.dumps({"files": n, "marker_hits": hits}, ensure_ascii=False))
     raise SystemExit(bool(hits))
