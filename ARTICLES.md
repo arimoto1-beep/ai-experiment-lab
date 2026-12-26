@@ -51,6 +51,7 @@
 | <a name="article-43"></a>#43 | 【AI実験室 #43】AIは壊れた文字起こしをどう読み解くのか？ ～AIの脳内を覗いてみよう！～ | B360、B361〜B363（派生）、B127・B150〜B156（関連） | [exp043-article（Claude Code 経由：予備3・本番24、評定 Opus 54）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp043-article/analysis/asr-log-reconstruction-20261222) | [note](https://note.com/sane_mink364/n/n2738ce59abf9)（2026-12-23公開） | [X](https://x.com/arisan2026/status/2135522691834921449) |
 | <a name="article-44"></a>#44 | 【AI実験室 #44】AIは書かれていない情報を常識で補ってしまうのか？ ～AIの脳内を覗いてみよう！～ | B363、B364・B365（派生）、B129・B150〜B156・B360（関連） | [exp044-article（Claude Code 経由：事前調査35・予備18・本番90、調査・確認・評定 Opus 21）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp044-article/analysis/common-sense-completion-20261223) | [note](https://note.com/sane_mink364/n/n29131e33d3cc)（2026-12-24公開） | [X](https://x.com/arisan2026/status/2135875393106387291) |
 | <a name="article-45"></a>#45 | 【AI実験室 #45】AIは情報が欠けていることを教えてくれるのか？ ～AIの脳内を覗いてみよう！～ | B364、B366・B367（派生）、B129・B156・B360・B362・B363（関連） | [exp045-article（Claude Code 経由：接続確認1・事前測定918・予備42・本番174、確認・査読・評定 Opus 89）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp045-article/analysis/gap-visibility-20261224) | [note](https://note.com/sane_mink364/n/ndcc564467a50)（2026-12-25公開） | [X](https://x.com/arisan2026/status/2136248269819060464) |
+| <a name="article-46"></a>#46 | 【AI実験室 #46】AIは約束を忘れたのか、覚えていても守らないのか？ ～AIの脳内を覗いてみよう！～ | B368、B371・B372（派生）、B200・B316・B369・B370（関連） | [exp046-article（Claude Code 経由：接続確認1・予備185・本番420・補助12、査読・独立の読み Opus 13）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp046-article/analysis/convention-drift-20261225) | [note](https://note.com/sane_mink364/n/n55cf40bdb1f5)（2026-12-26公開） | [X](https://x.com/arisan2026/status/2136622768426996013) |
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
@@ -84,4 +85,4 @@
 
 第2号の基準日は2026-12-20 JST（集計の元データは `9c37682`、調査報告の公開時の版は `b08578b`）。範囲は日刊#33〜#40で、実験番号40、noteのURL確認済みの日刊記事38本、被験モデルの実行2,825回、バックログ356件（B01〜B356）。第2号から、評価AIの呼び出し（#39のOpus 5.5 10回、#40のFable 5.2 10回）を被験モデルの実行と分けて別表に集計した。第3号はこの基準から差分を取る。第2号の期間に実施して記事が未公開の#41（B347、被験38回・評定128回・接続確認1回）は、記事の公開後に第3号の範囲で計上する。（#41は2026-12-21に公開。） [第2号の集計表](docs/weekly/WEEKLY_AI_LAB_02_RESEARCH.md#2-実験統計)
 
-第3号の範囲（日刊#41以降）の実行回数・トークン数・時間・費用は、記事の公開ごとに [第3号の集計用の記録](docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md) に追記する（2026-12-25時点：#41〜#45）。第2号と同じ定義で、被験モデルの実行と評価AIの呼び出しを分ける。
+第3号の範囲（日刊#41以降）の実行回数・トークン数・時間・費用は、記事の公開ごとに [第3号の集計用の記録](docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md) に追記する（2026-12-26時点：#41〜#46）。第2号と同じ定義で、被験モデルの実行と評価AIの呼び出しを分ける。
