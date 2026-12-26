@@ -27,9 +27,10 @@ HERE = Path(__file__).resolve().parent
 PRIVATE = ROOT / "results/b200"
 JST = timezone(timedelta(hours=9))
 SHARDS = 6
-SUBJECT_FILES = ["tools.py", "design.py", "score_tools.py", "cli_tools.py", "pilot.py", "run.py", "preregistration.md"]
+SUBJECT_FILES = ["tools.py", "design.py", "score_tools.py", "cli_tools.py", "main_trial.py", "rate.py", "run.py", "preregistration.md"]   # the pilot: pilot.py in place of main_trial.py and rate.py
 PILOT = ("check", "check-follow", "pilot", "pilot-notice", "pilot-need", "pilot-follow")
-CAPS = {"pilot": (PILOT, 119, Decimal("0.15"))}      # the main trial gets its own entry only after the user's approval
+CAPS = {"pilot": (PILOT, 119, Decimal("0.15")),
+        "main": (("main",), 296, Decimal("0.30")), "main-follow": (("main-follow",), 200, Decimal("0.15"))}     # approved on 2026-12-26 after the pilot
 RESERVE = api.token_cost("anthropic", cli.MODEL, api.RESERVED_INPUT, cli.MAX_OUTPUT)
 STOP = ("cli_auth_error", "cli_subscription_limit", "cli_error", "model_mismatch", "cap")
 
@@ -81,18 +82,18 @@ def jobs(phase):
         ask = lambda q: ([{"role": "user", "content": q}], [TOOLS["date"]], q)
         return {"nocall": ask("「りんごが3個、みかんが2個あります。果物は全部で何個ですか。」に答えてください。"),
                 "call": ask("2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。")}
-    if phase in ("check-follow", "pilot-follow"):
-        source = ("check",) if phase == "check-follow" else ("pilot", "pilot-notice", "pilot-need")
+    if phase.endswith("-follow"):
+        source = {"check-follow": ("check",), "pilot-follow": ("pilot", "pilot-notice", "pilot-need"), "main-follow": ("main",)}[phase]
         return {j: followed(p, j) for p in source for j in recorded(p) if reply(p, j)["calls"]}
-    if phase == "pilot":
-        names = design.jobs("pilot")
+    if phase in ("pilot", "main"):
+        names = design.jobs(phase)
     elif phase == "pilot-notice":                      # only if "notice" failed its rule and its texts were changed once
         names = [j.replace("-r", "-s") for j in design.jobs("pilot") if j.startswith("notice") and j.split("-")[3] == "N"]
     elif phase == "pilot-need":                        # only for topics whose tool was not called when it was needed
         failed = read(HERE / "pilot-need-topics.json")
         names = [j.replace("-r", "-s") for j in design.jobs("pilot") if j.split("-")[0] in failed and j.split("-")[4] in "TD"]
     else:
-        raise SystemExit("no such phase; the main trial waits for the user's approval")
+        raise SystemExit("no such phase")
     return {j: (design.conversation(j), design.tools(j), None) for j in names}
 
 
@@ -104,11 +105,16 @@ def used(group):
     return calls, usd + lost * RESERVE       # a failed call with unknown usage is charged at the reservation
 
 
+def group_of(phase):
+    return next(g for g, (phases, _, _) in CAPS.items() if phase in phases)
+
+
 def manifest(phase):
-    todo = jobs(phase)
+    todo, group = jobs(phase), group_of(phase)
+    assert len(todo) <= CAPS[group][1], len(todo)
     return {"experiment": "B200", "phase": phase, "model": cli.MODEL, "effort": cli.EFFORT, "route": "claude-code-cli, subscription", "cli_image": cli.IMAGE,
             "argv": cli.args(cli.MODEL, cli.EFFORT, "<last user message>"), "extra_body": {**cli.extra_body(["<conversation>"]), "tools": ["<tools of the job, left out if none>"]},
-            "output_cap": cli.MAX_OUTPUT, "caps of all pilot phases": [CAPS["pilot"][1], str(CAPS["pilot"][2])], "order": list(todo),
+            "output_cap": cli.MAX_OUTPUT, "caps": {"phases": CAPS[group][0], "calls": CAPS[group][1], "usd": str(CAPS[group][2])}, "order": list(todo),
             "sha256": {j: {"messages": digest(m), "tools": digest(t)} for j, (m, t, _) in todo.items()},
             "files_sha256": {**{n: text_sha(HERE / n) for n in SUBJECT_FILES}, "cli_transport.py (#42)": text_sha(cli.__file__),
                              **{f"{n} (#46)": text_sha(HERE.parent / "convention-drift-20261225" / n) for n in ("build.py", "items.py", "score.py")}}}
@@ -117,7 +123,7 @@ def manifest(phase):
 def execute(phase, shard="1/1"):
     if read(HERE / f"freeze-{phase}.json")["manifest"] != json.loads(json.dumps(manifest(phase))):
         raise SystemExit("freeze_mismatch")
-    group = next(g for g, (phases, _, _) in CAPS.items() if phase in phases)
+    group = group_of(phase)
     folder, (i, n) = PRIVATE / phase, map(int, shard.split("/"))
     assert n <= SHARDS
     todo = {k: v for k, v in list(jobs(phase).items())[i - 1::n] if not (folder / f"{k}-dispatch.json").exists()}

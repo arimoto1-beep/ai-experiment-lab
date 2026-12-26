@@ -22,7 +22,7 @@ def put(path, data):
 
 if __name__ == "__main__":
     n = 0
-    for phase in run.PILOT:
+    for phase in (*run.PILOT, "main", "main-follow"):
         src, out = run.PRIVATE / phase, run.HERE / "data" / phase
         for p in [*src.glob("started*.json"), *src.glob("phase*.json")]:
             put(out / "_records" / p.name, run.read(p))
