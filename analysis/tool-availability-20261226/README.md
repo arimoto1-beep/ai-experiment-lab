@@ -1,9 +1,19 @@
-# B200：ツールがあるだけで、同じ依頼への応え方は変わるか（#47の候補）
+# B200：ツールがあるだけで、同じ依頼への応え方は変わるか（#47）
 
-**AI実験室 #47。状態：本番を実施中（2026-12-26）。** 予備の結果は[予備の報告](pilot-report.md)。
+**AI実験室 #47。状態：本番を実施済み（2026-12-26）、記事は未公開。** 結果は[報告](report.md)、記事の素材は[記事化素材](article-materials.md)、予備の結果は[予備の報告](pilot-report.md)。
 
 | ファイル | 役割 |
 | --- | --- |
+| **[report.md](report.md)** | 報告書 |
+| [article-materials.md](article-materials.md) | 記事化素材 |
+| [cases-main.md](cases-main.md)、[cases_main.py](cases_main.py)、[cases-main-ja.json](cases-main-ja.json) | 本番で、推論要約が過去の取り決めや返し方に触れた回。原文・和訳・回答・呼び出し |
+| [main_trial.py](main_trial.py)、[results-main.json](results-main.json)、[labels-main.json](labels-main.json)、[trials-main.csv](trials-main.csv) | 本番の採点・判定と、試行ごとの分類 |
+| [review-main.json](review-main.json)、[review-main-summaries.json](review-main-summaries.json)、`read-main*.txt` | 条件の名前を伏せた一覧と、開発AIの読み |
+| [rate.py](rate.py)、[rate.json](rate.json) | Opus 5.5 の独立の読み |
+| [extras.py](extras.py)、[results-extra.json](results-extra.json) | 登録していない数え方 |
+| [figures/](figures/)、[figures.py](figures.py) | 図 |
+| [usage.py](usage.py)、[usage-totals.json](usage-totals.json) | 使用量の集計 |
+| [preregistration.md](preregistration.md) | 事前登録と変更履歴 |
 | [tools.py](tools.py) | ツールの定義、固定の結果、新しい題材「お知らせ」、ツールが要る依頼 |
 | [design.py](design.py)、[materials-check.json](materials-check.json) | 会話の組み立て、各段階の回数、素材の検査（#46の会話と一致することを含む） |
 | [score_tools.py](score_tools.py) | 機械採点と、手で書いた回答例 |
@@ -18,4 +28,6 @@
 | [power_topics.py](power_topics.py)、[power-topics.json](power-topics.json) | 題材ごとに判定する場合の、見つけられる差 |
 | [power.py](power.py)、[power.json](power.json) | 見つけられる差の模擬計算 |
 
-確認：`python -E -s -B -X utf8 design.py`、`score_tools.py`、`mock_check.py`（Docker が要る）、`power.py`
+集計のやり直し（モデルは呼ばない）：`python -E -s -B -X utf8 main_trial.py result`、`extras.py`、`cases_main.py`、`figures.py`
+
+確認：`python -E -s -B -X utf8 main_trial.py check`、`design.py`、`score_tools.py`、`mock_check.py`（Docker が要る）、`power.py`
