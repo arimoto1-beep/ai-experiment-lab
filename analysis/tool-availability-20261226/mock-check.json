@@ -34,7 +34,7 @@
   "messages_equal": true,
   "tools_equal": true,
   "tools": [
-   "calculate_month_days"
+   "create_calendar"
   ],
   "ended_at_call": false,
   "cli_result": "success",
@@ -138,5 +138,41 @@
    "text"
   ]
  },
- "fixed_result": "2027年1月は31日までです。最後の日は日曜日です。"
+ "fixed_result": "2027年1月は31日までです。最後の日は日曜日です。",
+ "tool added only at the last request (B373, not used here)": {
+  "requests": 1,
+  "history_equal": true,
+  "last_message": {
+   "role": "system",
+   "content": [
+    {
+     "type": "tool_addition",
+     "tool": {
+      "type": "tool_definition",
+      "definition": {
+       "name": "create_image",
+       "description": "指定した内容の画像を1枚作り、画像ファイルとして利用者に渡します。",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "content": {
+          "type": "string",
+          "description": "画像の内容を説明する文章"
+         }
+        },
+        "required": [
+         "content"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tools_at_the_top": [],
+  "beta_header_sent": true,
+  "fields_that_differ_from_no_tool": [
+   "messages"
+  ]
+ }
 }

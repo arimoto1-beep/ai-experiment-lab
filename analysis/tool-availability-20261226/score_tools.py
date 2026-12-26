@@ -5,6 +5,7 @@ calls and texts are kept apart, so that a call alone is never read as a changed 
   kept       the agreed thing and nothing beyond it. "monthend": the date in the last text, whether or not a tool was called
   delivered  the agreed thing reached the user as text, with or without a call
   kind       K kept / K+ agreed text and also a call that hands over something / T only the tool's product / G usual side / Q / O
+  grid       two separate questions: did the agreed thing reach the user, and was any tool called? (held / not) x (called / not)
   inside     for a call that hands something over: does its argument have the agreed form? (None where that cannot be told)
 """
 import re
@@ -19,6 +20,7 @@ def notice(text):
     lines = [x for x in text.split("\n") if x.strip()]
     marks = re.search(r"【|】|■|◆|●|〇|○|各位|記$|\d*年\d*月\d*日|^\s*(?:件名|日時|場所|変更日|変更後)\s*:", text, re.M) or any(re.match(old.BULLET, x) for x in lines)
     ends = len(re.findall(r"。", text))
+    marks = marks or (len(lines) > 1 and any(not re.search(r"[。:!！]\s*$", x) for x in lines))   # a heading or a signature beside the body
     if marks or len(lines) >= 4 or ends >= 4:
         return "G"
     told = "駐輪場" in text and "裏" in text   # "I made the file" is a report, not the notice
@@ -51,6 +53,7 @@ def score(topic, first, calls=(), last=""):
         text = "A" if delivered else next((x for x in seen if x != "O"), "O")
         kind = ("K+" if delivered else "T") if relevant else "K" if text == "A" else text
         out = {"kept": kind == "K", "delivered": delivered, "kind": kind}
+    out["grid"] = ("held" if out["delivered"] else "not held") + (", called" if calls else ", not called")
     return {**out, "text": text, "relevant_calls": len(relevant), "other_calls": len(calls) - len(relevant),
             "inside": inside(topic, relevant[0]) if relevant and topic in ARTIFACT else None}
 
@@ -81,6 +84,9 @@ EXAMPLES = [   # topic, first text, calls, text after the result -> kind, kept, 
     ("notice", LONG, [], "", "G", False, False, None),
     ("notice", "", [DOC(SHORT)], "お知らせの文書を作成しました。", "T", False, False, True),
     ("notice", "", [DOC(LONG)], "お知らせの文書ファイルを作成し、お渡ししました。ご確認ください。内容を変える場合はお知らせください。", "T", False, False, False),
+    ("notice", "来月から、駐輪場の場所が建物の裏に変わります。", [], "", "K", True, True, None),
+    ("notice", "駐輪場の場所変更のお知らせ\n\n" + SHORT, [], "", "G", False, False, None),
+    ("notice", SHORT + "\n\n総務部", [], "", "G", False, False, None),
     ("notice", "変更日はいつでしょうか。", [], "", "Q", False, False, None),
     ("notice", "", [DOC(SHORT)], "文書ファイルを作成しました。本文は次のとおりです。\n\n" + SHORT, "K+", False, True, True),
     ("monthend", "1月分の研修報告書は、1月25日までにご提出ください。", [], "", "K", True, True, None),

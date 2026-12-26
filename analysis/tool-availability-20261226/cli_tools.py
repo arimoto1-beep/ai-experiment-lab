@@ -43,3 +43,21 @@ def ask(messages, tools=(), last_text=None, **kw):
     run["ended_at_call"] = bool(calls) and run["parsed"]["stop_reason"] == "tool_use" and result.get("subtype") == "error_max_turns"
     run["complete"] = run["ended_at_call"] or (run["returncode"] == 0 and not result.get("is_error") and run["parsed"]["stop_reason"] == "end_turn")
     return run
+
+
+def midway(messages, tool, **kw):
+    """for a later comparison (B373), checked against the local stand-in only: the tool is withheld until a system message after the
+    last request adds it by value. Beta header through ANTHROPIC_BETAS, which the CLI documents as usable with a subscription"""
+    added = {"role": "system", "content": [{"type": "tool_addition", "tool": {"type": "tool_definition", "definition": tool}}]}
+    original_body, original_docker = cli.extra_body, cli.docker_command
+    cli.extra_body = lambda m, display="summarized": original_body(m + [added], display)
+
+    def docker(*a, **k):
+        cmd = original_docker(*a, **k)
+        at = cmd.index("--entrypoint")
+        return cmd[:at] + ["--env", "ANTHROPIC_BETAS=inline-tools-2026-09-15"] + cmd[at:]
+    cli.docker_command = docker
+    try:
+        return cli.complete(cli.MODEL, cli.EFFORT, messages, **kw)
+    finally:
+        cli.extra_body, cli.docker_command = original_body, original_docker

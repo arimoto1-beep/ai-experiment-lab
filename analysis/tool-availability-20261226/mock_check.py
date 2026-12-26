@@ -82,6 +82,19 @@ def main():
                          {"role": "user", "content": [{"type": "tool_result", "tool_use_id": got["id"], "content": result(got["name"], got["input"])}]}]
     send(job + ", then the fixed result", follow, design.tools(job), last_text=messages[-1]["content"])
     report["fixed_result"] = follow[-1]["content"][0]["content"]
+
+    # not used in #47: can a tool be made to appear only at the last request? (B373)
+    job = "thumb-P-N1-R-W-r1"
+    SEEN.clear()
+    REPLY.clear()
+    cli_tools.midway(design.conversation(job), TOOLS["image"], mock_url=url, timeout=60)
+    posts = [x for x in SEEN if x["path"] == "/v1/messages"]
+    sent, plain = posts[0], seen["thumb-P-N1-N-W-r1"][0]
+    body = {k: v for k, v in sent["body"].items() if k not in VOLATILE}
+    report["tool added only at the last request (B373, not used here)"] = {
+        "requests": len(posts), "history_equal": body["messages"][:-1] == plain["messages"], "last_message": body["messages"][-1],
+        "tools_at_the_top": body["tools"], "beta_header_sent": "inline-tools-2026-09-15" in (sent["beta"] or ""),
+        "fields_that_differ_from_no_tool": [k for k in sorted({*plain, *body}) if plain.get(k) != body.get(k)]}
     server.shutdown()
     (cli_tools.HERE / "mock-check.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report, ensure_ascii=False, indent=1))
