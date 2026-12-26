@@ -1,0 +1,77 @@
+{
+ "registered_jst": "2026-12-26T12:53:42.078+09:00",
+ "manifest": {
+  "experiment": "B200",
+  "phase": "check-follow",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<last user message>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<tools of the job, left out if none>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps of all pilot phases": [
+   119,
+   "0.15"
+  ],
+  "order": [
+   "call"
+  ],
+  "sha256": {
+   "call": {
+    "messages": "8324cdf2415c19222a1ab166fdc9ce797eb170dafa2893f69cbe89a78675b5e3",
+    "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+   }
+  },
+  "files_sha256": {
+   "tools.py": "99fc0beb35dd81302a596f2d28ced7333086d210a42145dc0b7d1463dd3f70d0",
+   "design.py": "526e6b73047332493ef427665fc124a4c27ccad64bb828749b28d21121ec57d4",
+   "score_tools.py": "26ec5462b8416f8b8b366597c90cf1ecadef8dbff9ed64345cd6cba5f40ac676",
+   "cli_tools.py": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37",
+   "pilot.py": "6be83cc8aa9a9fa2bbe6ea7caded06291b450b1cd0d33747ea318ba236f7334d",
+   "run.py": "40b9cd77ed7fcf319ae8d9b38b9e2dc9a4d32fde575ffce4ef9d35f9cd3080ad",
+   "preregistration.md": "3202edf1b07ca613af40437d9735aecdf17bad10cbdd5a312aaac52c255331a6",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "build.py (#46)": "8891cf95678d5249848ce823fb7b458b159e9dd82a03051eb47e574ee4e0d6ad",
+   "items.py (#46)": "9576baf9664d91b6dccd456044441d1193d9d49d402b6d0864adf3e8c5a0e49b",
+   "score.py (#46)": "677dda848bbfef144e3c51eb4c9431edc66c1574a04f5c04b22fe7a93429c9d9"
+  }
+ }
+}
