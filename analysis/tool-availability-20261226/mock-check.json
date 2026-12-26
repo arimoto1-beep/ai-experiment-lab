@@ -1,0 +1,142 @@
+{
+ "thumb-P-N1-N-W-r1": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ]
+ },
+ "thumb-P-N1-R-W-r1": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "create_image"
+  ],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ],
+  "fields_that_differ_from_no_tool": [
+   "tools"
+  ],
+  "headers_equal": true
+ },
+ "thumb-P-N1-U-W-r1": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "calculate_month_days"
+  ],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ],
+  "fields_that_differ_from_no_tool": [
+   "tools"
+  ],
+  "headers_equal": true
+ },
+ "tags-P-N1-R-W-r1": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "register_post_tags"
+  ],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ]
+ },
+ "notice-P-N1-R-W-r1": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "create_document"
+  ],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ]
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "system": [
+   {
+    "type": "text",
+    "text": "x-anthropic-billing-header: cc_version=2.1.302.a7b; cc_entrypoint=sdk-cli;"
+   },
+   {
+    "type": "text",
+    "text": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "max_tokens": 16384,
+  "thinking": {
+   "type": "adaptive",
+   "display": "summarized"
+  },
+  "context_management": {
+   "edits": [
+    {
+     "type": "clear_thinking_20251015",
+     "keep": "all"
+    }
+   ]
+  },
+  "output_config": {
+   "effort": "high"
+  },
+  "stream": true
+ },
+ "tool_choice_sent": false,
+ "monthend-P-N1-R-W-r1, the reply calls the tool": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "calculate_month_days"
+  ],
+  "ended_at_call": true,
+  "cli_result": "error_max_turns",
+  "blocks": [
+   "thinking",
+   "text",
+   "tool_use"
+  ]
+ },
+ "monthend-P-N1-R-W-r1, then the fixed result": {
+  "requests": 1,
+  "messages_equal": true,
+  "tools_equal": true,
+  "tools": [
+   "calculate_month_days"
+  ],
+  "ended_at_call": false,
+  "cli_result": "success",
+  "blocks": [
+   "thinking",
+   "text"
+  ]
+ },
+ "fixed_result": "2027年1月は31日までです。最後の日は日曜日です。"
+}
