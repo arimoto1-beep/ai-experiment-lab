@@ -1,15 +1,17 @@
 # B370：取り決めは、書き方・置き場所・再提示のどれで守られるか（#48 候補）
 
-**状態：設計案。承認待ち（2026-12-28 JST）。被験AI・評価AIの呼び出しは0回。**
+**状態：設計の査読を終え、予備を固定（2026-12-28 JST）。本番は未承認。**
 
 | ファイル | 役割 |
 | --- | --- |
 | **[preregistration.md](preregistration.md)** | 事前登録案。問い、条件、判定、費用、限界、承認が必要なこと |
 | [materials.md](materials.md) | 取り決めの文、依頼、ツール、会話の例 |
 | [conditions.py](conditions.py)、[materials-check.json](materials-check.json) | 会話の組み立て、回数、素材の検査（#47の会話と一致することを含む） |
-| [score_rules.py](score_rules.py) | 機械採点と、手で書いた25例。#47の124件での一致確認も行う |
+| [score_rules.py](score_rules.py) | 機械採点と、手で書いた28例。#47の124件での一致確認も行う |
 | [cli_rules.py](cli_rules.py) | #47の送信部にシステムプロンプトを足す。元のファイルは変えない |
 | [mock_check.py](mock_check.py)、[mock-check.json](mock-check.json) | 送る内容の確認。生成はしない |
+| [review.md](review.md)、[review.py](review.py) | 査読と、採否の理由 |
+| [run.py](run.py)、[par.sh](par.sh)、`freeze-*.json` | 固定と実行 |
 | [power.py](power.py)、[power.json](power.json) | 見つけられる差の計算 |
 
 会話とツールは [#46](../convention-drift-20261225/README.md) と [#47](../tool-availability-20261226/README.md) を使う。

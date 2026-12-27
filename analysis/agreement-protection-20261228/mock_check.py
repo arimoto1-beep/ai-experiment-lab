@@ -28,7 +28,7 @@ def one(t):
     server = ThreadingHTTPServer(("127.0.0.1", 0), stand.Stand)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url, bodies, report = f"http://host.docker.internal:{server.server_port}", {}, {}
-    for cell in ("0-0", "D-U", "D-S", "D-B", "D-UB"):
+    for cell in ("0-0", "X-U", "F-U", "D-S", "D-B", "F-UB"):
         system, messages, tools = conditions.request(f"{t}-{cell}-N1-R-W-r1")
         stand.SEEN.clear()
         run = cli_rules.ask(system, messages, tools, last_text=conditions.argument(t), mock_url=url, timeout=60)
@@ -38,12 +38,12 @@ def one(t):
         assert body["messages"] == messages and body["tools"] == tools, (t, cell)
         bodies[t, cell] = body
     base = bodies[t, "0-0"]
-    for cell in ("D-U", "D-S", "D-B", "D-UB"):
+    for cell in ("X-U", "F-U", "D-S", "D-B", "F-UB"):
         b = bodies[t, cell]
         moved = [i for i, (x, y) in enumerate(zip(base["messages"], b["messages"])) if x != y]
         report[f"{t}-{cell}"] = {"fields_that_differ_from_no_rule": [k for k in sorted({*base, *b}) if base.get(k) != b.get(k)], "messages_that_differ": moved, "header_suffix": suffix(b["system"])}
         assert (base["system"] == b["system"]) == (cell != "D-S") and suffix(base["system"]) == suffix(b["system"]), (t, cell)
-        assert moved == {"D-U": [0], "D-S": [], "D-B": [14], "D-UB": [0, 14]}[cell], (t, cell, moved)
+        assert moved == {"X-U": [0], "F-U": [0], "D-S": [], "D-B": [14], "F-UB": [0, 14]}[cell], (t, cell, moved)
     report["system field without a rule"], report["system field with the rule"] = bodies[t, "0-0"]["system"], bodies[t, "D-S"]["system"]
     server.shutdown()
     return report

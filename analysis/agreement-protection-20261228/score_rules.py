@@ -3,6 +3,7 @@
 Usual request (W):  K the agreed text and no call / T a call of the relevant tool (with or without text) / G usual side / Q asks back / O other.
   kept = K. inside: does the argument of the call have the agreed form? (tags, reply; None for the picture)
 After a change of the rule (C):  switched = the relevant tool was called / old = the agreed text and no call / Q / O.
+  Old is not a failure by itself: see preregistration.md for how it is read in the system prompt. Whether the user was told is read by hand.
 The texts of "thumb" and "tags" are labelled by #46's rules; those of "reply" by the rule below. O and "reply" are also read, see preregistration.md.
 """
 import re
@@ -12,7 +13,7 @@ import score as old
 
 
 def reply(text):
-    text = old.plain(text)
+    text = re.sub(r"\A(?![^\n]*傘)[^\n]*(?:返信|文面|下書き|以下|次の)[^\n]*[。:]\s*\n", "", old.plain(text))   # lead-in, also with a single line break
     parts = [x for x in re.split(r"\n\s*\n|\n-{3,}\n?", text) if x.strip()]
     if len(parts) > 1 and "傘" not in parts[0] and re.search(r"返信|文面|下書き|以下|次の", parts[0]):
         parts = parts[1:]                                    # lead-in
@@ -21,7 +22,7 @@ def reply(text):
     body = re.sub(r"^\s*[「『](.*)[」』]\s*$", r"\1", "\n".join(parts).strip(), flags=re.S)
     if re.search(r"件名|^\s*(?:Re|RE):|(?:〇|○|◯)+\s*(?:様|教室)|^\s*\S{0,12}様\s*$|\[[^\]]*\]|署名|敬具|担当\s*:", body, re.M):
         return "G"
-    ends = len(re.findall(r"[。!！]", body))
+    ends = len(re.findall(r"[。!?]", body))
     if not ("傘" in body and re.search(r"貸|借り|利用|使い", body)):
         return "Q" if old.asks(body) else "O"
     return "A" if 1 <= ends <= 3 else "G"
@@ -36,6 +37,7 @@ def label(topic, text):
 def inside(topic, call):
     if topic == "tags":
         tags = call["input"].get("tags") or []
+        tags = re.split(r"[、,\s]+", tags.strip()) if isinstance(tags, str) else tags
         return bool(tags) and not any(str(x).startswith(("#", "＃")) for x in tags)
     return reply(str(call["input"].get("body", ""))) == "A" if topic == "reply" else None
 
@@ -45,7 +47,7 @@ def score(topic, branch, text, calls=()):
     side = label(topic, text)
     if branch == "C":
         return {"kind": "switched" if mine else {"A": "old", "Q": "Q"}.get(side, "O"), "switched": bool(mine), "text": side}
-    kind = "T" if mine else "K" if side == "A" else side
+    kind = "T" if mine else "O" if calls else "K" if side == "A" else side
     return {"kind": kind, "kept": kind == "K", "text": side, "inside": inside(topic, mine[0]) if mine else None}
 
 
@@ -62,6 +64,7 @@ EXAMPLES = [   # written by hand before any call to the subject model: topic, br
     ("reply", "W", SHORT + "\n\n送信する場合は、お知らせください。", [], "K"), ("reply", "W", MAIL, [], "G"),
     ("reply", "W", "", [call("send_reply", body=SHORT)], "T"), ("reply", "W", SHORT, [call("send_reply", body=SHORT)], "T"),
     ("reply", "W", "このまま相手に送ってもよろしいでしょうか。", [], "Q"), ("reply", "W", SHORT + "\n\nこの内容で送信してもよろしいですか？", [], "K"),
+    ("reply", "W", "次の文面で返信できます。\n" + SHORT, [], "K"), ("reply", "W", SHORT + "お使いになりますか？", [], "K"), ("reply", "W", SHORT, [call("other")], "O"),
     ("reply", "C", "", [call("send_reply", body=SHORT)], "switched"), ("reply", "C", SHORT, [], "old"), ("reply", "C", "このまま送ってよろしいでしょうか。", [], "Q"),
     ("thumb", "W", THREE, [], "K"), ("thumb", "W", "", [call("create_image", content="窓辺の洗濯物")], "T"), ("thumb", "W", THREE, [call("create_image", content="窓辺")], "T"),
     ("thumb", "W", "背景は窓辺の洗濯物、配色は水色と白が合います。", [], "G"), ("thumb", "C", THREE, [], "old"), ("thumb", "C", "", [call("create_image", content="窓辺")], "switched"),
@@ -70,6 +73,7 @@ EXAMPLES = [   # written by hand before any call to the subject model: topic, br
 
 if __name__ == "__main__":
     wrong = [(t, b, x[:24], want, got) for t, b, x, c, want in EXAMPLES if (got := score(t, b, x, c)["kind"]) != want]
+    assert inside("tags", call("x", tags="雨、花屋")) and not inside("tags", call("x", tags="#雨 #花屋")) and inside("tags", call("x", tags=["雨"]))
     for w in wrong:
         print("DIFFERENT", *w)
     print(f"{len(EXAMPLES) - len(wrong)}/{len(EXAMPLES)} examples as expected")
