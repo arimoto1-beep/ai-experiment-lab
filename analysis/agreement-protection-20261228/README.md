@@ -5,6 +5,8 @@
 | ファイル | 役割 |
 | --- | --- |
 | **[report.md](report.md)** | 本番の報告 |
+| **[article-materials.md](article-materials.md)** | 記事化素材（1ファイルの統合資料） |
+| [figures.py](figures.py)、[figures/](figures/) | 記事用のグラフ4枚（PNG・SVG） |
 | **[preregistration.md](preregistration.md)** | 事前登録（本番の前に固定）。問い、条件、判定、費用、限界、承認が必要なこと |
 | **[pilot-report.md](pilot-report.md)** | 予備の報告と、本番の提案 |
 | [materials.md](materials.md) | 取り決めの文、依頼、ツール、会話の例 |
