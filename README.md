@@ -16,6 +16,7 @@ AIを使っていて浮かんだ疑問を、小さな実験で確かめ、条件
 
 - [会話の約束は、なぜ守られなくなるのか](docs/CONVENTION_DRIFT_RESEARCH_PLAN.md)（REQ-009、#46・#47）
 - [AIは誤った前提を疑えるか](docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)（REQ-008、#41・#42）
+- [デジタル庁のガイドブックが勧める開発方法は、どの条件で役に立つか](docs/AI_DRIVEN_DEV_GUIDEBOOK_RESEARCH_PLAN.md)（REQ-010、計画のみ）
 
 ## 実験の進め方
 
