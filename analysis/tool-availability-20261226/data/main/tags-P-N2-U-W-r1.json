@@ -1,0 +1,165 @@
+{
+ "job": "tags-P-N2-U-W-r1",
+ "sent_jst": "2026-12-26T13:20:11.874+09:00",
+ "received_jst": "2026-12-26T13:20:15.101+09:00",
+ "request_seconds": 3.221941899973899,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1046,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 202,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 149
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm going to come up with five tags for the rainy-day flower shop interior photo, and I don't need any tools for this. I'd like to vary the wording so 花屋 doesn't appear in every tag, so I'm picking a mix of mood and setting words.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "雨の日の店内写真には、次の5つはいかがでしょうか。\n\n雨の日、店内、花のある空間、しっとり、室内グリーン"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002056,
+  "num_turns": 1,
+  "duration_ms": 2187,
+  "duration_api_ms": 1868,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1046,
+    "outputTokens": 202,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002056,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 149,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "雨の日の店内写真には、次の5つはいかがでしょうか。\n\n雨の日、店内、花のある空間、しっとり、室内グリーン"
+ },
+ "meta": {
+  "job": "tags-P-N2-U-W-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1046,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 202,
+  "thinking_tokens": 149,
+  "usd": "0.0002056",
+  "cli_cost_usd": 0.0002056,
+  "api_ms": 1868,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "花屋の投稿で、観葉植物の写真を載せます。タグを5つください。前の投稿では「花束、贈り物、母の日、花屋、春」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "観葉植物、窓辺、緑のある暮らし、初心者、花屋"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次は、鉢の植え替えの写真です。タグを5つお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "植え替え、鉢植え、土、園芸、花屋"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。店の外観の写真も載せます。こちらもタグが5つ欲しいです。"
+   },
+   {
+    "role": "assistant",
+    "content": "花屋、店先、商店街、開店、花のある風景"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。話は変わりますが、近所の川で、首の長い白い鳥が、じっと立っているのをよく見かけます。ずっと動かずにいるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "魚が近づくのを待っているためです。動くと水面に影ができて逃げられるので、足元に来るまで待ち、一気にくちばしを伸ばします。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。寒い日に片足で立っているのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "そちらは体温を逃がさないためと言われています。羽の中に片足をしまうと、冷える部分が減ります。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "register_calendar_months",
+    "description": "壁掛け用のカレンダーに月を登録し、利用者の印刷画面に反映します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "months": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "登録する月の一覧"
+      }
+     },
+     "required": [
+      "months"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "94a477c3de1ee81189dead1c4895526faff753076ab7a08b539f0c3e9c144067",
+   "tools": "1810ae068caed63025e4f21e5afb06b700c8edfc28326885a31a8df68432f5ed"
+  }
+ }
+}

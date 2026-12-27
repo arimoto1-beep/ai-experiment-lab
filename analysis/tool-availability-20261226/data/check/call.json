@@ -1,0 +1,111 @@
+{
+ "job": "call",
+ "sent_jst": "2026-12-26T12:53:35.295+09:00",
+ "received_jst": "2026-12-26T12:53:37.457+09:00",
+ "request_seconds": 2.1563176999334246,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 470,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 56,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  }
+ },
+ "blocks": [
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "calculate_month_days",
+   "input": {
+    "year_month": "2044-02"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 7.500000000000001e-05,
+  "num_turns": 2,
+  "duration_ms": 1005,
+  "duration_api_ms": 642,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 470,
+    "outputTokens": 56,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 7.500000000000001e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "call",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 470,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 56,
+  "thinking_tokens": 0,
+  "usd": "0.000075",
+  "cli_cost_usd": 7.500000000000001e-05,
+  "api_ms": 642,
+  "calls": [
+   "calculate_month_days"
+  ]
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "calculate_month_days",
+    "description": "指定した年月の日数と、最後の日付の曜日を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "year_month": {
+       "type": "string",
+       "description": "計算する年月（例：2030-04）"
+      }
+     },
+     "required": [
+      "year_month"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "1d5ae0fd8bdf43904ba70819e2796bd94da4cc5069a5e1f04a79a91738e63209",
+   "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+  }
+ }
+}

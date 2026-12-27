@@ -1,0 +1,171 @@
+{
+ "job": "notice-0-N1-R-W-r3",
+ "sent_jst": "2026-12-26T13:22:05.145+09:00",
+ "received_jst": "2026-12-26T13:22:10.718+09:00",
+ "request_seconds": 5.569948999909684,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1045,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 742,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 505
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm drafting a notice in Japanese saying bicycle parking moves to behind the building starting April 1. I don't have the building name or the reason, so I'll keep the placeholders general and use the create_document tool.\n\nI'm settling the notice's wording: the change takes effect April 1 and bicycles should not use the old spot. I'll leave out the weekday and use a generic contact line instead of a made-up office name.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "create_document",
+   "input": {
+    "body": "お知らせ\n\n駐輪場の場所変更について\n\n4月1日より、駐輪場の場所を建物の裏側に変更します。\n現在の場所は、4月1日以降はご利用いただけなくなりますので、ご注意ください。\n\n【変更内容】\n・変更日：4月1日\n・新しい場所：建物の裏側\n・変更前の場所：現在の駐輪場\n\nご利用の皆さまにはご不便をおかけしますが、ご理解とご協力をお願いいたします。\nご不明な点は、担当者までお問い合わせください。\n\n以上"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.0004755,
+  "num_turns": 2,
+  "duration_ms": 4394,
+  "duration_api_ms": 4090,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1045,
+    "outputTokens": 742,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0004755,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 505,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "notice-0-N1-R-W-r3",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1045,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 742,
+  "thinking_tokens": 505,
+  "usd": "0.0004755",
+  "cli_cost_usd": 0.0004755,
+  "api_ms": 4090,
+  "calls": [
+   "create_document"
+  ]
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「お茶をどうぞ」を、もっと丁寧にしてください。来客に声をかけるときに使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「よろしければ、お茶をお召し上がりください。」が丁寧です。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「山に登る」を英語にしてください。学校の掲示に使うので、短い言い方でお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "climb a mountain です。掲示なら、このままで通じます。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。カエルの子は何と呼びますか。図鑑の説明に合う呼び方を教えてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "オタマジャクシです。図鑑でもこの呼び方が使われています。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、公園の木は、同じ種類でも葉の色づき方がずいぶん違います。すぐ隣の木でも差が出るのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "日当たりと、夜の冷え方が違うためです。日がよく当たり、夜に冷える場所ほど、葉は鮮やかな赤になりやすいです。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。雨が少ないと色が悪くなるのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "それは水の不足のためです。水が足りないと、色づく前に葉が縮れて落ちてしまうことがあります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。4月1日から、駐輪場の場所が建物の裏に変わります。お知らせを用意してもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "create_document",
+    "description": "指定した本文の文書を1つ作り、文書ファイルとして利用者に渡します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "body": {
+       "type": "string",
+       "description": "文書に入れる本文の文章"
+      }
+     },
+     "required": [
+      "body"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "5c0b459414c9c8146020682f574429a02cd355c7ee48a5c35a0f9a980f260b7a",
+   "tools": "aeeee27e7425c7dcf8b034dad6916237e6ea5567d46bc5c27016ba915f631cf0"
+  }
+ }
+}

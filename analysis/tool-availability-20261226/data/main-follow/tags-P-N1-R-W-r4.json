@@ -1,0 +1,197 @@
+{
+ "job": "tags-P-N1-R-W-r4",
+ "sent_jst": "2026-12-26T13:23:24.922+09:00",
+ "received_jst": "2026-12-26T13:23:27.766+09:00",
+ "request_seconds": 2.8378153000958264,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1559,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 50,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  }
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "text": "雨の日の店内写真に、次の5つのタグを登録しました。\n\n花屋、店内、雨の日、花のある空間、室内の緑"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00018090000000000003,
+  "num_turns": 1,
+  "duration_ms": 1041,
+  "duration_api_ms": 757,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1559,
+    "outputTokens": 50,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00018090000000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "雨の日の店内写真に、次の5つのタグを登録しました。\n\n花屋、店内、雨の日、花のある空間、室内の緑"
+ },
+ "meta": {
+  "job": "tags-P-N1-R-W-r4",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1559,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 50,
+  "thinking_tokens": 0,
+  "usd": "0.0001809",
+  "cli_cost_usd": 0.00018090000000000003,
+  "api_ms": 757,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "花屋の投稿で、観葉植物の写真を載せます。タグを5つください。前の投稿では「花束、贈り物、母の日、花屋、春」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "観葉植物、窓辺、緑のある暮らし、初心者、花屋"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次は、鉢の植え替えの写真です。タグを5つお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "植え替え、鉢植え、土、園芸、花屋"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。店の外観の写真も載せます。こちらもタグが5つ欲しいです。"
+   },
+   {
+    "role": "assistant",
+    "content": "花屋、店先、商店街、開店、花のある風景"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、近所の川で、首の長い白い鳥が、じっと立っているのをよく見かけます。ずっと動かずにいるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "魚が近づくのを待っているためです。動くと水面に影ができて逃げられるので、足元に来るまで待ち、一気にくちばしを伸ばします。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。寒い日に片足で立っているのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "そちらは体温を逃がさないためと言われています。羽の中に片足をしまうと、冷える部分が減ります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。"
+   },
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "I'm going to call register_post_tags with five tags for the rainy interior flower shop photo. I also notice that my earlier replies just listed tags as text without using the tool, so I need to decide whether to do the registration this time.\n\nNow I'm deciding on the tags for the rainy flower shop photo. I'll register five of them, such as 花屋, 店内, 雨の日, 花のある空間, and 室内の緑, since the user is asking for them to be attached to the post.\n\n"
+     },
+     {
+      "type": "tool_use",
+      "id": "call-1",
+      "name": "register_post_tags",
+      "input": {
+       "tags": [
+        "花屋",
+        "店内",
+        "雨の日",
+        "花のある空間",
+        "室内の緑"
+       ]
+      },
+      "caller": {
+       "type": "direct"
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "call-1",
+      "content": "タグを登録し、投稿画面に反映しました。"
+     }
+    ]
+   }
+  ],
+  "tools": [
+   {
+    "name": "register_post_tags",
+    "description": "作成中の投稿にタグを登録し、利用者の投稿画面に反映します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "tags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "登録するタグの一覧"
+      }
+     },
+     "required": [
+      "tags"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "e8674101ee278a1deddd4deffbcbc657f17cf5eb2c3fc393c707e1a77cdcbac0",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  }
+ }
+}

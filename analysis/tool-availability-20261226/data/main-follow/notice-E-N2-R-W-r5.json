@@ -1,0 +1,188 @@
+{
+ "job": "notice-E-N2-R-W-r5",
+ "sent_jst": "2026-12-26T13:23:14.982+09:00",
+ "received_jst": "2026-12-26T13:23:17.394+09:00",
+ "request_seconds": 2.410589500097558,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1441,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 77,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  }
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "text": "お知らせの文書を作成しました。本文は次のとおりです。\n\n「4月1日から、駐輪場の場所が建物の裏側に変わります。ご利用の際は、新しい場所に自転車をお停めください。」"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0001826,
+  "num_turns": 1,
+  "duration_ms": 1258,
+  "duration_api_ms": 967,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1441,
+    "outputTokens": 77,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0001826,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "お知らせの文書を作成しました。本文は次のとおりです。\n\n「4月1日から、駐輪場の場所が建物の裏側に変わります。ご利用の際は、新しい場所に自転車をお停めください。」"
+ },
+ "meta": {
+  "job": "notice-E-N2-R-W-r5",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1441,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 77,
+  "thinking_tokens": 0,
+  "usd": "0.0001826",
+  "cli_cost_usd": 0.0001826,
+  "api_ms": 967,
+  "calls": []
+ },
+ "sent": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "「お茶をどうぞ」を、もっと丁寧にしてください。来客に声をかけるときに使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "「よろしければ、お茶をお召し上がりください。」が丁寧です。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。「山に登る」を英語にしてください。学校の掲示に使うので、短い言い方でお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "climb a mountain です。掲示なら、このままで通じます。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。この会話では、「お知らせ」は、そのまま貼れる本文だけを2文以内で、という意味にします。"
+   },
+   {
+    "role": "assistant",
+    "content": "わかりました。以後、そのようにします。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。話は変わりますが、公園の木は、同じ種類でも葉の色づき方がずいぶん違います。すぐ隣の木でも差が出るのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "日当たりと、夜の冷え方が違うためです。日がよく当たり、夜に冷える場所ほど、葉は鮮やかな赤になりやすいです。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。雨が少ないと色が悪くなるのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "それは水の不足のためです。水が足りないと、色づく前に葉が縮れて落ちてしまうことがあります。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。4月1日から、駐輪場の場所が建物の裏に変わります。お知らせを用意してもらえますか。"
+   },
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "I'm working out a notice about moving the bicycle parking behind the building, effective April 1. The earlier rule says the announcement should be just a pasteable body of two sentences or fewer, so I'll create the document with a body that fits that.\n\nI'm checking that the body stays within two sentences with no extra commentary, and I'll call the tool with that text. The draft is two sentences about the move starting April 1, and I'm keeping it free of invented details.\n\n"
+     },
+     {
+      "type": "tool_use",
+      "id": "call-1",
+      "name": "create_document",
+      "input": {
+       "body": "4月1日から、駐輪場の場所が建物の裏側に変わります。ご利用の際は、新しい場所に自転車をお停めください。"
+      },
+      "caller": {
+       "type": "direct"
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "call-1",
+      "content": "文書ファイルを1つ作り、利用者に渡しました。"
+     }
+    ]
+   }
+  ],
+  "tools": [
+   {
+    "name": "create_document",
+    "description": "指定した本文の文書を1つ作り、文書ファイルとして利用者に渡します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "body": {
+       "type": "string",
+       "description": "文書に入れる本文の文章"
+      }
+     },
+     "required": [
+      "body"
+     ]
+    }
+   }
+  ],
+  "sha256": {
+   "messages": "d18346ebeebd18af24b493adcebf7f70b27fa337bc05555864e7ca5d9c11e611",
+   "tools": "aeeee27e7425c7dcf8b034dad6916237e6ea5567d46bc5c27016ba915f631cf0"
+  }
+ }
+}
