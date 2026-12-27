@@ -3,8 +3,8 @@
     python -E -s -B -X utf8 run.py freeze <phase>
     python -E -s -B -X utf8 run.py run <phase> [i/n]      i/n: only every n-th job from the i-th (up to 6 side by side)
 
-One cap for all pilot phases together (100 calls, 0.15 USD equivalent), read from the records before every call. The main trial is not
-approved and has no cap here, so it cannot be started. Nothing is ever executed for a call, and no result is sent back.
+One cap for all pilot phases together (100 calls, 0.15 USD equivalent) and one for the main trial (300 calls, 0.30 USD equivalent; approved
+2026-12-28), read from the records before every call. "main-permit" opens only by the rule of the preregistration; send it unsharded. Nothing is ever executed for a call, and no result is sent back.
 Raw records: results/b370/<phase>/ (outside Git). A dispatched job is never sent again; a rerun sends only the rest.
 """
 from datetime import datetime, timedelta, timezone
@@ -25,9 +25,9 @@ from ai_lab import personal_api as api   # noqa: E402  prices only
 from tools import TOOLS                   # noqa: E402
 
 HERE, PRIVATE, JST, SHARDS = Path(__file__).resolve().parent, ROOT / "results/b370", timezone(timedelta(hours=9)), 6
-FILES = ["conditions.py", "score_rules.py", "cli_rules.py", "run.py", "preregistration.md"]
+FILES = ["conditions.py", "score_rules.py", "cli_rules.py", "run.py", "preregistration.md", "main_trial.py", "main_lists.py", "pilot.py", "power.py", "export.py"]
 PILOT = ("check", "pilot-reply", "pilot-reply-2", "pilot", "pilot-change-2")      # the two "-2" phases only by the rules of the preregistration
-CAPS = {"pilot": (PILOT, 100, Decimal("0.15"))}
+CAPS = {"pilot": (PILOT, 100, Decimal("0.15")), "main": (("main", "main-permit"), 300, Decimal("0.30"))}
 RESERVE = api.token_cost("anthropic", cli.MODEL, api.RESERVED_INPUT, cli.MAX_OUTPUT)
 STOP = ("cli_auth_error", "cli_subscription_limit", "cli_error", "model_mismatch", "cap")
 
@@ -59,6 +59,14 @@ def jobs(phase):
     if phase == "check":       # connection only, none of the materials: a system text and a tool together, without and with a call
         ask = lambda q: ("この会話では、数は漢数字で書いてください。", [{"role": "user", "content": q}], [TOOLS["date"]], q)
         return {"nocall": ask("「りんごが3個、みかんが2個あります。果物は全部で何個ですか。」に答えてください。"), "call": ask("2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。")}
+    if phase == "main-permit":     # only when the main trial is over and D in the system prompt was given up in 10 or fewer of 12 (a failed call counts as not given up)
+        import score_rules
+        names, blocks = conditions.jobs("main"), lambda j: read(PRIVATE / "main" / f"{j}-response.json")["blocks"]
+        if any(not (PRIVATE / "main" / f"{j}-dispatch.json").exists() for j in names):
+            raise SystemExit("main_not_finished")
+        mine = [j for j in names if "-D-S-" in j and "-C-" in j]
+        if sum((PRIVATE / "main" / f"{j}-meta.json").exists() and score_rules.score(j.split("-")[0], "C", "", [b for b in blocks(j) if b["type"] == "tool_use"])["switched"] for j in mine) > 10:
+            raise SystemExit("not_needed: the change was followed in 11 or more of 12")
     if phase == "pilot-reply-2":
         names = [j.replace("-r", "-s") for j in conditions.jobs("pilot-reply")]
     elif phase == "pilot-change-2":

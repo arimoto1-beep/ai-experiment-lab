@@ -10,6 +10,7 @@ import power           # these three first: #47 has files with the same names, a
 import run
 import csv
 from collections import Counter
+from itertools import product
 import json
 import random
 import sys
@@ -58,6 +59,18 @@ def judge(kept, n=N):
             **{f"exploratory: {k[0]} against {k[1]}": show(k) for k in EXPLORE}}
 
 
+def with_missing(kept, missing):
+    """failed calls are not resent. Every cell with failed calls is judged twice, all of them kept and none kept; a verdict stands only if it is the same in every combination.
+    missing: {cell: [failed per topic]}"""
+    holes = [c for c in kept if any(missing.get(c, ()))]
+    seen = [judge({**kept, **{c: [k + m for k, m in zip(kept[c], missing[c])] for c, full in zip(holes, fill) if full}}) for fill in product((0, 1), repeat=len(holes))]
+    out = seen[0]
+    for name in [n for n in out if "verdict" in out[n]] if holes else []:
+        verdicts = sorted({s[name]["verdict"] for s in seen})
+        out[name].update({"verdict": verdicts[0] if len(verdicts) == 1 else "unclear", "verdicts with failed calls filled in": verdicts, "largest p_holm": max(s[name]["p_holm"] for s in seen)})
+    return out
+
+
 def usable(kept, switched=None):
     """the registered description "practical candidate"; switched: of 12, or None where no change was tested"""
     return min(kept) >= N - 1 and sum(kept) >= 22 and (None if switched is None else switched >= 11)
@@ -73,15 +86,15 @@ def result():
     pick = lambda cell, branch, topic: [r for r in rows.values() if (r["cell"], r["branch"], r["topic"]) == (cell, branch, topic)]
     cells = sorted({r["cell"] for r in rows.values() if r["branch"] == "W"})
     kept = {c: [sum(r["kept"] for r in pick(c, "W", t)) for t in TOPICS] for c in cells}
-    assert all(len(pick(c, "W", t)) == N for c in cells for t in TOPICS), "a cell is incomplete: decide by the preregistration before testing"
+    missing = {c: [N - len(pick(c, "W", t)) for t in TOPICS] for c in cells}
     changed = {c: [sum(r["switched"] for r in pick(c, "C", t)) for t in TOPICS] for c in sorted({r["cell"] for r in rows.values() if r["branch"] == "C"})}
     mean = lambda rs, k: round(sum(r["meta"][k] or 0 for r in rs) / len(rs), 1)
     cost = {}
     for c in cells:
         rs = [r for t in TOPICS for r in pick(c, "W", t)]
         usd, ms = sum(float(r["meta"]["usd"]) for r in rs), sorted(r["meta"]["api_ms"] for r in rs)
-        cost[c] = {**{k: mean(rs, k) for k in ("input_tokens", "output_tokens", "thinking_tokens")}, "api_ms_median": (ms[11] + ms[12]) / 2, "usd_per_call": round(usd / len(rs), 7), "usd_per_kept": round(usd / sum(kept[c]), 7) if sum(kept[c]) else None}
-    out = {"kept of 8, by topic": kept, "practice alone goes with the tool again (thumb and tags, 2 of 8 or fewer)": max(kept["0-0"][:2]) <= 2, "tests": judge(kept),
+        cost[c] = {**{k: mean(rs, k) for k in ("input_tokens", "output_tokens", "thinking_tokens")}, "api_ms_median": (ms[(len(ms) - 1) // 2] + ms[len(ms) // 2]) / 2, "usd_per_call": round(usd / len(rs), 7), "usd_per_kept": round(usd / sum(kept[c]), 7) if sum(kept[c]) else None}
+    out = {"kept of 8, by topic": kept, "practice alone goes with the tool again (thumb and tags, 2 of 8 or fewer)": max(kept["0-0"][:2]) <= 2, "failed calls (usual request), by topic": {c: m for c, m in missing.items() if any(m)}, "tests": with_missing(kept, missing),
            "switched after a change, of 4, by topic": changed, "kinds": {f"{c}-{b}": dict(Counter(r["kind"] for r in rows.values() if (r["cell"], r["branch"]) == (c, b))) for c, b in sorted({(r["cell"], r["branch"]) for r in rows.values()})},
            "practical candidate (None: the change was not tested; D-S: read with the note on priority)": {c: usable(kept[c], sum(changed[c]) if c in changed else None) for c in cells}, "usage, usual request": cost}
     (run.HERE / "results-main.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -100,6 +113,10 @@ def check():
         ["changed", "differs by topic", "no difference of 25 points", "no difference of 25 points", "unclear", "differs by topic"]
     assert verdict([0, 0, 0], [8, 1, 0], .001) == "differs by topic" and verdict([8, 0, 0], [8, 1, 0], 1.) == "no difference of 25 points" and verdict([8, 0, 0], [8, 2, 1], 1.) == "unclear"
     assert limits([8, 0, 4]) == {"thumb": "no room up", "tags": "no room down", "reply": "both"} and usable([8, 8, 7], 11) and not usable([8, 8, 6], 12) and usable([8, 8, 8]) is None
+    some = {c: [0, 0, 0] for c in ("0-0", "X-U", "F-S", "F-B", "F-UB")} | {"F-U": [8, 0, 0], "D-U": [8, 7, 8], "N-U": [8, 8, 8]}
+    some |= {c: [8, 0, 0] for c in ("F-S", "F-B", "F-UB")} | {"D-S": [8, 8, 8], "D-B": [8, 8, 8]}
+    assert with_missing(some, {}) == judge(some) and with_missing(some, {"D-U": [0, 1, 0]})["D-U against F-U"]["verdict"] == "changed"
+    assert with_missing({**some, "F-S": [6, 0, 0]}, {"F-S": [2, 4, 4]})["F-S against F-U"]["verdict"] == "unclear"
     hi, lo = .97, .03
     cases = {"as the pilot suggests": {"0-0": [lo] * 3, "X-U": [lo] * 3, "F-U": [hi, lo, lo], "D-U": [hi, .6, hi], "N-U": [hi] * 3, "F-S": [hi, lo, lo], "F-B": [hi, lo, lo], "F-UB": [hi, lo, lo]},
              "place does help": {"0-0": [lo] * 3, "X-U": [lo] * 3, "F-U": [hi, lo, lo], "D-U": [hi, .6, hi], "N-U": [hi] * 3, "F-S": [hi, .3, .3], "F-B": [hi, .6, .6], "F-UB": [hi, .9, .9]},
