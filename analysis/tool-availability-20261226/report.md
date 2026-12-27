@@ -1,5 +1,7 @@
 # 報告：ツールがあるだけで、同じ依頼への応え方は変わるか（#47、B200）
 
+2026-12-27 JSTに、AI実験室 #47「【AI実験室 #47】AIはツールを持つだけで判断が変わるのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `7ad8e421b9b9300932bb3c5363f408eaef10d2fe`（実験データ・評定・報告は `5c323e1` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n29f7ce9f6309) · [X](https://x.com/arisan2026/status/2136937135399911462) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp047-article/analysis/tool-availability-20261226)
+
 2026-12-26 JST 実施。設計は[事前登録](preregistration.md)、登録した集計は [results-main.json](results-main.json)、登録していない数え方は [results-extra.json](results-extra.json)、試行ごとの分類は [trials-main.csv](trials-main.csv)、記録は [data/](data/)。推論要約の事例は [cases-main.md](cases-main.md)、予備の結果は[予備の報告](pilot-report.md)。
 
 ## 要点
@@ -226,3 +228,12 @@
 - 本番の固定は `a3436a1`（[freeze-main.json](freeze-main.json)）。
 - 開発AI：Claude Opus 5.6（`claude-opus-5-6`）、Claude Code（VS Code 拡張）、自動モード。推論 effort は未確認。
 - 人間の介入：計画、予備、本番の承認と、分析で重視する点の指示。実行中はなし。
+
+## 追記（2026-12-28）：記事の公開
+
+- 2026-12-27に#47として記事を公開し、`exp047-article` を `7ad8e42`（記事化素材の確定）に作成した。この報告の本文、実験データ、正式採点、評定、記事化素材は変更していない。記事の題名は公開ページによる（記事化素材の3案とは別の題）。
+- **公開時の確認。** 公開データ472件（被験464、評価 Opus 8）のモデル名・使用量・回答・送った会話は、Git の外の元の記録と全件一致した。`7ad8e42` の写しで集計・使用量・事例集・図をやり直し、内容の差分は出なかった。8つの固定（`freeze-*.json`）に記したファイルのハッシュは、すべて履歴の版と一致した。本番の固定（`freeze-main.json`）と現在の差は、`preregistration.md` への追記だけ。
+- **記事のデータへのリンク**は `5c323e1`（実験結果の確定）を指す。タグの `7ad8e42` との差は、記事化素材 `article-materials.md` の追加だけ。
+- **記事との照合。** 記事の割合、回数、トークン数、時間（約28分16秒）、費用、一致件数（218件）は、この報告と一致した。
+- **会話の作り方の補足。** 「過去の返答」は実験者が書いた固定文で、被験AIが自分で書いたものではない（上の「何をしたか」）。記事はこの点に触れていない。
+- **記事の累計。** 記事に載せた被験5,393回・約15.44 USD（API換算、被験のみ）・バックログ375件は、[週刊#3の集計用の記録](../../docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md)と一致した。

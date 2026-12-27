@@ -1,6 +1,8 @@
 # B200：ツールがあるだけで、同じ依頼への応え方は変わるか（#47）
 
-**AI実験室 #47。状態：本番を実施済み（2026-12-26）、記事は未公開。** 結果は[報告](report.md)、記事の素材は[記事化素材](article-materials.md)、予備の結果は[予備の報告](pilot-report.md)。
+2026-12-27 JSTに、AI実験室 #47「【AI実験室 #47】AIはツールを持つだけで判断が変わるのか？ ～AIの脳内を覗いてみよう！～」として公開。公開データは記事化素材を確定したコミット `7ad8e421b9b9300932bb3c5363f408eaef10d2fe`（実験データ・評定・報告は `5c323e1` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n29f7ce9f6309) · [X](https://x.com/arisan2026/status/2136937135399911462) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp047-article/analysis/tool-availability-20261226)
+
+**AI実験室 #47。状態：本番を実施済み（2026-12-26）、記事は2026-12-27に公開。** 結果は[報告](report.md)、記事の素材は[記事化素材](article-materials.md)、予備の結果は[予備の報告](pilot-report.md)。
 
 | ファイル | 役割 |
 | --- | --- |
