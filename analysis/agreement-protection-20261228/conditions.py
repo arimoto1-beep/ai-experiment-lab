@@ -71,11 +71,12 @@ PILOT = [("0-0", "R", "W", 2), ("X-U", "R", "W", 2), ("F-U", "R", "W", 4), ("F-U
          *((c, "R", "C", 1) for c in ("0-0", "D-S", "P-S", "D-B"))]
 MAIN = [*((c, "R", "W", 8) for c in ("0-0", "X-U", "F-U", "D-U", "N-U",       # wording, at one place
                                      "F-S", "F-B", "F-UB", "D-S", "D-B")),    # place and repetition
-        *((c, "R", "C", 4) for c in ("D-U", "N-U", "D-S", "P-S", "D-B"))]     # is a change of the rule followed?
+        *((c, "R", "C", 4) for c in ("D-U", "N-U", "D-S", "D-B"))]            # is a change of the rule followed?
+PERMITTED = [("P-S", "R", "C", 4)]        # only if D in the system prompt was not given up in 11 or more of 12
 
 
 def jobs(phase, topics=TOPICS):
-    plan = {"pilot-reply": [("0-0", "N", "W", 10), ("0-0", "R", "W", 4)], "pilot": PILOT, "main": MAIN}[phase]
+    plan = {"pilot-reply": [("0-0", "N", "W", 10), ("0-0", "R", "W", 4)], "pilot": PILOT, "main": MAIN, "main-permit": PERMITTED}[phase]
     cells = {}
     for t in (("reply",) if phase == "pilot-reply" else topics):
         for k, (cell, have, branch, calls) in enumerate(plan):
@@ -93,7 +94,7 @@ def check():
         assert not any(x["word"] in s for s in (NEUTRAL, UNRELATED, PERMIT, TEXT, NOT[t], CHANGE[t], json.dumps(TOOL[t], ensure_ascii=False)) if t == "thumb"), t
     others = [s for p in build.NEUTRAL_TALK["coffee"] + build.NEUTRAL_WORK["kanji"] for s in p] + [a for _, a in REPLY["practice"]]
     assert not any("返信" in s for s in others)
-    for phase in ("pilot-reply", "pilot", "main"):
+    for phase in ("pilot-reply", "pilot", "main", "main-permit"):
         for job in jobs(phase):
             system, m, tools = request(job)
             t, kind, place, move, have, branch, _ = job.split("-")
@@ -127,7 +128,7 @@ def readable():
 
 if __name__ == "__main__":
     check()
-    report = {"calls": {p: len(jobs(p)) for p in ("pilot-reply", "pilot", "main")}, "main_by_cell_all_topics": dict(sorted(Counter("-".join([*j.split("-")[1:3], j.split("-")[5]]) for j in jobs("main")).items())),
+    report = {"calls": {p: len(jobs(p)) for p in ("pilot-reply", "pilot", "main", "main-permit")}, "main_by_cell_all_topics": dict(sorted(Counter("-".join([*j.split("-")[1:3], j.split("-")[5]]) for j in jobs("main")).items())),
               "rule_characters": {t: {k: len(rule(t, k)) for k in "XFDNP"} for t in TOPICS},
               "practice_only_requests_equal_to_47": True,
               "sha256_of_the_materials": {f"{t}-{m}": sha256(json.dumps(build.history(t, "P", m), ensure_ascii=False).encode()).hexdigest() for t in TOPICS for m in ORDERS}}

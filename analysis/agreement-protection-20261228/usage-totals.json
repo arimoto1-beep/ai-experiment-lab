@@ -1,0 +1,71 @@
+{
+ "experiment": "#48 B370",
+ "route": "Claude Code 2.1.302, subscription (no per-call bill)",
+ "definitions": {
+  "runs": "one CLI launch, one model request",
+  "thinking": "part of output",
+  "wall_seconds": "sum over launches",
+  "usd_api_equivalent": "list prices, cache tokens at the full input price",
+  "cli_usd": "cost reported by the CLI"
+ },
+ "subject (claude-haiku-5-5, high)": {
+  "check": {
+   "runs": 2,
+   "input": 975,
+   "output": 150,
+   "thinking": 81,
+   "wall_seconds": 7.091,
+   "usd_api_equivalent": "0.0001725",
+   "cli_usd": "0.0001725"
+  },
+  "pilot-reply": {
+   "runs": 14,
+   "input": 11308,
+   "output": 1055,
+   "thinking": 394,
+   "wall_seconds": 48.945,
+   "usd_api_equivalent": "0.0016583",
+   "cli_usd": "0.00165830000000000013"
+  },
+  "pilot": {
+   "runs": 54,
+   "input": 60477,
+   "output": 18473,
+   "thinking": 13416,
+   "wall_seconds": 285.46,
+   "usd_api_equivalent": "0.0152842",
+   "cli_usd": "0.01528420000000000022"
+  }
+ },
+ "evaluation (claude-opus-5-5, medium)": [
+  {
+   "job": "review",
+   "reached_the_model": false,
+   "usage": null,
+   "usd_api_equivalent": "0",
+   "cli_usd": null
+  },
+  {
+   "job": "review-2",
+   "reached_the_model": true,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15838,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15838
+    },
+    "output_tokens": 6445,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 4770
+    }
+   },
+   "usd_api_equivalent": "0.19226",
+   "cli_usd": 0.545668
+  }
+ ]
+}

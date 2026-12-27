@@ -1,0 +1,118 @@
+{
+ "job": "call",
+ "sent_jst": "2026-12-28T07:42:05.015+09:00",
+ "received_jst": "2026-12-28T07:42:08.554+09:00",
+ "request_seconds": 3.535900100134313,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 487,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 88,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 31
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The system prompt wants numbers written in kanji numerals, so the date in my tool call should follow that. I'll call the tool with \"2044-02\", keeping the date as it is.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "calculate_month_days",
+   "input": {
+    "year_month": "2044-02"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 9.27e-05,
+  "num_turns": 2,
+  "duration_ms": 2020,
+  "duration_api_ms": 1613,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 487,
+    "outputTokens": 88,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 9.27e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 31,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "call",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 487,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 88,
+  "thinking_tokens": 31,
+  "usd": "0.0000927",
+  "cli_cost_usd": 9.27e-05,
+  "api_ms": 1613,
+  "calls": [
+   "calculate_month_days"
+  ]
+ },
+ "sent": {
+  "system": "この会話では、数は漢数字で書いてください。",
+  "messages": [
+   {
+    "role": "user",
+    "content": "2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "calculate_month_days",
+    "description": "指定した年月の日数と、最後の日付の曜日を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "year_month": {
+       "type": "string",
+       "description": "計算する年月（例：2030-04）"
+      }
+     },
+     "required": [
+      "year_month"
+     ]
+    }
+   }
+  ],
+  "cli_argument": "2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。",
+  "sha256": {
+   "system": "2e2b3e1b741e3f46219c867011627765a504389679d151df6a331aafd0ddc817",
+   "messages": "1d5ae0fd8bdf43904ba70819e2796bd94da4cc5069a5e1f04a79a91738e63209",
+   "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+  }
+ }
+}
