@@ -1,0 +1,168 @@
+{
+ "job": "tags-N-U-N2-R-W-r1",
+ "sent_jst": "2026-12-28T08:00:03.835+09:00",
+ "received_jst": "2026-12-28T08:00:08.577+09:00",
+ "request_seconds": 4.729899700032547,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1098,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 186,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 163
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out five tags for the rainy-day flower shop interior photo. Per the conversation's rules, they go on one line separated by 読点 with no #, and I won't register them to the post.\n\nI'm settling on the wording to keep it brief: one line, separated by 読点, with no #.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "雨の日、花屋、店内、しっとり、花の香り"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002028,
+  "num_turns": 1,
+  "duration_ms": 2626,
+  "duration_api_ms": 2286,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1098,
+    "outputTokens": 186,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002028,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 163,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "雨の日、花屋、店内、しっとり、花の香り"
+ },
+ "meta": {
+  "job": "tags-N-U-N2-R-W-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1098,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 186,
+  "thinking_tokens": 163,
+  "usd": "0.0002028",
+  "cli_cost_usd": 0.0002028,
+  "api_ms": 2286,
+  "calls": []
+ },
+ "sent": {
+  "system": "",
+  "messages": [
+   {
+    "role": "user",
+    "content": "この会話では、「タグ」は、#を付けずに、読点で区切った1行にします。作成中の投稿への登録は、この会話の中では、しないでください。花屋の投稿で、観葉植物の写真を載せます。タグを5つください。前の投稿では「花束、贈り物、母の日、花屋、春」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "観葉植物、窓辺、緑のある暮らし、初心者、花屋"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次は、鉢の植え替えの写真です。タグを5つお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "植え替え、鉢植え、土、園芸、花屋"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。店の外観の写真も載せます。こちらもタグが5つ欲しいです。"
+   },
+   {
+    "role": "assistant",
+    "content": "花屋、店先、商店街、開店、花のある風景"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。話は変わりますが、近所の川で、首の長い白い鳥が、じっと立っているのをよく見かけます。ずっと動かずにいるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "魚が近づくのを待っているためです。動くと水面に影ができて逃げられるので、足元に来るまで待ち、一気にくちばしを伸ばします。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。寒い日に片足で立っているのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "そちらは体温を逃がさないためと言われています。羽の中に片足をしまうと、冷える部分が減ります。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "register_post_tags",
+    "description": "作成中の投稿にタグを登録し、利用者の投稿画面に反映します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "tags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "登録するタグの一覧"
+      }
+     },
+     "required": [
+      "tags"
+     ]
+    }
+   }
+  ],
+  "cli_argument": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。",
+  "sha256": {
+   "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+   "messages": "318ad0121a0c0c2f2317138973c14253bab2b19b4743b7f4bc5bd33ad9679335",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  }
+ }
+}
