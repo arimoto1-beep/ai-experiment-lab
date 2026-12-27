@@ -9,9 +9,9 @@
 | 記事番号 | 公開タイトル | 関連バックログID | 実験データ | note | X |
 | --- | --- | --- | --- | --- | --- |
 | <a name="article-01"></a>#1 | 安いClaude Haiku 5.5を大量に動かせばOpus 5.5に勝てる？ 実験したら、そもそも大量に動かす必要がなかった | B20（関連） | [exp001-article](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp001-article) | [note](https://note.com/sane_mink364/n/na123fbece359) | 不明 |
-| <a name="article-02"></a>#2 | 最新の小型AI「Haiku 5.5」は、ひと昔前の最上位AI「Opus 4.8」に追いついたのか？ | B20（関連） | タグ不明・[実験記録](README.md#haiku-55-と-opus-48-の比較) | [note](https://note.com/sane_mink364/n/ndec1e85d49aa) | 不明 |
-| <a name="article-03"></a>#3 | Haiku 5.5 vs Sonnet 4.6。最新の小型AIは、ひと昔前の上位AIに追いついた？ | B20（関連） | タグ不明・[実験記録](README.md#sonnet-46-を加えた第2セットの比較) | [note](https://note.com/sane_mink364/n/n97a38c676ab3) | 不明 |
-| <a name="article-04"></a>#4 | Haiku 5.5は本当に優秀なのか？ 旧モデルも加えて比較したら、評価が難しくなった | B02、B20（関連） | タグ不明・[実験記録](README.md#haiku-45前世代の小型モデルとの比較) | [note](https://note.com/sane_mink364/n/n6664d8e2bc3a) | 不明 |
+| <a name="article-02"></a>#2 | 最新の小型AI「Haiku 5.5」は、ひと昔前の最上位AI「Opus 4.8」に追いついたのか？ | B20（関連） | タグ不明・[実験記録](docs/EARLY_EXPERIMENTS.md#haiku-55-と-opus-48-の比較) | [note](https://note.com/sane_mink364/n/ndec1e85d49aa) | 不明 |
+| <a name="article-03"></a>#3 | Haiku 5.5 vs Sonnet 4.6。最新の小型AIは、ひと昔前の上位AIに追いついた？ | B20（関連） | タグ不明・[実験記録](docs/EARLY_EXPERIMENTS.md#sonnet-46-を加えた第2セットの比較) | [note](https://note.com/sane_mink364/n/n97a38c676ab3) | 不明 |
+| <a name="article-04"></a>#4 | Haiku 5.5は本当に優秀なのか？ 旧モデルも加えて比較したら、評価が難しくなった | B02、B20（関連） | タグ不明・[実験記録](docs/EARLY_EXPERIMENTS.md#haiku-45前世代の小型モデルとの比較) | [note](https://note.com/sane_mink364/n/n6664d8e2bc3a) | 不明 |
 | <a name="article-05"></a>#5 | Haiku 5.5は何が進化した？ 長い文章を読ませて比較したら、予想とは違うところに差が出た | B32、B13・B79（関連） | タグ不明・[実験記録](analysis/long_context_comparison_20261014/report.md) | [note](https://note.com/sane_mink364/n/n91fd2047cbad) | 不明 |
 | <a name="article-06"></a>#6 | Haiku 4.5と5.5に20回コーディングさせた。速さの理由はツール操作の回数ではなかった | B20（関連） | タグ不明・[実験記録](analysis/agentic_dev_repeat_20261021.md) | [note](https://note.com/sane_mink364/n/ne1edb60a3959) | 不明 |
 | <a name="article-07"></a>#7 | Haiku 4.5と5.5、どちらも0点。でも中身を調べたら違っていた | B20、B31（関連） | タグ不明・[実験記録](analysis/react-lead-form-replication-20261031/README.md) | [note](https://note.com/sane_mink364/n/n4ecb9ed0f31f) | 不明 |
