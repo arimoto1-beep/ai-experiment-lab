@@ -19,6 +19,9 @@
 | [main49.py](main49.py) | 本番の判定。欠けた回答の扱いを含む |
 | [results-main.json](results-main.json)、[trials-main.csv](trials-main.csv)、`*-main-plans*`、`*-main-finals*` | 本番の集計、全試行の一覧、読みの記録 |
 | [extras49.py](extras49.py)、[results-extra.json](results-extra.json) | 登録していない数え方 |
+| [public49.py](public49.py) | 公開した記録だけから集計し直し、保存済みの結果と比べる（Git にない生記録は不要） |
+| [figures49.py](figures49.py)、[figures/](figures/) | 記事用の図（日本語、PNG・SVG） |
+| [article-materials.md](article-materials.md) | 記事化素材（統合資料） |
 | [export49.py](export49.py)、[data/](data/)、[usage-totals.json](usage-totals.json) | 公開できる記録と使用量 |
 
 会話・ツール・送信方法は [#48](../agreement-protection-20261228/README.md)、[#47](../tool-availability-20261226/README.md)、[#46](../convention-drift-20261225/README.md) のものを、変えずに読み込む。
