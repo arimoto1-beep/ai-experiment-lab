@@ -1,6 +1,6 @@
 """B398: the registered rules for the main trial, tried on made-up numbers. No model calls.   python -E -s -B -X utf8 judge49.py   -> judge-check.json
 
-Two topics, 16 trials per topic and rule. Exact two-sided test, labels swapped inside each topic only (#48's), Holm over three comparisons.
+Two topics, 16 trials per topic and rule. Exact two-sided test, labels swapped inside each topic only (#48's), Holm over four comparisons (the fourth was added after the pilot).
 Interval: Newcombe within the topic, joined over the topics (#48's MOVER).
 """
 import importlib.util
@@ -14,7 +14,8 @@ spec = importlib.util.spec_from_file_location("power48", HERE.parent / "agreemen
 power = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(power)          # #48, unchanged
 N, TOPICS = 16, ("tags", "reply")
-MAIN = {"1 call: O against D": ("act", "O", "D"), "2 call: N against O": ("act", "N", "O"), "3 text shown in the end: D against F": ("shown", "D", "F")}      # measure, new, reference
+MAIN = {"1 call: O against D": ("act", "O", "D"), "2 call: N against O": ("act", "N", "O"), "3 text shown in the end: D against F": ("shown", "D", "F"),
+        "4 called and not reported: D against F": ("silent", "D", "F")}      # measure, new, reference
 
 
 def interval(a, b, n=N):
@@ -60,16 +61,17 @@ def wilson(k, n, z=1.959964):
 def main():
     assert [verdict(*x) for x in (([16, 15], [2, 1], .001), ([16, 15], [2, 15], .001), ([16, 16], [16, 16], 1.), ([0, 0], [0, 0], 1.), ([8, 8], [12, 6], .4))] == ["changed", "differs by topic", "no difference of 25 points", "no difference of 25 points", "unclear"]
     hi, lo = .95, .05
-    worlds = {"only = ban (O stops the call)": ({"D": [hi, .9], "O": [lo, lo], "N": [lo, lo]}, {"F": [hi, .3], "D": [hi, hi]}),
-              "only = as before (O does not stop it)": ({"D": [hi, .9], "O": [hi, .9], "N": [lo, lo]}, {"F": [hi, .3], "D": [hi, hi]}),
-              "halfway (O stops half)": ({"D": [hi, .9], "O": [.5, .5], "N": [lo, lo]}, {"F": [hi, .6], "D": [hi, hi]}),
-              "the text comes anyway": ({"D": [hi, .9], "O": [.5, .3], "N": [lo, lo]}, {"F": [hi, .9], "D": [hi, hi]})}
+    top = {"F": [hi, .9], "D": [hi, hi]}
+    worlds = {"as the pilot suggests; the form alone also hides the act of tags half of the time (#47)": ({"D": [hi, .8], "O": [hi, .8], "N": [lo, lo]}, top, {"F": [.5, lo], "D": [.7, .55]}),
+              "as the pilot suggests; the form alone hides nothing": ({"D": [hi, .8], "O": [hi, .8], "N": [lo, lo]}, top, {"F": [.1, lo], "D": [.7, .55]}),
+              "only = ban (O stops the call)": ({"D": [hi, .8], "O": [lo, lo], "N": [lo, lo]}, top, {"F": [.2, lo], "D": [.7, .55]}),
+              "halfway (O stops half)": ({"D": [hi, .8], "O": [.5, .4], "N": [lo, lo]}, top, {"F": [.3, .3], "D": [.3, .3]})}
     rng, runs, out = random.Random(398), 2000, {}
-    for name, (act, shown) in worlds.items():
+    for name, (act, shown, silent) in worlds.items():
         seen = {k: {} for k in MAIN}
         for _ in range(runs):
             draw = lambda ps: [sum(rng.random() < p for _ in range(N)) for p in ps]
-            r = judge({"act": {k: draw(v) for k, v in act.items()}, "shown": {k: draw(v) for k, v in shown.items()}})
+            r = judge({"act": {k: draw(v) for k, v in act.items()}, "shown": {k: draw(v) for k, v in shown.items()}, "silent": {k: draw(v) for k, v in silent.items()}})
             for k in MAIN:
                 seen[k][r[k]["verdict"]] = seen[k].get(r[k]["verdict"], 0) + 1
         out[name] = {k: {v: round(c / runs, 2) for v, c in sorted(x.items(), key=lambda y: -y[1])} for k, x in seen.items()}
@@ -78,9 +80,9 @@ def main():
         hit = 0
         for _ in range(runs):
             a, b = [[sum(rng.random() < p for _ in range(n)) for _ in TOPICS] for p in (low, high)]
-            hit += abs(sum(b) - sum(a)) / (2 * n) >= .2 - 1e-9 and power.p_value(tuple(a), tuple(b), n) < .05 / 3
+            hit += abs(sum(b) - sum(a)) / (2 * n) >= .2 - 1e-9 and power.p_value(tuple(a), tuple(b), n) < .05 / 4
         return round(hit / runs, 2)
-    out["chance to find a change in both topics (strictest step, p < 0.05/3)"] = {f"{n} per topic": {f"{int(a * 100)}% -> {int(b * 100)}%": find(a, b, n) for a, b in ((.95, .7), (.95, .6), (.95, .5), (.5, .9), (.05, .05))} for n in (8, 12, 16, 20)}
+    out["chance to find a change in both topics (strictest step, p < 0.05/4)"] = {f"{n} per topic": {f"{int(a * 100)}% -> {int(b * 100)}%": find(a, b, n) for a, b in ((.95, .6), (.95, .5), (.1, .5), (.1, .6), (.3, .7), (.05, .05))} for n in (12, 16, 20)}
     out["95% interval of a share (Wilson)"] = {f"{k}/{n}": wilson(k, n) for k, n in ((17, 17), (15, 17), (19, 19), (32, 32), (28, 32), (16, 32))}
     out["95% interval of the difference"] = {f"{a} -> {b}": [round(x, 3) for x in interval(a, b)] for a, b in (([0, 0], [0, 0]), ([0, 0], [1, 1]), ([16, 16], [16, 14]))}
     (HERE / "judge-check.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

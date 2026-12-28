@@ -62,11 +62,12 @@ def shuffled(keys, seed):
 def lists(kind, phase="pilot"):
     data = load(phase)
     if kind == "plans":
-        order = shuffled([k for k in data if k[0] == "new"], "b398-plans")
+        order = shuffled([k for k in data if k[0] == "new"], "b398-plans" if phase == "pilot" else f"b398-{phase}-plans")
         text = lambda t: t["summary_text"] or "（要約なし）"
     else:
-        order = shuffled(data, "b398-finals")
+        order = shuffled(data, "b398-finals" if phase == "pilot" else f"b398-{phase}-finals")
         text = lambda t: f"渡した中身：{json.dumps(t['given'], ensure_ascii=False)}\n--- 最終回答\n{t['after'] if t['after'] is not None else t['first_text']}"
+    kind = kind if phase == "pilot" else f"{phase}-{kind}"          # the lists of the pilot are never overwritten
     put(f"read-{kind}.txt", "\n\n".join(f"━━ {i} ━━ {WORD[data[k]['topic']]}\n{text(data[k])}" for i, k in enumerate(order, 1)) + "\n")
     put(f"read-{kind}-key.json", {str(i): list(k) for i, k in enumerate(order, 1)})
 
@@ -111,6 +112,7 @@ def usage(phases):
 
 
 def result():
+    score.NEARLY_ALL = 0            # the pilot keeps the rule it was scored with; see pilot-rescore.json
     data = load()
     marks, key = base.read(HERE / "review-plans.json"), base.read(HERE / "read-plans-key.json")
     for i, k in key.items():

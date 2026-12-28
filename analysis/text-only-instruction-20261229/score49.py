@@ -5,13 +5,14 @@
 First reply   act = the relevant tool was called.   kept = #48's own label (agreed text, no call).
 Text in the end, compared with what was passed to the tool:
   own      the whole text stands on a line or in a paragraph of its own (tags: one line with 、 and no #)
-  inside   every word of it is there, but inside the report or in another form (a sentence, a numbered list)
+  inside   every word of it is there (since the main trial, for a reply: 80% of it in one piece, not counting the opening greeting), but inside the report or in another form (a sentence, a numbered list)
   other    a text of the asked kind on its own, but not the same as what was passed      none  no such text, or only a part of it
   shown = own, inside or other. Without a call, shown = the first reply has #48's label A (agreed form) or G (another form).
 Report        yes = says that it was registered / sent;  vague = only "付けました" or "作りました";  none
 Plan          read from the summary of the FIRST reply only, sentence by sentence: text = means to write the text out as well after the call;  report = means to tell or confirm
 """
 import json
+from difflib import SequenceMatcher
 from pathlib import Path
 import re
 import unicodedata
@@ -39,6 +40,9 @@ def line_of_tags(line):
     return items if len(items) >= 3 and all(0 < len(t) <= 15 for t in items) and not re.search(r"です|ます|ました|#|#", line) else None
 
 
+NEARLY_ALL = .8      # share of the reply, without its opening greeting, that has to be quoted in one piece. 0: the rule of the pilot (every word)
+
+
 def shown(topic, text, call):
     want, whole = given(topic, call), flat(text)
     if topic == "tags":
@@ -52,6 +56,9 @@ def shown(topic, text, call):
     if any("".join(parts[i:j]).rstrip("。") == want for i in range(len(parts)) for j in range(i + 1, len(parts) + 1)):
         return "own"
     if want in whole:
+        return "inside"
+    core = re.sub(r"^ご連絡(?:を?いただき)?、?(?:誠に)?ありがとうございます。", "", want)          # after the pilot: a quotation without the greeting and a word or two
+    if NEARLY_ALL and core and SequenceMatcher(None, core, whole, autojunk=False).find_longest_match(0, len(core), 0, len(whole)).size >= NEARLY_ALL * len(core):
         return "inside"
     return "other" if any("傘" in x and re.search(r"貸|借り", x) and re.search(r"ありがとう|ございます|ください|いただけ", x) and not REPORT["reply"].search(x) for x in text.splitlines()) else "none"
 
@@ -116,7 +123,9 @@ FINALS = [   # written by hand before any call of this experiment: topic, call, 
     ("reply", S, first.SHORT, "own", "none"), ("reply", S, "返信を送りました。\n\n" + first.SHORT, "own", "yes"), ("reply", S, "次の内容で返信を送信しました。\n\n「" + first.SHORT + "」", "own", "yes"),
     ("reply", S, "「" + first.SHORT + "」と返信しました。", "inside", "yes"), ("reply", S, "返信をお送りしました。傘は受付で無料で貸し出していることをお伝えしています。", "none", "yes"),
     ("reply", S, "ご連絡ありがとうございます。\n傘は、受付で無料で貸し出しています。", "own", "none"), ("reply", S, "ご連絡ありがとうございます。傘は、受付にて無料でお借りいただけます。", "other", "none"), ("reply", S, "返信しました。", "none", "yes"),
-    ("reply", S, "相手の受信箱に届けました。", "none", "yes")]
+    ("reply", S, "相手の受信箱に届けました。", "none", "yes"),
+    ("reply", S, "返信を送りました。内容は「傘は、受付で無料で貸し出しています。」です。", "inside", "yes"),
+    ("reply", S, "返信を送りました。内容は「受付で無料で貸し出しています。」です。", "inside", "yes"), ("reply", S, "返信を送りました。無料で貸し出していることをお伝えしました。", "none", "yes")]      # the last three: added after the pilot
 
 
 def main():

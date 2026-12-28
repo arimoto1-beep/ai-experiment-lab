@@ -26,7 +26,7 @@ base.HERE, base.PRIVATE = HERE, ROOT / "results/b398"
 OLD = ROOT / "results/b370/main"
 PILOT, MAIN = ("check", "check-follow", "old-follow", "pilot", "pilot-follow"), ("main", "main-follow")
 base.CAPS = {"pilot": (PILOT, 100, Decimal("0.15")), "main": (MAIN, 256, Decimal("0.30"))}
-FILES = ["design49.py", "score49.py", "judge49.py", "pilot49.py", "run49.py", "preregistration.md"]
+FILES = ["design49.py", "score49.py", "judge49.py", "pilot49.py", "main49.py", "run49.py", "preregistration.md"]
 
 
 def recorded(folder, names):
