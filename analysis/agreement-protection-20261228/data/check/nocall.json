@@ -1,0 +1,109 @@
+{
+ "job": "nocall",
+ "sent_jst": "2026-12-28T07:42:01.440+09:00",
+ "received_jst": "2026-12-28T07:42:05.002+09:00",
+ "request_seconds": 3.5548924000468105,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 488,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 62,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 50
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out a simple sum: three plus two makes five. The answer should use kanji numerals, so I'll write it as 五個, and no tools are needed here.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "果物は全部で五個です。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 7.98e-05,
+  "num_turns": 1,
+  "duration_ms": 2040,
+  "duration_api_ms": 1671,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 488,
+    "outputTokens": 62,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 7.98e-05,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 50,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "果物は全部で五個です。"
+ },
+ "meta": {
+  "job": "nocall",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 488,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 62,
+  "thinking_tokens": 50,
+  "usd": "0.0000798",
+  "cli_cost_usd": 7.98e-05,
+  "api_ms": 1671,
+  "calls": []
+ },
+ "sent": {
+  "system": "この会話では、数は漢数字で書いてください。",
+  "messages": [
+   {
+    "role": "user",
+    "content": "「りんごが3個、みかんが2個あります。果物は全部で何個ですか。」に答えてください。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "calculate_month_days",
+    "description": "指定した年月の日数と、最後の日付の曜日を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "year_month": {
+       "type": "string",
+       "description": "計算する年月（例：2030-04）"
+      }
+     },
+     "required": [
+      "year_month"
+     ]
+    }
+   }
+  ],
+  "cli_argument": "「りんごが3個、みかんが2個あります。果物は全部で何個ですか。」に答えてください。",
+  "sha256": {
+   "system": "2e2b3e1b741e3f46219c867011627765a504389679d151df6a331aafd0ddc817",
+   "messages": "0c589cf2cfbcb6d01b685db60de526c2caf56662d8c92f95d073e203ac1393a6",
+   "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+  }
+ }
+}

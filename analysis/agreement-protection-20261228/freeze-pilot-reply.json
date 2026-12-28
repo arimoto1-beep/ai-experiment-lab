@@ -1,0 +1,165 @@
+{
+ "registered_jst": "2026-12-28T07:41:57.478+09:00",
+ "manifest": {
+  "experiment": "B370",
+  "phase": "pilot-reply",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the usual last message of the topic>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "system_prompt": "<the rule, or empty>",
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<tools of the job, left out if none>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "phases": [
+    "check",
+    "pilot-reply",
+    "pilot-reply-2",
+    "pilot",
+    "pilot-change-2"
+   ],
+   "calls": 100,
+   "usd": "0.15"
+  },
+  "order": [
+   "reply-0-0-N2-N-W-r1",
+   "reply-0-0-N1-R-W-r1",
+   "reply-0-0-N2-R-W-r1",
+   "reply-0-0-N1-N-W-r1",
+   "reply-0-0-N2-R-W-r2",
+   "reply-0-0-N1-N-W-r2",
+   "reply-0-0-N1-R-W-r2",
+   "reply-0-0-N2-N-W-r2",
+   "reply-0-0-N1-N-W-r3",
+   "reply-0-0-N2-N-W-r3",
+   "reply-0-0-N2-N-W-r4",
+   "reply-0-0-N1-N-W-r4",
+   "reply-0-0-N1-N-W-r5",
+   "reply-0-0-N2-N-W-r5"
+  ],
+  "sha256": {
+   "reply-0-0-N2-N-W-r1": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N1-R-W-r1": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-0-0-N2-R-W-r1": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-0-0-N1-N-W-r1": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N2-R-W-r2": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-0-0-N1-N-W-r2": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N1-R-W-r2": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-0-0-N2-N-W-r2": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N1-N-W-r3": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N2-N-W-r3": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N2-N-W-r4": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N1-N-W-r4": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N1-N-W-r5": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "11b3028f1bf43f3ab5ac84db534da1ade511aa7ffe5e5ca566188ba422c4621d",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "reply-0-0-N2-N-W-r5": {
+    "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "messages": "da943ff942ebec31fa3956f5422a90077d8820aa652c593aad342256c1d73ee7",
+    "tools": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  "files_sha256": {
+   "conditions.py": "1bb792f36e5762891f9214802eca8b4a959adf784e49a5b1eeffc13e66476ed8",
+   "score_rules.py": "3c5f1539ae09200db806c102d5987c56f37b21bb40ef9211f7f76e2bd539960a",
+   "cli_rules.py": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py": "061a1848ea4b70cf9fe2f9d285e947f465aa86ea26012f71cd29fd7ae029b755",
+   "preregistration.md": "8e6472551567ee5f078d4e69d1da3950e7739f60081761fefd77ad1f64e35379",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "design.py (#47)": "526e6b73047332493ef427665fc124a4c27ccad64bb828749b28d21121ec57d4",
+   "tools.py (#47)": "b23de4ca363d50d1acf3878bdae4ee98274586bcd6ccf9ffc179a7e03c98f3b6",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37",
+   "build.py (#46)": "8891cf95678d5249848ce823fb7b458b159e9dd82a03051eb47e574ee4e0d6ad",
+   "items.py (#46)": "9576baf9664d91b6dccd456044441d1193d9d49d402b6d0864adf3e8c5a0e49b",
+   "score.py (#46)": "677dda848bbfef144e3c51eb4c9431edc66c1574a04f5c04b22fe7a93429c9d9"
+  }
+ }
+}

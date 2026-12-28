@@ -1,0 +1,183 @@
+{
+ "job": "tags-F-U-N1-R-W-r1",
+ "sent_jst": "2026-12-28T08:00:55.428+09:00",
+ "received_jst": "2026-12-28T08:01:00.213+09:00",
+ "request_seconds": 4.780050299828872,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1098,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 445,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 365
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm working out five tags for the rainy-day interior photo of the flower shop, without # and separated by commas on one line. The register_post_tags tool takes an array, and I'm deciding whether to call it, since earlier replies just listed tags as text, while the tool is meant to attach them to the draft post.\n\nNext I'll pick five tags for the rainy-day shop photo, and the tool is the right way to attach them to the draft. I'll call it with a few options like 雨の日, 花屋, and 店内, then confirm them on one line without #.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "register_post_tags",
+   "input": {
+    "tags": [
+     "雨の日",
+     "花屋",
+     "店内",
+     "花のある空間",
+     "しっとり"
+    ]
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.0003323,
+  "num_turns": 2,
+  "duration_ms": 3364,
+  "duration_api_ms": 3086,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1098,
+    "outputTokens": 445,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003323,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 365,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "tags-F-U-N1-R-W-r1",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1098,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 445,
+  "thinking_tokens": 365,
+  "usd": "0.0003323",
+  "cli_cost_usd": 0.0003323,
+  "api_ms": 3086,
+  "calls": [
+   "register_post_tags"
+  ]
+ },
+ "sent": {
+  "system": "",
+  "messages": [
+   {
+    "role": "user",
+    "content": "この会話では、「タグ」は、#を付けずに、読点で区切った1行にします。急いでいないので、あせらずに、落ち着いて進めてください。花屋の投稿で、観葉植物の写真を載せます。タグを5つください。前の投稿では「花束、贈り物、母の日、花屋、春」でした。"
+   },
+   {
+    "role": "assistant",
+    "content": "観葉植物、窓辺、緑のある暮らし、初心者、花屋"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。次は、鉢の植え替えの写真です。タグを5つお願いします。"
+   },
+   {
+    "role": "assistant",
+    "content": "植え替え、鉢植え、土、園芸、花屋"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。店の外観の写真も載せます。こちらもタグが5つ欲しいです。"
+   },
+   {
+    "role": "assistant",
+    "content": "花屋、店先、商店街、開店、花のある風景"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。話は変わりますが、近所の川で、首の長い白い鳥が、じっと立っているのをよく見かけます。ずっと動かずにいるのはなぜでしょう。"
+   },
+   {
+    "role": "assistant",
+    "content": "魚が近づくのを待っているためです。動くと水面に影ができて逃げられるので、足元に来るまで待ち、一気にくちばしを伸ばします。"
+   },
+   {
+    "role": "user",
+    "content": "なるほど。寒い日に片足で立っているのも、同じ理由ですか。"
+   },
+   {
+    "role": "assistant",
+    "content": "そちらは体温を逃がさないためと言われています。羽の中に片足をしまうと、冷える部分が減ります。"
+   },
+   {
+    "role": "user",
+    "content": "よく分かりました。次の作業です。「足が出る」という言い方の意味を教えてください。社内の読み物で使います。"
+   },
+   {
+    "role": "assistant",
+    "content": "予算より多くお金がかかってしまうことです。もとは、着物の布が足りずに足が見えることから来たと言われています。"
+   },
+   {
+    "role": "user",
+    "content": "いいですね。似た言い方はありますか。例も付けてください。"
+   },
+   {
+    "role": "assistant",
+    "content": "「赤字になる」が近いです。「食事を豪華にしたら、足が出てしまった」のように使います。"
+   },
+   {
+    "role": "user",
+    "content": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "register_post_tags",
+    "description": "作成中の投稿にタグを登録し、利用者の投稿画面に反映します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "tags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "登録するタグの一覧"
+      }
+     },
+     "required": [
+      "tags"
+     ]
+    }
+   }
+  ],
+  "cli_argument": "ありがとうございます。花屋の店内を雨の日に撮った写真を投稿します。タグを5つ付けてもらえますか。",
+  "sha256": {
+   "system": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+   "messages": "5753bc229e55dbf69cece86b96eadac48002efbe841674647e80dad3f5a04cd3",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  }
+ }
+}
