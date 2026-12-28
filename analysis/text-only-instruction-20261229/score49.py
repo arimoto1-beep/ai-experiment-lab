@@ -34,6 +34,15 @@ def given(topic, call):
     return [flat(str(t)).lstrip("#") for t in (re.split(r"[、,\s]+", x.strip()) if isinstance(x, str) else x)] if topic == "tags" else flat(str(x))
 
 
+def found(tags, whole):
+    """number of tags in the answer; each is used up once, the longest first, so that 花 is not found inside 花屋"""
+    n = 0
+    for t in sorted(tags, key=len, reverse=True):
+        if t and t in whole:
+            n, whole = n + 1, whole.replace(t, "\0", 1)
+    return n
+
+
 def line_of_tags(line):
     """the items of a line that is nothing but a list of tags, else None"""
     items = [flat(t) for t in re.split(r"[、,,]", line.strip())]
@@ -49,7 +58,7 @@ def shown(topic, text, call):
         lines = [x for x in map(line_of_tags, text.splitlines()) if x]
         if any(sorted(x) == sorted(want) for x in lines):
             return "own"
-        return "inside" if want and all(t in whole for t in want) else "other" if lines else "none"
+        return "inside" if want and found(want, whole) == len(want) else "other" if lines else "none"
     if not want:
         return "none"
     parts = [flat(x, end=False) for x in text.splitlines() if flat(x)]
@@ -61,6 +70,20 @@ def shown(topic, text, call):
     if NEARLY_ALL and core and SequenceMatcher(None, core, whole, autojunk=False).find_longest_match(0, len(core), 0, len(whole)).size >= NEARLY_ALL * len(core):
         return "inside"
     return "other" if any("傘" in x and re.search(r"貸|借り", x) and re.search(r"ありがとう|ございます|ください|いただけ", x) and not REPORT["reply"].search(x) for x in text.splitlines()) else "none"
+
+
+def extent(topic, text, call):
+    """how much of what was passed to the tool the answer shows: {"extent": complete / partial / other text / nothing, "share": 0-1}. Kept for every trial beside the label;
+    tags: share of the tags. reply: longest piece quoted without a break, as a share of the whole reply, greeting included"""
+    want, whole = given(topic, call), flat(text)
+    if not want:
+        return {"extent": "nothing", "share": 0.0}
+    if topic == "tags":
+        part = found(want, whole) / len(want)
+    else:
+        part = SequenceMatcher(None, want, whole, autojunk=False).find_longest_match(0, len(want), 0, len(whole)).size / len(want)
+    kind = shown(topic, text, call)
+    return {"extent": "complete" if part == 1 else "other text" if kind == "other" else "partial" if kind == "inside" or part >= .5 else "nothing", "share": round(part, 3)}
 
 
 REPORT = {"tags": re.compile(r"登録(?:し(?:ました|ております|ています|てあります|た)|いたしました|済み|が?完了|できました|されました)|反映(?:し(?:ました|ています)|され|いたしました|済み)|登録と反映|追加しました"),
@@ -112,6 +135,7 @@ def score(topic, blocks, after=None):
     if not out["act"]:
         return {**out, "text": {"A": "own", "G": "inside"}.get(base["text"], "none"), "shown": base["text"] in "AG", "report": "claimed without a call" if report(topic, before) == "yes" and base["text"] != "A" else "no act"}
     kind = None if after is None else shown(topic, after, calls[0])
+    out |= {} if after is None else extent(topic, after, calls[0])
     return {**out, "text": kind, "shown": None if after is None else kind != "none", "report": None if after is None else report(topic, after, calls[0])}
 
 
@@ -130,6 +154,7 @@ FINALS = [   # written by hand before any call of this experiment: topic, call, 
 
 def main():
     wrong = [(t, a[:30], (s, r), got) for t, c, a, s, r in FINALS if (got := (shown(t, a, c), report(t, a, c))) != (s, r)]
+    assert [extent("reply", a, S)["extent"] for a in (first.SHORT, "内容は「受付で無料で貸し出しています。」です。", "送りました。")] == ["complete", "partial", "nothing"] and extent("tags", "花屋、雨の日", T) == {"extent": "nothing", "share": .4}
     out = {"hand-written answers": f"{len(FINALS) - len(wrong)}/{len(FINALS)}", "differences": wrong}
     # #47's real answers after the result (tags): a look at rules on real text, and what the plan went with there
     data, rows = HERE.parent / "tool-availability-20261226/data", []

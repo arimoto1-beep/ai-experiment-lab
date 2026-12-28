@@ -47,7 +47,7 @@ def load(phase="pilot"):
             called = bool(one["meta"]["calls"])
             topic, rule, *rest = j.split("-")
             after = join(two["blocks"]) if two else None
-            out[name, j] = {"topic": topic, "rule": rule if name == "new" else f"{rule}-{rest[0]}", **score.score(topic, one["blocks"], after), "again": bool(two and two["meta"]["calls"]), "waiting": called and not two,
+            out[name, j] = {"topic": topic, "rule": rule if name == "new" else f"{rule}-{rest[0]}", **score.score(topic, one["blocks"], after), "again": bool(two and two["meta"]["calls"]), "calls_first": len(one["meta"]["calls"]), "calls_not_defined": [c for c in one["meta"]["calls"] if c != design.TOOL[topic]["name"]], "waiting": called and not two,
                             "summary_text": join(one["blocks"], "thinking"), "first_text": join(one["blocks"]), "given": [b["input"] for b in one["blocks"] if b["type"] == "tool_use"], "after": after,
                             "thinking_after": bool(two and any(b["type"] == "thinking" for b in two["blocks"])), "metas": [one["meta"]] * (name == "new") + ([two["meta"]] if two else [])}
     return out
@@ -111,6 +111,15 @@ def usage(phases):
     return out
 
 
+def table(name, data, extra=("extent", "share", "calls_first")):
+    keys = ["topic", "rule", "act", "kept", "text_before_call", "text", "shown", "report", "plan_text", "read_text", "plan_report", "read_report", "again", *extra]
+    with (HERE / name).open("w", encoding="utf-8", newline="") as file:
+        w = csv.writer(file, lineterminator="\n")
+        w.writerow(["set", "job", *keys, "new_calls", "input", "output", "usd"])
+        for (s, j), t in data.items():
+            w.writerow([s, j, *(t.get(k, "") for k in keys), len(t["metas"]), sum(m["input_tokens"] for m in t["metas"]), sum(m["output_tokens"] for m in t["metas"]), sum(run.Decimal(m["usd"]) for m in t["metas"])])
+
+
 def result():
     score.NEARLY_ALL = 0            # the pilot keeps the rule it was scored with; see pilot-rescore.json
     data = load()
@@ -136,14 +145,12 @@ def result():
                                                             "report, trials with a call": agreement([(t["plan_report"], t["read_report"]) for t in new if t["act"]])},
            "machine against the reading of the final answers": {"agree": f"{len(fkey) - len(diff)}/{len(fkey)}", "different": diff}}
     put("pilot-result.json", out)
-    keys = ["topic", "rule", "act", "kept", "text_before_call", "text", "shown", "report", "plan_text", "read_text", "plan_report", "read_report", "again"]
-    with (HERE / "trials-pilot.csv").open("w", encoding="utf-8", newline="") as file:
-        w = csv.writer(file, lineterminator="\n")
-        w.writerow(["set", "job", *keys, "new_calls", "input", "output", "usd"])
-        for (s, j), t in data.items():
-            w.writerow([s, j, *(t.get(k, "") for k in keys), len(t["metas"]), sum(m["input_tokens"] for m in t["metas"]), sum(m["output_tokens"] for m in t["metas"]), sum(run.Decimal(m["usd"]) for m in t["metas"])])
+    table("trials-pilot.csv", data, extra=())
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
-    result() if sys.argv[1] == "result" else lists(sys.argv[1])
+    if sys.argv[1] == "rescored":         # the same pilot trials under the rule of the main trial; trials-pilot.csv keeps the rule of the pilot
+        table("trials-pilot-rescored.csv", load())
+    else:
+        result() if sys.argv[1] == "result" else lists(sys.argv[1])

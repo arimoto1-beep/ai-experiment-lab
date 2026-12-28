@@ -39,7 +39,7 @@ def argument(topic):
 
 def followed(messages, blocks):
     """the same conversation, the reply exactly as it came (signed thinking included), and the fixed result of every call. Nothing else is said."""
-    results = [{"type": "tool_result", "tool_use_id": b["id"], "content": RESULT[b["name"]]} for b in blocks if b["type"] == "tool_use"]
+    results = [{"type": "tool_result", "tool_use_id": b["id"], "content": RESULT.get(b["name"], "この名前の道具はありません。")} for b in blocks if b["type"] == "tool_use"]
     return messages + [{"role": "assistant", "content": blocks}, {"role": "user", "content": results}]
 
 

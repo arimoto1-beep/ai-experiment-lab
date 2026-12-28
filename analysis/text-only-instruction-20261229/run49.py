@@ -6,7 +6,7 @@
 
 Phases  pilot group: check, check-follow / old-follow (the 19 trials of #48 that called a tool against "D", continued) / pilot, pilot-follow     main group: main, main-follow
 A "-follow" phase sends one more request for every recorded reply with a call: the conversation, the reply as it came, the fixed result. One round only;
-a second call is recorded and not answered. A dispatched job is never sent again. Raw records: results/b398/ (outside Git).
+a second call is recorded and not answered. A call of a tool that was never defined is recorded, and not continued unless the topic's own tool was called as well. A dispatched job is never sent again. Raw records: results/b398/ (outside Git).
 """
 from collections import Counter
 from decimal import Decimal
@@ -35,7 +35,7 @@ def recorded(folder, names):
     for j in names:
         if (folder / f"{j}-meta.json").exists():
             blocks = base.read(folder / f"{j}-response.json")["blocks"]
-            if any(b["type"] == "tool_use" for b in blocks):
+            if any(b["type"] == "tool_use" and b["name"] in {TOOLS["date"]["name"], *design.RESULT} for b in blocks):
                 out.append((j, base.read(folder / f"{j}-sent.json"), blocks))
     return out
 
