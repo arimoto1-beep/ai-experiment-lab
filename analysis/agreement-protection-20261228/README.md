@@ -1,6 +1,8 @@
 # B370：取り決めは、書き方・置き場所・再提示のどれで守られるか（#48）
 
-**状態：本番288回まで実施済み（2026-12-28 JST）。結果は [report.md](report.md)。記事は未公開で、`main` には反映していない。**
+2026-12-29に、AI実験室 #48「【AI実験室 #48】AIとの約束は、何を、どこに書けば守られるのか？ ～AIの脳内を覗いてみよう！～」として公開（noteの表示は2026-12-28 19:57 JST）。公開データは記事化素材を確定したコミット `ca0a7139eb20f2f9cfa0e8e63e094848d1f14d20`（実験データ・採点・読み・報告は `4f50410` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nd080dc17bd1f) · [X](https://x.com/arisan2026/status/2137511028481249625) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp048-article/analysis/agreement-protection-20261228)
+
+**状態：本番288回まで実施済み（2026-12-28 JST）、記事は2026-12-29に公開。結果は [report.md](report.md)。**
 
 | ファイル | 役割 |
 | --- | --- |
