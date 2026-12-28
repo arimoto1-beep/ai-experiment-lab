@@ -44,7 +44,7 @@
 
 | 記事 | 公開日（JST） | 実験記録上の番号 | 出典 |
 | --- | --- | --- | --- |
-| #48（B370） | 2026-12-29（noteの表示は2026-12-28 19:57） | #48 | [usage-totals.json](../../analysis/agreement-protection-20261228/usage-totals.json)・[報告の費用・時間](../../analysis/agreement-protection-20261228/report.md#費用時間) |
+| #48（B370） | 2026-12-28 | #48 | [usage-totals.json](../../analysis/agreement-protection-20261228/usage-totals.json)・[報告の費用・時間](../../analysis/agreement-protection-20261228/report.md#費用時間) |
 
 ここまでの差分：
 - 日刊記事：+1（#48）で計48本。すべて note のURLを確認済み。
