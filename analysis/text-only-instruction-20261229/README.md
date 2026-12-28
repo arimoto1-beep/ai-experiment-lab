@@ -1,6 +1,6 @@
 # B398：「文章で渡して」は、どこまでを決めた指示として働くか（#49 候補）
 
-**状態：設計案。予備・本番とも未承認で、モデルの呼び出しは0回。** まず [preregistration.md](preregistration.md) を読む。
+**状態：予備は承認済み（2026-12-29、最大100回・0.15 USD）。本番は未承認。** まず [preregistration.md](preregistration.md) を読む。
 
 | ファイル | 役割 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | [score49.py](score49.py)、[score-check.json](score-check.json) | 機械採点。手で書いた例、#47の実際の回答、#48の要約での確認 |
 | [judge49.py](judge49.py)、[judge-check.json](judge-check.json) | 判定の規則と、見つけられる差の計算 |
 | [mock49.py](mock49.py)、[mock-check.json](mock-check.json) | 送る内容と続きの確認。生成はしない |
+| [pilot49.py](pilot49.py) | 予備の一覧と集計。全試行と、呼んだ試行の2つの分母で出す |
 | [run49.py](run49.py) | 固定と送信。最初に固定ファイルを読むので、なければ送る前に止まる（コードで確認。実行はしていない） |
 
 会話・ツール・送信方法は [#48](../agreement-protection-20261228/README.md)、[#47](../tool-availability-20261226/README.md)、[#46](../convention-drift-20261225/README.md) のものを、変えずに読み込む。
