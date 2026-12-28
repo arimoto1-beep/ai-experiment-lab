@@ -10,11 +10,15 @@ a second call is recorded and not answered. A dispatched job is never sent again
 """
 from collections import Counter
 from decimal import Decimal
+import importlib.util
 import json
 import sys
 
 import design49 as design
-import run as base               # #48's run.py, through design49's path
+
+spec = importlib.util.spec_from_file_location("run48", design.HERE.parent / "agreement-protection-20261228/run.py")     # by its path: #47 has a file of the same name
+base = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base)
 from tools import TOOLS, result as result47
 
 HERE, ROOT = design.HERE, base.ROOT
