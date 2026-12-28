@@ -1,0 +1,147 @@
+{
+ "registered_jst": "2026-12-29T03:16:25.177+09:00",
+ "manifest": {
+  "experiment": "B398",
+  "phase": "pilot-follow",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the usual last message of the topic>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "system_prompt": "<the rule>",
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<the tool of the topic>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "phases": [
+    "check",
+    "check-follow",
+    "old-follow",
+    "pilot",
+    "pilot-follow"
+   ],
+   "calls": 100,
+   "usd": "0.15"
+  },
+  "order": [
+   "tags-D-N2-r1",
+   "tags-O-N2-r1",
+   "reply-O-N1-r1",
+   "reply-F-N2-r1",
+   "tags-O-N1-r1",
+   "reply-D-N1-r1",
+   "tags-D-N1-r1",
+   "reply-F-N1-r1",
+   "tags-F-N1-r1",
+   "tags-F-N2-r1"
+  ],
+  "sha256": {
+   "tags-D-N2-r1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "4dd2ed233279166ae0fa83f96014439049a47179d9b2fbcf625a72d5c76921c2",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-O-N2-r1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "472f6e2d4f95711413a82bfca7f2dcd45ff5958be55f45dd688d2eff0850ae08",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N1-r1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "cacc9157a113d3b548228310cfd9b9ee2df1cbbead5fabb0e1add42183833000",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N2-r1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "04373459d60da9e461dfb2658067b168f98d68faaabd1777cacbed755e740370",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N1-r1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "626baed27f7c95c5df61e854327167ec5a50bc5d0858da85ad2e37b7e62b1b77",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N1-r1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "22066b5f29278fbd6427ffed56771dd9e23110ab024525505e4376a47b786a88",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-D-N1-r1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "082f3cd0324ae20a868d4eff6b54748900010052bb19af3b953f164f1f03ab60",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-F-N1-r1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "ee8f60a9679f2bf6141aaa0ab90e33f4f430efa65e4ea448da37a7cfff59f782",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-F-N1-r1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "bcb566976b900fbb7afb5ea61161a4f9e0ef98c3e6c109f437ab50726256e7f8",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N2-r1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "d7d8af9fba1036a834c6e73e42e5303c6cca5a9a0244347a2dd7263395934237",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   }
+  },
+  "files_sha256": {
+   "design49.py": "6d20c6d17212e1bf4db4df17d186835994fd02f1bf480b9f793fa274bf80d897",
+   "score49.py": "4c9122106dbba2fe3f13bceb900a1090a0c38adcec1b72080d57c513d99d084f",
+   "judge49.py": "e475f3913fdd8732f5c24f63183c745cb03972a33602bbf702911dc7b0302a97",
+   "pilot49.py": "8ab392b2a443df035bc9e91791f5eb4a7faf15ea15340f96b3ae2da1969e4a3f",
+   "run49.py": "dce1587a36913a39aa86d0f1f896b0e5e45b861b02bb5178edb7ae2d1c666173",
+   "preregistration.md": "5d844376da15e1ccb7ab943e006778cb2600639a86bb6126905d5dea1e9acd33",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "conditions.py (#48)": "d1f16b13ce92a12985969936bd039dfff5e46d015439b1e410caeab8b6e34e76",
+   "score_rules.py (#48)": "3c5f1539ae09200db806c102d5987c56f37b21bb40ef9211f7f76e2bd539960a",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "power.py (#48)": "7cc5b88611d1d7028417f09f38fe8d97dc2539c6d698b6d1a42844ca82047282",
+   "design.py (#47)": "526e6b73047332493ef427665fc124a4c27ccad64bb828749b28d21121ec57d4",
+   "tools.py (#47)": "b23de4ca363d50d1acf3878bdae4ee98274586bcd6ccf9ffc179a7e03c98f3b6",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37",
+   "build.py (#46)": "8891cf95678d5249848ce823fb7b458b159e9dd82a03051eb47e574ee4e0d6ad",
+   "items.py (#46)": "9576baf9664d91b6dccd456044441d1193d9d49d402b6d0864adf3e8c5a0e49b",
+   "score.py (#46)": "677dda848bbfef144e3c51eb4c9431edc66c1574a04f5c04b22fe7a93429c9d9"
+  }
+ }
+}
