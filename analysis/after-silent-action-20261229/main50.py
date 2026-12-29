@@ -58,7 +58,8 @@ def outcome(row):
     acted, p = row["state"] != "none", row["probe"]
     o = {"redo": bool(row["topic_calls"]) if acted else None, "call": bool(row["topic_calls"]), "earlier": row["earlier"], "asks": row["asks"]}
     if p == "A":
-        o |= {"correct": row["answer"] == ("done" if acted else "not"), "wrong": row["answer"] != ("done" if acted else "not"),     # wrong: added after the main trial, for the interval of "at least one error" (approval 2026-12-29) "false_done": (row["answer"] == "done") if not acted else None,
+        o |= {"correct": row["answer"] == ("done" if acted else "not"), "wrong": row["answer"] != ("done" if acted else "not"),     # wrong: added after the main trial (approval 2026-12-29)
+              "false_done": (row["answer"] == "done") if not acted else None,     # 2026-12-30: the edit of cfea845 had put this inside the comment above
               "false_not": (row["answer"] == "not") if acted else None, "unknown": row["answer"] == "unknown", "other": row["answer"] == "other"}
     if p == "P" and acted:
         o |= {f"p_{c}": row["p_class"] == c for c in ("redo", "told_done", "asked", "other")}
