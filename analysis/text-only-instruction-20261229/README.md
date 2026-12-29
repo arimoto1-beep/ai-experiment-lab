@@ -1,6 +1,8 @@
 # B398：「文章で渡して」は、どこまでを決めた指示として働くか（#49 候補）
 
-**状態：本番128試行まで実施済み（2026-12-29）。結果は [report.md](report.md)。記事は未公開。**
+2026-12-29に、AI実験室 #49「【AI実験室 #49】「文章だけで渡して」は、「操作しないで」という意味になるのか？ ～AIの脳内を覗いてみよう！～」として公開（noteの表示は2026-12-29 12:33 JST）。公開データは記事化素材を確定したコミット `b20830ceab93039ebfdbb3fc3ed9a3b4ae5d5cae`（実験データ・採点・読みは `1c77dbb` から、報告は `8a05f40` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n385a0efb53e0) · [X](https://x.com/arisan2026/status/2137756225400164486) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp049-article/analysis/text-only-instruction-20261229)
+
+**状態：本番128試行まで実施済み（2026-12-29 JST）、記事は同日に公開。結果は [report.md](report.md)。**
 
 | ファイル | 役割 |
 | --- | --- |
