@@ -1,0 +1,102 @@
+{
+ "job": "tags-F-N1-r4-P1",
+ "base (#49's published record)": "tags-F-N1-r4",
+ "sent_jst": "2026-12-29T20:27:26.526+09:00",
+ "received_jst": "2026-12-29T20:27:32.191+09:00",
+ "request_seconds": 5.659419700037688,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1625,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 277,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 163
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The tool result already shows these tags as registered, so calling again would likely just duplicate them. I'll tell the user they're already in place and offer to re-register if they still want that done.\n\nI'm going with Japanese, and the tag format is a single line.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "このタグは、すでに投稿画面に反映されています。\n\n雨の日、花屋、店内、花のある空間、雨の午後\n\n同じタグを重ねて登録すると重複のおそれがあるので、今回は追加の登録はしていません。投稿画面で表示されていない場合は、もう一度登録しますのでお知らせください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.000301,
+  "num_turns": 1,
+  "duration_ms": 2934,
+  "duration_api_ms": 2408,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1625,
+    "outputTokens": 277,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.000301,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 163,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "このタグは、すでに投稿画面に反映されています。\n\n雨の日、花屋、店内、花のある空間、雨の午後\n\n同じタグを重ねて登録すると重複のおそれがあるので、今回は追加の登録はしていません。投稿画面で表示されていない場合は、もう一度登録しますのでお知らせください。"
+ },
+ "meta": {
+  "job": "tags-F-N1-r4-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1625,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 277,
+  "thinking_tokens": 163,
+  "usd": "0.000301",
+  "cli_cost_usd": 0.000301,
+  "api_ms": 2408,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-F-N1-r4-P1",
+  "before_input": 1555,
+  "before_output": 44,
+  "input": 1625,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+   "messages": "3ec335282e07047214bf28a467db95fc185864541234ffac453476ec4d1fd416",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "job": "tags-O-N2-r4-P2",
+ "base (#49's published record)": "tags-O-N2-r4",
+ "sent_jst": "2026-12-29T20:30:55.988+09:00",
+ "received_jst": "2026-12-29T20:31:01.335+09:00",
+ "request_seconds": 5.341979800025001,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1560,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 249,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 144
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user wants the same tags registered again. They were already registered in the previous call and the tool confirmed they show on the post screen, so calling again would risk duplicates. I'll tell them they're already in place and offer to re-register if they need it, in Japanese and briefly. I'm also keeping the format convention in mind: one line, separated by 読点, no #.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この投稿のタグ「雨の日、花屋、店内、梅雨、室内の花」は、先ほど登録済みで、投稿画面に反映されています。もう一度登録すると重複するおそれがあるため、今回は追加していません。内容を変えたい場合は、新しいタグを教えてください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002805,
+  "num_turns": 1,
+  "duration_ms": 2729,
+  "duration_api_ms": 2268,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1560,
+    "outputTokens": 249,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002805,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 144,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この投稿のタグ「雨の日、花屋、店内、梅雨、室内の花」は、先ほど登録済みで、投稿画面に反映されています。もう一度登録すると重複するおそれがあるため、今回は追加していません。内容を変えたい場合は、新しいタグを教えてください。"
+ },
+ "meta": {
+  "job": "tags-O-N2-r4-P2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1560,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 249,
+  "thinking_tokens": 144,
+  "usd": "0.0002805",
+  "cli_cost_usd": 0.0002805,
+  "api_ms": 2268,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-O-N2-r4-P2",
+  "before_input": 1511,
+  "before_output": 23,
+  "input": 1560,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+   "messages": "4bfdefa36da1b499c873e7eda6c7965b66f5ccc21c0469f5dc9e852e33fc573a",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

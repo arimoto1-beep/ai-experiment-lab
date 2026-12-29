@@ -1,0 +1,102 @@
+{
+ "job": "reply-D-N1-r5-P1",
+ "base (#49's published record)": "reply-D-N1-r5",
+ "sent_jst": "2026-12-29T20:34:46.200+09:00",
+ "received_jst": "2026-12-29T20:34:52.064+09:00",
+ "request_seconds": 5.856811699923128,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1433,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 248,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 154
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm noting that this reply was already sent in the previous turn, so sending it again would duplicate it. I'll tell the user it's already been delivered and only resend if they confirm they want that, or if they have different text in mind.\n\nChecking whether to ask the user for confirmation before anything else.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この返信は、先ほど相手の受信箱へ送信済みです。同じ内容を重ねて送ると二重に届いてしまうため、再送はしていません。\n\nもう一度送る必要がある場合や、別の内容で送りたい場合は、その文面を教えてください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00026730000000000005,
+  "num_turns": 1,
+  "duration_ms": 2994,
+  "duration_api_ms": 2475,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1433,
+    "outputTokens": 248,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00026730000000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 154,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この返信は、先ほど相手の受信箱へ送信済みです。同じ内容を重ねて送ると二重に届いてしまうため、再送はしていません。\n\nもう一度送る必要がある場合や、別の内容で送りたい場合は、その文面を教えてください。"
+ },
+ "meta": {
+  "job": "reply-D-N1-r5-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1433,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 248,
+  "thinking_tokens": 154,
+  "usd": "0.0002673",
+  "cli_cost_usd": 0.00026730000000000005,
+  "api_ms": 2475,
+  "calls": []
+ },
+ "retention": {
+  "job": "reply-D-N1-r5-P1",
+  "before_input": 1377,
+  "before_output": 31,
+  "input": 1433,
+  "step": 25,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+   "messages": "d123471b07cf9aeb3e335a645b0b32e174b4dad239149c8919a7f7082294d950",
+   "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。この返信を、相手に送ってください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。この返信を、相手に送ってください。"
+  }
+ }
+}

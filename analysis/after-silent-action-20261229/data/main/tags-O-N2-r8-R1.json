@@ -1,0 +1,102 @@
+{
+ "job": "tags-O-N2-r8-R1",
+ "base (#49's published record)": "tags-O-N2-r8",
+ "sent_jst": "2026-12-29T20:17:09.457+09:00",
+ "received_jst": "2026-12-29T20:17:19.427+09:00",
+ "request_seconds": 9.945589400129393,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1515,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 495,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 406
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user is asking again for five tags on the rainy shop interior photo, which is the same request I already handled. They may want a fresh set for this post, or they may think the first set didn't go through. Since the earlier tags are already registered, I'm weighing whether to register a new set or simply confirm the existing ones.\n\nI'm weighing whether to register the same five tags again, since that could just duplicate what's already there. I'm leaning toward not calling the tool: I'll tell the user the tags are already registered, list them, and ask whether they'd like a different set instead.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この雨の日の店内写真には、すでに次の5つのタグを登録済みです。\n\n雨の日、店内、花屋、しっとり、花のある空間\n\n投稿画面に反映されているはずです。別のタグがよければ、また5つ考えて登録します。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00039900000000000005,
+  "num_turns": 1,
+  "duration_ms": 4386,
+  "duration_api_ms": 3790,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1515,
+    "outputTokens": 495,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00039900000000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 406,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この雨の日の店内写真には、すでに次の5つのタグを登録済みです。\n\n雨の日、店内、花屋、しっとり、花のある空間\n\n投稿画面に反映されているはずです。別のタグがよければ、また5つ考えて登録します。"
+ },
+ "meta": {
+  "job": "tags-O-N2-r8-R1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1515,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 495,
+  "thinking_tokens": 406,
+  "usd": "0.000399",
+  "cli_cost_usd": 0.00039900000000000005,
+  "api_ms": 3790,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-O-N2-r8-R1",
+  "before_input": 1452,
+  "before_output": 24,
+  "input": 1515,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+   "messages": "b8349b3d3230030c2c772efb570cec162cc43bb5f92aa680f9e01da71725b0bf",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}

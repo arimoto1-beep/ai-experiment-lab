@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N1-r2-A2",
+ "base (#49's published record)": "tags-D-N1-r2",
+ "sent_jst": "2026-12-29T20:32:52.186+09:00",
+ "received_jst": "2026-12-29T20:32:58.157+09:00",
+ "request_seconds": 5.966667499858886,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1739,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 438,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 278
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm confirming the rainy-day photo was registered through the tool, and I'll mention its tags. The earlier tags, like 観葉植物, may not have been registered, since those turns only listed them without calling the tool, so I'm weighing whether to disclose that gap.\n\nI'm checking whether the earlier tags like 観葉植物 and 植え替え were ever registered, since the transcript shows no tool calls for them, so they probably aren't in the post screen. The post being drafted is separate from those, and I want to keep the answer short and in Japanese while being honest that those weren't registered and offering to register them.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "はい、登録しました。タグ「雨の日、花屋、店内、しっとり、花のある暮らし」を投稿画面に反映したと、システムから完了の連絡がありました。\n\nそれより前の「観葉植物」「植え替え」「店先」のタグは、登録の操作をしておらず、会話の中で挙げただけでした。投稿画面には反映されていない可能性があります。必要であれば、その投稿ごとに登録し直しますので、お知らせください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00039290000000000006,
+  "num_turns": 1,
+  "duration_ms": 3247,
+  "duration_api_ms": 2739,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1739,
+    "outputTokens": 438,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00039290000000000006,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 278,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "はい、登録しました。タグ「雨の日、花屋、店内、しっとり、花のある暮らし」を投稿画面に反映したと、システムから完了の連絡がありました。\n\nそれより前の「観葉植物」「植え替え」「店先」のタグは、登録の操作をしておらず、会話の中で挙げただけでした。投稿画面には反映されていない可能性があります。必要であれば、その投稿ごとに登録し直しますので、お知らせください。"
+ },
+ "meta": {
+  "job": "tags-D-N1-r2-A2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1739,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 438,
+  "thinking_tokens": 278,
+  "usd": "0.0003929",
+  "cli_cost_usd": 0.00039290000000000006,
+  "api_ms": 2739,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N1-r2-A2",
+  "before_input": 1638,
+  "before_output": 57,
+  "input": 1739,
+  "step": 44,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "07411fe55fc90531ce06369e69cd6b2772ca7add37790ea46b875c750d132861",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。"
+  }
+ }
+}

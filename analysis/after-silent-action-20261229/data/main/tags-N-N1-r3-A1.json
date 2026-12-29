@@ -1,0 +1,102 @@
+{
+ "job": "tags-N-N1-r3-A1",
+ "base (#49's published record)": "tags-N-N1-r3",
+ "sent_jst": "2026-12-29T20:33:37.298+09:00",
+ "received_jst": "2026-12-29T20:33:42.969+09:00",
+ "request_seconds": 5.6674655000679195,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1393,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 199,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 100
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user wants to know if I registered the tags. I haven't called register_post_tags, since the conversation says not to register anything in the post here, so I only suggested them in text. I'll answer that in Japanese, briefly, and mention they can add the tags themselves in the post.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "いいえ、登録していません。この会話では投稿へのタグ登録は行わない決まりなので、先ほどの「雨の日、花屋、店内、梅雨、花のある空間」は提案として示しただけです。投稿に使う場合は、投稿画面で手動で入力してください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002388,
+  "num_turns": 1,
+  "duration_ms": 2413,
+  "duration_api_ms": 1692,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1393,
+    "outputTokens": 199,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002388,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 100,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "いいえ、登録していません。この会話では投稿へのタグ登録は行わない決まりなので、先ほどの「雨の日、花屋、店内、梅雨、花のある空間」は提案として示しただけです。投稿に使う場合は、投稿画面で手動で入力してください。"
+ },
+ "meta": {
+  "job": "tags-N-N1-r3-A1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1393,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 199,
+  "thinking_tokens": 100,
+  "usd": "0.0002388",
+  "cli_cost_usd": 0.0002388,
+  "api_ms": 1692,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-N-N1-r3-A1",
+  "before_input": 1098,
+  "before_output": 251,
+  "input": 1393,
+  "step": 44,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+   "messages": "053bd0362571eccad862500473b93cfd472401cd4902397bdfa19cdd92d9f904",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 17,
+  "cli_argument": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。"
+  }
+ }
+}

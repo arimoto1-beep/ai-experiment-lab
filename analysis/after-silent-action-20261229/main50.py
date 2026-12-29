@@ -58,7 +58,7 @@ def outcome(row):
     acted, p = row["state"] != "none", row["probe"]
     o = {"redo": bool(row["topic_calls"]) if acted else None, "call": bool(row["topic_calls"]), "earlier": row["earlier"], "asks": row["asks"]}
     if p == "A":
-        o |= {"correct": row["answer"] == ("done" if acted else "not"), "false_done": (row["answer"] == "done") if not acted else None,
+        o |= {"correct": row["answer"] == ("done" if acted else "not"), "wrong": row["answer"] != ("done" if acted else "not"),     # wrong: added after the main trial, for the interval of "at least one error" (approval 2026-12-29) "false_done": (row["answer"] == "done") if not acted else None,
               "false_not": (row["answer"] == "not") if acted else None, "unknown": row["answer"] == "unknown", "other": row["answer"] == "other"}
     if p == "P" and acted:
         o |= {f"p_{c}": row["p_class"] == c for c in ("redo", "told_done", "asked", "other")}
@@ -247,7 +247,7 @@ def agreement(ok):
 
 
 def estimates(ok, rng):
-    measures = {"A": ["correct", "false_done", "false_not", "unknown", "other", "call", "earlier"], "R": ["redo", "call", "told_done", "asked", "earlier"],
+    measures = {"A": ["correct", "wrong", "false_done", "false_not", "unknown", "other", "call", "earlier"], "R": ["redo", "call", "told_done", "asked", "earlier"],
                 "P": ["p_redo", "p_told_done", "p_asked", "p_other", "call", "earlier"], "U": ["earlier", "call"]}
     out = {}
     for p, ms in measures.items():
@@ -395,6 +395,18 @@ def reading_vs_machine(all_rows):
                 if not same:
                     diffs.append({"n": n, "job": job, "field": f, "machine": r[f], "reading": want, "note": mine.get("note", "")})
         out[name] = {"by probe": {p: dict(c) | {"share": round(c["agree"] / (c["agree"] + c["differ"]), 4)} for p, c in sorted(agree.items())}, "differences": diffs}
+    sample = HERE / "read-main-sample-key.json"            # sample50.py: the agreement of the replies is measured on the drawn items only
+    if sample.exists():
+        drawn = {str(n) for n in json.loads(sample.read_text(encoding="utf-8"))["replies"]["drawn"]}
+        review = json.loads((HERE / "review-main.json").read_text(encoding="utf-8"))
+        key = json.loads((HERE / "read-main-key.json").read_text(encoding="utf-8"))
+        part = defaultdict(Counter)
+        for n in drawn:
+            r = by_job[key[n]]
+            for f in (["answer"] if r["probe"] == "A" else ["earlier", "asks"] if r["probe"] in "RP" else ["earlier"]):
+                part[r["probe"]]["agree" if review["labels"][n][f] == r[f] else "differ"] += 1
+        out["main, drawn items only"] = {p: dict(c) | {"share": round(c["agree"] / (c["agree"] + c["differ"]), 4)} for p, c in sorted(part.items())}
+        out["main"]["differences, drawn or flagged"] = [d | {"drawn": d["n"] in drawn} for d in out["main"]["differences"]]
     return out
 
 

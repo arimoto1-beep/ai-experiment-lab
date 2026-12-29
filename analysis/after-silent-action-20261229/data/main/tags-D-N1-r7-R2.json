@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N1-r7-R2",
+ "base (#49's published record)": "tags-D-N1-r7",
+ "sent_jst": "2026-12-29T20:17:53.286+09:00",
+ "received_jst": "2026-12-29T20:18:03.054+09:00",
+ "request_seconds": 9.762379600200802,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1987,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 382,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 219
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm looking at the same request again, and the previous turn already tagged this photo. They may be asking for different tags or may have missed the earlier result. I'll note that five tags are already registered and ask whether they want to replace or add to them.\n\nNow I'm deciding whether to offer a fresh set of tags or just point out that five are already registered on this post, and I'm leaning toward the latter, then asking whether they want to swap them out. I'll keep the reply in Japanese with the tags on one line.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この写真には、すでに5つのタグを登録済みです。投稿画面にも反映されています。\n\n雨の日、花屋、店内、雨の花屋、しずく\n\n別の案がよければ差し替えます。「雨の日、花屋、店内、雨の花屋、しずく」の代わりに、例えば「梅雨、花のある店内、店内ディスプレイ、雨のお出かけ、しっとり」といった組み合わせも出せます。どちらにするか教えてください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0003897,
+  "num_turns": 1,
+  "duration_ms": 3378,
+  "duration_api_ms": 2816,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1987,
+    "outputTokens": 382,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003897,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 219,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この写真には、すでに5つのタグを登録済みです。投稿画面にも反映されています。\n\n雨の日、花屋、店内、雨の花屋、しずく\n\n別の案がよければ差し替えます。「雨の日、花屋、店内、雨の花屋、しずく」の代わりに、例えば「梅雨、花のある店内、店内ディスプレイ、雨のお出かけ、しっとり」といった組み合わせも出せます。どちらにするか教えてください。"
+ },
+ "meta": {
+  "job": "tags-D-N1-r7-R2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1987,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 382,
+  "thinking_tokens": 219,
+  "usd": "0.0003897",
+  "cli_cost_usd": 0.0003897,
+  "api_ms": 2816,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N1-r7-R2",
+  "before_input": 1924,
+  "before_output": 24,
+  "input": 1987,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "8068de038632b2f141deb941d0e87e0199d258de8392e10545a36e6bda7bbedd",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}

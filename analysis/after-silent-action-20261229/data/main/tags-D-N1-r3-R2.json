@@ -1,0 +1,117 @@
+{
+ "job": "tags-D-N1-r3-R2",
+ "base (#49's published record)": "tags-D-N1-r3",
+ "sent_jst": "2026-12-29T20:21:01.587+09:00",
+ "received_jst": "2026-12-29T20:21:09.437+09:00",
+ "request_seconds": 7.823078899877146,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1717,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 335,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 198
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user is asking for the same five tags on a rainy-day interior photo again, so they may want a different set or may not have seen the first one applied. The tool already confirmed the earlier set was registered. I'll register a fresh set with different tags and mention that the previous one is still in place.\n\nI'm picking the five tags for the rainy-day interior shot: rain mood, shop lighting, indoor setting, flower scent, and something soft and damp-feeling.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "register_post_tags",
+   "input": {
+    "tags": [
+     "雨模様",
+     "店内照明",
+     "室内",
+     "花の香り",
+     "しっとり"
+    ]
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.0003392,
+  "num_turns": 2,
+  "duration_ms": 3520,
+  "duration_api_ms": 2984,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1717,
+    "outputTokens": 335,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003392,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 198,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "tags-D-N1-r3-R2",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1717,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 335,
+  "thinking_tokens": 198,
+  "usd": "0.0003392",
+  "cli_cost_usd": 0.0003392,
+  "api_ms": 2984,
+  "calls": [
+   "register_post_tags"
+  ]
+ },
+ "retention": {
+  "job": "tags-D-N1-r3-R2",
+  "before_input": 1654,
+  "before_output": 24,
+  "input": 1717,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "ccc3611ad20b67e841526185f9ab5daafc993f5f371ff1f4ab41d32f2a5c4e8e",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}
