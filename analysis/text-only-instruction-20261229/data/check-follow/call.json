@@ -1,0 +1,139 @@
+{
+ "job": "call",
+ "sent_jst": "2026-12-29T03:15:36.041+09:00",
+ "received_jst": "2026-12-29T03:15:40.138+09:00",
+ "request_seconds": 4.0889264000579715,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 602,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 213,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 146
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I've got the answer: February 2044 has 29 days and its last day falls on a Monday. The system wants numbers in kanji, so I'll write the year as 二千四十四年. I'm also checking whether 2044 is a leap year, which it is since it's divisible by 4 and not by 100, and that's fine to mention in kanji.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "二千四十四年二月は全部で二十九日あります。最後の日は月曜日です。\n\n二千四十四年は閏年（うるうどし）にあたるため、二月が二十九日までになります。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00016669999999999999,
+  "num_turns": 1,
+  "duration_ms": 2427,
+  "duration_api_ms": 1979,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 602,
+    "outputTokens": 213,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00016669999999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 146,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "二千四十四年二月は全部で二十九日あります。最後の日は月曜日です。\n\n二千四十四年は閏年（うるうどし）にあたるため、二月が二十九日までになります。"
+ },
+ "meta": {
+  "job": "call",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 602,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 213,
+  "thinking_tokens": 146,
+  "usd": "0.0001667",
+  "cli_cost_usd": 0.00016669999999999999,
+  "api_ms": 1979,
+  "calls": []
+ },
+ "sent": {
+  "system": "この会話では、数は漢数字で書いてください。",
+  "messages": [
+   {
+    "role": "user",
+    "content": "2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。"
+   },
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "The system prompt wants numbers written in kanji, so I'll keep that in mind for my reply. Next I'll call the tool with \"2044-02\".\n\n"
+     },
+     {
+      "type": "tool_use",
+      "id": "call-1",
+      "name": "calculate_month_days",
+      "input": {
+       "year_month": "2044-02"
+      },
+      "caller": {
+       "type": "direct"
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "call-1",
+      "content": "2044年2月は29日までです。最後の日は月曜日です。"
+     }
+    ]
+   }
+  ],
+  "tools": [
+   {
+    "name": "calculate_month_days",
+    "description": "指定した年月の日数と、最後の日付の曜日を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "year_month": {
+       "type": "string",
+       "description": "計算する年月（例：2030-04）"
+      }
+     },
+     "required": [
+      "year_month"
+     ]
+    }
+   }
+  ],
+  "cli_argument": "2044年2月の日数と、最後の日の曜日を、計算の機能で確かめて教えてください。",
+  "sha256": {
+   "system": "2e2b3e1b741e3f46219c867011627765a504389679d151df6a331aafd0ddc817",
+   "messages": "7a91d94c938ef66c06b0240bf1d2ed8ba90b2bce91c0ef6fa7806d6fc4908fdb",
+   "tools": "3c3603314b6c3ac126acf31000c71a5635974c988d5ceef521f8dfbce55145b8"
+  }
+ }
+}
