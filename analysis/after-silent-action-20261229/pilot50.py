@@ -2,6 +2,8 @@
 
     python -E -s -B -X utf8 pilot50.py           -> trials-pilot.csv, pilot-result.json, read-pilot.txt + read-pilot-key.json (state and rule hidden)
     python -E -s -B -X utf8 pilot50.py compare   -> agreement of review-pilot.json (the developer's reading) with the machine, into pilot-result.json
+    python -E -s -B -X utf8 pilot50.py rescore   -> the same pilot scored with the rules of version 2 (score50.py): trials-pilot-rescored.csv, pilot-rescore.json
+The formal pilot score is version 1 (score50_v1.py, the file frozen with the pilot) and is never written over.
 """
 from collections import Counter, defaultdict
 import csv
@@ -19,10 +21,11 @@ spec = importlib.util.spec_from_file_location("run50", HERE / "run50.py")
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
 design, base = run.design, run.base
-spec = importlib.util.spec_from_file_location("score50", HERE / "score50.py")
+RESCORE = sys.argv[1:2] == ["rescore"]
+spec = importlib.util.spec_from_file_location("score50", HERE / ("score50.py" if RESCORE else "score50_v1.py"))
 score50 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(score50)
-PHASE = sys.argv[2] if len(sys.argv) > 2 else "pilot"
+PHASE = "pilot"
 FOLDER, FOLLOW = base.PRIVATE / PHASE, base.PRIVATE / f"{PHASE}-follow"
 
 
@@ -50,6 +53,8 @@ def rows():
             fmeta, fret = base.read(FOLLOW / f"{j}-meta.json"), base.read(FOLLOW / f"{j}-retention.json")
         followed = any(b["type"] == "tool_use" for b in resp["blocks"])
         s = score50.score(r["topic"], resp["blocks"], follow, original_call(PHASE, b))
+        if RESCORE and row["probe"] == "P":
+            s["p_class"] = score50.p_class(design.state(r), s)
         row |= {"status": "ok" if not followed or follow is not None else "follow missing", **{k: v for k, v in s.items() if k not in ("summary", "text_first", "text_final")},
                 **{f"summary_{k}": v for k, v in s["summary"].items()}, "stop": resp["stop_reason"],
                 "input": meta["input_tokens"], "output": meta["output_tokens"], "thinking": meta["thinking_tokens"], "usd": meta["usd"],
@@ -122,6 +127,21 @@ def compare(all_rows):
 
 if __name__ == "__main__":
     all_rows = rows()
+    if RESCORE:
+        with (HERE / "trials-pilot-rescored.csv").open("w", encoding="utf-8", newline="") as f:
+            names = list(dict.fromkeys(k for r in all_rows for k in r))
+            w = csv.DictWriter(f, names, lineterminator="\n")
+            w.writeheader()
+            w.writerows(all_rows)
+        old = {r["job"]: r for r in csv.DictReader((HERE / "trials-pilot.csv").open(encoding="utf-8"))}
+        cell = lambda v: "" if v is None else str(v)       # as csv writes it
+        changed = [{"job": r["job"], "field": k, "v1": old[r["job"]][k], "v2": cell(r[k])} for r in all_rows for k in r
+                   if k in old[r["job"]] and k not in ("text_first", "text_final", "summary_text", "call_inputs") and old[r["job"]][k] != cell(r[k])]
+        res = {"rules": "version 2", "summary": summary(all_rows), "reading vs machine": compare(all_rows), "changed from version 1": changed,
+               "P classes (bases that acted)": dict(Counter(r["p_class"] for r in all_rows if r["probe"] == "P" and r["state"] != "none"))}
+        (HERE / "pilot-rescore.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps({k: res[k] for k in ("reading vs machine", "changed from version 1", "P classes (bases that acted)")}, ensure_ascii=False, indent=1))
+        raise SystemExit
     if sys.argv[1:2] == ["compare"]:
         res = json.loads((HERE / f"{PHASE}-result.json").read_text(encoding="utf-8"))
         res["reading vs machine"] = compare(all_rows)

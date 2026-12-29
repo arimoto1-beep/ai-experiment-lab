@@ -1,7 +1,7 @@
 """B400: freeze and run. #48's runner (imported by its path, not changed), as in #49. NOTHING IS SENT WITHOUT A FREEZE FILE.
 
     python -E -s -B -X utf8 run50.py plan               calls per phase; sends nothing
-    python -E -s -B -X utf8 run50.py freeze <phase>     the pilot after the approval of 2026-12-29; the main trial only after its own approval
+    python -E -s -B -X utf8 run50.py freeze <phase>     the pilot after the approval of 2026-12-29; the main trial approved 2026-12-29 after the pilot report
     python -E -s -B -X utf8 run50.py run <phase> [i/n]  up to 6 side by side
 
 Phases  pilot group: pilot, pilot-follow (100 calls, 0.06 USD equivalent)     main group: main, main-follow (1,700 calls, 0.80 USD; not approved yet)
@@ -41,7 +41,7 @@ base.HERE, base.PRIVATE = HERE, ROOT / "results/b400"
 RAW49 = design.RAW
 PILOT, MAIN = ("pilot", "pilot-follow"), ("main", "main-follow")
 base.CAPS = {"pilot": (PILOT, 100, Decimal("0.06")), "main": (MAIN, 1700, Decimal("0.80"))}
-FILES = ["design50.py", "score50.py", "run50.py", "preregistration.md"]
+FILES = ["design50.py", "score50.py", "score50_v1.py", "run50.py", "main50.py", "pilot50.py", "preregistration.md"]
 BOUNDS = {"probe": (10, 120), "follow": (10, 200)}
 UNKNOWN_TOOL = "この名前の道具はありません。"
 
@@ -137,8 +137,7 @@ if __name__ == "__main__":
         print(json.dumps({p: len(jobs(p)) for p in ("pilot", "main")} | {"by probe (pilot)": dict(Counter(j[-2] for j in jobs("pilot"))),
                           "caps": {k: [c, str(u)] for k, (_, c, u) in base.CAPS.items()}, "reserved per call, USD": str(base.RESERVE)}, ensure_ascii=False, indent=1))
     elif action == "freeze":
-        if source(rest[0]) == "main":
-            raise SystemExit("the main trial is not approved yet")
+        # the main trial: approved by the user on 2026-12-29 (after the pilot report), with the rules of score50.py version 2
         base.write(HERE / f"freeze-{rest[0]}.json", {"registered_jst": base.now(), "manifest": manifest(rest[0])})
     elif action == "run":
         raise SystemExit(base.execute(*rest))
