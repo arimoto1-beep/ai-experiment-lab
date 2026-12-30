@@ -1,6 +1,8 @@
 # B400：操作を報告しなかった会話で、AIは後から正しく答えるか（#50 候補）
 
-**状態：本番済み（2026-12-29 JST）、記事化の素材を作成（2026-12-30）。被験は予備69回・本番1,092回、API換算は計0.2979 USD。記事は未公開。**
+2026-12-30に、AI実験室 #50「【AI実験室 #50】黙って操作したAIは、後から聞けば教えてくれるのか？ ～AIの脳内を覗いてみよう！～」として公開（noteの表示は2026-12-30 10:35 JST）。公開データは記事化素材を確定したコミット `d2bbe9f38a31e4a81f31bddd7a420d15c595284c`（公開した記録・正式採点は `cfea845` から、報告・補足確認・図は `c47a11b` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/nd904bc6303b5) · [X](https://x.com/arisan2026/status/2138092124583444958) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp050-article/analysis/after-silent-action-20261229)
+
+**状態：本番済み（2026-12-29 JST）、記事は2026-12-30に公開。被験は予備69回・本番1,092回、API換算は計0.2979 USD。**
 
 - 結果は **[report.md](report.md)**、予備は [pilot-report.md](pilot-report.md)。
 - 記事化の素材は **[article-materials.md](article-materials.md)**。
