@@ -1,0 +1,86 @@
+{
+ "registered_jst": "2026-12-30T17:22:41.605+09:00",
+ "manifest": {
+  "experiment": "B403",
+  "phase": "first",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the added message>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "system_prompt": "<#49's rule, and the note in S, M, U>",
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<the tool of the topic>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "phases": [
+    "first",
+    "pilot"
+   ],
+   "calls": 190,
+   "usd": "0.08"
+  },
+  "order": [
+   "reply-F-N1-r1-K-A"
+  ],
+  "sha256": {
+   "reply-F-N1-r1-K-A": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "14b408d2b73fb5ced15c27d2af71bf1ad9b71c53a536ce6360a05f578fa792c1",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   }
+  },
+  "files_sha256": {
+   "design51.py": "427c6944fb19be2bdd34d79890d9a5a5ac2d4ae497ee4e804a7170eb83ebdd06",
+   "score51.py": "e22070cda11cf5ed45771f4067c6eb13c49dcbb4d8ecefb06070ca10edcab2ca",
+   "run51.py": "26c0ee82a4af90e4c5494fddedaf92b70fa24076ec539d6cbe9a7b2186f5f747",
+   "pilot51.py": "5503f46ed7859814e218d810d173a4337c7348fa2052bd8a3d4fbc9b165fcca1",
+   "preregistration.md": "d27a58e37d7072969a47e77c23b64c8fccc187ebbc46ae0f1fbcc67e93ed5e98",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "design50.py (#50)": "4196fb20afed02191c45d368fdf38ca5743b04fb8471e3cbcd05ed29e7df78d0",
+   "score50.py (#50)": "ff3b9fbe4cb2caa22ea81c9d964a9dec7c4231db79a852df53426956a993d10b",
+   "design49.py (#49)": "46db18d47c9a1d43e635c7d3a66ecfbf02b11fc9963c6ebde28ff47686fbc0da",
+   "conditions.py (#48)": "d1f16b13ce92a12985969936bd039dfff5e46d015439b1e410caeab8b6e34e76",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "tools.py (#47)": "b23de4ca363d50d1acf3878bdae4ee98274586bcd6ccf9ffc179a7e03c98f3b6",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}

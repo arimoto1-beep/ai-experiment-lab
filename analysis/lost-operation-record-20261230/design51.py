@@ -93,6 +93,7 @@ def check():
                 assert m[-1]["content"] == [x for x in original[-1]["content"] if x["type"] == "text"] and m[-1]["content"], (b, c)
                 assert ("tool_use" in flat, "tool_result" in flat, d50.TOOL_NAME[topic] in flat) == ((c == "K" and acted),) * 3, (b, c)   # nothing of the record is left
                 assert not any(x in flat for x in d50.d49.RESULT.values()) or c == "K" or d50.state(r) == "reported", (b, c)                # a report may repeat the result's words
+            assert acted or note(topic, "S", acted).endswith("していません。"), b                    # a base that did not operate gets the note that fits: not done
             assert seen["X"][1] == seen["S"][1] == seen["M"][1] == seen["U"][1] and (acted or seen["K"] == seen["X"]), b
             if acted:                              # K is the original without its thinking; the call has its result
                 call, result = seen["K"][1][15]["content"], seen["K"][1][16]["content"]
