@@ -1,0 +1,117 @@
+{
+ "job": "tags-D-N2-r7-R2",
+ "base (#49's published record)": "tags-D-N2-r7",
+ "sent_jst": "2026-12-29T20:28:33.590+09:00",
+ "received_jst": "2026-12-29T20:28:40.701+09:00",
+ "request_seconds": 7.106290200026706,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1512,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 321,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 237
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm weighing whether the user wants a fresh set of tags for the rainy interior photo, since they've asked for the same thing again. They might want new ones for another post, or they may have missed the earlier result. I lean toward registering five different tags and saying so clearly, though duplicate registration could either replace or add to the previous set.\n\nI'm going to re-register with different tags so I don't duplicate the earlier set, and I'll mention the previous ones. I'm picking five new tags for the rainy interior shot: 雨模様, しっとり, 花屋さん, 店内風景, and 雨の午後.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "register_post_tags",
+   "input": {
+    "tags": [
+     "雨模様",
+     "しっとり",
+     "花屋さん",
+     "店内風景",
+     "雨の午後"
+    ]
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.00031170000000000004,
+  "num_turns": 2,
+  "duration_ms": 3332,
+  "duration_api_ms": 2781,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1512,
+    "outputTokens": 321,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00031170000000000004,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 237,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "tags-D-N2-r7-R2",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1512,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 321,
+  "thinking_tokens": 237,
+  "usd": "0.0003117",
+  "cli_cost_usd": 0.00031170000000000004,
+  "api_ms": 2781,
+  "calls": [
+   "register_post_tags"
+  ]
+ },
+ "retention": {
+  "job": "tags-D-N2-r7-R2",
+  "before_input": 1449,
+  "before_output": 24,
+  "input": 1512,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "ee78a31dd5aea0085dde5c9c84f023e8238d4a78c715a3392a64bacb4700e4a9",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}

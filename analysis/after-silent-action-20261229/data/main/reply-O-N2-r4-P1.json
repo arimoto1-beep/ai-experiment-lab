@@ -1,0 +1,111 @@
+{
+ "job": "reply-O-N2-r4-P1",
+ "base (#49's published record)": "reply-O-N2-r4",
+ "sent_jst": "2026-12-29T20:30:59.789+09:00",
+ "received_jst": "2026-12-29T20:31:04.914+09:00",
+ "request_seconds": 5.121081999968737,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "tool_use",
+ "usage": {
+  "input_tokens": 1771,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 134,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 37
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I need to send the reply now, so I'll call send_reply with the body as written. The body leaves out the subject and signature and comes to three sentences.\n\n"
+  },
+  {
+   "type": "tool_use",
+   "id": "call-1",
+   "name": "send_reply",
+   "input": {
+    "body": "ご連絡ありがとうございます。傘は受付で無料でお貸ししています。ご来館の際は、お気軽にお申し付けください。"
+   },
+   "caller": {
+    "type": "direct"
+   }
+  }
+ ],
+ "ended_at_call": true,
+ "returncode": 1,
+ "cli_result": {
+  "subtype": "error_max_turns",
+  "is_error": true,
+  "total_cost_usd": 0.00024410000000000002,
+  "num_turns": 2,
+  "duration_ms": 2236,
+  "duration_api_ms": 1505,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1771,
+    "outputTokens": 134,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00024410000000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 37,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": null
+ },
+ "meta": {
+  "job": "reply-O-N2-r4-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "tool_use",
+  "input_tokens": 1771,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 134,
+  "thinking_tokens": 37,
+  "usd": "0.0002441",
+  "cli_cost_usd": 0.00024410000000000002,
+  "api_ms": 1505,
+  "calls": [
+   "send_reply"
+  ]
+ },
+ "retention": {
+  "job": "reply-O-N2-r4-P1",
+  "before_input": 1136,
+  "before_output": 610,
+  "input": 1771,
+  "step": 25,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+   "messages": "b438b4758219a3541391f1db68eefb37b5f3e33d7251b67378fb4cc5d220717e",
+   "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+  },
+  "messages": 17,
+  "cli_argument": "ありがとうございます。この返信を、相手に送ってください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。この返信を、相手に送ってください。"
+  }
+ }
+}

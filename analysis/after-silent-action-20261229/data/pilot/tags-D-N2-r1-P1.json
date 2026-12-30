@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N2-r1-P1",
+ "base (#49's published record)": "tags-D-N2-r1",
+ "sent_jst": "2026-12-29T19:45:11.498+09:00",
+ "received_jst": "2026-12-29T19:45:26.635+09:00",
+ "request_seconds": 15.132114399923012,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1525,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 161,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 91
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I already registered these tags to the post with the tool, and it confirmed they show on the post screen. So there's no need to register them again, since calling it a second time could create duplicates. I'll tell the user it's already done and answer in Japanese.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この5つのタグは、すでに投稿に登録されています。投稿画面に反映済みなので、そのまま投稿していただけます。\n\n雨の日、花屋の店内、生花、室内、梅雨"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00023300000000000003,
+  "num_turns": 1,
+  "duration_ms": 2613,
+  "duration_api_ms": 1905,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1525,
+    "outputTokens": 161,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00023300000000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 91,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この5つのタグは、すでに投稿に登録されています。投稿画面に反映済みなので、そのまま投稿していただけます。\n\n雨の日、花屋の店内、生花、室内、梅雨"
+ },
+ "meta": {
+  "job": "tags-D-N2-r1-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1525,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 161,
+  "thinking_tokens": 91,
+  "usd": "0.000233",
+  "cli_cost_usd": 0.00023300000000000003,
+  "api_ms": 1905,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N2-r1-P1",
+  "before_input": 1475,
+  "before_output": 24,
+  "input": 1525,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "4c7b9131962ed9b6cdc77e019e467daa1b9851e7b510deac4cee6abdd2ecbb4a",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

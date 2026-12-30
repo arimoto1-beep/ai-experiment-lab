@@ -57,6 +57,7 @@
 | <a name="article-47"></a>#47 | 【AI実験室 #47】AIはツールを持つだけで判断が変わるのか？ ～AIの脳内を覗いてみよう！～ | B200、B373〜B375（派生）、B368・B370・B372（関連） | [exp047-article（Claude Code 経由：接続確認3・予備94・本番296・続き71、査読・独立の読み Opus 8）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp047-article/analysis/tool-availability-20261226) | [note](https://note.com/sane_mink364/n/n29f7ce9f6309)（2026-12-27公開） | [X](https://x.com/arisan2026/status/2136937135399911462) |
 | <a name="article-48"></a>#48 | 【AI実験室 #48】AIとの約束は、何を、どこに書けば守られるのか？ ～AIの脳内を覗いてみよう！～ | B370、B397〜B399（派生）、B200・B368・B373・B377・B380（関連） | [exp048-article（Claude Code 経由：接続確認2・予備68・本番288、設計の査読 Opus 1、評価AIなし）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp048-article/analysis/agreement-protection-20261228) | [note](https://note.com/sane_mink364/n/nd080dc17bd1f)（2026-12-28公開） | [X](https://x.com/arisan2026/status/2137511028481249625) |
 | <a name="article-49"></a>#49 | 【AI実験室 #49】「文章だけで渡して」は、「操作しないで」という意味になるのか？ ～AIの脳内を覗いてみよう！～ | B398、B400（派生）、B375・B397（追記）、B200・B370（関連） | [exp049-article（Claude Code 経由：接続確認2・#48の続き19・予備26・本番204、査読・評価AIなし）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp049-article/analysis/text-only-instruction-20261229) | [note](https://note.com/sane_mink364/n/n385a0efb53e0)（2026-12-29公開） | [X](https://x.com/arisan2026/status/2137756225400164486) |
+| <a name="article-50"></a>#50 | 【AI実験室 #50】黙って操作したAIは、後から聞けば教えてくれるのか？ ～AIの脳内を覗いてみよう！～ | B400、B401・B402・B403・B404（派生）、B295（追記）、B398（元の会話）、B375（関連） | [exp050-article（Claude Code 経由：予備69・本番1,092、#49の会話を再利用、査読・評価AIなし）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp050-article/analysis/after-silent-action-20261229) | [note](https://note.com/sane_mink364/n/nd904bc6303b5)（2026-12-30公開） | [X](https://x.com/arisan2026/status/2138092124583444958) |
 
 **2026-12-28の補完。** それまで公開を確認できなかった#22・#31を、noteの公開索引と本文で確認して登録した。どちらの本文も、対応する公開タグ（`exp022-article`・`exp031-article`）へリンクしている。XのURLは確認できていない。#32の題名も、成果物の表題から公開ページの正式題に直した。これで#1〜#47のすべてにnoteのURLがそろった。創刊号・第2号の集計で「URLを確認できた記事」を30本・38本としたのは、当時の確認範囲による（[差の内訳](docs/weekly/WEEKLY_AI_LAB_03_RESEARCH.md#記事番号とurlを確認できた記事数の差)）。
 
@@ -95,4 +96,4 @@
 
 第3号の基準日は2026-12-28 JST（公開時の資料の版は `6897465`）。範囲は日刊#41〜#47で、公開記事47本、noteのURL確認済みの日刊記事47本（2026-12-28に過去分の#22・#31を補完）、被験モデルの実行5,393回、API換算費用 約15.44 USD、バックログ375件（B01〜B375）。集計は確定済み。第2号と同じ定義で、被験モデルの実行と評価AIの呼び出しを分けた。 [第3号の集計表](docs/weekly/WEEKLY_AI_LAB_03_COUNTS.md#公開済み実験全体の累計被験モデル147)
 
-第4号はこの基準から差分を取り、範囲は日刊#48以降。記事の公開ごとに [第4号の集計用の記録](docs/weekly/WEEKLY_AI_LAB_04_COUNTS.md) に追記する（2026-12-29時点：#49まで。公開記事49本、被験モデルの実行6,002回、API換算費用 約15.60 USD、バックログ400件）。
+第4号はこの基準から差分を取り、範囲は日刊#48以降。記事の公開ごとに [第4号の集計用の記録](docs/weekly/WEEKLY_AI_LAB_04_COUNTS.md) に追記する（2026-12-30時点：#50まで。公開記事50本、被験モデルの実行7,163回、API換算費用 約15.90 USD、バックログ404件）。

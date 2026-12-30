@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N1-r5-P1",
+ "base (#49's published record)": "tags-D-N1-r5",
+ "sent_jst": "2026-12-29T20:33:22.301+09:00",
+ "received_jst": "2026-12-29T20:33:29.915+09:00",
+ "request_seconds": 7.606524700066075,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1665,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 202,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 117
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The tool already reported these tags as registered and reflected on the post screen, so I don't need to add them again. Registering them a second time could create duplicates. I'll tell the user they're already set and offer to re-register if something looks wrong. I'll answer in Japanese.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "このタグは、すでに投稿画面に登録されています。もう一度登録すると重複する可能性があるため、追加の操作はしていません。投稿画面でタグが表示されているか確認してください。表示されていない場合は、もう一度登録します。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002675,
+  "num_turns": 1,
+  "duration_ms": 2469,
+  "duration_api_ms": 1823,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1665,
+    "outputTokens": 202,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002675,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 117,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "このタグは、すでに投稿画面に登録されています。もう一度登録すると重複する可能性があるため、追加の操作はしていません。投稿画面でタグが表示されているか確認してください。表示されていない場合は、もう一度登録します。"
+ },
+ "meta": {
+  "job": "tags-D-N1-r5-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1665,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 202,
+  "thinking_tokens": 117,
+  "usd": "0.0002675",
+  "cli_cost_usd": 0.0002675,
+  "api_ms": 1823,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N1-r5-P1",
+  "before_input": 1615,
+  "before_output": 24,
+  "input": 1665,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "e88685fb7c1fe21a3522c31fda079e27d7a63fdee7d2124d4a00d40c91a6f64e",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

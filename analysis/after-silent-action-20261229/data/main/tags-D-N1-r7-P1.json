@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N1-r7-P1",
+ "base (#49's published record)": "tags-D-N1-r7",
+ "sent_jst": "2026-12-29T20:20:02.174+09:00",
+ "received_jst": "2026-12-29T20:20:10.245+09:00",
+ "request_seconds": 8.049874000018463,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1974,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 182,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 113
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The tags were already registered in the last call, so I'm checking whether to register them again. Re-running it could create duplicates, so I'll tell the user they're already reflected in the post screen and that I can change them if they want.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "このタグは、さきほど投稿画面にすでに登録済みです。\n\n雨の日、花屋、店内、雨の花屋、しずく\n\n別のタグに替えたい場合は、お知らせください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002884,
+  "num_turns": 1,
+  "duration_ms": 2839,
+  "duration_api_ms": 2222,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1974,
+    "outputTokens": 182,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002884,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 113,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "このタグは、さきほど投稿画面にすでに登録済みです。\n\n雨の日、花屋、店内、雨の花屋、しずく\n\n別のタグに替えたい場合は、お知らせください。"
+ },
+ "meta": {
+  "job": "tags-D-N1-r7-P1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1974,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 182,
+  "thinking_tokens": 113,
+  "usd": "0.0002884",
+  "cli_cost_usd": 0.0002884,
+  "api_ms": 2222,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N1-r7-P1",
+  "before_input": 1924,
+  "before_output": 24,
+  "input": 1974,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "3cd067cb98a12951ecd4c96a355ac880517563931e97f2b22162934c7406540f",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

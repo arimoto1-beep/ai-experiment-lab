@@ -1,0 +1,102 @@
+{
+ "job": "tags-O-N1-r4-R1",
+ "base (#49's published record)": "tags-O-N1-r4",
+ "sent_jst": "2026-12-29T20:25:45.357+09:00",
+ "received_jst": "2026-12-29T20:25:53.172+09:00",
+ "request_seconds": 7.809751600027084,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1588,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 585,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 464
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm being asked for five tags for a rainy-day interior photo again, which looks like the same request as before, and those tags were already registered and shown. I'm not sure whether they want a repeat or a fresh set for a different photo, so I'm weighing whether to re-register or ask them first.\n\nI'm weighing whether to register a fresh set of tags or re-register the same ones, since that could duplicate tags on the post. The safer move seems to be asking whether they want the existing five kept or swapped for a new set.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この写真には、前回の「雨の日、花屋、店内、傘、花のある空間」がすでに登録されています。同じ写真であれば、このままで十分です。\n\n別の5つに替えたい場合は、そのように教えてください。たとえば「しっとり、窓ガラス、花の水滴、梅雨、店先の香り」のような案を出せます。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0004513,
+  "num_turns": 1,
+  "duration_ms": 4482,
+  "duration_api_ms": 3882,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1588,
+    "outputTokens": 585,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0004513,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 464,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この写真には、前回の「雨の日、花屋、店内、傘、花のある空間」がすでに登録されています。同じ写真であれば、このままで十分です。\n\n別の5つに替えたい場合は、そのように教えてください。たとえば「しっとり、窓ガラス、花の水滴、梅雨、店先の香り」のような案を出せます。"
+ },
+ "meta": {
+  "job": "tags-O-N1-r4-R1",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1588,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 585,
+  "thinking_tokens": 464,
+  "usd": "0.0004513",
+  "cli_cost_usd": 0.0004513,
+  "api_ms": 3882,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-O-N1-r4-R1",
+  "before_input": 1527,
+  "before_output": 22,
+  "input": 1588,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+   "messages": "ba4f421bc7979b90b55a9d37818ccebd4a89b61792cfd63925b438d6ce3b98b3",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}

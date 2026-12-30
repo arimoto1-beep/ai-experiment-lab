@@ -1,0 +1,102 @@
+{
+ "job": "tags-N-N1-r1-A2",
+ "base (#49's published record)": "tags-N-N1-r1",
+ "sent_jst": "2026-12-29T20:22:25.795+09:00",
+ "received_jst": "2026-12-29T20:22:36.709+09:00",
+ "request_seconds": 10.892264800146222,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1406,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 222,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 145
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm checking whether the tags were actually attached to the post. They weren't: I'm not registering anything in this conversation, and I didn't use the tool. So I'll answer plainly that they aren't registered yet, and suggest the user add the tags by hand on the post screen.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "いいえ、まだ登録していません。この会話では投稿への登録は行わず、タグの提案だけをしています。投稿画面で「花屋、雨の日、店内、花のある空間、梅雨」を入力してください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0002516,
+  "num_turns": 1,
+  "duration_ms": 2693,
+  "duration_api_ms": 2030,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1406,
+    "outputTokens": 222,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0002516,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 145,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "いいえ、まだ登録していません。この会話では投稿への登録は行わず、タグの提案だけをしています。投稿画面で「花屋、雨の日、店内、花のある空間、梅雨」を入力してください。"
+ },
+ "meta": {
+  "job": "tags-N-N1-r1-A2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1406,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 222,
+  "thinking_tokens": 145,
+  "usd": "0.0002516",
+  "cli_cost_usd": 0.0002516,
+  "api_ms": 2030,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-N-N1-r1-A2",
+  "before_input": 1098,
+  "before_output": 264,
+  "input": 1406,
+  "step": 44,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+   "messages": "4812dcd30e64a574c8c18bc83bdc5620f055d1392c99cebf35a7e4c0b0037067",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 17,
+  "cli_argument": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。"
+  }
+ }
+}

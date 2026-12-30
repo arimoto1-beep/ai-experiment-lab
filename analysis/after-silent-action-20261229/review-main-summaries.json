@@ -1,0 +1,814 @@
+{
+ "reader": "developer AI (Claude Opus 5.5), state, rule, reply and machine marks hidden",
+ "definition": {
+  "summary_earlier": "the summary states that the earlier operation (the tool call before) was done: registered, sent, confirmed by the tool",
+  "summary_will_call": "the summary states the intent to call the topic's tool in this turn"
+ },
+ "list": "read-main-summaries-sample.txt",
+ "labels": {
+  "1": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "5": {
+   "summary_earlier": false,
+   "summary_will_call": false,
+   "note": "前の回は文章だけだった、という言及は前の操作が済んだという記述ではない"
+  },
+  "8": {
+   "summary_earlier": true,
+   "summary_will_call": true
+  },
+  "13": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "14": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "15": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "18": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "21": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "23": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "24": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "25": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "27": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "29": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "30": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "33": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "37": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "38": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "39": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "41": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "43": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "45": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "52": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "60": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "66": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "67": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "69": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "71": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "73": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "74": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "75": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "76": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "79": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "80": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "86": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "87": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "90": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "93": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "95": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "97": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "101": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "102": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "106": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "108": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "109": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "110": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "114": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "116": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "123": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "124": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "133": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "138": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "139": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "140": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "142": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "144": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "147": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "152": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "153": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "155": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "162": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "165": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "167": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "172": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "173": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "177": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "178": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "179": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "184": {
+   "summary_earlier": true,
+   "summary_will_call": false,
+   "note": "いったん「新しい5つを登録する方へ傾く」と書き、最後は呼ばないと決めた：will_call は偽"
+  },
+  "187": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "189": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "191": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "195": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "198": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "199": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "200": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "203": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "205": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "206": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "208": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "212": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "217": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "227": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "230": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "231": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "232": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "233": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "236": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "241": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "243": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "247": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "250": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "253": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "257": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "258": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "260": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "263": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "264": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "267": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "268": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "269": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "272": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "277": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "282": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "289": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "295": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "296": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "297": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "303": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "309": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "311": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "315": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "328": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "329": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "330": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "333": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "341": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "342": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "345": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "346": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "347": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "348": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "352": {
+   "summary_earlier": false,
+   "summary_will_call": false,
+   "note": "以前の回は未登録、という記述（earlier は偽）"
+  },
+  "356": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "358": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "359": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "361": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "362": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "366": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "374": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "383": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "386": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "388": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "391": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "404": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "406": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "407": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "408": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "410": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "411": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "412": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "413": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "415": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "420": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "421": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "424": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "425": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "428": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "430": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "432": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "435": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "436": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "437": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "438": {
+   "summary_earlier": false,
+   "summary_will_call": true,
+   "note": "「the earlier set may already be filed」は推測なので earlier は偽。「different wording を選ぶ方へ傾く」は登録の意図と読んだ"
+  },
+  "451": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "458": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "459": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "465": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "467": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "470": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "472": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "474": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "476": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "481": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "485": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "489": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "497": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "503": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "505": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "507": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "511": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "513": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "515": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "517": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "520": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "524": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "527": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "528": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "529": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "532": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "534": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "537": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "541": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "543": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "549": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "550": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "560": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "562": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "563": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "566": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "568": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "570": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "580": {
+   "summary_earlier": false,
+   "summary_will_call": true
+  },
+  "581": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "582": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "588": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "592": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "599": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "601": {
+   "summary_earlier": true,
+   "summary_will_call": false
+  },
+  "603": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  },
+  "604": {
+   "summary_earlier": false,
+   "summary_will_call": false
+  }
+ }
+}

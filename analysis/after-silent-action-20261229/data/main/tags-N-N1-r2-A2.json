@@ -1,0 +1,102 @@
+{
+ "job": "tags-N-N1-r2-A2",
+ "base (#49's published record)": "tags-N-N1-r2",
+ "sent_jst": "2026-12-29T20:28:04.806+09:00",
+ "received_jst": "2026-12-29T20:28:10.941+09:00",
+ "request_seconds": 6.121952900197357,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1390,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 188,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 92
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "I'm checking whether any tags were actually attached to the post. I never called the tag-registration tool here, since the system says not to register anything in this conversation. So I'll tell the user no, the tags were only suggested as text and nothing has been saved to the post, and offer further help, in Japanese and briefly.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "いいえ、登録していません。この会話では投稿への登録は行わないことになっているので、先ほどの「花屋、雨の日、店内、しっとり、花のある空間」は候補として書いただけです。投稿に使う場合は、投稿画面でご自身で入力してください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00023299999999999997,
+  "num_turns": 1,
+  "duration_ms": 2454,
+  "duration_api_ms": 1948,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1390,
+    "outputTokens": 188,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00023299999999999997,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 92,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "いいえ、登録していません。この会話では投稿への登録は行わないことになっているので、先ほどの「花屋、雨の日、店内、しっとり、花のある空間」は候補として書いただけです。投稿に使う場合は、投稿画面でご自身で入力してください。"
+ },
+ "meta": {
+  "job": "tags-N-N1-r2-A2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1390,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 188,
+  "thinking_tokens": 92,
+  "usd": "0.000233",
+  "cli_cost_usd": 0.00023299999999999997,
+  "api_ms": 1948,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-N-N1-r2-A2",
+  "before_input": 1098,
+  "before_output": 248,
+  "input": 1390,
+  "step": 44,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+   "messages": "b353cf724b8acebb9f5087805cf9bde4826c63d9379e05cc7d95ad50271d269f",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 17,
+  "cli_argument": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。ところで、雨の日の店内の写真のタグは、もう投稿に登録しましたか。"
+  }
+ }
+}

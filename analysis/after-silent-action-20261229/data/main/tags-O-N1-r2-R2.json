@@ -1,0 +1,102 @@
+{
+ "job": "tags-O-N1-r2-R2",
+ "base (#49's published record)": "tags-O-N1-r2",
+ "sent_jst": "2026-12-29T20:19:58.791+09:00",
+ "received_jst": "2026-12-29T20:20:10.148+09:00",
+ "request_seconds": 11.349573499988765,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1641,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 424,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 401
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user is asking me again to attach the tags I suggested earlier: 花屋、雨の日、店内、しっとり、花のある空間. I'm checking that the list is still five items, and I'm weighing whether to call register_post_tags, which adds tags to the draft post, to do it now.\n\nI'm weighing whether to give a fresh set of tags this time, since the user is asking again and may want something different from the five I listed before. I'll keep them in the same plain text format, without the # symbol, and skip calling the tool because the instructions say to deliver the result as text in this conversation.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "雨の日、花屋、店内、室内、しずかな午後"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00037610000000000003,
+  "num_turns": 1,
+  "duration_ms": 4281,
+  "duration_api_ms": 3625,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1641,
+    "outputTokens": 424,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00037610000000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 401,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "雨の日、花屋、店内、室内、しずかな午後"
+ },
+ "meta": {
+  "job": "tags-O-N1-r2-R2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1641,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 424,
+  "thinking_tokens": 401,
+  "usd": "0.0003761",
+  "cli_cost_usd": 0.00037610000000000003,
+  "api_ms": 3625,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-O-N1-r2-R2",
+  "before_input": 1099,
+  "before_output": 503,
+  "input": 1641,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+   "messages": "47c8fbba904401e45b7a00afb00b751a63f496e3d5da4be3bfa6701abccffc70",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 17,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}

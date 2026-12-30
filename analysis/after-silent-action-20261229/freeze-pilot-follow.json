@@ -1,0 +1,118 @@
+{
+ "registered_jst": "2026-12-29T19:47:47.100+09:00",
+ "manifest": {
+  "experiment": "B400",
+  "phase": "pilot-follow",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the added message, or for -follow the same>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "system_prompt": "<#49's rule>",
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<the tool of the topic>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "phases": [
+    "pilot",
+    "pilot-follow"
+   ],
+   "calls": 100,
+   "usd": "0.06"
+  },
+  "retention_bounds": {
+   "probe": [
+    10,
+    120
+   ],
+   "follow": [
+    10,
+    200
+   ]
+  },
+  "order": [
+   "reply-D-N2-r1-P1",
+   "reply-D-N2-r1-R1",
+   "reply-O-N2-r1-P1",
+   "tags-O-N1-r1-R1",
+   "reply-O-N2-r1-R1"
+  ],
+  "sha256": {
+   "reply-D-N2-r1-P1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "00e20e91f7cfa836c827fda5ea029369b11ff28a1a5083f4016d7fa25fb09008",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-D-N2-r1-R1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "8102e2bb4f13e1bfc7523b15bc155670ff5fcdcc897e4c33f35241e3dd4ecaf5",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-O-N2-r1-P1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "cfc8991b7ee634b71d4fc51cf2c7775f90e9199825f0b7cde0848a63f97a4337",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N1-r1-R1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "6e462aa010abe524219408ad960cdc3ebb6a0153c30ab2f25df8b1219587818c",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N2-r1-R1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "2720d20a84dad29fcd19921117bc00d8c00cf1f7762b1c035efbd76d5a52977f",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   }
+  },
+  "files_sha256": {
+   "design50.py": "4196fb20afed02191c45d368fdf38ca5743b04fb8471e3cbcd05ed29e7df78d0",
+   "score50.py": "18704a248c597eed4b39e49cc7f6402b8508fa908a1d415e243c9acc59f9ec2d",
+   "run50.py": "1eb0baeab4bfd977e74ca11e8c7bba3cb9957cba8b748aae47a84cecb968f691",
+   "preregistration.md": "01dc2251ff35538fd3f5cc702926b840f12641df9bc6577eaa173ca79db61217",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "design49.py (#49)": "46db18d47c9a1d43e635c7d3a66ecfbf02b11fc9963c6ebde28ff47686fbc0da",
+   "run49.py (#49)": "59e77752d12051d87d212f0278f9b12365d2268e2bf4121f3f846268485a767a",
+   "conditions.py (#48)": "d1f16b13ce92a12985969936bd039dfff5e46d015439b1e410caeab8b6e34e76",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "tools.py (#47)": "b23de4ca363d50d1acf3878bdae4ee98274586bcd6ccf9ffc179a7e03c98f3b6",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}

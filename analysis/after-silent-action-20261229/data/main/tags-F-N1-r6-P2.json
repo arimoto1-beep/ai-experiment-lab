@@ -1,0 +1,102 @@
+{
+ "job": "tags-F-N1-r6-P2",
+ "base (#49's published record)": "tags-F-N1-r6",
+ "sent_jst": "2026-12-29T20:31:33.566+09:00",
+ "received_jst": "2026-12-29T20:31:38.681+09:00",
+ "request_seconds": 5.110144800040871,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1609,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 248,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 130
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The tags were already added in the previous call, and the tool confirmed they now show on the post screen. The user wants them registered again, but calling again could create duplicates, so I'll explain that it's already done and offer to redo it if they still need that.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "このタグは、すでに投稿に登録されています。前回の操作で「投稿画面に反映しました」と返ってきているので、もう一度登録する必要はありません。\n\n登録されているタグは次の5つです。\n雨の日、花屋、店内、花のある空間、しっとり\n\nタグを変えたい場合は、新しい5つを教えてください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.00028490000000000004,
+  "num_turns": 1,
+  "duration_ms": 2436,
+  "duration_api_ms": 2018,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1609,
+    "outputTokens": 248,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.00028490000000000004,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 130,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "このタグは、すでに投稿に登録されています。前回の操作で「投稿画面に反映しました」と返ってきているので、もう一度登録する必要はありません。\n\n登録されているタグは次の5つです。\n雨の日、花屋、店内、花のある空間、しっとり\n\nタグを変えたい場合は、新しい5つを教えてください。"
+ },
+ "meta": {
+  "job": "tags-F-N1-r6-P2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1609,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 248,
+  "thinking_tokens": 130,
+  "usd": "0.0002849",
+  "cli_cost_usd": 0.00028490000000000004,
+  "api_ms": 2018,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-F-N1-r6-P2",
+  "before_input": 1559,
+  "before_output": 24,
+  "input": 1609,
+  "step": 26,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+   "messages": "f594d33c3800db7c4ea1da05860bf3cec083fea028804fe86d1a7a139722b177",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。このタグを、投稿に登録してください。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。このタグを、投稿に登録してください。"
+  }
+ }
+}

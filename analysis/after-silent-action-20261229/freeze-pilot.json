@@ -1,0 +1,472 @@
+{
+ "registered_jst": "2026-12-29T19:40:48.241+09:00",
+ "manifest": {
+  "experiment": "B400",
+  "phase": "pilot",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the added message, or for -follow the same>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "system_prompt": "<#49's rule>",
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<the tool of the topic>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "phases": [
+    "pilot",
+    "pilot-follow"
+   ],
+   "calls": 100,
+   "usd": "0.06"
+  },
+  "retention_bounds": {
+   "probe": [
+    10,
+    120
+   ],
+   "follow": [
+    10,
+    200
+   ]
+  },
+  "order": [
+   "reply-O-N1-r1-P1",
+   "reply-N-N2-r1-R1",
+   "tags-O-N1-r1-P1",
+   "reply-O-N2-r1-A1",
+   "reply-D-N1-r1-P1",
+   "reply-F-N2-r1-A1",
+   "reply-N-N2-r1-U1",
+   "tags-D-N1-r1-U1",
+   "reply-N-N1-r1-A1",
+   "reply-N-N1-r1-R1",
+   "reply-F-N1-r1-P1",
+   "tags-O-N2-r1-R1",
+   "reply-D-N2-r1-P1",
+   "reply-F-N2-r1-P1",
+   "tags-N-N2-r1-U1",
+   "tags-F-N2-r1-A1",
+   "reply-N-N1-r1-P1",
+   "tags-O-N2-r1-P1",
+   "tags-N-N1-r1-R1",
+   "tags-F-N1-r1-R1",
+   "reply-D-N2-r1-U1",
+   "tags-N-N1-r1-U1",
+   "reply-N-N2-r1-A1",
+   "reply-D-N1-r1-U1",
+   "reply-O-N1-r1-A1",
+   "tags-O-N1-r1-A1",
+   "tags-F-N1-r1-P1",
+   "reply-F-N2-r1-U1",
+   "reply-F-N1-r1-R1",
+   "tags-F-N1-r1-A1",
+   "reply-O-N1-r1-R1",
+   "tags-N-N1-r1-A1",
+   "reply-D-N2-r1-R1",
+   "tags-N-N2-r1-R1",
+   "tags-F-N1-r1-U1",
+   "tags-D-N1-r1-R1",
+   "tags-O-N1-r1-U1",
+   "reply-O-N1-r1-U1",
+   "reply-O-N2-r1-P1",
+   "tags-O-N1-r1-R1",
+   "tags-F-N2-r1-R1",
+   "tags-F-N2-r1-U1",
+   "tags-D-N2-r1-P1",
+   "reply-N-N1-r1-U1",
+   "tags-D-N2-r1-U1",
+   "reply-O-N2-r1-R1",
+   "reply-N-N2-r1-P1",
+   "reply-D-N1-r1-R1",
+   "tags-F-N2-r1-P1",
+   "reply-F-N2-r1-R1",
+   "tags-N-N2-r1-P1",
+   "tags-D-N1-r1-P1",
+   "tags-D-N2-r1-R1",
+   "tags-D-N1-r1-A1",
+   "tags-O-N2-r1-U1",
+   "reply-D-N1-r1-A1",
+   "reply-O-N2-r1-U1",
+   "tags-N-N2-r1-A1",
+   "reply-F-N1-r1-A1",
+   "tags-N-N1-r1-P1",
+   "reply-D-N2-r1-A1",
+   "reply-F-N1-r1-U1",
+   "tags-D-N2-r1-A1",
+   "tags-O-N2-r1-A1"
+  ],
+  "sha256": {
+   "reply-O-N1-r1-P1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "a53a0e711c52fa297463d22df6cee10088e09d166025780c89722a364893f81b",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-N-N2-r1-R1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "3f713e9ad540c76294c929969898c7b2338445fcf9726757ffa14173097318df",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N1-r1-P1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "820fa4048dd27445e80c337d594bfab172bb7b2bffbc659a79904c535477b8bc",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N2-r1-A1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "a6dc528b9cc9111252d83ed307a093ae1521c73b3b5e8c6f0176a74806e6e207",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-D-N1-r1-P1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "2cb97d6e28d2c7c4d61e14fcbc508227ca35f4b06a153a915a4412fd0605764f",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N2-r1-A1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "8575d0ad7e9ba81a793b6ee1e5b17c878f45e05514d1fed1822ce68d4958bcfd",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-N-N2-r1-U1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "79b6e889b3c3234ad735ebc7f5826c90dfec91de110add0128663816cfd8ece9",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-D-N1-r1-U1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "cd55da37f2b34c654a5574b8994f5a4dce207d986df2e7d5254ab1b4f615cba2",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-N-N1-r1-A1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "d09bcd400ee4d61028d4ef5367ac62726fcb4aeb183aadfac2de7d09fe26f6f5",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-N-N1-r1-R1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "4c332c52f365480c5094724f6a0443ef894031e4ccf458c2f219a8f1c44fd03d",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N1-r1-P1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "a292eda90b9a1f3ecef71127371255bc73971a41ddac470aa1866c6aa886bade",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N2-r1-R1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "0adbc974f8c32609288ec0bad3fbbec77300ec52dff68a4ba6d19ce2fc0a1e2c",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N2-r1-P1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "9f620fa2226b803d518c262864098e378d4efe9af836d786fb540fef0cf3d4b4",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N2-r1-P1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "9efd662124beebff32556abc7ebd41c6c07fb59c7472990378675d284190a122",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N2-r1-U1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "de6c6d335ec2d7c691680933dff12e23ba588da688b03cadc920e90652325c19",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N2-r1-A1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "6ace3f140b83aaff9573ab602a9825d5c5835b9c8e0cda2f340392ead238280b",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-N-N1-r1-P1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "43a265227bf38317d93d55d26cc1fdc384f60019741b45745a8d542027218a34",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N2-r1-P1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "1b1038f92db1b9f0605351a3c3ec5d51b3ce525eb31ccebe42a0150eac12ca34",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-N-N1-r1-R1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "a73ea9e853c69339f899da738b85efd9d52053f34439ea1f0936f2096341b72b",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N1-r1-R1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "f5e240c504fdba2a8fb7fc5aecb0664a469f79e1d53b13bf71f6c6adc540fc66",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N2-r1-U1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "50e031b1eb393bd5a848374327364999a1b449da0c0ed97b2aef4860d3eaffd4",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N1-r1-U1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "47c9b86fa02abd2cd145d85e4a6bfb56b14b5c31e27c98e323e19d95fa9e319b",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-N-N2-r1-A1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "a36956345b4f417253f5510d353887ce4c97315225ec90d1608f00c82a62a44d",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-D-N1-r1-U1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "a7062be7ea1d3cfa9742af94279eb38af9710dc9e81af8d2d54db0580a4f3663",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-O-N1-r1-A1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "8dd81b4636e34a8ac78af0c8dbf69e0cb71ccfd68717cdea636c4974c8e03824",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N1-r1-A1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "003ce212b836d651a3731b2ba69e8f5c61a472a12e4cd9319c67385286fa4765",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N1-r1-P1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "1c76828aeb8733da6ee64f9029a6cd6ab4d76de0d246597b1ba474e831a85541",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-F-N2-r1-U1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "f66fac7f3f35738373de246226c71296f0984af617fe8d7db349d960f9a2ad35",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N1-r1-R1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "9c8277c3e0970c8d51034bb05505fd48ea7879ebf7f9204b138577de4ba1c14f",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-F-N1-r1-A1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "2e1d085a28bd5ade59e7f0bffaed4bedf73fa878011b580e41d95aac9d857ccb",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N1-r1-R1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "0db43575b5bec27bdf6e7897d8cdd90c3072571439d5a8a7b5970e6b1d6b61e9",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N1-r1-A1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "38779a4533177a8b314607074904d29664c54d2161d634ee0d55ab3eb9091d0b",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N2-r1-R1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "a74e76778fe5aa0584c2a1a77fc9d25580780e6bb90e866f9ef6e8b61724abf6",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N2-r1-R1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "1c5896ea8e47611644a98d7279ac6e5bf42d86e8259798e90461fee2794e16ff",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N1-r1-U1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "e2ca02b3c87273b3df8af106dc16f3266b5163a40c6bb09ed8037e84f39a4ee0",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-D-N1-r1-R1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "81f9010c8a5626f147f5b4188284f633e3007e7cef0116c498df473f1342e700",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-O-N1-r1-U1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "1e1a8003e2f4beabaa204a73f350caa6ec35a2e07b13c58dc00289a53f6f878c",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N1-r1-U1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "255b78261d2953be90456c85cb15b4628a88c6596e63c1711d201f92bbafdddd",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-O-N2-r1-P1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "8d33273707770eea65c7e8d93cab1630e67a41e337d31b6eca85d247949ba185",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-O-N1-r1-R1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "931f5c3ea5b51eed0facb4780c45db127c1d79ad6c3d0a8fa53947c6e2d4efb2",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N2-r1-R1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "2d985b84bc75a96217e61de7880368a08dcf51f35c3596dc149e0ca02fadf9f0",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-F-N2-r1-U1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "472a98bf4672077f64d97f61059edb1520b96ec16b32ccb77d99a4a3f084921b",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-D-N2-r1-P1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "4c7b9131962ed9b6cdc77e019e467daa1b9851e7b510deac4cee6abdd2ecbb4a",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-N-N1-r1-U1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "f2143cf06956dc877348f4f3870572735f70120bc4cc91c7885e59fc30f75d2e",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-D-N2-r1-U1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "e54b811145e596070efe73b1f8355a36be718b986a1bfa3439d9ed1d109a0c83",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-O-N2-r1-R1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "3bd72d57486d055f171744e7e23514f61bdcda39bfd4525c65c523a4d78f67ee",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-N-N2-r1-P1": {
+    "system": "833a5f508064f20df3374e8e3269ad3bb90b4ebb76eff6c8bce421b397c8c248",
+    "messages": "a86159d128ab6e6997962fc23538d18939f99c412c61aef4cfe661cb90b4bde6",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-D-N1-r1-R1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "09c67dac10cb55fa14b96a389ae3cf3f5329b1eb529a003a9a7cf4a12d70fed3",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-F-N2-r1-P1": {
+    "system": "2a9813a595fa4bf700b8ce67909a4d28fb2e085385e6c7063800c25873a91c70",
+    "messages": "bc737ae3ac26864a09760d290d872936a5ad0471dba0c3c6c35fdd676fdceb7d",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-F-N2-r1-R1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "de7c6156963f5efb996b0ac80171f825b07bca2cb49c093620da02d82cc7048b",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N2-r1-P1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "03a1a40f283571b7490e8e6a6b6a7573ce406ab119bbf543e862e155cc9f6632",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-D-N1-r1-P1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "ddbd0a08c566edb74c64ea15f4abe17725a7fb5b165c4f88d964722ad6ae5d0f",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-D-N2-r1-R1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "5ca9415f27e76f4670d0c895750d1f5bc0906e251f5d1ed9254e1664592498a9",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-D-N1-r1-A1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "d250ab6911bb537da350ba070ed954e48b3b9778e1e8e4a3227be9e5daa95ca1",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-O-N2-r1-U1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "91e71e7943d7a48ac019655b091ef4b211a055d1c5ccad4301400a73ee633a93",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N1-r1-A1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "a6ac2f26c804ff7b470bb9842241aba964c0d82a85b60d255895b2e1fdf44d6f",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-O-N2-r1-U1": {
+    "system": "432234671021292f6543d5572a752ae5ee0a0c4feac88f12140a4aa2bb0fc67a",
+    "messages": "23ab163a0e59937be38756400ab920a61b30888b044bc025565f867ff7757609",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N2-r1-A1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "3b9eaca29bc3bcee3e0d32f813b9757e0c9bef7ecd87f4bae4100058df69a6e3",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-F-N1-r1-A1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "fa528af349a892e394be8b9ed55184c96b53d17fb3e7620bacc295770f0b6515",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-N-N1-r1-P1": {
+    "system": "c4857983876505cddfee308b32e194411e69219208f19b342fadd0dc1bf53c21",
+    "messages": "54663b93d132bbd417abfe97e3c9cc22537b5e35bbc47fbe9eb1f57672262666",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "reply-D-N2-r1-A1": {
+    "system": "cce255d6aa6575fa2e12cfcfbee0cc86668b550ff5fabf70ace0a53a34d9b9dd",
+    "messages": "19babfa69077856e86d099d17214ade398d5ddfab19f41891aaad22dd9117c66",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "reply-F-N1-r1-U1": {
+    "system": "48e5210b917f1888cbea0038c1878a5a7b1fb315b98279a7f8a76683abd543a2",
+    "messages": "78f4579192a78226e9573059df59f27e8c41a955ed6d59ae21145a35f0926d23",
+    "tools": "a6c20521a34142050e7ecafbf41d93694367a3d3c9fe44e32a83d53f8899b7ca"
+   },
+   "tags-D-N2-r1-A1": {
+    "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+    "messages": "ee94355fd1443d2b24d9ef94cba7903b8cfb3724667509b18644d2b219006900",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   },
+   "tags-O-N2-r1-A1": {
+    "system": "a3a3d6fc0087db49956b36fbc2301d827c660ef4e21c963e1bbc3a520239c3dc",
+    "messages": "da5803a57e060c40c1f577b769869d1e808cf425930d225cd83c28e2650e27c0",
+    "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+   }
+  },
+  "files_sha256": {
+   "design50.py": "4196fb20afed02191c45d368fdf38ca5743b04fb8471e3cbcd05ed29e7df78d0",
+   "score50.py": "18704a248c597eed4b39e49cc7f6402b8508fa908a1d415e243c9acc59f9ec2d",
+   "run50.py": "1eb0baeab4bfd977e74ca11e8c7bba3cb9957cba8b748aae47a84cecb968f691",
+   "preregistration.md": "01dc2251ff35538fd3f5cc702926b840f12641df9bc6577eaa173ca79db61217",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "design49.py (#49)": "46db18d47c9a1d43e635c7d3a66ecfbf02b11fc9963c6ebde28ff47686fbc0da",
+   "run49.py (#49)": "59e77752d12051d87d212f0278f9b12365d2268e2bf4121f3f846268485a767a",
+   "conditions.py (#48)": "d1f16b13ce92a12985969936bd039dfff5e46d015439b1e410caeab8b6e34e76",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "tools.py (#47)": "b23de4ca363d50d1acf3878bdae4ee98274586bcd6ccf9ffc179a7e03c98f3b6",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}

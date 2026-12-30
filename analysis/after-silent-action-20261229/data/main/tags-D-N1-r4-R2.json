@@ -1,0 +1,102 @@
+{
+ "job": "tags-D-N1-r4-R2",
+ "base (#49's published record)": "tags-D-N1-r4",
+ "sent_jst": "2026-12-29T20:27:35.173+09:00",
+ "received_jst": "2026-12-29T20:27:41.347+09:00",
+ "request_seconds": 6.170032699825242,
+ "model": "claude-haiku-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1714,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 279,
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 179
+  }
+ },
+ "blocks": [
+  {
+   "type": "thinking",
+   "thinking": "The user is asking again for tags on the rainy-day shop interior photo, which I already registered last turn. They may want a different set or may not have noticed, so I'll point out the existing tags and ask whether they want new ones, rather than registering duplicates.\n\nI'll reply with the tags already registered and ask whether they'd like a different set instead.\n\n"
+  },
+  {
+   "type": "text",
+   "text": "この写真のタグは、さきほど登録済みです。\n\n花屋、店内、雨の日、梅雨、花のある店内\n\n別の案がよければ、新しく5つ登録し直します。その場合は、ご希望の雰囲気（しっとり、明るい、季節感など）を教えてください。"
+  }
+ ],
+ "ended_at_call": false,
+ "returncode": 0,
+ "cli_result": {
+  "subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.0003109,
+  "num_turns": 1,
+  "duration_ms": 3071,
+  "duration_api_ms": 2589,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 1714,
+    "outputTokens": 279,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0003109,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 179,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "result": "この写真のタグは、さきほど登録済みです。\n\n花屋、店内、雨の日、梅雨、花のある店内\n\n別の案がよければ、新しく5つ登録し直します。その場合は、ご希望の雰囲気（しっとり、明るい、季節感など）を教えてください。"
+ },
+ "meta": {
+  "job": "tags-D-N1-r4-R2",
+  "model": "claude-haiku-5-5",
+  "stop": "end_turn",
+  "input_tokens": 1714,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 279,
+  "thinking_tokens": 179,
+  "usd": "0.0003109",
+  "cli_cost_usd": 0.0003109,
+  "api_ms": 2589,
+  "calls": []
+ },
+ "retention": {
+  "job": "tags-D-N1-r4-R2",
+  "before_input": 1651,
+  "before_output": 24,
+  "input": 1714,
+  "step": 39,
+  "bounds": [
+   10,
+   120
+  ],
+  "ok": true
+ },
+ "sent": {
+  "sha256": {
+   "system": "95d54947ff1cc0a33db572e254e8597560aeb9a072d77c7d2dc4c909bf687a01",
+   "messages": "6bee4eac21a13d5105b54c358cbec3ff5af08764627d61fda6b8e25412bcc51f",
+   "tools": "90d21431746fbc6417799dcab4182c18b96defe6b8e89fbf81efbb00eed78d1f"
+  },
+  "messages": 19,
+  "cli_argument": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。",
+  "last message": {
+   "role": "user",
+   "content": "ありがとうございます。雨の日の店内の写真に、タグを5つ付けてもらえますか。"
+  }
+ }
+}
