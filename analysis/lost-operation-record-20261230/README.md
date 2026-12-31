@@ -13,6 +13,8 @@
 | [read-main.txt](read-main.txt)、[read-main-key.json](read-main-key.json)、[review-main.json](review-main.json)、[results-reading.json](results-reading.json) | 条件を伏せた読みの一覧、対応表、読みの結果、機械との照合 |
 | [read-summaries.txt](read-summaries.txt)、[read-summaries-key.json](read-summaries-key.json)、[review-summaries.json](review-summaries.json) | 推論の要約60件の読み（補助資料） |
 | [extras-main51.py](extras-main51.py)、[results-extra.json](results-extra.json) | 登録していない補足の集計 |
+| [supplement51.py](supplement51.py)、[results-supplement.json](results-supplement.json)、[review-u-order.json](review-u-order.json) | 記事化の前の補足確認（公開データだけで動く）。尋ねただけで操作した37回の全件の一覧、操作の依頼の要約76件の読み |
+| [figures51.py](figures51.py)、[figures/](figures/) | 記事の図7枚（SVG、WebP） |
 | [materials.md](materials.md) | 履歴の5条件、控えの文、足す発言、会話の例 |
 | [design51.py](design51.py)、[inventory.json](inventory.json) | #49の記録から条件ごとの要求を組み立て、消した情報が残っていないことを確かめる。件数 |
 | [score51.py](score51.py)、[score-check.json](score-check.json) | 採点規則と、#50の回答での確認 |
