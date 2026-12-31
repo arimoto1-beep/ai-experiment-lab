@@ -5,6 +5,7 @@
 | ファイル | 内容 |
 | --- | --- |
 | [main-report.md](main-report.md) | **最新**：本番の報告 |
+| [article-materials.md](article-materials.md) | 記事化素材（統合資料）。これだけで記事を書ける |
 | [main-plan.md](main-plan.md)・`freeze-main.json` | 本番の事前登録と、1回目の前に固定した内容 |
 | `design52d.py`・`score52d.py`・`run52d.py`・`analyze52.py` | 本番の組み立て、採点（版4）、送信、集計（→ `inventory-main.json`、`score-check-d.json`） |
 | `review-main/` | 開発AIの、条件を伏せた288件の判定（題材ごと）と、番号の対応表 `key.json` |
