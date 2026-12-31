@@ -5,6 +5,7 @@
 | ファイル | 役割 |
 | --- | --- |
 | **[report.md](report.md)** | 本番の報告 |
+| **[article-materials.md](article-materials.md)** | 記事化素材（統合資料） |
 | **[preregistration-main.md](preregistration-main.md)** | 本番の事前登録。予備の後の変更と理由、比較8項目、停止、読み方 |
 | [preregistration.md](preregistration.md) | 元の事前登録（変更前のまま）。問い、記録の再利用、条件、評価、統計、弱点 |
 | [runmain51.py](runmain51.py)、[freeze-main.json](freeze-main.json)、[freeze-repeat.json](freeze-repeat.json) | 本番の送信と固定 |
