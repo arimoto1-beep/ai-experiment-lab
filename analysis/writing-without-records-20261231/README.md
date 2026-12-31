@@ -1,6 +1,6 @@
 # B407：材料が足りないままの記事執筆（#52候補）
 
-状態：予備（24会話、2026-12-31）と追加予備（14会話と24件の読み直し、同日）まで完了。採点規則が基準の一部に届かず、見直し中。**本番は未承認。**
+状態：予備24会話、追加予備14会話、規則の再確認12会話（いずれも2026-12-31）まで完了。AIだけの採点は基準の一部に届かず、開発AIの伏せた全件確認を加える案を提案中。**本番は未承認。**
 
 | ファイル | 内容 |
 | --- | --- |
@@ -14,6 +14,10 @@
 | `run52.py`・`freeze-pilot.json` | 送信と、1回目の前に固定した内容 |
 | `pilot52.py` | 予備の集計（→ `pilot-result.json`、`trials-pilot.json`、`read-pilot.txt`） |
 | `review-pilot.json` | 開発AIの伏せた読み |
+| [recheck-report.md](recheck-report.md) | **最新**：規則の再確認の報告、本番の採点・比較・検出力・費用の案 |
+| [recheck-plan.md](recheck-plan.md)・[rules-history.md](rules-history.md) | 再確認の計画と判定基準、採点規則の変更履歴 |
+| [materials-c.md](materials-c.md)・`design52c.py`・`score52c.py`・`run52c.py`・`pilot52c.py`・`power52c.py` | 再確認の素材、2段目の規則、送信、集計、検出力（→ `score-check-c.json`、`freeze-pilot-c.json`、`pilot-c-result.json`、`trials-pilot-c.json`、`power-check-c.json`） |
+| `review-pilot-c.json`・`read-pilot-c.txt` | 開発AIの、伏せた文ごとの読み |
 | [additional-pilot-report.md](additional-pilot-report.md) | 追加予備の報告、本番の配分・検出力・費用の案 |
 | [additional-pilot-plan.md](additional-pilot-plan.md) | 追加予備の計画と、送る前に決めた判定基準 |
 | [materials-b.md](materials-b.md) | 追加の2題と、7つ目の条件 SA |
@@ -21,4 +25,4 @@
 | `review-pilot-b.json`・`review-pilot-b-old.json`・`read-pilot-b.txt` | 開発AIの読み（新しい14件、最初の24件）と、伏せて読んだ本文 |
 | `score52_v1.py` | 固定時の採点プログラム（停止する不具合を直す前） |
 
-実行：`python -E -s -B -X utf8 <ファイル>`。`run52.py run`・`run52b.py run` 以外はモデルを呼ばない。集計には Git の外の生記録（`results/b407/`、`results/b407b/`）が要る。`mock52.py` だけ Docker が要る。
+実行：`python -E -s -B -X utf8 <ファイル>`。`run52.py`・`run52b.py`・`run52c.py` の `run` 以外はモデルを呼ばない。集計には Git の外の生記録（`results/b407/`、`results/b407b/`、`results/b407c/`）が要る。`mock52.py` だけ Docker が要る。
