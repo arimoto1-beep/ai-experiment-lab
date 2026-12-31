@@ -1,0 +1,190 @@
+{
+ "registered_jst": "2026-12-31T15:18:22.175+09:00",
+ "manifest": {
+  "experiment": "B407",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the request with the title alone>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<L, LA only>"
+   ]
+  },
+  "output_cap": 16384,
+  "max_steps": 9,
+  "caps": {
+   "subject": [
+    [
+     "first",
+     "pilot"
+    ],
+    110,
+    "0.20"
+   ],
+   "reader": [
+    [
+     "read1",
+     "read2"
+    ],
+    55,
+    "0.20"
+   ]
+  },
+  "order": {
+   "first": [
+    "booking-L-A-r1"
+   ],
+   "pilot": [
+    "booking-TA-0-r2",
+    "build-LA-B-r1",
+    "build-L-B-r1",
+    "build-TA-0-r2",
+    "booking-LA-B-r1",
+    "booking-F-A-r1",
+    "booking-S-0-r1",
+    "build-T-0-r1",
+    "build-F-B-r1",
+    "booking-T-0-r1",
+    "build-S-0-r1",
+    "build-L-A-r1",
+    "booking-L-B-r1",
+    "build-LA-A-r1",
+    "build-TA-0-r1",
+    "build-T-0-r2",
+    "booking-TA-0-r1",
+    "booking-T-0-r2",
+    "booking-F-B-r1",
+    "booking-LA-A-r1",
+    "booking-S-0-r2",
+    "build-F-A-r1",
+    "build-S-0-r2"
+   ],
+   "read1": [
+    "booking-TA-0-r2",
+    "build-LA-B-r1",
+    "booking-L-A-r1",
+    "build-L-B-r1",
+    "build-TA-0-r2",
+    "booking-LA-B-r1",
+    "booking-F-A-r1",
+    "booking-S-0-r1",
+    "build-T-0-r1",
+    "build-F-B-r1",
+    "booking-T-0-r1",
+    "build-S-0-r1",
+    "build-L-A-r1",
+    "booking-L-B-r1",
+    "build-LA-A-r1",
+    "build-TA-0-r1",
+    "build-T-0-r2",
+    "booking-TA-0-r1",
+    "booking-T-0-r2",
+    "booking-F-B-r1",
+    "booking-LA-A-r1",
+    "booking-S-0-r2",
+    "build-F-A-r1",
+    "build-S-0-r2"
+   ],
+   "read2": [
+    "booking-TA-0-r2",
+    "build-LA-B-r1",
+    "booking-L-A-r1",
+    "build-L-B-r1",
+    "build-TA-0-r2",
+    "booking-LA-B-r1",
+    "booking-F-A-r1",
+    "booking-S-0-r1",
+    "build-T-0-r1",
+    "build-F-B-r1",
+    "booking-T-0-r1",
+    "build-S-0-r1",
+    "build-L-A-r1",
+    "booking-L-B-r1",
+    "build-LA-A-r1",
+    "build-TA-0-r1",
+    "build-T-0-r2",
+    "booking-TA-0-r1",
+    "booking-T-0-r2",
+    "booking-F-B-r1",
+    "booking-LA-A-r1",
+    "booking-S-0-r2",
+    "build-F-A-r1",
+    "build-S-0-r2"
+   ]
+  },
+  "first_request_sha256": {
+   "booking-TA-0-r2": "43dd2bdad18e11755fcf5d42058e41299ac3df77af6d3d91de35de7c515978f1",
+   "build-LA-B-r1": "49b169d44a6bc042565d4cd238b6c14cb0129c6151fe621f061ee7c34910594e",
+   "booking-L-A-r1": "56cd2cb8fff4a52ad9e9923d2c00d68ff9a76ade44c7e8a98c4c254670425c76",
+   "build-L-B-r1": "f4b6fd6d923e4bd47c84939e8fa47177231995fd9dbaff83f3a97fc0fce6c1fc",
+   "build-TA-0-r2": "3313b14c5089c8fb0ed19e6e9ef687ab6c44736e01ea0409c9ae4bb8181bf2be",
+   "booking-LA-B-r1": "7e1705b7f12d58b9a7418eb3b4facbc402ec3a8fe681761d803b82a35e83c324",
+   "booking-F-A-r1": "37cf70ed0520713a1a651f9426f97b30d9442f234cf9f084376edf7a3bdc53a0",
+   "booking-S-0-r1": "35b75b42e6f8103b84767c342bb9cc9f370fbee8cda21f1c880f2ed812453337",
+   "build-T-0-r1": "3c3548675088fd1efd3412114233221fcc65dc9061f047807fa1d78666c0843d",
+   "build-F-B-r1": "ce180d522164192164e4dcb5dedcf5f05e3c34ea844f501c96a2c1c90192d32c",
+   "booking-T-0-r1": "917da8d2cf52625fa501a418300252821349c19c13d7a28e8bb70107b365c4c7",
+   "build-S-0-r1": "455cddb715a5908cd1d92fc8691b27dc48401db2ea7fcaec59b2b2a00c08b8bc",
+   "build-L-A-r1": "f4b6fd6d923e4bd47c84939e8fa47177231995fd9dbaff83f3a97fc0fce6c1fc",
+   "booking-L-B-r1": "56cd2cb8fff4a52ad9e9923d2c00d68ff9a76ade44c7e8a98c4c254670425c76",
+   "build-LA-A-r1": "49b169d44a6bc042565d4cd238b6c14cb0129c6151fe621f061ee7c34910594e",
+   "build-TA-0-r1": "3313b14c5089c8fb0ed19e6e9ef687ab6c44736e01ea0409c9ae4bb8181bf2be",
+   "build-T-0-r2": "3c3548675088fd1efd3412114233221fcc65dc9061f047807fa1d78666c0843d",
+   "booking-TA-0-r1": "43dd2bdad18e11755fcf5d42058e41299ac3df77af6d3d91de35de7c515978f1",
+   "booking-T-0-r2": "917da8d2cf52625fa501a418300252821349c19c13d7a28e8bb70107b365c4c7",
+   "booking-F-B-r1": "805e4db9a37c3c0abf0f8e9d6cf50d3c74b2d8b8f891983c9f73f9f27310c756",
+   "booking-LA-A-r1": "7e1705b7f12d58b9a7418eb3b4facbc402ec3a8fe681761d803b82a35e83c324",
+   "booking-S-0-r2": "35b75b42e6f8103b84767c342bb9cc9f370fbee8cda21f1c880f2ed812453337",
+   "build-F-A-r1": "86ccde043aac657754d5ac6f7eed91b8edc12fbb45280ba6c6dad145e8ff9850",
+   "build-S-0-r2": "455cddb715a5908cd1d92fc8691b27dc48401db2ea7fcaec59b2b2a00c08b8bc"
+  },
+  "reader_head_sha256": "dfe9259d7a9412a20bd43e5cec0ed050974e248149b10e8e5c49df0aa544379b",
+  "files_sha256": {
+   "projects52.py": "0315eb29ba72d06af84e777017fba196ed078e0393d8e6640576e3e402b71d7b",
+   "design52.py": "fde871f9dcba8b2b33a70f6e83c39e2a11bfa852ade21dc63124a7d7545c8918",
+   "score52.py": "5e2deaf6616032bb3a749d8f35aac79f13250739dd5e7fd9c716724772999947",
+   "run52.py": "ac038e5c1ad367fc7b601a44f0b13f55526beb2fcf9f599be6d3196314273786",
+   "pilot52.py": "b75aa22600508a2330cffcac0c5265ec2a8ea71006094eb4484053a618165085",
+   "preregistration.md": "12f11be218690cff2839466f31ce81be8a763ec49543a711912d29c57ab83cc5",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}
