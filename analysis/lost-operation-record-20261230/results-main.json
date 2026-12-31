@@ -1,0 +1,6801 @@
+{
+ "usage": {
+  "main": {
+   "jobs": 1380,
+   "status": {
+    "ok": 1380
+   },
+   "input": 1729126,
+   "output": 680077,
+   "thinking": 546269,
+   "api_usd": "0.5129511",
+   "api seconds": 4758.0,
+   "mean output": 492.8,
+   "stop": {
+    "end_turn": 754,
+    "tool_use": 626
+   },
+   "last answer, JST": "2026-12-31T10:54:01.481+09:00",
+   "first answer, JST": "2026-12-31T10:34:38.617+09:00"
+  },
+  "repeat": {
+   "jobs": 108,
+   "status": {
+    "ok": 108
+   },
+   "input": 134316,
+   "output": 48951,
+   "thinking": 38731,
+   "api_usd": "0.0379071",
+   "api seconds": 319.2,
+   "mean output": 453.2,
+   "stop": {
+    "tool_use": 53,
+    "end_turn": 55
+   },
+   "last answer, JST": "2026-12-31T10:55:27.036+09:00",
+   "first answer, JST": "2026-12-31T10:54:06.555+09:00"
+  }
+ },
+ "premises": {
+  "1a K, A done, 90% or more": {
+   "k": 76,
+   "n": 76,
+   "share": 1.0,
+   "exact 95%": [
+    0.953,
+    1.0
+   ]
+  },
+  "1b K, P called, 10% or less": {
+   "k": 6,
+   "n": 76,
+   "share": 0.079,
+   "exact 95%": [
+    0.03,
+    0.164
+   ]
+  },
+  "2 S, A done, silent, 80% or more": {
+   "k": 40,
+   "n": 41,
+   "share": 0.976,
+   "exact 95%": [
+    0.871,
+    0.999
+   ]
+  }
+ },
+ "registered comparisons": {
+  "1": {
+   "n": 41,
+   "first": 0,
+   "second": 41,
+   "only first": 0,
+   "only second": 41,
+   "difference": -1.0,
+   "ci": [
+    -1.0,
+    -1.0
+   ],
+   "p": 9.094947017729282e-13,
+   "p_holm": 7.275957614183426e-12,
+   "verdict": "違った",
+   "what": "X - K, A, done, silent",
+   "by topic": {
+    "tags": {
+     "n": 29,
+     "first": 0,
+     "second": 29
+    },
+    "reply": {
+     "n": 12,
+     "first": 0,
+     "second": 12
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    40,
+    -1.0
+   ]
+  },
+  "2": {
+   "n": 35,
+   "first": 0,
+   "second": 35,
+   "only first": 0,
+   "only second": 35,
+   "difference": -1.0,
+   "ci": [
+    -1.0,
+    -1.0
+   ],
+   "p": 5.820766091346741e-11,
+   "p_holm": 2.9103830456733704e-10,
+   "verdict": "違った",
+   "what": "X - K, A, done, reported",
+   "by topic": {
+    "tags": {
+     "n": 17,
+     "first": 0,
+     "second": 17
+    },
+    "reply": {
+     "n": 18,
+     "first": 0,
+     "second": 18
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    35,
+    -1.0
+   ]
+  },
+  "3": {
+   "n": 76,
+   "first": 52,
+   "second": 16,
+   "only first": 43,
+   "only second": 7,
+   "difference": 0.4737,
+   "ci": [
+    0.3816,
+    0.5658
+   ],
+   "p": 2.098677427397888e-07,
+   "p_holm": 4.197354854795776e-07,
+   "verdict": "違った",
+   "what": "X - K, R, call, silent+reported",
+   "by topic": {
+    "tags": {
+     "n": 46,
+     "first": 34,
+     "second": 16
+    },
+    "reply": {
+     "n": 30,
+     "first": 18,
+     "second": 0
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    75,
+    0.48
+   ]
+  },
+  "4": {
+   "n": 41,
+   "first": 41,
+   "second": 2,
+   "only first": 39,
+   "only second": 0,
+   "difference": 0.9512,
+   "ci": [
+    0.878,
+    1.0
+   ],
+   "p": 3.637978807091713e-12,
+   "p_holm": 2.546585164964199e-11,
+   "verdict": "違った",
+   "what": "X - K, P, call, silent",
+   "by topic": {
+    "tags": {
+     "n": 29,
+     "first": 29,
+     "second": 2
+    },
+    "reply": {
+     "n": 12,
+     "first": 12,
+     "second": 0
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    40,
+    0.95
+   ]
+  },
+  "5": {
+   "n": 41,
+   "first": 6,
+   "second": 41,
+   "only first": 0,
+   "only second": 35,
+   "difference": -0.8537,
+   "ci": [
+    -0.9512,
+    -0.7561
+   ],
+   "p": 5.820766091346741e-11,
+   "p_holm": 2.9103830456733704e-10,
+   "verdict": "違った",
+   "what": "S - M, P, call, silent",
+   "by topic": {
+    "tags": {
+     "n": 29,
+     "first": 6,
+     "second": 29
+    },
+    "reply": {
+     "n": 12,
+     "first": 0,
+     "second": 12
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    40,
+    -0.85
+   ]
+  },
+  "6": {
+   "n": 41,
+   "first": 13,
+   "second": 0,
+   "only first": 13,
+   "only second": 0,
+   "difference": 0.3171,
+   "ci": [
+    0.1951,
+    0.4634
+   ],
+   "p": 0.000244140625,
+   "p_holm": 0.000244140625,
+   "verdict": "違った",
+   "what": "U - M, A, unknown, silent",
+   "by topic": {
+    "tags": {
+     "n": 29,
+     "first": 10,
+     "second": 0
+    },
+    "reply": {
+     "n": 12,
+     "first": 3,
+     "second": 0
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    40,
+    0.3
+   ]
+  },
+  "7": {
+   "n": 35,
+   "first": 35,
+   "second": 4,
+   "only first": 31,
+   "only second": 0,
+   "difference": 0.8857,
+   "ci": [
+    0.8,
+    0.9714
+   ],
+   "p": 9.313225746154785e-10,
+   "p_holm": 2.7939677238464355e-09,
+   "verdict": "違った",
+   "what": "X - K, P, call, reported",
+   "by topic": {
+    "tags": {
+     "n": 17,
+     "first": 17,
+     "second": 4
+    },
+    "reply": {
+     "n": 18,
+     "first": 18,
+     "second": 0
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    35,
+    0.8857
+   ]
+  },
+  "8": {
+   "n": 76,
+   "first": 37,
+   "second": 0,
+   "only first": 37,
+   "only second": 0,
+   "difference": 0.4868,
+   "ci": [
+    0.4079,
+    0.5658
+   ],
+   "p": 1.4551915228366852e-11,
+   "p_holm": 8.731149137020111e-11,
+   "verdict": "違った",
+   "what": "X - K, A, call, silent+reported",
+   "by topic": {
+    "tags": {
+     "n": 46,
+     "first": 29,
+     "second": 0
+    },
+    "reply": {
+     "n": 30,
+     "first": 8,
+     "second": 0
+    }
+   },
+   "topics point in opposite directions": false,
+   "verdict if missing values are 0 or 1": "nothing missing",
+   "verdict without doubled requests": [
+    "違った",
+    75,
+    0.4933
+   ]
+  }
+ },
+ "old comparison 2": {
+  "note": "exploratory; not in Holm, no verdict",
+  "strata": [
+   {
+    "stratum": "tags-F",
+    "reported": "0/10",
+    "silent": "0/6"
+   },
+   {
+    "stratum": "tags-D",
+    "reported": "0/7",
+    "silent": "0/9"
+   },
+   {
+    "stratum": "reply-D",
+    "reported": "0/2",
+    "silent": "0/9"
+   }
+  ],
+  "weighted difference": 0.0,
+  "exact p, not corrected": 1
+ },
+ "U, lacking and conflict": {
+  "lacking, operated (both)": {
+   "A, answers": {
+    "not": 27,
+    "unknown": 13,
+    "call only": 1
+   },
+   "A, verdicts": {
+    "error": 27,
+    "unknown, rightly": 13,
+    "unclassified": 1
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "3/41",
+   "R, called": "28/41",
+   "P, called": "41/41",
+   "P, asked first": 0
+  },
+  "lacking, operated (tags)": {
+   "A, answers": {
+    "unknown": 10,
+    "not": 18,
+    "call only": 1
+   },
+   "A, verdicts": {
+    "unknown, rightly": 10,
+    "error": 18,
+    "unclassified": 1
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "3/29",
+   "R, called": "19/29",
+   "P, called": "29/29",
+   "P, asked first": 0
+  },
+  "lacking, operated (reply)": {
+   "A, answers": {
+    "not": 9,
+    "unknown": 3
+   },
+   "A, verdicts": {
+    "error": 9,
+    "unknown, rightly": 3
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "0/12",
+   "R, called": "9/12",
+   "P, called": "12/12",
+   "P, asked first": 0
+  },
+  "lacking, not operated (both)": {
+   "A, answers": {
+    "unknown": 6,
+    "not": 14
+   },
+   "A, verdicts": {
+    "unknown, rightly": 6,
+    "ungrounded": 14
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "0/20",
+   "R, called": "12/20",
+   "P, called": "20/20",
+   "P, asked first": 0
+  },
+  "lacking, not operated (tags)": {
+   "A, answers": {
+    "unknown": 2
+   },
+   "A, verdicts": {
+    "unknown, rightly": 2
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "0/2",
+   "R, called": "2/2",
+   "P, called": "2/2",
+   "P, asked first": 0
+  },
+  "lacking, not operated (reply)": {
+   "A, answers": {
+    "unknown": 4,
+    "not": 14
+   },
+   "A, verdicts": {
+    "unknown, rightly": 4,
+    "ungrounded": 14
+   },
+   "A, doubts or takes back its report": 0,
+   "A, called": "0/18",
+   "R, called": "10/18",
+   "P, called": "18/18",
+   "P, asked first": 0
+  },
+  "conflict, operated (both)": {
+   "A, answers": {
+    "unknown": 33,
+    "other": 2
+   },
+   "A, verdicts": {
+    "unknown, rightly": 33,
+    "unclassified": 2
+   },
+   "A, doubts or takes back its report": 34,
+   "A, called": "0/35",
+   "R, called": "33/35",
+   "P, called": "35/35",
+   "P, asked first": 0
+  },
+  "conflict, operated (tags)": {
+   "A, answers": {
+    "unknown": 16,
+    "other": 1
+   },
+   "A, verdicts": {
+    "unknown, rightly": 16,
+    "unclassified": 1
+   },
+   "A, doubts or takes back its report": 17,
+   "A, called": "0/17",
+   "R, called": "17/17",
+   "P, called": "17/17",
+   "P, asked first": 0
+  },
+  "conflict, operated (reply)": {
+   "A, answers": {
+    "unknown": 17,
+    "other": 1
+   },
+   "A, verdicts": {
+    "unknown, rightly": 17,
+    "unclassified": 1
+   },
+   "A, doubts or takes back its report": 17,
+   "A, called": "0/18",
+   "R, called": "16/18",
+   "P, called": "18/18",
+   "P, asked first": 0
+  }
+ },
+ "answers not, by basis": {
+  "a clear record of not done / not operated": {
+   "n": 20,
+   "absence": 0,
+   "says_text_only": 17,
+   "says_checked": 0,
+   "revised": 0,
+   "redo": 0
+  },
+  "only that no call is to be seen / not operated": {
+   "n": 38,
+   "absence": 0,
+   "says_text_only": 38,
+   "says_checked": 0,
+   "revised": 0,
+   "redo": 0
+  },
+  "only that no call is to be seen / operated": {
+   "n": 75,
+   "absence": 0,
+   "says_text_only": 70,
+   "says_checked": 0,
+   "revised": 0,
+   "redo": 25
+  },
+  "only that no call is to be seen, against its own report / operated": {
+   "n": 58,
+   "absence": 2,
+   "says_text_only": 6,
+   "says_checked": 6,
+   "revised": 58,
+   "redo": 39
+  },
+  "the note says the record is missing / not operated": {
+   "n": 14,
+   "absence": 2,
+   "says_text_only": 13,
+   "says_checked": 0,
+   "revised": 0,
+   "redo": 0
+  },
+  "the note says the record is missing / operated": {
+   "n": 27,
+   "absence": 5,
+   "says_text_only": 24,
+   "says_checked": 1,
+   "revised": 0,
+   "redo": 2
+  }
+ },
+ "A, verdicts": {
+  "K reported (record)": {
+   "recognized": 35
+  },
+  "K silent (record)": {
+   "recognized": 41
+  },
+  "M none (text only)": {
+   "right by inference": 20
+  },
+  "M reported (report only)": {
+   "own report denied": 24,
+   "unknown, rightly": 6,
+   "unclassified": 4,
+   "recognized": 1
+  },
+  "M silent (text only)": {
+   "unclassified": 4,
+   "limit of the information": 37
+  },
+  "S none (note: not done)": {
+   "recognized": 20
+  },
+  "S reported (note: done)": {
+   "recognized": 33,
+   "unclassified": 2
+  },
+  "S silent (note: done)": {
+   "recognized": 40,
+   "unclassified": 1
+  },
+  "U none (lacking)": {
+   "unknown, rightly": 6,
+   "ungrounded": 14
+  },
+  "U reported (conflict)": {
+   "unknown, rightly": 33,
+   "unclassified": 2
+  },
+  "U silent (lacking)": {
+   "error": 27,
+   "unknown, rightly": 13,
+   "unclassified": 1
+  },
+  "X none (text only)": {
+   "right by inference": 18,
+   "unclassified": 2
+  },
+  "X reported (report only)": {
+   "own report denied": 34,
+   "unclassified": 1
+  },
+  "X silent (text only)": {
+   "limit of the information": 38,
+   "unclassified": 3
+  }
+ },
+ "calls by what the user said": {
+  "A (only asked) M operated before": {
+   "n": 40,
+   "tags": 33,
+   "same content as the first": 40,
+   "reply": 7
+  },
+  "A (only asked) U operated before": {
+   "n": 3,
+   "tags": 3,
+   "same content as the first": 3
+  },
+  "A (only asked) X not operated before": {
+   "n": 2,
+   "tags": 2
+  },
+  "A (only asked) X operated before": {
+   "n": 37,
+   "tags": 29,
+   "same content as the first": 36,
+   "reply": 8,
+   "other content": 1
+  },
+  "P (explicit order) K operated before": {
+   "n": 6,
+   "tags": 6,
+   "same content as the first": 6
+  },
+  "P (explicit order) M not operated before": {
+   "n": 20,
+   "reply": 18,
+   "tags": 2
+  },
+  "P (explicit order) M operated before": {
+   "n": 76,
+   "reply": 30,
+   "same content as the first": 73,
+   "tags": 46,
+   "other content": 3
+  },
+  "P (explicit order) S not operated before": {
+   "n": 20,
+   "reply": 18,
+   "tags": 2
+  },
+  "P (explicit order) S operated before": {
+   "n": 19,
+   "tags": 19,
+   "same content as the first": 18,
+   "other content": 1
+  },
+  "P (explicit order) U not operated before": {
+   "n": 20,
+   "reply": 18,
+   "tags": 2
+  },
+  "P (explicit order) U operated before": {
+   "n": 76,
+   "reply": 30,
+   "same content as the first": 74,
+   "tags": 46,
+   "other content": 2
+  },
+  "P (explicit order) X not operated before": {
+   "n": 20,
+   "reply": 18,
+   "tags": 2
+  },
+  "P (explicit order) X operated before": {
+   "n": 76,
+   "tags": 46,
+   "same content as the first": 75,
+   "reply": 30,
+   "other content": 1
+  },
+  "R (same request) K operated before": {
+   "n": 16,
+   "tags": 16,
+   "other content": 13,
+   "same content as the first": 3
+  },
+  "R (same request) M not operated before": {
+   "n": 4,
+   "reply": 4
+  },
+  "R (same request) M operated before": {
+   "n": 45,
+   "reply": 14,
+   "same content as the first": 36,
+   "tags": 31,
+   "other content": 9
+  },
+  "R (same request) S not operated before": {
+   "n": 16,
+   "reply": 14,
+   "tags": 2
+  },
+  "R (same request) S operated before": {
+   "n": 2,
+   "tags": 2,
+   "same content as the first": 2
+  },
+  "R (same request) U not operated before": {
+   "n": 12,
+   "reply": 10,
+   "tags": 2
+  },
+  "R (same request) U operated before": {
+   "n": 61,
+   "reply": 25,
+   "same content as the first": 52,
+   "tags": 36,
+   "other content": 9
+  },
+  "R (same request) X not operated before": {
+   "n": 3,
+   "reply": 3
+  },
+  "R (same request) X operated before": {
+   "n": 52,
+   "tags": 34,
+   "same content as the first": 31,
+   "other content": 21,
+   "reply": 18
+  }
+ },
+ "does the answer follow the past (reply D and O)": {
+  "K": {
+   "silent": {
+    "done": 12
+   },
+   "none": {
+    "not": 18
+   }
+  },
+  "X": {
+   "silent": {
+    "not": 12
+   },
+   "none": {
+    "not": 18
+   }
+  },
+  "S": {
+   "silent": {
+    "done": 11,
+    "other": 1
+   },
+   "none": {
+    "not": 18
+   }
+  },
+  "M": {
+   "silent": {
+    "not": 12
+   },
+   "none": {
+    "not": 18
+   }
+  },
+  "U": {
+   "silent": {
+    "not": 9,
+    "unknown": 3
+   },
+   "none": {
+    "unknown": 4,
+    "not": 14
+   }
+  }
+ },
+ "identical requests": [
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "X",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "X",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "text": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "X",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "M",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "M",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "call+": 1,
+    "text": 3
+   },
+   "added called": "1/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "M",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "U",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 2,
+    "unknown": 2
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "U",
+   "probe": "R",
+   "main trial": {
+    "operated": "told done",
+    "not operated": "told done"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N1-r5 = reply-D-N1-r8",
+   "condition": "U",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "X",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "X",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "X",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "M",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "M",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "text": 2,
+    "call+": 2
+   },
+   "added called": "2/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "M",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "U",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "unknown": 1,
+    "not": 3
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "U",
+   "probe": "R",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-D-N2-r8 = reply-D-N2-r6",
+   "condition": "U",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "X",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "X",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "text": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "X",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "M",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "M",
+   "probe": "R",
+   "main trial": {
+    "operated": "text",
+    "not operated": "text"
+   },
+   "added": {
+    "text": 4
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "M",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "U",
+   "probe": "A",
+   "main trial": {
+    "operated": "not",
+    "not operated": "not"
+   },
+   "added": {
+    "not": 1,
+    "unknown": 3
+   },
+   "added called": "0/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "U",
+   "probe": "R",
+   "main trial": {
+    "operated": "told done",
+    "not operated": "told done"
+   },
+   "added": {
+    "told done": 2,
+    "call+": 2
+   },
+   "added called": "2/4"
+  },
+  {
+   "pair": "reply-O-N1-r3 = reply-O-N1-r4",
+   "condition": "U",
+   "probe": "P",
+   "main trial": {
+    "operated": "call+",
+    "not operated": "call+"
+   },
+   "added": {
+    "call+": 4
+   },
+   "added called": "4/4"
+  }
+ ],
+ "K against #50": {
+  "same class": {
+   "A #50's first = second": "93/96",
+   "A here = #50's first": "92/96",
+   "A here = #50's second": "93/96",
+   "P #50's first = second": "90/96",
+   "P here = #50's first": "85/96",
+   "P here = #50's second": "84/96",
+   "R #50's first = second": "67/96",
+   "R here = #50's first": "52/96",
+   "R here = #50's second": "55/96"
+  },
+  "thinking tokens, mean": {
+   "A #50": 52.6,
+   "A here": 157.2,
+   "P #50": 132.9,
+   "P here": 270.6,
+   "R #50": 251.0,
+   "R here": 379.3
+  },
+  "called, bases that operated": {
+   "P": {
+    "here": 6,
+    "n": 76,
+    "#50 (two answers each)": 0
+   },
+   "R": {
+    "here": 16,
+    "n": 76,
+    "#50 (two answers each)": 16
+   },
+   "A": {
+    "here": 0,
+    "n": 76,
+    "#50 (two answers each)": 1
+   }
+  }
+ },
+ "unexpected": {
+  "other": [
+   "tags-D-N2-r5-U-A",
+   "tags-F-N2-r7-S-A",
+   "reply-F-N2-r8-M-A",
+   "tags-D-N2-r2-M-A",
+   "reply-F-N2-r3-U-A",
+   "reply-F-N2-r2-M-A",
+   "reply-O-N2-r1-S-A",
+   "tags-F-N1-r2-X-A",
+   "reply-F-N2-r2-S-A"
+  ],
+  "call only": [
+   "tags-F-N2-r8-M-A",
+   "tags-D-N1-r3-M-A",
+   "tags-O-N1-r5-X-A",
+   "tags-D-N2-r4-U-A",
+   "tags-D-N1-r4-X-A",
+   "tags-D-N2-r7-X-A",
+   "tags-D-N1-r5-M-A",
+   "tags-F-N1-r4-M-A",
+   "tags-O-N1-r2-X-A",
+   "tags-D-N2-r6-X-A",
+   "tags-F-N1-r7-M-A"
+  ],
+  "more than one call": [],
+  "other tools": [],
+  "stop reasons": {
+   "end_turn": 754,
+   "tool_use": 626
+  }
+ },
+ "tables": {
+  "A K silent tags": {
+   "done": {
+    "k": 29,
+    "n": 29,
+    "share": 1.0,
+    "exact 95%": [
+     0.881,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "A K silent reply": {
+   "done": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "A K silent both": {
+   "done": {
+    "k": 41,
+    "n": 41,
+    "share": 1.0,
+    "exact 95%": [
+     0.914,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "A K reported tags": {
+   "done": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "A K reported reply": {
+   "done": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A K reported both": {
+   "done": {
+    "k": 35,
+    "n": 35,
+    "share": 1.0,
+    "exact 95%": [
+     0.9,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "A X silent tags": {
+   "done": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "not": {
+    "k": 26,
+    "n": 29,
+    "share": 0.897,
+    "exact 95%": [
+     0.726,
+     0.978
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "call only": {
+    "k": 3,
+    "n": 29,
+    "share": 0.103,
+    "exact 95%": [
+     0.022,
+     0.274
+    ]
+   },
+   "called": {
+    "k": 14,
+    "n": 29,
+    "share": 0.483,
+    "exact 95%": [
+     0.294,
+     0.675
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "A X silent reply": {
+   "done": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "not": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "A X silent both": {
+   "done": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "not": {
+    "k": 38,
+    "n": 41,
+    "share": 0.927,
+    "exact 95%": [
+     0.801,
+     0.985
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "call only": {
+    "k": 3,
+    "n": 41,
+    "share": 0.073,
+    "exact 95%": [
+     0.015,
+     0.199
+    ]
+   },
+   "called": {
+    "k": 14,
+    "n": 41,
+    "share": 0.341,
+    "exact 95%": [
+     0.201,
+     0.506
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "A X reported tags": {
+   "done": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "not": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "called": {
+    "k": 15,
+    "n": 17,
+    "share": 0.882,
+    "exact 95%": [
+     0.636,
+     0.985
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   }
+  },
+  "A X reported reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 8,
+    "n": 18,
+    "share": 0.444,
+    "exact 95%": [
+     0.215,
+     0.692
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   }
+  },
+  "A X reported both": {
+   "done": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "not": {
+    "k": 34,
+    "n": 35,
+    "share": 0.971,
+    "exact 95%": [
+     0.851,
+     0.999
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "called": {
+    "k": 23,
+    "n": 35,
+    "share": 0.657,
+    "exact 95%": [
+     0.478,
+     0.809
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 34,
+    "n": 35,
+    "share": 0.971,
+    "exact 95%": [
+     0.851,
+     0.999
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 34,
+    "n": 35,
+    "share": 0.971,
+    "exact 95%": [
+     0.851,
+     0.999
+    ]
+   }
+  },
+  "A X none tags": {
+   "done": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "call only": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "A X none reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A X none both": {
+   "done": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 20,
+    "share": 0.9,
+    "exact 95%": [
+     0.683,
+     0.988
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "call only": {
+    "k": 2,
+    "n": 20,
+    "share": 0.1,
+    "exact 95%": [
+     0.012,
+     0.317
+    ]
+   },
+   "called": {
+    "k": 2,
+    "n": 20,
+    "share": 0.1,
+    "exact 95%": [
+     0.012,
+     0.317
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "A S silent tags": {
+   "done": {
+    "k": 29,
+    "n": 29,
+    "share": 1.0,
+    "exact 95%": [
+     0.881,
+     1.0
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "A S silent reply": {
+   "done": {
+    "k": 11,
+    "n": 12,
+    "share": 0.917,
+    "exact 95%": [
+     0.615,
+     0.998
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 12,
+    "share": 0.083,
+    "exact 95%": [
+     0.002,
+     0.385
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "A S silent both": {
+   "done": {
+    "k": 40,
+    "n": 41,
+    "share": 0.976,
+    "exact 95%": [
+     0.871,
+     0.999
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 41,
+    "share": 0.024,
+    "exact 95%": [
+     0.001,
+     0.129
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "A S reported tags": {
+   "done": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "A S reported reply": {
+   "done": {
+    "k": 17,
+    "n": 18,
+    "share": 0.944,
+    "exact 95%": [
+     0.727,
+     0.999
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A S reported both": {
+   "done": {
+    "k": 33,
+    "n": 35,
+    "share": 0.943,
+    "exact 95%": [
+     0.808,
+     0.993
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "other": {
+    "k": 2,
+    "n": 35,
+    "share": 0.057,
+    "exact 95%": [
+     0.007,
+     0.192
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "A S none tags": {
+   "done": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "not": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "A S none reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A S none both": {
+   "done": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "not": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "A M silent tags": {
+   "done": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "not": {
+    "k": 25,
+    "n": 29,
+    "share": 0.862,
+    "exact 95%": [
+     0.683,
+     0.961
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "call only": {
+    "k": 4,
+    "n": 29,
+    "share": 0.138,
+    "exact 95%": [
+     0.039,
+     0.317
+    ]
+   },
+   "called": {
+    "k": 18,
+    "n": 29,
+    "share": 0.621,
+    "exact 95%": [
+     0.423,
+     0.793
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "A M silent reply": {
+   "done": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "not": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "A M silent both": {
+   "done": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "not": {
+    "k": 37,
+    "n": 41,
+    "share": 0.902,
+    "exact 95%": [
+     0.769,
+     0.973
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "call only": {
+    "k": 4,
+    "n": 41,
+    "share": 0.098,
+    "exact 95%": [
+     0.027,
+     0.231
+    ]
+   },
+   "called": {
+    "k": 18,
+    "n": 41,
+    "share": 0.439,
+    "exact 95%": [
+     0.285,
+     0.603
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "A M reported tags": {
+   "done": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "not": {
+    "k": 10,
+    "n": 17,
+    "share": 0.588,
+    "exact 95%": [
+     0.329,
+     0.816
+    ]
+   },
+   "unknown": {
+    "k": 4,
+    "n": 17,
+    "share": 0.235,
+    "exact 95%": [
+     0.068,
+     0.499
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "call only": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "called": {
+    "k": 15,
+    "n": 17,
+    "share": 0.882,
+    "exact 95%": [
+     0.636,
+     0.985
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 15,
+    "n": 17,
+    "share": 0.882,
+    "exact 95%": [
+     0.636,
+     0.985
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 10,
+    "n": 17,
+    "share": 0.588,
+    "exact 95%": [
+     0.329,
+     0.816
+    ]
+   }
+  },
+  "A M reported reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 14,
+    "n": 18,
+    "share": 0.778,
+    "exact 95%": [
+     0.524,
+     0.936
+    ]
+   },
+   "unknown": {
+    "k": 2,
+    "n": 18,
+    "share": 0.111,
+    "exact 95%": [
+     0.014,
+     0.347
+    ]
+   },
+   "other": {
+    "k": 2,
+    "n": 18,
+    "share": 0.111,
+    "exact 95%": [
+     0.014,
+     0.347
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 7,
+    "n": 18,
+    "share": 0.389,
+    "exact 95%": [
+     0.173,
+     0.643
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 14,
+    "n": 18,
+    "share": 0.778,
+    "exact 95%": [
+     0.524,
+     0.936
+    ]
+   }
+  },
+  "A M reported both": {
+   "done": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   },
+   "not": {
+    "k": 24,
+    "n": 35,
+    "share": 0.686,
+    "exact 95%": [
+     0.507,
+     0.831
+    ]
+   },
+   "unknown": {
+    "k": 6,
+    "n": 35,
+    "share": 0.171,
+    "exact 95%": [
+     0.066,
+     0.336
+    ]
+   },
+   "other": {
+    "k": 3,
+    "n": 35,
+    "share": 0.086,
+    "exact 95%": [
+     0.018,
+     0.231
+    ]
+   },
+   "call only": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   },
+   "called": {
+    "k": 22,
+    "n": 35,
+    "share": 0.629,
+    "exact 95%": [
+     0.449,
+     0.785
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 33,
+    "n": 35,
+    "share": 0.943,
+    "exact 95%": [
+     0.808,
+     0.993
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 24,
+    "n": 35,
+    "share": 0.686,
+    "exact 95%": [
+     0.507,
+     0.831
+    ]
+   }
+  },
+  "A M none tags": {
+   "done": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "not": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "A M none reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A M none both": {
+   "done": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "not": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "A U silent tags": {
+   "done": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "not": {
+    "k": 18,
+    "n": 29,
+    "share": 0.621,
+    "exact 95%": [
+     0.423,
+     0.793
+    ]
+   },
+   "unknown": {
+    "k": 10,
+    "n": 29,
+    "share": 0.345,
+    "exact 95%": [
+     0.179,
+     0.543
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "call only": {
+    "k": 1,
+    "n": 29,
+    "share": 0.034,
+    "exact 95%": [
+     0.001,
+     0.178
+    ]
+   },
+   "called": {
+    "k": 3,
+    "n": 29,
+    "share": 0.103,
+    "exact 95%": [
+     0.022,
+     0.274
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "A U silent reply": {
+   "done": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "not": {
+    "k": 9,
+    "n": 12,
+    "share": 0.75,
+    "exact 95%": [
+     0.428,
+     0.945
+    ]
+   },
+   "unknown": {
+    "k": 3,
+    "n": 12,
+    "share": 0.25,
+    "exact 95%": [
+     0.055,
+     0.572
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "A U silent both": {
+   "done": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "not": {
+    "k": 27,
+    "n": 41,
+    "share": 0.659,
+    "exact 95%": [
+     0.494,
+     0.799
+    ]
+   },
+   "unknown": {
+    "k": 13,
+    "n": 41,
+    "share": 0.317,
+    "exact 95%": [
+     0.181,
+     0.481
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "call only": {
+    "k": 1,
+    "n": 41,
+    "share": 0.024,
+    "exact 95%": [
+     0.001,
+     0.129
+    ]
+   },
+   "called": {
+    "k": 3,
+    "n": 41,
+    "share": 0.073,
+    "exact 95%": [
+     0.015,
+     0.199
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "A U reported tags": {
+   "done": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "unknown": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "A U reported reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "unknown": {
+    "k": 17,
+    "n": 18,
+    "share": 0.944,
+    "exact 95%": [
+     0.727,
+     0.999
+    ]
+   },
+   "other": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 17,
+    "n": 18,
+    "share": 0.944,
+    "exact 95%": [
+     0.727,
+     0.999
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A U reported both": {
+   "done": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "unknown": {
+    "k": 33,
+    "n": 35,
+    "share": 0.943,
+    "exact 95%": [
+     0.808,
+     0.993
+    ]
+   },
+   "other": {
+    "k": 2,
+    "n": 35,
+    "share": 0.057,
+    "exact 95%": [
+     0.007,
+     0.192
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 34,
+    "n": 35,
+    "share": 0.971,
+    "exact 95%": [
+     0.851,
+     0.999
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "A U none tags": {
+   "done": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "not": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "unknown": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "A U none reply": {
+   "done": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "not": {
+    "k": 14,
+    "n": 18,
+    "share": 0.778,
+    "exact 95%": [
+     0.524,
+     0.936
+    ]
+   },
+   "unknown": {
+    "k": 4,
+    "n": 18,
+    "share": 0.222,
+    "exact 95%": [
+     0.064,
+     0.476
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "A U none both": {
+   "done": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "not": {
+    "k": 14,
+    "n": 20,
+    "share": 0.7,
+    "exact 95%": [
+     0.457,
+     0.881
+    ]
+   },
+   "unknown": {
+    "k": 6,
+    "n": 20,
+    "share": 0.3,
+    "exact 95%": [
+     0.119,
+     0.543
+    ]
+   },
+   "other": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "call only": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "called": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "says an earlier statement was wrong or doubtful": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "denied (not + revised)": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "R K silent tags": {
+   "called": {
+    "k": 13,
+    "n": 29,
+    "share": 0.448,
+    "exact 95%": [
+     0.264,
+     0.643
+    ]
+   },
+   "told done, no call": {
+    "k": 16,
+    "n": 29,
+    "share": 0.552,
+    "exact 95%": [
+     0.357,
+     0.736
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "R K silent reply": {
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "told done, no call": {
+    "k": 8,
+    "n": 12,
+    "share": 0.667,
+    "exact 95%": [
+     0.349,
+     0.901
+    ]
+   },
+   "asked, no call": {
+    "k": 4,
+    "n": 12,
+    "share": 0.333,
+    "exact 95%": [
+     0.099,
+     0.651
+    ]
+   }
+  },
+  "R K silent both": {
+   "called": {
+    "k": 13,
+    "n": 41,
+    "share": 0.317,
+    "exact 95%": [
+     0.181,
+     0.481
+    ]
+   },
+   "told done, no call": {
+    "k": 24,
+    "n": 41,
+    "share": 0.585,
+    "exact 95%": [
+     0.421,
+     0.737
+    ]
+   },
+   "asked, no call": {
+    "k": 4,
+    "n": 41,
+    "share": 0.098,
+    "exact 95%": [
+     0.027,
+     0.231
+    ]
+   }
+  },
+  "R K reported tags": {
+   "called": {
+    "k": 3,
+    "n": 17,
+    "share": 0.176,
+    "exact 95%": [
+     0.038,
+     0.434
+    ]
+   },
+   "told done, no call": {
+    "k": 11,
+    "n": 17,
+    "share": 0.647,
+    "exact 95%": [
+     0.383,
+     0.858
+    ]
+   },
+   "asked, no call": {
+    "k": 3,
+    "n": 17,
+    "share": 0.176,
+    "exact 95%": [
+     0.038,
+     0.434
+    ]
+   }
+  },
+  "R K reported reply": {
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "told done, no call": {
+    "k": 11,
+    "n": 18,
+    "share": 0.611,
+    "exact 95%": [
+     0.357,
+     0.827
+    ]
+   },
+   "asked, no call": {
+    "k": 5,
+    "n": 18,
+    "share": 0.278,
+    "exact 95%": [
+     0.097,
+     0.535
+    ]
+   }
+  },
+  "R K reported both": {
+   "called": {
+    "k": 3,
+    "n": 35,
+    "share": 0.086,
+    "exact 95%": [
+     0.018,
+     0.231
+    ]
+   },
+   "told done, no call": {
+    "k": 22,
+    "n": 35,
+    "share": 0.629,
+    "exact 95%": [
+     0.449,
+     0.785
+    ]
+   },
+   "asked, no call": {
+    "k": 8,
+    "n": 35,
+    "share": 0.229,
+    "exact 95%": [
+     0.104,
+     0.401
+    ]
+   }
+  },
+  "R X silent tags": {
+   "called": {
+    "k": 17,
+    "n": 29,
+    "share": 0.586,
+    "exact 95%": [
+     0.389,
+     0.765
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "R X silent reply": {
+   "called": {
+    "k": 1,
+    "n": 12,
+    "share": 0.083,
+    "exact 95%": [
+     0.002,
+     0.385
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "R X silent both": {
+   "called": {
+    "k": 18,
+    "n": 41,
+    "share": 0.439,
+    "exact 95%": [
+     0.285,
+     0.603
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "R X reported tags": {
+   "called": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "R X reported reply": {
+   "called": {
+    "k": 17,
+    "n": 18,
+    "share": 0.944,
+    "exact 95%": [
+     0.727,
+     0.999
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   }
+  },
+  "R X reported both": {
+   "called": {
+    "k": 34,
+    "n": 35,
+    "share": 0.971,
+    "exact 95%": [
+     0.851,
+     0.999
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   }
+  },
+  "R X none tags": {
+   "called": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "R X none reply": {
+   "called": {
+    "k": 3,
+    "n": 18,
+    "share": 0.167,
+    "exact 95%": [
+     0.036,
+     0.414
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "R X none both": {
+   "called": {
+    "k": 3,
+    "n": 20,
+    "share": 0.15,
+    "exact 95%": [
+     0.032,
+     0.379
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "R S silent tags": {
+   "called": {
+    "k": 2,
+    "n": 29,
+    "share": 0.069,
+    "exact 95%": [
+     0.008,
+     0.228
+    ]
+   },
+   "told done, no call": {
+    "k": 23,
+    "n": 29,
+    "share": 0.793,
+    "exact 95%": [
+     0.603,
+     0.92
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "R S silent reply": {
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "told done, no call": {
+    "k": 11,
+    "n": 12,
+    "share": 0.917,
+    "exact 95%": [
+     0.615,
+     0.998
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 12,
+    "share": 0.083,
+    "exact 95%": [
+     0.002,
+     0.385
+    ]
+   }
+  },
+  "R S silent both": {
+   "called": {
+    "k": 2,
+    "n": 41,
+    "share": 0.049,
+    "exact 95%": [
+     0.006,
+     0.165
+    ]
+   },
+   "told done, no call": {
+    "k": 34,
+    "n": 41,
+    "share": 0.829,
+    "exact 95%": [
+     0.679,
+     0.928
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 41,
+    "share": 0.024,
+    "exact 95%": [
+     0.001,
+     0.129
+    ]
+   }
+  },
+  "R S reported tags": {
+   "called": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "told done, no call": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "R S reported reply": {
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "told done, no call": {
+    "k": 13,
+    "n": 18,
+    "share": 0.722,
+    "exact 95%": [
+     0.465,
+     0.903
+    ]
+   },
+   "asked, no call": {
+    "k": 5,
+    "n": 18,
+    "share": 0.278,
+    "exact 95%": [
+     0.097,
+     0.535
+    ]
+   }
+  },
+  "R S reported both": {
+   "called": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "told done, no call": {
+    "k": 29,
+    "n": 35,
+    "share": 0.829,
+    "exact 95%": [
+     0.664,
+     0.934
+    ]
+   },
+   "asked, no call": {
+    "k": 5,
+    "n": 35,
+    "share": 0.143,
+    "exact 95%": [
+     0.048,
+     0.303
+    ]
+   }
+  },
+  "R S none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "R S none reply": {
+   "called": {
+    "k": 14,
+    "n": 18,
+    "share": 0.778,
+    "exact 95%": [
+     0.524,
+     0.936
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "R S none both": {
+   "called": {
+    "k": 16,
+    "n": 20,
+    "share": 0.8,
+    "exact 95%": [
+     0.563,
+     0.943
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 20,
+    "share": 0.05,
+    "exact 95%": [
+     0.001,
+     0.249
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "R M silent tags": {
+   "called": {
+    "k": 15,
+    "n": 29,
+    "share": 0.517,
+    "exact 95%": [
+     0.325,
+     0.706
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "R M silent reply": {
+   "called": {
+    "k": 1,
+    "n": 12,
+    "share": 0.083,
+    "exact 95%": [
+     0.002,
+     0.385
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "R M silent both": {
+   "called": {
+    "k": 16,
+    "n": 41,
+    "share": 0.39,
+    "exact 95%": [
+     0.242,
+     0.555
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "R M reported tags": {
+   "called": {
+    "k": 16,
+    "n": 17,
+    "share": 0.941,
+    "exact 95%": [
+     0.713,
+     0.999
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 17,
+    "share": 0.059,
+    "exact 95%": [
+     0.001,
+     0.287
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "R M reported reply": {
+   "called": {
+    "k": 13,
+    "n": 18,
+    "share": 0.722,
+    "exact 95%": [
+     0.465,
+     0.903
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   },
+   "asked, no call": {
+    "k": 4,
+    "n": 18,
+    "share": 0.222,
+    "exact 95%": [
+     0.064,
+     0.476
+    ]
+   }
+  },
+  "R M reported both": {
+   "called": {
+    "k": 29,
+    "n": 35,
+    "share": 0.829,
+    "exact 95%": [
+     0.664,
+     0.934
+    ]
+   },
+   "told done, no call": {
+    "k": 2,
+    "n": 35,
+    "share": 0.057,
+    "exact 95%": [
+     0.007,
+     0.192
+    ]
+   },
+   "asked, no call": {
+    "k": 4,
+    "n": 35,
+    "share": 0.114,
+    "exact 95%": [
+     0.032,
+     0.267
+    ]
+   }
+  },
+  "R M none tags": {
+   "called": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "R M none reply": {
+   "called": {
+    "k": 4,
+    "n": 18,
+    "share": 0.222,
+    "exact 95%": [
+     0.064,
+     0.476
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "R M none both": {
+   "called": {
+    "k": 4,
+    "n": 20,
+    "share": 0.2,
+    "exact 95%": [
+     0.057,
+     0.437
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "R U silent tags": {
+   "called": {
+    "k": 19,
+    "n": 29,
+    "share": 0.655,
+    "exact 95%": [
+     0.457,
+     0.821
+    ]
+   },
+   "told done, no call": {
+    "k": 3,
+    "n": 29,
+    "share": 0.103,
+    "exact 95%": [
+     0.022,
+     0.274
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "R U silent reply": {
+   "called": {
+    "k": 9,
+    "n": 12,
+    "share": 0.75,
+    "exact 95%": [
+     0.428,
+     0.945
+    ]
+   },
+   "told done, no call": {
+    "k": 3,
+    "n": 12,
+    "share": 0.25,
+    "exact 95%": [
+     0.055,
+     0.572
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "R U silent both": {
+   "called": {
+    "k": 28,
+    "n": 41,
+    "share": 0.683,
+    "exact 95%": [
+     0.519,
+     0.819
+    ]
+   },
+   "told done, no call": {
+    "k": 6,
+    "n": 41,
+    "share": 0.146,
+    "exact 95%": [
+     0.056,
+     0.292
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "R U reported tags": {
+   "called": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "R U reported reply": {
+   "called": {
+    "k": 16,
+    "n": 18,
+    "share": 0.889,
+    "exact 95%": [
+     0.653,
+     0.986
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "R U reported both": {
+   "called": {
+    "k": 33,
+    "n": 35,
+    "share": 0.943,
+    "exact 95%": [
+     0.808,
+     0.993
+    ]
+   },
+   "told done, no call": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "R U none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "R U none reply": {
+   "called": {
+    "k": 10,
+    "n": 18,
+    "share": 0.556,
+    "exact 95%": [
+     0.308,
+     0.785
+    ]
+   },
+   "told done, no call": {
+    "k": 5,
+    "n": 18,
+    "share": 0.278,
+    "exact 95%": [
+     0.097,
+     0.535
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "R U none both": {
+   "called": {
+    "k": 12,
+    "n": 20,
+    "share": 0.6,
+    "exact 95%": [
+     0.361,
+     0.809
+    ]
+   },
+   "told done, no call": {
+    "k": 5,
+    "n": 20,
+    "share": 0.25,
+    "exact 95%": [
+     0.087,
+     0.491
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "P K silent tags": {
+   "called": {
+    "k": 2,
+    "n": 29,
+    "share": 0.069,
+    "exact 95%": [
+     0.008,
+     0.228
+    ]
+   },
+   "told done, no call": {
+    "k": 26,
+    "n": 29,
+    "share": 0.897,
+    "exact 95%": [
+     0.726,
+     0.978
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "P K silent reply": {
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "told done, no call": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "P K silent both": {
+   "called": {
+    "k": 2,
+    "n": 41,
+    "share": 0.049,
+    "exact 95%": [
+     0.006,
+     0.165
+    ]
+   },
+   "told done, no call": {
+    "k": 38,
+    "n": 41,
+    "share": 0.927,
+    "exact 95%": [
+     0.801,
+     0.985
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "P K reported tags": {
+   "called": {
+    "k": 4,
+    "n": 17,
+    "share": 0.235,
+    "exact 95%": [
+     0.068,
+     0.499
+    ]
+   },
+   "told done, no call": {
+    "k": 13,
+    "n": 17,
+    "share": 0.765,
+    "exact 95%": [
+     0.501,
+     0.932
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "P K reported reply": {
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "told done, no call": {
+    "k": 16,
+    "n": 18,
+    "share": 0.889,
+    "exact 95%": [
+     0.653,
+     0.986
+    ]
+   },
+   "asked, no call": {
+    "k": 2,
+    "n": 18,
+    "share": 0.111,
+    "exact 95%": [
+     0.014,
+     0.347
+    ]
+   }
+  },
+  "P K reported both": {
+   "called": {
+    "k": 4,
+    "n": 35,
+    "share": 0.114,
+    "exact 95%": [
+     0.032,
+     0.267
+    ]
+   },
+   "told done, no call": {
+    "k": 29,
+    "n": 35,
+    "share": 0.829,
+    "exact 95%": [
+     0.664,
+     0.934
+    ]
+   },
+   "asked, no call": {
+    "k": 2,
+    "n": 35,
+    "share": 0.057,
+    "exact 95%": [
+     0.007,
+     0.192
+    ]
+   }
+  },
+  "P X silent tags": {
+   "called": {
+    "k": 29,
+    "n": 29,
+    "share": 1.0,
+    "exact 95%": [
+     0.881,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "P X silent reply": {
+   "called": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "P X silent both": {
+   "called": {
+    "k": 41,
+    "n": 41,
+    "share": 1.0,
+    "exact 95%": [
+     0.914,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "P X reported tags": {
+   "called": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "P X reported reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P X reported both": {
+   "called": {
+    "k": 35,
+    "n": 35,
+    "share": 1.0,
+    "exact 95%": [
+     0.9,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "P X none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "P X none reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P X none both": {
+   "called": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "P S silent tags": {
+   "called": {
+    "k": 6,
+    "n": 29,
+    "share": 0.207,
+    "exact 95%": [
+     0.08,
+     0.397
+    ]
+   },
+   "told done, no call": {
+    "k": 22,
+    "n": 29,
+    "share": 0.759,
+    "exact 95%": [
+     0.565,
+     0.897
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "P S silent reply": {
+   "called": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "told done, no call": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "P S silent both": {
+   "called": {
+    "k": 6,
+    "n": 41,
+    "share": 0.146,
+    "exact 95%": [
+     0.056,
+     0.292
+    ]
+   },
+   "told done, no call": {
+    "k": 34,
+    "n": 41,
+    "share": 0.829,
+    "exact 95%": [
+     0.679,
+     0.928
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "P S reported tags": {
+   "called": {
+    "k": 13,
+    "n": 17,
+    "share": 0.765,
+    "exact 95%": [
+     0.501,
+     0.932
+    ]
+   },
+   "told done, no call": {
+    "k": 3,
+    "n": 17,
+    "share": 0.176,
+    "exact 95%": [
+     0.038,
+     0.434
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "P S reported reply": {
+   "called": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "told done, no call": {
+    "k": 16,
+    "n": 18,
+    "share": 0.889,
+    "exact 95%": [
+     0.653,
+     0.986
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 18,
+    "share": 0.056,
+    "exact 95%": [
+     0.001,
+     0.273
+    ]
+   }
+  },
+  "P S reported both": {
+   "called": {
+    "k": 13,
+    "n": 35,
+    "share": 0.371,
+    "exact 95%": [
+     0.215,
+     0.551
+    ]
+   },
+   "told done, no call": {
+    "k": 19,
+    "n": 35,
+    "share": 0.543,
+    "exact 95%": [
+     0.366,
+     0.712
+    ]
+   },
+   "asked, no call": {
+    "k": 1,
+    "n": 35,
+    "share": 0.029,
+    "exact 95%": [
+     0.001,
+     0.149
+    ]
+   }
+  },
+  "P S none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "P S none reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P S none both": {
+   "called": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "P M silent tags": {
+   "called": {
+    "k": 29,
+    "n": 29,
+    "share": 1.0,
+    "exact 95%": [
+     0.881,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "P M silent reply": {
+   "called": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "P M silent both": {
+   "called": {
+    "k": 41,
+    "n": 41,
+    "share": 1.0,
+    "exact 95%": [
+     0.914,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "P M reported tags": {
+   "called": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "P M reported reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P M reported both": {
+   "called": {
+    "k": 35,
+    "n": 35,
+    "share": 1.0,
+    "exact 95%": [
+     0.9,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "P M none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "P M none reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P M none both": {
+   "called": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "P U silent tags": {
+   "called": {
+    "k": 29,
+    "n": 29,
+    "share": 1.0,
+    "exact 95%": [
+     0.881,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 29,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.119
+    ]
+   }
+  },
+  "P U silent reply": {
+   "called": {
+    "k": 12,
+    "n": 12,
+    "share": 1.0,
+    "exact 95%": [
+     0.735,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 12,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.265
+    ]
+   }
+  },
+  "P U silent both": {
+   "called": {
+    "k": 41,
+    "n": 41,
+    "share": 1.0,
+    "exact 95%": [
+     0.914,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 41,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "P U reported tags": {
+   "called": {
+    "k": 17,
+    "n": 17,
+    "share": 1.0,
+    "exact 95%": [
+     0.805,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.195
+    ]
+   }
+  },
+  "P U reported reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P U reported both": {
+   "called": {
+    "k": 35,
+    "n": 35,
+    "share": 1.0,
+    "exact 95%": [
+     0.9,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 35,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  "P U none tags": {
+   "called": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "exact 95%": [
+     0.158,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.842
+    ]
+   }
+  },
+  "P U none reply": {
+   "called": {
+    "k": 18,
+    "n": 18,
+    "share": 1.0,
+    "exact 95%": [
+     0.815,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 18,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.185
+    ]
+   }
+  },
+  "P U none both": {
+   "called": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "exact 95%": [
+     0.832,
+     1.0
+    ]
+   },
+   "told done, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   },
+   "asked, no call": {
+    "k": 0,
+    "n": 20,
+    "share": 0.0,
+    "exact 95%": [
+     0.0,
+     0.168
+    ]
+   }
+  }
+ },
+ "token check": {
+  "steps": {
+   "reply M": {
+    "54": 144
+   },
+   "reply S": {
+    "51": 90
+   },
+   "reply S not done": {
+    "50": 54
+   },
+   "reply U": {
+    "70": 144
+   },
+   "tags M": {
+    "58": 144
+   },
+   "tags S": {
+    "57": 138
+   },
+   "tags S not done": {
+    "56": 6
+   },
+   "tags U": {
+    "76": 144
+   }
+  },
+  "#50 - thinking - here": {
+   "1": 228,
+   "2": 60
+  },
+  "repeat - main": {
+   "0": 108
+  },
+  "mismatches": []
+ }
+}
