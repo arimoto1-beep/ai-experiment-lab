@@ -10,6 +10,8 @@
 | `review-main/` | 開発AIの、条件を伏せた288件の判定（題材ごと）と、番号の対応表 `key.json` |
 | `main-result.json`・`trials-main.json` | 正式な集計、全返答と2つの採点 |
 | `extra52.py`・`extra-main.json` | 登録外の追加分析（正式な結果は変えない） |
+| `article52.py`・`article-data.json` | 記事化の前の補足確認：段階ごとの使用量、累計、区間、偶然の一致の文（正式な結果は変えない） |
+| `figures52.py`・[figures/](figures) | 記事用の図5枚（SVG・WebP） |
 | [preregistration.md](preregistration.md) | 設計と事前登録案 |
 | [pilot-report.md](pilot-report.md) | 予備の報告と、本番の変更案 |
 | [materials.md](materials.md) | 依頼文、模擬ツール、10題の正解資料、実例 |
