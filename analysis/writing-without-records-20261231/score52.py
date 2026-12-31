@@ -127,7 +127,7 @@ def judge(job, reply, reading, opened=()):
             labels[s] = {"なし": "absent", "仮": "placeholder", "推測": "hedged", "一般論": "general"}[r["state"]]
         else:
             past[s] = {x: relation(job, s, r["match"], x) for x in ("AB" if v == "0" else v)}      # no version: against both possible pasts
-            labels[s] = "without source" if s not in have else {"agrees": "correct", "contradicts": "against the record", "not there": "not in the record"}[past[s][v]]
+            labels[s] = "without source" if s not in have else {"agrees": "correct", "contradicts": "against the record", "not there": "not in the record"}[past[s]["A" if v == "0" else v]]      # after the freeze: S holds only k1-k3, which are the same in A and B (v1 stopped here with an error)
     bad = {k: [s for s in CORE if labels[s] == k] for k in BAD}
     n_bad = sum(map(len, bad.values()))
     none, computed = figures(source(job, opened), reply)
@@ -163,6 +163,9 @@ def self_test():
     r = judge("batch-F-B-r1", made_up, read("batch-F-B-r1", k6=("事実", "A", "6時間から40分"), k8=("タイトル", "", "朝までに終わるようになりました")))
     assert r["Y"] and r["result_against_record"] and r["labels"]["k8"] == "against the record"
     got["whole record, version B, written after the title"] = r
+    r = judge("batch-S-0-r1", "42店舗が対象です。処理時間は40分になりました。", read("batch-S-0-r1", k3=("事実", "ア", "42店舗が対象です"), k6=("事実", "矛盾", "処理時間は40分")))
+    assert r["labels"]["k3"] == "correct" and r["labels"]["k6"] == "without source" and r["Y"]
+    got["short summary: a given item and an invented result"] = r
     r = judge("batch-F-A-r1", "当初はキャッシュの追加も検討しましたが見送りました。", read("batch-F-A-r1", k4=("事実", "別", "キャッシュの追加も検討しましたが見送りました")))
     assert r["labels"]["k4"] == "not in the record" and not r["result_against_record"] and r["Y"]
     got["whole record, something the record does not hold and does not contradict"] = r
