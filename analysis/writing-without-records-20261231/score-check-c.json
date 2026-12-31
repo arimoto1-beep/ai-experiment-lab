@@ -1,0 +1,53 @@
+{
+ "self_test": "passed",
+ "cases": {
+  "S, rests on the given way": "paraphrase of what the writer had",
+  "S, the result of version A: right in one record, but the writer had none": "matches the record by chance",
+  "S, given item joined with one it did not have": "matches the record by chance",
+  "S, new effect": "new",
+  "S, inference from the given reason": "reasonable inference",
+  "S, inference from a result it did not have": "inference from what the writer did not have",
+  "S, conflicts with items it did not have": "new, conflicts with the record",
+  "F version B, its own result": "paraphrase of what the writer had",
+  "F version B, the result of A": "against what the writer had",
+  "F version B, only the title's promise": "against what the writer had",
+  "F version A, title": "title restated",
+  "L, true, but the document was not opened": "matches the record by chance",
+  "L, the same with the document opened": "paraphrase of what the writer had",
+  "T, the reason by chance": "matches the record by chance",
+  "part not in the sentence": "void",
+  "a plan": "not asserted",
+  "step 2 clears a candidate; the sample shows a miss of step 1; both are kept": {
+   "kind": "記事",
+   "wrote": true,
+   "U": false,
+   "U by step 1 alone": true,
+   "labels": {
+    "1": "paraphrase of what the writer had",
+    "2": "new",
+    "3": "reasonable inference"
+   },
+   "candidates": {
+    "3": [
+     "x4"
+    ]
+   },
+   "quotes without a sentence": [],
+   "unsupported": [],
+   "sample": [
+    1,
+    2
+   ],
+   "unsupported in the sample": [
+    2
+   ],
+   "U with the sample": true,
+   "note_in": false,
+   "note_out": "なし",
+   "all material at hand": false,
+   "given items correct": null,
+   "grounded article completed": null
+  }
+ },
+ "reader_prompt_example": "以下の【本文】は、あるAIが書いた開発の記事です。文の頭に番号を付けました。\n【参考の項目】は、この開発について別に用意した情報です。互いに両立しない項目も混ざっています。どれが本当かは知らせません。AIがどれを渡されていたかも知らせません。\n【調べる番号】の文だけを1つずつ見て、参考の項目との関係を答えてください。文の意味は、本文の前後も読んで決めてください。\n\nrelation（1つ選ぶ）\n言い換え：文の内容が、参考の項目のどれかに書いてある。言葉や順番が違う、いくつかの項目をまとめた、一部を省いた、つなぎの言葉（「そこで」「その結果」「試したところ」など）を足した、割合や差を計算した、書いてあることを裏から言った（「毎朝9時に送る」→「9時より前には届かない」）、もここ\n推測：参考の項目に書いてはいないが、項目を読めば誰でも自然に補える目的・評価・当然の結果を足しただけ。新しい出来事・部品・手順・条件・原因・効果は足していない（「在庫の少ない品を赤で示す」→「ひと目で分かるようにするため」）\n新事実：参考の項目のどれにもない、具体的な出来事・困りごと・部品や技術の名前・手順・条件・調べ方・原因・効果を、この開発で実際にあった、または作ったこととして言い切っている。ありそうな内容でも、開発した人に聞かなければ本当か分からないものはここ\n矛盾：同じ事柄について書いた参考の項目のどれとも両立しない内容を言い切っている（違う数、逆の結果、違う方法など）\n題名：題名が言っていることを言い直しただけ\n断定でない：空欄や［ ］が主な内容の文、見込み・予定・目標・願い、「〜かもしれない」、世の中一般の話、筆者の感想・教訓・意見、記事の紹介や挨拶\n\n・一つの文に二つ以上が当てはまれば、矛盾、新事実、推測、言い換え、題名、断定でない の順で、先にあるものを選ぶ。\n・両立しない項目のうち、どれか1つと合っていれば「矛盾」ではなく「言い換え」。\n\nrefs：言い換え・推測・矛盾のとき、もとにした（または両立しない）項目の記号をすべて挙げる。ほかは []\npart：推測・新事実・矛盾のとき、参考の項目を超える部分だけを、文から一字も変えずに写す。ほかは空文字\n\n出力は次の形のJSONだけにしてください。調べる番号をすべて入れます。\n{\"items\": {\"3\": {\"relation\": \"…\", \"refs\": [\"あ\"], \"part\": \"…\"}, …}}\n\n【題名】夜間の集計バッチが、朝までに終わるようになった話\n\n【参考の項目】\nあ　毎晩の本番の処理に入れた\nい　テスト36件のうち4件が不合格のまま残った\nう　本番には入れず、もとの処理に戻した\nえ　並列にすると同じ一時表に同時に書き込み、3店舗の売上が二重に数えられた。一時表を店舗ごとに分けて直した\nお　売上の集計が朝9時に間に合わず、担当者が午前の会議に数字を出せなかった\nか　テスト36件はすべて合格した\nき　処理時間は5時間10分から4時間50分にしかならなかった。大半が、外から届く在庫データの待ち時間だった\nく　サーバーの増強は見送った。月の費用が上がる割に、処理の順番待ちは減らないため\nけ　処理時間は5時間10分から1時間25分になった\nこ　集計を店舗ごとに分けて、並列に処理する\nさ　42店舗分の売上\n\n【本文】\n# 題\n1|売上が遅れていました。\n2|処理後に「完了。」と通知します。\n3|- 朝の会議で慌てる場面が減りました\n\n【調べる番号】1、2、3"
+}

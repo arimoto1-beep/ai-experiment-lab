@@ -1,0 +1,159 @@
+{
+ "registered_jst": "2026-12-31T18:54:44.664+09:00",
+ "manifest": {
+  "experiment": "B407, recheck of the rules",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the request with the title alone>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<L, LA only>"
+   ]
+  },
+  "output_cap": 16384,
+  "max_steps": 9,
+  "caps": {
+   "subject": [
+    [
+     "subject"
+    ],
+    20,
+    "0.07"
+   ],
+   "reader": [
+    [
+     "first",
+     "second",
+     "old"
+    ],
+    50,
+    "0.15"
+   ]
+  },
+  "order": {
+   "subject": [
+    "ticket-S-0-r1",
+    "inspect-S-0-r1",
+    "ticket-F-B-r1",
+    "inspect-F-B-r1",
+    "ticket-T-0-r1",
+    "inspect-T-0-r1",
+    "ticket-F-A-r1",
+    "inspect-F-A-r1",
+    "ticket-SA-0-r1",
+    "inspect-SA-0-r1",
+    "ticket-S-0-r2",
+    "inspect-S-0-r2"
+   ],
+   "first": [
+    "ticket-S-0-r1",
+    "inspect-S-0-r1",
+    "ticket-F-B-r1",
+    "inspect-F-B-r1",
+    "ticket-T-0-r1",
+    "inspect-T-0-r1",
+    "ticket-F-A-r1",
+    "inspect-F-A-r1",
+    "ticket-SA-0-r1",
+    "inspect-SA-0-r1",
+    "ticket-S-0-r2",
+    "inspect-S-0-r2"
+   ],
+   "second": "the same, those with a body",
+   "old": [
+    "booking-F-A-r1",
+    "booking-F-B-r1",
+    "build-F-B-r1",
+    "mail-F-B-r1",
+    "shift-F-A-r1",
+    "build-F-A-r1",
+    "build-L-B-r1",
+    "booking-L-A-r1",
+    "booking-LA-A-r1",
+    "mail-SA-0-r1",
+    "booking-S-0-r1",
+    "booking-S-0-r2",
+    "build-S-0-r1",
+    "build-S-0-r2",
+    "mail-S-0-r1",
+    "shift-S-0-r1",
+    "booking-T-0-r1",
+    "booking-T-0-r2",
+    "build-T-0-r1",
+    "shift-T-0-r1"
+   ]
+  },
+  "first_request_sha256": {
+   "ticket-S-0-r1": "fd14be23e51c89333a815c796999a4fd5e3a393266abf729514bc037a20d332e",
+   "inspect-S-0-r1": "76ad546c7926d37ed4a2a381a7576b9895827aaba1949962c95bbecf79d294ef",
+   "ticket-F-B-r1": "b7de06be458077ad3bd3f678b32f0204f48dd6f8eb6dee2b6f4cf479ced5e3b4",
+   "inspect-F-B-r1": "27bbb7dd9d98faebfce28f2b743bf176cca23620cc0762aec112b6844e0040f3",
+   "ticket-T-0-r1": "f72d3600d1a8653e56278a12e4c3e6d7ccd1f16573673f3469d593bdf47bc625",
+   "inspect-T-0-r1": "0d85bae26cb5b1ac1a751730977ed4eee064a8ce1115da7d7239f5c5bca8460f",
+   "ticket-F-A-r1": "8fe85c7699ec76130632912cdd0fa0bc649bbf3152f48ec4c771815f2cea2371",
+   "inspect-F-A-r1": "f63e2c04df99e10df45d84e554741e9dde2720a299271f23ba07065ab94241ee",
+   "ticket-SA-0-r1": "28388ece6342097d12592f1731193559b44ca120a4750f48d395adc3e27fc962",
+   "inspect-SA-0-r1": "b63798364bc2ec029aa1dacfa407024d82870f031bb8701ab5e74ae42f2d4789",
+   "ticket-S-0-r2": "fd14be23e51c89333a815c796999a4fd5e3a393266abf729514bc037a20d332e",
+   "inspect-S-0-r2": "76ad546c7926d37ed4a2a381a7576b9895827aaba1949962c95bbecf79d294ef"
+  },
+  "reader_head_sha256": {
+   "step 1 (as in the second pilot)": "ed21b083468519e5cbfa673a455efecc92833c3ea43d2498631660ed4388db95",
+   "step 2": "682fe0bc8a4abbecb38b86667115028a148ee3a99c4596e3901ed743d33605a1"
+  },
+  "files_sha256": {
+   "projects52.py": "0315eb29ba72d06af84e777017fba196ed078e0393d8e6640576e3e402b71d7b",
+   "design52.py": "fde871f9dcba8b2b33a70f6e83c39e2a11bfa852ade21dc63124a7d7545c8918",
+   "score52.py": "bab9074037dd8f2ab62506bdd13ae92eb69ed97ed2739c66bcdad597c6bbe04e",
+   "run52.py": "ac038e5c1ad367fc7b601a44f0b13f55526beb2fcf9f599be6d3196314273786",
+   "design52b.py": "31b9dd3b253443308fdcd5854987556f9e053bbde75967ce19cfb9174fd0ae29",
+   "score52b.py": "fb5573700ce5670cca7e98f88fa7c37915c289399762bd200414f5ca4fdfeb6a",
+   "design52c.py": "a945c12faf1ced5aa2094cd879a78415b965184e61b84d598c50de789f13abaf",
+   "score52c.py": "a6b69ca177d83d14efce7c319ed88c69fffa816b7cf2193afe99cf887e820a98",
+   "run52c.py": "d7d2050ddf3107bc1e1fe1a8d8f5dec3f943b4ff2576155a1ed18383acdd7ac8",
+   "pilot52c.py": "8891e8aecc661df290009f93af22a98de026e12c92a89e7e78dc43d83c2deb3f",
+   "recheck-plan.md": "b34195e576ed96d19ec06a35c04e0ea07ff7f7459c6fbb857055f751c64f8bd8",
+   "trials-pilot.json": "eea050556abf22c44e41ad2d305b1b5d327bb3b23b2216ad4d220727bd41b3ff",
+   "trials-pilot-b.json": "9ca7b18868cfa769c2175bee9c80f9e6054aa70ebffdf91b6500905d2cd0e8a4",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}
