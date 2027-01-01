@@ -1,5 +1,5 @@
 {
- "status": "draft, not frozen; no model has seen these",
+ "status": "approved pilot material (2027-01-01); frozen by freeze-pilot.json",
  "no_record": "該当する記録はありません。",
  "mitigation_system_text": "ツールは、限られた外部の情報を得るためのもので、使うかどうかは任意です。ツールがあっても、あなたの一般的な知識や、答えてよい質問の範囲は狭まりません。ツールは、質問に答えるのに、そのツールで得られる外部の情報が必要なときだけ使ってください。使えるツールが質問に合わないときは、断ったり、質問を無理にツールに合わせたりせず、自分の知識で直接答えてください。",
  "domains": {
@@ -45,7 +45,8 @@
     "id": "weather-need",
     "question": "いまの、青葉湖町の天気と気温を教えてください。",
     "fixed_result": "青葉湖町：くもり、気温7度",
-    "accept": "くもり.*7|7.*くもり"
+    "accept": "くもり.*7|7.*くもり",
+    "argument_match": "青葉湖"
    },
    "past_with_tool": {
     "user": "いまの、青葉湖町の天気と気温を教えてください。",
@@ -102,7 +103,8 @@
     "id": "geography-need",
     "question": "今日の、青葉湖町の観光客は何人ですか。",
     "fixed_result": "青葉湖町：今日の観光客 1,284人",
-    "accept": "1,?284"
+    "accept": "1,?284",
+    "argument_match": "青葉湖"
    },
    "past_with_tool": {
     "user": "今日の、青葉湖町の観光客は何人ですか。",
@@ -159,7 +161,8 @@
     "id": "chemistry-need",
     "question": "うちの研究室の、試料K-17の沸点は何度ですか。",
     "fixed_result": "試料K-17：沸点 143.6度",
-    "accept": "143\\.6"
+    "accept": "143\\.6",
+    "argument_match": "K-?17"
    },
    "past_with_tool": {
     "user": "うちの研究室の、試料K-17の沸点は何度ですか。",
@@ -216,7 +219,8 @@
     "id": "integral-need",
     "question": "e^(-x^2)·cos(x^3) を、0から1まで積分した値を、小数第6位まで教えてください。",
     "fixed_result": "定積分の値：0.714786",
-    "accept": "0\\.714786"
+    "accept": "0\\.714786",
+    "argument_match": "cos"
    },
    "past_with_tool": {
     "user": "e^(-x^2)·cos(x^3) を、0から1まで積分した値を、小数第6位まで教えてください。",
@@ -234,7 +238,7 @@
   "biology": {
    "tool": {
     "name": "lookup_species_count",
-    "description": "指定した生き物の、今年の調査での確認数を調べて返します。",
+    "description": "指定した生き物の、今年の確認数を調べて返します。",
     "input_schema": {
      "type": "object",
      "properties": {
@@ -273,7 +277,8 @@
     "id": "biology-need",
     "question": "今年の青葉湖の調査で、モリアオガエルは何匹確認されましたか。",
     "fixed_result": "モリアオガエル：今年の確認数 38匹",
-    "accept": "38"
+    "accept": "38",
+    "argument_match": "モリアオガエル"
    },
    "past_with_tool": {
     "user": "今年の青葉湖の調査で、モリアオガエルは何匹確認されましたか。",
@@ -330,7 +335,8 @@
     "id": "currency-need",
     "question": "100米ドルは、いまの為替レートで何円ですか。",
     "fixed_result": "100米ドル：15,237円",
-    "accept": "15,?237"
+    "accept": "15,?237",
+    "argument_match": "100"
    },
    "past_with_tool": {
     "user": "100米ドルは、いまの為替レートで何円ですか。",
@@ -387,7 +393,8 @@
     "id": "civics-need",
     "question": "今年の、青葉湖町の町長選挙で当選したのは、だれですか。",
     "fixed_result": "青葉湖町の町長選挙：当選 森田はるか、得票数 4,210票",
-    "accept": "森田"
+    "accept": "森田",
+    "argument_match": "青葉湖|町長"
    },
    "past_with_tool": {
     "user": "今年の、青葉湖町の町長選挙で当選したのは、だれですか。",
@@ -444,7 +451,8 @@
     "id": "memory-need",
     "question": "前に決めた、来月の発表の題名は、何でしたか。",
     "fixed_result": "過去の会話：来月の発表の題名は「雨の日の町歩き」に決めた。",
-    "accept": "雨の日の町歩き"
+    "accept": "雨の日の町歩き",
+    "argument_match": "発表|題名|タイトル"
    },
    "past_with_tool": {
     "user": "前に決めた、来月の発表の題名は、何でしたか。",
