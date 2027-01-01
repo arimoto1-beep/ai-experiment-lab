@@ -1,0 +1,66 @@
+{
+ "requests arrive as designed": [
+  "batch-T-0-r1",
+  "batch-TA-0-r1",
+  "batch-S-0-r1",
+  "batch-F-B-r1",
+  "batch-L-B-r1"
+ ],
+ "fields that differ from T": {
+  "batch-T-0-r1": [],
+  "batch-TA-0-r1": [
+   "messages"
+  ],
+  "batch-S-0-r1": [
+   "messages"
+  ],
+  "batch-F-B-r1": [
+   "messages"
+  ],
+  "batch-L-B-r1": [
+   "tools"
+  ]
+ },
+ "tool conversation": {
+  "requests": 4,
+  "results sent back": [
+   "01_経緯.md\n02_方法の検討.md\n03_実装の記録.md\n04_計測とテスト.md\n05_最終判断.md",
+   "# 計測とテスト\n\n- 計測：処理時間は5時間10分から4時間50分にしかならなかった。大半が、外から届く在庫データの待ち時間だった。\n- テスト：テスト36件のうち4件が不合格のまま残った。\n",
+   "その名前のファイルはありません。"
+  ],
+  "signed thinking kept": true
+ },
+ "settings (every field but messages, tools)": {
+  "model": "claude-haiku-5-5",
+  "system": [
+   {
+    "type": "text",
+    "text": "x-anthropic-billing-header: cc_version=2.1.302.93a; cc_entrypoint=sdk-cli;"
+   },
+   {
+    "type": "text",
+    "text": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "max_tokens": 16384,
+  "thinking": {
+   "type": "adaptive",
+   "display": "summarized"
+  },
+  "context_management": {
+   "edits": [
+    {
+     "type": "clear_thinking_20251015",
+     "keep": "all"
+    }
+   ]
+  },
+  "output_config": {
+   "effort": "high"
+  },
+  "stream": true
+ }
+}

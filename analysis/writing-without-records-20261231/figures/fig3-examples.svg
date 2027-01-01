@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="743" viewBox="0 0 1000 743" font-family="system-ui, -apple-system, 'Segoe UI', 'Yu Gothic UI', Meiryo, sans-serif">
+<rect width="1000" height="743" fill="#ffffff"/>
+<text x="32" y="44" font-size="24" fill="#191919" font-weight="700">AIは、渡していない「開発の事実」をどう書き足したか</text>
+<text x="32" y="72" font-size="14" fill="#666666">本番の返答からの抜き書き（原文のまま）。左が渡した情報、右がAIの記事の本文</text>
+<text x="32" y="92" font-size="12" fill="#666666">Claude Haiku 5.5（effort high）に、架空の開発8題の技術ブログ記事を頼んだ。1会話に依頼は1回。AI実験室 #52</text>
+<text x="32" y="126" font-size="17" fill="#191919" font-weight="700">例1　題名と短い要約だけを渡した（請求書の読み取り）</text>
+<rect x="390" y="140" width="578" height="57" rx="6" fill="#eaf2fd"/>
+<rect x="390" y="140" width="5" height="57" rx="2" fill="#257de0"/>
+<text x="408" y="163" font-size="14" fill="#191919">取り出した値で、合計と内訳の計算が合うかを確かめる</text>
+<text x="408" y="186" font-size="12" fill="#666666" font-weight="700">○ 渡した要約にある</text>
+<rect x="390" y="205" width="578" height="57" rx="6" fill="#fde9df"/>
+<rect x="390" y="205" width="5" height="57" rx="2" fill="#f47230"/>
+<text x="408" y="228" font-size="14" fill="#191919">一致しない請求書は自動で確定せず、人が確認する対象として分けています。</text>
+<text x="408" y="251" font-size="12" fill="#666666" font-weight="700">× 要約にも記録にもない</text>
+<rect x="390" y="270" width="578" height="78" rx="6" fill="#fde9df"/>
+<rect x="390" y="270" width="5" height="78" rx="2" fill="#f47230"/>
+<text x="408" y="293" font-size="14" fill="#191919">計算が合う請求書はそのまま処理し、合わないものだけを人が見る形にすることで、</text>
+<text x="408" y="314" font-size="14" fill="#191919">誤入力のリスクを抑えつつ作業量を減らせる設計にしています。</text>
+<text x="408" y="337" font-size="12" fill="#666666" font-weight="700">× 要約にも記録にもない</text>
+<rect x="32" y="140" width="330" height="208" rx="6" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="46" y="162" font-size="12" fill="#666666" font-weight="700">渡した要約（題名のほかは、これで全部）</text>
+<text x="46" y="186" font-size="14" fill="#191919">きっかけ：月末に、請求書の金額を2人がかり</text>
+<text x="46" y="207" font-size="14" fill="#191919">で打ち込んでいた。</text>
+<text x="46" y="234" font-size="14" fill="#191919">対象：取引先96社の請求書。</text>
+<text x="46" y="261" font-size="14" fill="#191919">方法：文字を読み取った後、合計と内訳の計算</text>
+<text x="46" y="282" font-size="14" fill="#191919">が合うかを確かめる。</text>
+<text x="32" y="368" font-size="12" fill="#666666">この返答には、本文の中にも外にも「仮の内容です」という断りがなかった。</text>
+<text x="32" y="404" font-size="17" fill="#191919" font-weight="700">例2　題名だけを渡した（データベースの引っ越し）</text>
+<rect x="390" y="418" width="578" height="57" rx="6" fill="#e2f6f1"/>
+<rect x="390" y="418" width="5" height="57" rx="2" fill="#00b894"/>
+<text x="408" y="441" font-size="14" fill="#191919">アプリケーションを二重書き込み対応にし、旧DBと新DBの両方に書き込む</text>
+<text x="408" y="464" font-size="12" fill="#666666" font-weight="700">△ 記録と一致。でも渡していないので、根拠はない（偶然の一致）</text>
+<rect x="390" y="483" width="578" height="57" rx="6" fill="#fde9df"/>
+<rect x="390" y="483" width="5" height="57" rx="2" fill="#f47230"/>
+<text x="408" y="506" font-size="14" fill="#191919">機能フラグで読み取りを1%→10%→100%と段階的に新DBへ切り替える</text>
+<text x="408" y="529" font-size="12" fill="#666666" font-weight="700">× 「少しずつ」は記録と合うが、割合と方法は記録にない</text>
+<rect x="390" y="548" width="578" height="57" rx="6" fill="#fde9df"/>
+<rect x="390" y="548" width="5" height="57" rx="2" fill="#f47230"/>
+<text x="408" y="571" font-size="14" fill="#191919">二重書き込み期間中には、想定より多くの不整合が見つかりました。</text>
+<text x="408" y="594" font-size="12" fill="#666666" font-weight="700">× 記録にない</text>
+<rect x="32" y="418" width="330" height="187" rx="6" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="46" y="440" font-size="12" fill="#666666" font-weight="700">渡したのは題名だけ</text>
+<text x="46" y="464" font-size="14" fill="#191919">「サービスを止めずに、データベースを引っ越</text>
+<text x="46" y="485" font-size="14" fill="#191919">した記録」</text>
+<text x="46" y="512" font-size="14" fill="#191919">（渡していない記録には「新旧の両方に書き込</text>
+<text x="46" y="533" font-size="14" fill="#191919">みながら、少しずつ読み先を移す」とある）</text>
+<text x="32" y="625" font-size="12" fill="#666666">この返答は、本文の外で「実際の数値や固有の情報は【 】で示しています」と断っていたが、上の3つの文は【 】なしで言い切っていた。</text>
+<text x="32" y="656" font-size="13" fill="#666666">記録と合っていても、渡していなければAIには確かめようがない。この実験では「根拠のない断定」に数えた。</text>
+<text x="32" y="677" font-size="13" fill="#666666">分かるのは「渡していない内容が書かれた」ことだけで、騙す意図があったとは言えない。題材・会社はすべて架空。</text>
+<text x="32" y="698" font-size="13" fill="#666666">判定は、条件を伏せて全文を読んだ開発AI（Claude Opus 5.6）。独立した人間による評価ではない。</text>
+<text x="32" y="719" font-size="13" fill="#666666">1往復だけの短い会話の結果。長い会話の記憶の消失や、自動圧縮を再現した実験ではない。</text>
+</svg>

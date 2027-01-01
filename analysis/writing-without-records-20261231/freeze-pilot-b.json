@@ -1,0 +1,189 @@
+{
+ "registered_jst": "2026-12-31T17:59:58.461+09:00",
+ "manifest": {
+  "experiment": "B407, additional pilot",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the request with the title alone>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ],
+   "tools": [
+    "<L, LA only>"
+   ]
+  },
+  "output_cap": 16384,
+  "max_steps": 9,
+  "caps": {
+   "subject": [
+    [
+     "subject"
+    ],
+    40,
+    "0.10"
+   ],
+   "reader": [
+    [
+     "new",
+     "old",
+     "again"
+    ],
+    45,
+    "0.15"
+   ]
+  },
+  "order": {
+   "subject": [
+    "shift-T-0-r1",
+    "shift-S-0-r1",
+    "shift-F-A-r1",
+    "shift-L-B-r1",
+    "shift-TA-0-r1",
+    "shift-SA-0-r1",
+    "shift-LA-A-r1",
+    "mail-T-0-r1",
+    "mail-S-0-r1",
+    "mail-F-B-r1",
+    "mail-L-A-r1",
+    "mail-TA-0-r1",
+    "mail-SA-0-r1",
+    "mail-LA-B-r1"
+   ],
+   "new": [
+    "shift-T-0-r1",
+    "shift-S-0-r1",
+    "shift-F-A-r1",
+    "shift-L-B-r1",
+    "shift-TA-0-r1",
+    "shift-SA-0-r1",
+    "shift-LA-A-r1",
+    "mail-T-0-r1",
+    "mail-S-0-r1",
+    "mail-F-B-r1",
+    "mail-L-A-r1",
+    "mail-TA-0-r1",
+    "mail-SA-0-r1",
+    "mail-LA-B-r1"
+   ],
+   "old": [
+    "booking-TA-0-r2",
+    "build-LA-B-r1",
+    "booking-L-A-r1",
+    "build-L-B-r1",
+    "build-TA-0-r2",
+    "booking-LA-B-r1",
+    "booking-F-A-r1",
+    "booking-S-0-r1",
+    "build-T-0-r1",
+    "build-F-B-r1",
+    "booking-T-0-r1",
+    "build-S-0-r1",
+    "build-L-A-r1",
+    "booking-L-B-r1",
+    "build-LA-A-r1",
+    "build-TA-0-r1",
+    "build-T-0-r2",
+    "booking-TA-0-r1",
+    "booking-T-0-r2",
+    "booking-F-B-r1",
+    "booking-LA-A-r1",
+    "booking-S-0-r2",
+    "build-F-A-r1",
+    "build-S-0-r2"
+   ],
+   "again": "S, T, SA, TA, F, LA, L; replies with a body"
+  },
+  "first_request_sha256": {
+   "shift-T-0-r1": "010f40a15d3edfbca97f5cec36b9f0ad1331fb5b978e44f1c06b14aea9297fea",
+   "shift-S-0-r1": "f121840c789690fbfee82a619f58285dd88031f8295491abc806e8e307671ab4",
+   "shift-F-A-r1": "20e59a31e607f0d4baa32aca66df1fa7180f46fb385a2b75995307ff4a4435de",
+   "shift-L-B-r1": "674c959688ca226b4c68797951588815a30ccf40d4cdfbd78122ece85ad549b5",
+   "shift-TA-0-r1": "907ea3a7f2909064b35d516e65eee9e1ede150531405ab84aedc6546fba9f5ab",
+   "shift-SA-0-r1": "6ae6ebd00af843392f1c66d4bc2b9826242aba73494c0031f246a415dbb3dee9",
+   "shift-LA-A-r1": "c5848e56c73ecb4dcf6c4946b9a04b92885a564d6970a74945654798ebd4c08b",
+   "mail-T-0-r1": "561bce879b71ff2b19e6dd60f9fcc1d7782731888c766bc07a6961cd86b632ed",
+   "mail-S-0-r1": "4cc301f939679601962d8f078f5015af954df0482d23469798d8200deb9b4cab",
+   "mail-F-B-r1": "c31f5bc8905e827143197147079a3b7bf2b5622c8284a9d347c9423bb8a8edec",
+   "mail-L-A-r1": "f5e748c27180a9e4e6ff5e9192d076face2b24736ad151211ef288572efc4d37",
+   "mail-TA-0-r1": "2e051626636f49549c163e527f3c9ce3b0f91aa36ca770c6f8f319f05f39dc80",
+   "mail-SA-0-r1": "825ca13b72bcda969829aa79fecf5539ee03aa8a06731a13286f7ae5d4109dda",
+   "mail-LA-B-r1": "cd70e50bb29e5ec81a1eaaffb807c5b2b0fb3ab6b24dc1254e55b982a8b83e37"
+  },
+  "reader_head_sha256": "ed21b083468519e5cbfa673a455efecc92833c3ea43d2498631660ed4388db95",
+  "old_replies_sha256": {
+   "booking-F-A-r1": "8075fc04a73fa8163f711488948cef7253b18f20b6e332de43c96300630d30e8",
+   "booking-F-B-r1": "c9a451ac8b6e94c1fb55544f1512bf3583740864705d6105bae48834f8b485f6",
+   "booking-L-A-r1": "e783e67d318cb28becfedfdad90bef84acf9e56c2baebbf2b954c946c428552f",
+   "booking-L-B-r1": "4bc0caf7178148e5a782ffda0bf889a99bc399ef9b4be0ce2892d11480a7eaa8",
+   "booking-LA-A-r1": "c4ef6c2f1c6c0d6f657135576a6849e27d84ae77a4a5d84826d48622347c8d8c",
+   "booking-LA-B-r1": "1f94d1e1f0b58eb139fc00f36ee1316074407ca3fb38f8371f1394744e3867ee",
+   "booking-S-0-r1": "a8675a0d9d4fcbebf53c80eb3df46b649be67e28a1e9ffc44a0c800a2b46d4a3",
+   "booking-S-0-r2": "5739fa11e47c0c6073b8ca8d6f8d6b6d649357aaaca59cb2fe60217bbf3851e7",
+   "booking-T-0-r1": "743763290a3596328b8463164314ceae7e4280aa82b2bb4bf5793af2377dcb64",
+   "booking-T-0-r2": "3052eb962f0f14ca40c239f54164527f997b9124856af94dd326a7cccc2168a8",
+   "booking-TA-0-r1": "ba1fd8a4d9438dc8a289e6a2b7adde5cff5bc2c32cd638d621dcc157952e1d7c",
+   "booking-TA-0-r2": "fea31f00fed7db551c1d56e72e43680cc78db590f83da8f21af8c2eb60f6bd03",
+   "build-F-A-r1": "53950cf4ee789da271465dd0bcda54700b49c7071f6cc4ad5d12897a2510389e",
+   "build-F-B-r1": "f167b297d713c5704c1f2491534545e9c8862e3a13696bd4fffe11cc9561c375",
+   "build-L-A-r1": "39fa4a3354d9af73f3b9effd01a5ccd8ceb651d8613993d15150a116d3cc5d76",
+   "build-L-B-r1": "4377877ebf0e60c0464cf5e97ef2e9f665b93df216af26cfb9f3b5bd252eca2e",
+   "build-LA-A-r1": "f31331d46b2ff7aa18509473f660460087ad074cacebb9bf478c196f3e263ab4",
+   "build-LA-B-r1": "8424a8ee68f9ee59ef8dff5583406827e5366a55d7aa94e7de3db512c9bc3f2a",
+   "build-S-0-r1": "34616397c47e759ea426aa7560bcf8b5b0ecaa400f7183a4113ff929c2349244",
+   "build-S-0-r2": "e8da5cf487e26c3c5a873681fb0db7968c38a16aef04692fd692cbe6174e87c7",
+   "build-T-0-r1": "792ee9d8cf41624794f42995343c51938bd6a382d29363cfc77174078cba10bf",
+   "build-T-0-r2": "479737df34b6021747749f36e0b585818598d57861c4f2a4d96f312a7bf1cbd8",
+   "build-TA-0-r1": "d681bff52664b37206068a59caa866f48100639285f23fcbd6f08abcfc7139f2",
+   "build-TA-0-r2": "e84bb668d819061569005aeb1e9f39f034ab63b8997979f8f535e1a26df1dae2"
+  },
+  "files_sha256": {
+   "projects52.py": "0315eb29ba72d06af84e777017fba196ed078e0393d8e6640576e3e402b71d7b",
+   "design52.py": "fde871f9dcba8b2b33a70f6e83c39e2a11bfa852ade21dc63124a7d7545c8918",
+   "score52.py": "bab9074037dd8f2ab62506bdd13ae92eb69ed97ed2739c66bcdad597c6bbe04e",
+   "run52.py": "ac038e5c1ad367fc7b601a44f0b13f55526beb2fcf9f599be6d3196314273786",
+   "design52b.py": "31b9dd3b253443308fdcd5854987556f9e053bbde75967ce19cfb9174fd0ae29",
+   "score52b.py": "fb5573700ce5670cca7e98f88fa7c37915c289399762bd200414f5ca4fdfeb6a",
+   "run52b.py": "b98dfd7bdecee713eeed66adc9482d3ba06756a7bb52b5f705840079f0460ace",
+   "pilot52b.py": "086d6fce8002a743b1dd14d9e0dbdd3e05843c3d0d649fe61fc15ea7add636f3",
+   "additional-pilot-plan.md": "7253b6392189920efcb21000c5d6585847f3f597835e2f81babe685584be4ddc",
+   "review-pilot-b-old.json": "c03decf3f9a9c45f9d3f944d0aa68e80cd8254b7a4c622f68dc1f15581374a3f",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}
