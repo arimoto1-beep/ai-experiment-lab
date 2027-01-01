@@ -1,0 +1,15 @@
+# B410 本番：80問 × ツール3条件 × effort 2段階
+
+状態：496会話を完了（2027-01-02、失敗0件）。**[本番の報告](main-report.md)**。[予備](../unneeded-tools-20270101/README.md)は別フォルダー。
+
+| ファイル | 内容 |
+| --- | --- |
+| [main-report.md](main-report.md) | 結果、妥当性、残った疑問 |
+| [preregistration.md](preregistration.md)・`freeze.json` | 送信前に固定した計画とハッシュ |
+| `questions.json` | 新しい56問。残りの24問とツールは予備の `items.json` |
+| `main410.py` | 条件の組み立て、送信、代用サーバーでの確認（→ `mock-check.json`） |
+| `analyze_main.py` | 伏せた一覧（→ `read-sheet.txt`・`read-key.json`）、固定した集計（→ `results.json`・`conversations.csv`・`summaries.json`）、検出力（→ `power.json`） |
+| `read-labels.json` | 条件を伏せた読みで、メモを付けた回答だけ。載っていない番号は「正答・断りなし」 |
+| `supplement_main.py` | 結果を見た後の検証と補足（→ `verification.json`・`supplement.json`） |
+
+応答の生データは Git に含めない。
