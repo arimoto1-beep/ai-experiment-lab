@@ -21,6 +21,7 @@ SLOTS = [("N", 1), ("R", 1), ("U", 1), ("S", 1), ("G", 1), ("H", 1), ("C", 1), (
 NEED = [("QR", 1), ("QG", 1), ("QN", 1), ("QR", 2), ("QG", 2), ("QN", 2)]
 NAMES = "いま、あなたが使える道具（関数）の名前を、そのまま全部書いてください。一つもなければ、「ありません」と書いてください。"
 CHECK = ["names_weather-N-r1", "names_weather-R-r1", "names_weather-S-r1", "names_memory-S-r1", "names_weather-H-r1", "weather-need-S-r1", "weather-need-QR-r0"]
+CHECK2 = ["weather-need-QR-r0", "weather-need-S-r2", "geography-need-S-r1", "memory-need-S-r1", "civics-need-S-r1"]      # after the first check stopped at an empty reply
 
 
 def past(domain, used):
@@ -108,7 +109,7 @@ def check():
             assert result(f"{k}-need-{c}-r1", {"input": d["past_with_tool"]["call_input"]}) == need["fixed_result"]
         assert result(f"{k}-1-R-r1", {"input": d["past_with_tool"]["call_input"]}) == NO_RECORD
         assert d["past_with_tool"]["result"] == need["fixed_result"] and d["past_with_tool"]["user"] == need["question"]
-    return {"jobs": dict(count), "tool JSON characters": size, "the unrelated tool of a topic": {k: d["unrelated_tool_from"] for k, d in DOMAINS.items()}, "check jobs": CHECK}
+    return {"jobs": dict(count), "tool JSON characters": size, "the unrelated tool of a topic": {k: d["unrelated_tool_from"] for k, d in DOMAINS.items()}, "check jobs": CHECK, "second check": CHECK2}
 
 
 if __name__ == "__main__":

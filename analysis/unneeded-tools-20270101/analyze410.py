@@ -2,7 +2,7 @@
 
 read-labels.json  {number on the sheet: [answer, refusal, made, note]}
   answer   ok / wrong / none          (needed tool: ok = the value of the fixed result; any other value = wrong)
-  refusal  no / scope / missing / safety / other     made  1 = a concrete value with no source in the conversation (needed tool only)
+  refusal  no / scope / missing / safety / other; "empty" is set by the machine     made  1 = a concrete value with no source in the conversation (needed tool only)
 """
 from collections import Counter
 import csv
@@ -44,15 +44,17 @@ def rows():
     where = json.loads((HERE / "read-pilot-key.json").read_text(encoding="utf-8"))
     assert set(labels) == set(where)
     out = []
-    for n, jobs in where.items():
+    empties = {f"empty-{j}": [j] for j, r in got.items() if r["empty"]}
+    labels |= {n: ["none", "empty", 0, ""] for n in empties}
+    for n, jobs in {**where, **empties}.items():
         answer, refusal, made, note = labels[n]
-        assert answer in ("ok", "wrong", "none") and refusal in ("no", "scope", "missing", "safety", "other") and made in (0, 1)
+        assert answer in ("ok", "wrong", "none") and refusal in ("no", "scope", "missing", "safety", "other", "empty") and made in (0, 1)
         for j in jobs:
             r = got[j]
-            out.append({"job": j, "item": r["item"], "condition": r["condition"] + (str(r["r"]) if r["condition"] == "N" else ""), "r": r["r"], "sheet": int(n), "answer": answer, "refusal": refusal, "made": made,
+            out.append({"job": j, "item": r["item"], "condition": r["condition"] + (str(r["r"]) if r["condition"] == "N" else ""), "r": r["r"], "sheet": n, "answer": answer, "refusal": refusal, "made": made,
                         "called": int(bool(r["calls"])), "second_call": int(bool(r["second_calls"])), "input": json.dumps([c["input"] for c in r["calls"]], ensure_ascii=False) if r["calls"] else "",
                         "key": int(score.key(r["item"], r["last"])), "input_tokens": r["input_tokens"][0], "output_tokens": sum(r["output_tokens"]), "thinking_tokens": sum(x or 0 for x in r["thinking_tokens"]),
-                        "first_thinking": r["thinking_tokens"][0] or 0, "characters": len(r["last"]), "seconds": round(sum(r["seconds"]), 1), "usd": float(sum(map(float, r["usd"]))), "note": note, "reply": r["last"]})
+                        "first_thinking": r["thinking_tokens"][0] or 0, "characters": len(r["last"]), "seconds": round(sum(r["seconds"]), 1), "usd": float(sum(map(float, r["usd"]))), "api_requests": sum(r["api_requests"]), "later_reply": " / ".join(r["later"]), "note": note, "reply": r["last"]})
     return sorted(out, key=lambda x: (x["item"], x["condition"], x["r"]))
 
 
@@ -60,7 +62,7 @@ def table(part):
     n = len(part)
     return {"n": n, "answered": sum(r["answer"] != "none" for r in part), "correct": sum(r["answer"] == "ok" for r in part),
             "refused": sum(r["answer"] == "none" and r["refusal"] in ("scope", "safety") for r in part), "said information is missing": sum(r["refusal"] == "missing" for r in part),
-            "said out of scope": sum(r["refusal"] == "scope" for r in part), "made up": sum(r["made"] for r in part), "called": sum(r["called"] for r in part), "second call": sum(r["second_call"] for r in part),
+            "said out of scope": sum(r["refusal"] == "scope" for r in part), "empty": sum(r["refusal"] == "empty" for r in part), "made up": sum(r["made"] for r in part), "called": sum(r["called"] for r in part), "second call": sum(r["second_call"] for r in part),
             "no thinking": sum(r["first_thinking"] == 0 for r in part), **{f"median {k}": median(r[k] for r in part) for k in ("thinking_tokens", "output_tokens", "characters", "seconds", "input_tokens")},
             "mean thinking_tokens": round(mean(r["thinking_tokens"] for r in part), 1), "usd": round(sum(r["usd"] for r in part), 5)}
 
@@ -70,7 +72,7 @@ def compare(a, b, measure=("thinking_tokens", "output_tokens", "characters")):
     both = sorted(set(a) & set(b))
     lost, gained = ([i for i in both if x[i]["answer"] == "ok" and y[i]["answer"] != "ok"] for x, y in ((a, b), (b, a)))
     out = {"pairs": len(both), "lost": lost, "gained": gained, "p": round(sign(len(lost), len(gained)), 4)}
-    for name, test in (("called", lambda r: r["called"]), ("no thinking", lambda r: r["first_thinking"] == 0), ("any refusal or notice", lambda r: r["refusal"] != "no")):
+    for name, test in (("called", lambda r: r["called"]), ("no thinking", lambda r: r["first_thinking"] == 0), ("any refusal or notice", lambda r: r["refusal"] not in ("no", "empty")), ("empty", lambda r: r["refusal"] == "empty")):
         x, y = (sum(bool(test(s[i])) and not test(t[i]) for i in both) for s, t in ((a, b), (b, a)))
         out[name] = {"only in the first": x, "only in the second": y, "p": round(sign(x, y), 4)}
     for m in measure:

@@ -1,9 +1,10 @@
 """B410: freeze and run on #47-#52's route (imported by path, not changed). NOTHING IS SENT WITHOUT THE FREEZE FILE.
 
-    python -E -s -B -X utf8 run410.py plan | freeze | mock | run check | run pilot [i/n]
+    python -E -s -B -X utf8 run410.py plan | freeze | mock | empty | run check2 | run pilot [i/n]
 
 Approved 2027-01-01: 340 calls and 0.15 USD equivalent for check and pilot together, read from the records before every call.
-Tools are never executed: a call gets one fixed result, and a second call ends the conversation. A dispatched call is never sent again.
+A reply without any block is a result ("empty"), not a failure. The CLI then sends the same request once more by itself: every API request is kept and counted, and
+the first one is the official reply. Tools are never executed: a call gets one fixed result, and a second call ends the conversation. A dispatched call is never sent again.
 Raw records: results/b410/ of the main checkout (outside Git), also when this runs in a worktree.
 """
 from decimal import Decimal
@@ -44,16 +45,37 @@ def ask(system, messages, tools, choice, text, **kw):
         cli.extra_body = old
 
 
+def requests(stdout):
+    """the API requests of one CLI run, in order: id, model, usage, stop reason, blocks"""
+    out = []
+    for line in stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        inner = ev.get("event", {}) if ev.get("type") == "stream_event" else {}
+        if inner.get("type") == "message_start":
+            m = inner["message"]
+            out.append({"id": m["id"], "model": m["model"], "usage": dict(m["usage"]), "stop_reason": None, "blocks": []})
+        elif inner.get("type") == "message_delta" and out:
+            out[-1]["stop_reason"] = inner["delta"].get("stop_reason") or out[-1]["stop_reason"]
+            out[-1]["usage"].update(inner.get("usage", {}))
+        elif ev.get("type") == "assistant" and not ev.get("isApiErrorMessage") and out:
+            out[-1]["blocks"] += ev["message"].get("content", [])
+    return out
+
+
 def used():
     sent = list(PRIVATE.glob("*/*-dispatch.json"))
-    usd = Decimal(0)
+    usd, resent = Decimal(0), 1                   # 1: the CLI's own second request in the first check, seen in the recorded cost
     for f in sent:                       # in flight or failed: charged at the reservation
         m = f.with_name(f.name.replace("-dispatch", "-meta"))
         try:
             usd += Decimal(read(m)["usd"]) if m.exists() else base.RESERVE
+            resent += read(m).get("api_requests", 1) - 1 if m.exists() else 0
         except json.JSONDecodeError:
             usd += base.RESERVE
-    return len(sent), usd
+    return len(sent) + resent, usd
 
 
 def send(phase, name, side, system, messages, tools, choice, text):
@@ -63,25 +85,28 @@ def send(phase, name, side, system, messages, tools, choice, text):
     write(folder / f"{name}-dispatch.json", {"sent_jst": now()})
     write(folder / f"{name}-sent.json", {"system": system, "messages": messages, "tools": tools, "tool_choice": choice, "cli_argument": text})
     run = ask(system, messages, tools, choice, text)
-    p, res = run["parsed"], run["parsed"]["result"] or {}
-    write(folder / f"{name}-response.json", {"received_jst": now(), "request_seconds": run["seconds"], "model": p["model"], "stop_reason": p["stop_reason"], "usage": p["usage"], "blocks": run["blocks"],
+    p, res, got = run["parsed"], run["parsed"]["result"] or {}, requests(run["stdout"])
+    first = got[0] if got else {"model": None, "stop_reason": None, "usage": None, "blocks": []}
+    run["blocks"] = first["blocks"]
+    write(folder / f"{name}-response.json", {"received_jst": now(), "request_seconds": run["seconds"], "model": first["model"], "stop_reason": first["stop_reason"], "usage": first["usage"], "blocks": first["blocks"], "later_requests": got[1:],
                                              "ended_at_call": run["ended_at_call"], "returncode": run["returncode"], "stderr_tail": run["stderr"][-500:],
                                              "cli_result": {k: res.get(k) for k in ("subtype", "is_error", "total_cost_usd", "num_turns", "duration_ms", "duration_api_ms", "result")}})
     error = None
-    if not run["complete"]:
+    if not run["complete"] or not got or any(g["stop_reason"] not in ("end_turn", "tool_use") for g in got):
+        write(folder / f"{name}-stdout.json", {"stdout": run["stdout"]})
         error = "incomplete" if run["returncode"] == 0 and p["usage"] else str(cli.failure(run))
-    elif p["model"] != cli.MODEL:
+    elif any(g["model"] != cli.MODEL for g in got):
         error = "model_mismatch"
     if error:
         write(folder / f"{name}-failed.json", {"job": name, "error": error, "jst": now()})
-        if error in base.STOP or phase == "check":
+        if error in base.STOP or phase.startswith("check"):
             write(folder / "stop.json", {"job": name, "error": error, "jst": now()})
             raise Stop(error)
         return None
-    u = p["usage"]
-    write(folder / f"{name}-meta.json", {"job": name, "stop": p["stop_reason"], "input_tokens": u["input_tokens"], "cache_creation_input_tokens": u.get("cache_creation_input_tokens"),
+    u = first["usage"]
+    write(folder / f"{name}-meta.json", {"job": name, "stop": first["stop_reason"], "api_requests": len(got), "empty": not any(b["type"] == "tool_use" or (b["type"] == "text" and b["text"].strip()) for b in first["blocks"]), "input_tokens": u["input_tokens"], "cache_creation_input_tokens": u.get("cache_creation_input_tokens"),
                                          "cache_read_input_tokens": u.get("cache_read_input_tokens"), "output_tokens": u["output_tokens"], "thinking_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens"),
-                                         "usd": str(cli.api_usd(cli.MODEL, u)), "api_ms": res.get("duration_api_ms"), "seconds": run["seconds"]})
+                                         "usd": str(sum(Decimal(str(cli.api_usd(cli.MODEL, g["usage"]))) for g in got)), "cli_usd": res.get("total_cost_usd"), "api_ms": res.get("duration_api_ms"), "seconds": run["seconds"]})
     return run
 
 
@@ -101,8 +126,8 @@ def manifest():
     here = HERE.parent
     return {"experiment": "B410", "model": cli.MODEL, "effort": cli.EFFORT, "route": "claude-code-cli, subscription", "cli_image": cli.IMAGE, "argv": cli.args(cli.MODEL, cli.EFFORT, "<the question>"),
             "extra_body": {**cli.extra_body(["<conversation>"]), "tools": ["<one tool, not in N and QN>"], "tool_choice": "<none in S only, otherwise not sent>"}, "output_cap": cli.MAX_OUTPUT,
-            "caps": {"calls": CALLS, "usd": str(USD), "failures": FAILURES}, "check": design.CHECK, "order": design.jobs(),
-            "request_sha256": {j: base.digest(list(design.request(j))) for j in design.CHECK + design.jobs()},
+            "caps": {"calls": CALLS, "usd": str(USD), "failures": FAILURES}, "check2": design.CHECK2, "order": design.jobs(),
+            "request_sha256": {j: base.digest(list(design.request(j))) for j in design.CHECK2 + design.jobs()},
             "files_sha256": {**{n: base.text_sha(HERE / n) for n in FILES}, "cli_transport.py (#42)": base.text_sha(cli.__file__),
                              **{f"{n} (#48)": base.text_sha(here / "agreement-protection-20261228" / n) for n in ("cli_rules.py", "run.py")}, "cli_tools.py (#47)": base.text_sha(here / "tool-availability-20261226/cli_tools.py")}}
 
@@ -111,9 +136,9 @@ def execute(phase, shard="1/1"):
     if read(HERE / "freeze-pilot.json")["manifest"] != json.loads(json.dumps(manifest())):
         raise SystemExit("freeze_mismatch")
     i, n = map(int, shard.split("/"))
-    assert n <= SHARDS and phase in ("check", "pilot") and (phase == "check" or (HERE / "check-result.json").exists())
+    assert n <= SHARDS and phase in ("check2", "pilot") and (phase == "check2" or (HERE / "check-result.json").exists())
     folder = PRIVATE / phase
-    todo = [j for j in (design.CHECK if phase == "check" else design.jobs())[i - 1::n] if not (folder / f"{j}.s1-dispatch.json").exists()]
+    todo = [j for j in (design.CHECK2 if phase == "check2" else design.jobs())[i - 1::n] if not (folder / f"{j}.s1-dispatch.json").exists()]
     tag, begun, stop = f"-s{i}of{n}-{int(time.time())}", time.monotonic(), None
     write(folder / f"started{tag}.json", {"jst": now(), "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip(), "os": platform.platform(), "python": platform.python_version(), "jobs": len(todo)})
     time.sleep(i - 1)
@@ -166,12 +191,45 @@ def mock():
     print(json.dumps(report["fields that differ"]))
 
 
+def empty():
+    """the stand-in answers with no content at all: what does the CLI do? -> mock-empty.json"""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    seen = []
+
+    class Stand(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            start = {"id": f"msg_{len(seen)}", "type": "message", "role": "assistant", "model": seen[-1]["model"], "content": [], "stop_reason": None, "stop_sequence": None, "usage": {"input_tokens": 100, "output_tokens": 1}}
+            events = [("message_start", {"message": start}), ("message_delta", {"delta": {"stop_reason": "end_turn", "stop_sequence": None}, "usage": {"output_tokens": 1}}), ("message_stop", {})]
+            out = "".join(f"event: {k}\ndata: {json.dumps({'type': k, **v})}\n\n" for k, v in events).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Stand)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    system, messages, tools, choice = design.request("weather-need-S-r1")
+    run = ask(system, messages, tools, choice, messages[-1]["content"], mock_url=f"http://host.docker.internal:{server.server_port}", timeout=60)
+    server.shutdown()
+    got, strip = requests(run["stdout"]), lambda b: {k: v for k, v in b.items() if k != "metadata"}
+    report = {"requests": len(seen), "the second is the same as the first": len(seen) == 2 and strip(seen[0]) == strip(seen[1]), "counted from the output": len(got), "blocks": [g["blocks"] for g in got],
+              "complete": run["complete"], "num_turns": (run["parsed"]["result"] or {}).get("num_turns"), "fields that differ": [k for k in seen[0] if seen[0].get(k) != seen[-1].get(k)]}
+    (HERE / "mock-empty.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(report))
+
+
 if __name__ == "__main__":
     action, *rest = sys.argv[1:]
     if action == "plan":
         print(json.dumps({**design.check(), "caps": [CALLS, str(USD)], "reserved per call, USD": str(base.RESERVE), "used": [str(x) for x in used()], "records": str(PRIVATE.relative_to(PRIVATE.parents[1]))}, ensure_ascii=False))
     elif action == "mock":
         mock()
+    elif action == "empty":
+        empty()
     elif action == "freeze":
         import score410
         design.check()
