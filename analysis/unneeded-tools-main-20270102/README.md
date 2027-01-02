@@ -11,5 +11,8 @@
 | `analyze_main.py` | 伏せた一覧（→ `read-sheet.txt`・`read-key.json`）、固定した集計（→ `results.json`・`conversations.csv`・`summaries.json`）、検出力（→ `power.json`） |
 | `read-labels.json` | 条件を伏せた読みで、メモを付けた回答だけ。載っていない番号は「正答・断りなし」 |
 | `supplement_main.py` | 結果を見た後の検証と補足（→ `verification.json`・`supplement.json`） |
+| `article-coding-rules.md`・`article-content-labels.json` | 記事化のための読み直し。答えの後に書かれた内容の種類（条件と照合する前に固定） |
+| `article53.py`・`figures53.py` | 記事化の前の補足集計（→ `article-data.json`）と図（→ `figures/`） |
+| [article-materials.md](article-materials.md) | AI実験室 #53 の記事化素材（1ファイルで完結） |
 
 応答の生データは Git に含めない。
