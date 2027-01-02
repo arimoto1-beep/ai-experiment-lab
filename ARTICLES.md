@@ -62,7 +62,7 @@
 | <a name="article-52"></a>#52 | 【AI実験室 #52】題名だけ渡して「記事を書いて」と頼むと、AIは開発の経緯まで書き足すのか？ | B407、B408・B409（派生）、B131（追記）、B16・B129・B230・B293・B356（関連） | [exp052-article（Claude Code 経由：予備74・本番416、評価AI（Haiku 5.5）545は別計上）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp052-article/analysis/writing-without-records-20261231) | [note](https://note.com/sane_mink364/n/n4f7733a21f81)（2027-01-01公開） | [X](https://x.com/arisan2026/status/2138992185509085659) |
 | <a name="article-53"></a>#53 | 【AI実験室 #53】使わないツールを渡すだけで、AIの答えは変わるのか？ | B410、B413〜B415（派生）、B411（同じ研究計画）、B200・B374（関連） | [exp053-article（Claude Code 経由：予備290・本番514、評価AIなし）](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp053-article/analysis/unneeded-tools-main-20270102) | [note](https://note.com/sane_mink364/n/n6ff8c788f5cd)（2027-01-02公開） | [X](https://x.com/arisan2026/status/2139196167200424238) |
 
-**2026-12-28の補完。** それまで公開を確認できなかった#22・#31を、noteの公開索引と本文で確認して登録した。どちらの本文も、対応する公開タグ（`exp022-article`・`exp031-article`）へリンクしている。XのURLは確認できていない。#32の題名も、成果物の表題から公開ページの正式題に直した。これで#1〜#47のすべてにnoteのURLがそろった。創刊号・第2号の集計で「URLを確認できた記事」を30本・38本としたのは、当時の確認範囲による（[差の内訳](docs/weekly/WEEKLY_AI_LAB_03_RESEARCH.md#記事番号とurlを確認できた記事数の差)）。
+**2026-12-28の補完。** それまで公開を確認できなかった#22・#31を、noteの公開索引と本文で確認して登録した。どちらの本文も、対応する公開タグ（`exp022-article`・`exp031-article`）へリンクしている。XのURLは確認できていない。#22の成果物は、2027-01-02に公開タグと同じ内容で`main`へ統合した（URLの登録時に統合が漏れていた）。#32の題名も、成果物の表題から公開ページの正式題に直した。これで#1〜#47のすべてにnoteのURLがそろった。創刊号・第2号の集計で「URLを確認できた記事」を30本・38本としたのは、当時の確認範囲による（[差の内訳](docs/weekly/WEEKLY_AI_LAB_03_RESEARCH.md#記事番号とurlを確認できた記事数の差)）。
 
 記事公開後、main反映承認時に提供されたURLを登録する。改訂では公開タグの履歴を残す。各記事に掲載するバックログURLは [GitHubの実験バックログ](https://github.com/arimoto1-beep/ai-experiment-lab/blob/main/BACKLOG.md)。
 
