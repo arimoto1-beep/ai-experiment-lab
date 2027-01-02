@@ -1,0 +1,90 @@
+{
+ "fields that differ": {
+  "N and T": [
+   "tools"
+  ],
+  "N and S": [
+   "tool_choice",
+   "tools"
+  ],
+  "N and M": [
+   "tools"
+  ],
+  "N and P": [
+   "system"
+  ],
+  "N and D": [
+   "system"
+  ],
+  "N and J": [
+   "system"
+  ],
+  "N and E": [
+   "system"
+  ],
+  "N and NI": [
+   "messages"
+  ],
+  "N and TI": [
+   "messages",
+   "tools"
+  ],
+  "T and S": [
+   "tool_choice"
+  ],
+  "T and M": [
+   "tools"
+  ],
+  "T and TI": [
+   "messages"
+  ],
+  "NI and TI": [
+   "tools"
+  ]
+ },
+ "system blocks": {
+  "N": 2,
+  "T": 2,
+  "S": 2,
+  "M": 2,
+  "P": 3,
+  "D": 3,
+  "J": 3,
+  "E": 3,
+  "NI": 2,
+  "TI": 2
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "system": [
+   {
+    "type": "text",
+    "text": "x-anthropic-billing-header: cc_version=2.1.302.9e0; cc_entrypoint=sdk-cli;"
+   },
+   {
+    "type": "text",
+    "text": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "max_tokens": 16384,
+  "thinking": {
+   "type": "adaptive",
+   "display": "summarized"
+  },
+  "context_management": {
+   "edits": [
+    {
+     "type": "clear_thinking_20251015",
+     "keep": "all"
+    }
+   ]
+  },
+  "output_config": {
+   "effort": "high"
+  },
+  "stream": true
+ }
+}
