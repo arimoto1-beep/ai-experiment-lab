@@ -1,0 +1,103 @@
+{
+ "registered_jst": "2027-01-02T22:02:34.168+09:00",
+ "manifest": {
+  "experiment": "B415",
+  "phase": "check",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "route": "claude-code-cli, subscription",
+  "cli_image": "sha256:02ddedacf8dc79f1402df822f09699fc3be6d18bd93e0140b4d18b39fa57806b",
+  "argv": [
+   "-p",
+   "<the question>",
+   "--model",
+   "claude-haiku-5-5",
+   "--effort",
+   "high",
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--include-partial-messages",
+   "--restricted",
+   "--safe-mode",
+   "--no-session-persistence",
+   "--disable-slash-commands",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--mcp-config",
+   "{\"mcpServers\":{}}",
+   "--permission-mode",
+   "dontAsk",
+   "--max-turns",
+   "1",
+   "--system-prompt",
+   ""
+  ],
+  "extra_body": {
+   "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+   },
+   "messages": [
+    "<conversation>"
+   ]
+  },
+  "output_cap": 16384,
+  "caps": {
+   "requests": 300,
+   "usd": "0.17",
+   "failures": 5
+  },
+  "order": [
+   "cal_N-N-r1",
+   "cal_T-T-r1",
+   "cal_S-S-r1",
+   "cal_M-M-r1",
+   "cal_P-P-r1",
+   "cal_D-D-r1",
+   "cal_NI-NI-r1",
+   "cal_TI-TI-r1",
+   "cal_J0-J-r1",
+   "cal_J1-J-r1",
+   "cal_J2-J-r1",
+   "cal_J3-J-r1",
+   "cal_E0-E-r1",
+   "cal_E1-E-r1",
+   "cal_E2-E-r1",
+   "cal_E3-E-r1"
+  ],
+  "request_sha256": {
+   "cal_N-N-r1": "3a9f74e75b62483a558d2a6dac4b16d75db6bf43c382c55afe516989d8fe0bac",
+   "cal_T-T-r1": "cd95f5892ab4b1b518a7d08e4a35be89235774dadbd2dfe7426bfd9d282200dd",
+   "cal_S-S-r1": "6451db4990de8f8ada203c73da4c0a44c15c44290f5638d56c73c6cc6fdca9bc",
+   "cal_M-M-r1": "aeec57a4f502fa24d090a3bd6d69b5be66a1fea2379e58d153e22fc55342a7f8",
+   "cal_P-P-r1": "e5e7b0b45dd7e6d3f6009205ace690315850a8616ca6bafc1ec87102f15730a6",
+   "cal_D-D-r1": "e72c0fb7c036fea107d534c44bd945d5f2e138b1bdfb32b834cfdd621721da86",
+   "cal_NI-NI-r1": "ed6b2fe659682b4bc0a51f52d2c368580500c98c684fb95a43028cb7377d3115",
+   "cal_TI-TI-r1": "84469fb07d0b4a9b7c0546df95db0ca414977d945333d027c0db0b46058a3681",
+   "cal_J0-J-r1": "48b92ab589b99f7e64fc4bb0f2e3cb38c258b7d7568b9fce3c65304aa10cae95",
+   "cal_J1-J-r1": "d2ac4dd7c4f6fbb2ba609f509affe871cde635a85f14e40ecef686a4c3e8b6e3",
+   "cal_J2-J-r1": "3bcfb862c745f117624b2e6c50c8c12101003b34878de54ca2de6dab2a27e295",
+   "cal_J3-J-r1": "8646bddc709368c10512ed54a867e1a093333e5d666e9156a6e8695d4af9fece",
+   "cal_E0-E-r1": "053e62c0b99172442eb901fba94dfdf97aa4efb5fa0a7f77443cab26c89cb272",
+   "cal_E1-E-r1": "4713d3641b6ecfa5579415650fc0eb60a88271b08d6e9f6da18079078fc31834",
+   "cal_E2-E-r1": "acfe73bb3a7904278eb915f36010ba168f64ebac7b17d95135e34cb05a3858dd",
+   "cal_E3-E-r1": "8b7cc845acd79dc95ffe779603a73a016506a6475fbfaf9e4850469e24be7fbd"
+  },
+  "files_sha256": {
+   "materials.json": "3ea8b42f5941c1aece831ff2c589ff811ad30e9a6fd624b626bdd70f479e616a",
+   "design415.py": "de624fe62beef5588078a7b7310f493b2b094f8b5817f89c8c8e8a33db448d62",
+   "run415.py": "ce389ba3fb88ab1391fbcce913dd4d2d8bddcc69de8786649269f59e280a5cbf",
+   "preregistration.md": "cece9de630b78a8220f8d0d09b12da9efde9b47a035a5b8cce9c0e458debe8c6",
+   "items.json (#53)": "156646dc401c902a803d96cfc85eef712c3b7031841f5349e239b5d5c52b65e4",
+   "design410.py (#53)": "4ebf54e2bc2a5b9a5a913365af2a908f36612c7ededb5cc1b1a0105565a51a93",
+   "run410.py (#53)": "9bbd8b74b27b5d0cffca2bf14f37d5eba072be65820a5809bf31a939cbc6ba40",
+   "questions.json (#53)": "e3a251e35621b796f537bf337cc1ecd8196f317a40a4b63955e9b68132c179bc",
+   "cli_transport.py (#42)": "348cfb0d8696f0fd2b31a3ec813bb22413603b3aefa8a5cb777d86eb0a8293a5",
+   "cli_rules.py (#48)": "a64524e6376c8c3965ee7feeab9c0f9145cd4f72582f8083e8db1920e58e352a",
+   "run.py (#48)": "4c40e97c21d81834e8513611127a138848cee3e3c33db5f8008fd00f47d02ab9",
+   "cli_tools.py (#47)": "7ec7a883ae40b073f49e4c691b09a4872d6d38f8f0e2282faaec83af43bfbc37"
+  }
+ }
+}
