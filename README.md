@@ -16,6 +16,7 @@ AIを使っていて浮かんだ疑問を、小さな実験で確かめ、条件
 
 - [会話の約束は、なぜ守られなくなるのか](docs/CONVENTION_DRIFT_RESEARCH_PLAN.md)（REQ-009、#46〜#51）
 - [材料が足りないまま記事を頼まれたAIは、何を書き足すのか](analysis/writing-without-records-20261231/main-report.md)（B407、#52。続きの候補は B408・B409）
+- [使わないツールを渡すだけで、AIの答えは変わるのか](analysis/unneeded-tools-main-20270102/main-report.md)（REQ-011、B410、#53。続きの候補は B411・B413〜B415）
 - [AIは誤った前提を疑えるか](docs/ADVERSARIAL_CONDITIONS_RESEARCH_PLAN.md)（REQ-008、#41・#42）
 - [デジタル庁のガイドブックが勧める開発方法は、どの条件で役に立つか](docs/AI_DRIVEN_DEV_GUIDEBOOK_RESEARCH_PLAN.md)（REQ-010、計画のみ）
 

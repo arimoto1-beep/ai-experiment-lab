@@ -1,6 +1,6 @@
 # 使わないツールが回答に与える影響の研究計画
 
-2027-01-01 JST · [REQ-011](EXPERIMENT_REQUESTS.md#req-011-使わないツールが回答に与える影響) · [バックログ](../BACKLOG.md#使わないツールと不要なコンテキスト) · 状態：**予備（2027-01-01）と、Haiku 5.5 の80問の本番（2027-01-02）を完了**（[本番の報告](../analysis/unneeded-tools-main-20270102/main-report.md)・[予備の報告](../analysis/unneeded-tools-20270101/pilot-report.md)・[事前登録](../analysis/unneeded-tools-20270101/preregistration.md)）
+2027-01-01 JST · [REQ-011](EXPERIMENT_REQUESTS.md#req-011-使わないツールが回答に与える影響) · [バックログ](../BACKLOG.md#使わないツールと不要なコンテキスト) · 状態：**予備（2027-01-01）と、Haiku 5.5 の80問の本番（2027-01-02）を完了、[#53](../ARTICLES.md#article-53)として記事を公開**（[本番の報告](../analysis/unneeded-tools-main-20270102/main-report.md)・[予備の報告](../analysis/unneeded-tools-20270101/pilot-report.md)・[事前登録](../analysis/unneeded-tools-20270101/preregistration.md)）
 
 ## 要点
 

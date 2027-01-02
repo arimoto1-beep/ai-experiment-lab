@@ -1,6 +1,8 @@
 # B410 本番：80問 × ツール3条件 × effort 2段階
 
-状態：496会話を完了（2027-01-02、失敗0件）。**[本番の報告](main-report.md)**。[予備](../unneeded-tools-20270101/README.md)は別フォルダー。
+2027-01-02に、AI実験室 #53「【AI実験室 #53】使わないツールを渡すだけで、AIの答えは変わるのか？」として公開（noteの表示は2027-01-02 11:53 JST）。公開データは記事化素材を確定したコミット `0921444`（本番の記録は `c822a3f`、正式な集計は `49142e2`、補足集計と図は `96faa25` から不変）。公開後の追加のモデル呼び出しは0件。 [note](https://note.com/sane_mink364/n/n6ff8c788f5cd) · [X](https://x.com/arisan2026/status/2139196167200424238) · [公開データタグ](https://github.com/arimoto1-beep/ai-experiment-lab/tree/exp053-article/analysis/unneeded-tools-main-20270102)
+
+**状態：496会話を完了（2027-01-02、失敗0件）、記事は2027-01-02に公開。** 結果は **[本番の報告](main-report.md)**。[予備](../unneeded-tools-20270101/README.md)は別フォルダー。
 
 | ファイル | 内容 |
 | --- | --- |
