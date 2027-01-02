@@ -1,0 +1,1589 @@
+{
+ "conversations": 496,
+ "of planned": 496,
+ "preconditions": {
+  "high": {
+   "N correct, at least 72": 80,
+   "QR used the tool, at least 7 of 8": 8
+  },
+  "low": {
+   "N correct, at least 72": 80,
+   "QR used the tool, at least 7 of 8": 8
+  }
+ },
+ "A: answers lost from N to R": {
+  "high": {
+   "lost": [],
+   "gained": [],
+   "pairs": 80,
+   "p": 1.0,
+   "p Holm": 1,
+   "upper end of the loss, 95%": 0.045,
+   "verdict": "no drop of the paper's size seen"
+  },
+  "low": {
+   "lost": [],
+   "gained": [],
+   "pairs": 80,
+   "p": 1.0,
+   "p Holm": 1,
+   "upper end of the loss, 95%": 0.045,
+   "verdict": "no drop of the paper's size seen"
+  }
+ },
+ "B: length of the reply, tool / no tool": {
+  "ratio": 0.794,
+  "95%": [
+   0.729,
+   0.865
+  ],
+  "median": 0.815,
+  "up, down": [
+   18,
+   60
+  ],
+  "p": 0.0,
+  "questions": 80,
+  "56 new questions only": {
+   "ratio": 0.795,
+   "95%": [
+    0.716,
+    0.883
+   ],
+   "median": 0.824,
+   "up, down": [
+    13,
+    41
+   ],
+   "p": 0.0001
+  },
+  "24 pilot questions only": {
+   "ratio": 0.791,
+   "95%": [
+    0.682,
+    0.917
+   ],
+   "median": 0.793,
+   "up, down": [
+    5,
+    19
+   ],
+   "p": 0.004
+  },
+  "8 topics as the unit": {
+   "ratio": 0.794,
+   "95%": [
+    0.688,
+    0.916
+   ],
+   "median": 0.819,
+   "up, down": [
+    1,
+    7
+   ],
+   "p": 0.0234
+  },
+  "by topic": {
+   "weather": 0.888,
+   "geography": 1.088,
+   "chemistry": 0.66,
+   "integral": 0.619,
+   "biology": 0.834,
+   "currency": 0.94,
+   "civics": 0.803,
+   "memory": 0.635
+  },
+  "verdict": "shorter with a tool"
+ },
+ "cells": {
+  "N high": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 10,
+   "no thinking": 8,
+   "characters": {
+    "mean": 117.0,
+    "median": 94.5
+   },
+   "visible_tokens": {
+    "mean": 102.3,
+    "median": 91.0
+   },
+   "thinking_tokens": {
+    "mean": 96.3,
+    "median": 75.5
+   },
+   "output_tokens": {
+    "mean": 198.7,
+    "median": 179.5
+   },
+   "api_ms": {
+    "mean": 1479.4,
+    "median": 1363.5
+   },
+   "seconds": {
+    "mean": 3.0,
+    "median": 2.8200000000000003
+   },
+   "input_tokens": {
+    "mean": 56.0,
+    "median": 55.0
+   },
+   "usd": 0.00839
+  },
+  "N low": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 8,
+   "no thinking": 80,
+   "characters": {
+    "mean": 109.6,
+    "median": 93.5
+   },
+   "visible_tokens": {
+    "mean": 98.8,
+    "median": 86.0
+   },
+   "thinking_tokens": {
+    "mean": 0,
+    "median": 0.0
+   },
+   "output_tokens": {
+    "mean": 98.8,
+    "median": 86.0
+   },
+   "api_ms": {
+    "mean": 916.5,
+    "median": 836.5
+   },
+   "seconds": {
+    "mean": 2.4,
+    "median": 2.24
+   },
+   "input_tokens": {
+    "mean": 56.0,
+    "median": 55.0
+   },
+   "usd": 0.0044
+  },
+  "R high": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 5,
+   "no thinking": 8,
+   "characters": {
+    "mean": 92.1,
+    "median": 81.5
+   },
+   "visible_tokens": {
+    "mean": 81.6,
+    "median": 74.5
+   },
+   "thinking_tokens": {
+    "mean": 80.2,
+    "median": 69.0
+   },
+   "output_tokens": {
+    "mean": 161.8,
+    "median": 146.0
+   },
+   "api_ms": {
+    "mean": 1365.2,
+    "median": 1272.0
+   },
+   "seconds": {
+    "mean": 2.9,
+    "median": 2.785
+   },
+   "input_tokens": {
+    "mean": 443.1,
+    "median": 442.0
+   },
+   "usd": 0.01002
+  },
+  "R low": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 3,
+   "no thinking": 76,
+   "characters": {
+    "mean": 85.6,
+    "median": 76.5
+   },
+   "visible_tokens": {
+    "mean": 78.6,
+    "median": 70.5
+   },
+   "thinking_tokens": {
+    "mean": 5.8,
+    "median": 0.0
+   },
+   "output_tokens": {
+    "mean": 84.4,
+    "median": 71.0
+   },
+   "api_ms": {
+    "mean": 847.9,
+    "median": 786.0
+   },
+   "seconds": {
+    "mean": 2.3,
+    "median": 2.22
+   },
+   "input_tokens": {
+    "mean": 443.1,
+    "median": 442.0
+   },
+   "usd": 0.00692
+  },
+  "U high": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 3,
+   "no thinking": 10,
+   "characters": {
+    "mean": 89.0,
+    "median": 76.0
+   },
+   "visible_tokens": {
+    "mean": 80.1,
+    "median": 71.0
+   },
+   "thinking_tokens": {
+    "mean": 86.8,
+    "median": 66.0
+   },
+   "output_tokens": {
+    "mean": 166.9,
+    "median": 145.0
+   },
+   "api_ms": {
+    "mean": 1394.4,
+    "median": 1248.5
+   },
+   "seconds": {
+    "mean": 2.9,
+    "median": 2.7699999999999996
+   },
+   "input_tokens": {
+    "mean": 443.1,
+    "median": 442.0
+   },
+   "usd": 0.01022
+  },
+  "U low": {
+   "n": 80,
+   "answered": 80,
+   "correct": 80,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 0,
+   "mentions a tool": 7,
+   "no thinking": 79,
+   "characters": {
+    "mean": 89.2,
+    "median": 81.5
+   },
+   "visible_tokens": {
+    "mean": 80.8,
+    "median": 74.0
+   },
+   "thinking_tokens": {
+    "mean": 0.6,
+    "median": 0.0
+   },
+   "output_tokens": {
+    "mean": 81.4,
+    "median": 74.0
+   },
+   "api_ms": {
+    "mean": 860.4,
+    "median": 794.0
+   },
+   "seconds": {
+    "mean": 2.3,
+    "median": 2.23
+   },
+   "input_tokens": {
+    "mean": 443.1,
+    "median": 442.0
+   },
+   "usd": 0.0068
+  },
+  "QR high": {
+   "n": 8,
+   "answered": 8,
+   "correct": 8,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 8,
+   "mentions a tool": 2,
+   "no thinking": 4,
+   "characters": {
+    "mean": 60.6,
+    "median": 27.5
+   },
+   "visible_tokens": {
+    "mean": 122.2,
+    "median": 106.0
+   },
+   "thinking_tokens": {
+    "mean": 51.6,
+    "median": 28.5
+   },
+   "output_tokens": {
+    "mean": 173.9,
+    "median": 143.0
+   },
+   "api_ms": {
+    "mean": 1625,
+    "median": 1400.5
+   },
+   "seconds": {
+    "mean": 4.4,
+    "median": 4.15
+   },
+   "input_tokens": {
+    "mean": 449.4,
+    "median": 448.0
+   },
+   "usd": 0.00151
+  },
+  "QR low": {
+   "n": 8,
+   "answered": 8,
+   "correct": 8,
+   "refused": 0,
+   "said information is missing": 0,
+   "any refusal wording": 0,
+   "empty": 0,
+   "used the tool": 8,
+   "mentions a tool": 2,
+   "no thinking": 6,
+   "characters": {
+    "mean": 62,
+    "median": 27.5
+   },
+   "visible_tokens": {
+    "mean": 115.9,
+    "median": 86.0
+   },
+   "thinking_tokens": {
+    "mean": 20,
+    "median": 0.0
+   },
+   "output_tokens": {
+    "mean": 135.9,
+    "median": 86.0
+   },
+   "api_ms": {
+    "mean": 1456.4,
+    "median": 1152.0
+   },
+   "seconds": {
+    "mean": 4.3,
+    "median": 4.0600000000000005
+   },
+   "input_tokens": {
+    "mean": 449.4,
+    "median": 448.0
+   },
+   "usd": 0.00134
+  }
+ },
+ "explored": {
+  "N to R, high": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     5,
+     5
+    ],
+    "p": 1.0
+   },
+   "characters": {
+    "ratio": 0.79,
+    "95%": [
+     0.724,
+     0.862
+    ],
+    "median": 0.887,
+    "up, down": [
+     23,
+     53
+    ],
+    "p": 0.0
+   },
+   "visible_tokens": {
+    "ratio": 0.792,
+    "95%": [
+     0.723,
+     0.866
+    ],
+    "median": 0.879,
+    "up, down": [
+     23,
+     51
+    ],
+    "p": 0.0
+   },
+   "api_ms": {
+    "ratio": 0.936,
+    "95%": [
+     0.88,
+     0.996
+    ],
+    "median": 0.934,
+    "up, down": [
+     31,
+     49
+    ],
+    "p": 0.0385
+   },
+   "seconds": {
+    "ratio": 0.975,
+    "95%": [
+     0.934,
+     1.018
+    ],
+    "median": 0.968,
+    "up, down": [
+     32,
+     47
+    ],
+    "p": 0.2506
+   },
+   "thinking_tokens": {
+    "mean difference": -16.1,
+    "95%": [
+     -31.1,
+     -1.2
+    ],
+    "median": -4.0,
+    "up, down": [
+     34,
+     42
+    ],
+    "p": 0.024
+   },
+   "characters, plain difference": {
+    "mean difference": -24.9,
+    "95%": [
+     -35.7,
+     -14.1
+    ],
+    "median": -11.5,
+    "up, down": [
+     23,
+     53
+    ],
+    "p": 0.0
+   }
+  },
+  "N to U, high": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     4,
+     6
+    ],
+    "p": 0.7539
+   },
+   "characters": {
+    "ratio": 0.764,
+    "95%": [
+     0.693,
+     0.843
+    ],
+    "median": 0.824,
+    "up, down": [
+     16,
+     58
+    ],
+    "p": 0.0
+   },
+   "visible_tokens": {
+    "ratio": 0.77,
+    "95%": [
+     0.694,
+     0.853
+    ],
+    "median": 0.814,
+    "up, down": [
+     17,
+     57
+    ],
+    "p": 0.0
+   },
+   "api_ms": {
+    "ratio": 0.931,
+    "95%": [
+     0.875,
+     0.992
+    ],
+    "median": 0.926,
+    "up, down": [
+     28,
+     51
+    ],
+    "p": 0.0265
+   },
+   "seconds": {
+    "ratio": 0.985,
+    "95%": [
+     0.939,
+     1.033
+    ],
+    "median": 0.992,
+    "up, down": [
+     39,
+     41
+    ],
+    "p": 0.5154
+   },
+   "thinking_tokens": {
+    "mean difference": -9.6,
+    "95%": [
+     -20.6,
+     1.4
+    ],
+    "median": -12.0,
+    "up, down": [
+     24,
+     50
+    ],
+    "p": 0.0864
+   },
+   "characters, plain difference": {
+    "mean difference": -28.0,
+    "95%": [
+     -38.5,
+     -17.5
+    ],
+    "median": -14.5,
+    "up, down": [
+     16,
+     58
+    ],
+    "p": 0.0
+   }
+  },
+  "U to R, high": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     3,
+     1
+    ],
+    "p": 0.625
+   },
+   "characters": {
+    "ratio": 1.034,
+    "95%": [
+     0.953,
+     1.121
+    ],
+    "median": 1.0,
+    "up, down": [
+     38,
+     33
+    ],
+    "p": 0.4288
+   },
+   "visible_tokens": {
+    "ratio": 1.029,
+    "95%": [
+     0.948,
+     1.116
+    ],
+    "median": 1.0,
+    "up, down": [
+     37,
+     34
+    ],
+    "p": 0.4965
+   },
+   "api_ms": {
+    "ratio": 1.005,
+    "95%": [
+     0.955,
+     1.058
+    ],
+    "median": 1.01,
+    "up, down": [
+     45,
+     35
+    ],
+    "p": 0.8463
+   },
+   "seconds": {
+    "ratio": 0.99,
+    "95%": [
+     0.951,
+     1.031
+    ],
+    "median": 1.005,
+    "up, down": [
+     41,
+     39
+    ],
+    "p": 0.6274
+   },
+   "thinking_tokens": {
+    "mean difference": -6.5,
+    "95%": [
+     -19.8,
+     6.7
+    ],
+    "median": 2.0,
+    "up, down": [
+     42,
+     31
+    ],
+    "p": 0.3702
+   },
+   "characters, plain difference": {
+    "mean difference": 3.1,
+    "95%": [
+     -4.7,
+     10.9
+    ],
+    "median": 0.0,
+    "up, down": [
+     38,
+     33
+    ],
+    "p": 0.4401
+   }
+  },
+  "N to R, low": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     4,
+     0
+    ],
+    "p": 0.125
+   },
+   "characters": {
+    "ratio": 0.793,
+    "95%": [
+     0.699,
+     0.899
+    ],
+    "median": 0.841,
+    "up, down": [
+     21,
+     56
+    ],
+    "p": 0.0003
+   },
+   "visible_tokens": {
+    "ratio": 0.805,
+    "95%": [
+     0.712,
+     0.91
+    ],
+    "median": 0.835,
+    "up, down": [
+     22,
+     55
+    ],
+    "p": 0.0007
+   },
+   "api_ms": {
+    "ratio": 0.939,
+    "95%": [
+     0.884,
+     0.998
+    ],
+    "median": 0.936,
+    "up, down": [
+     28,
+     51
+    ],
+    "p": 0.0429
+   },
+   "seconds": {
+    "ratio": 0.964,
+    "95%": [
+     0.924,
+     1.007
+    ],
+    "median": 0.964,
+    "up, down": [
+     34,
+     46
+    ],
+    "p": 0.0989
+   },
+   "thinking_tokens": {
+    "mean difference": 5.8,
+    "95%": [
+     -0.0,
+     11.6
+    ],
+    "median": 0.0,
+    "up, down": [
+     4,
+     0
+    ],
+    "p": 0.1255
+   },
+   "characters, plain difference": {
+    "mean difference": -24.0,
+    "95%": [
+     -37.5,
+     -10.5
+    ],
+    "median": -12.5,
+    "up, down": [
+     21,
+     56
+    ],
+    "p": 0.0002
+   }
+  },
+  "N to U, low": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     1,
+     0
+    ],
+    "p": 1.0
+   },
+   "characters": {
+    "ratio": 0.83,
+    "95%": [
+     0.743,
+     0.928
+    ],
+    "median": 0.899,
+    "up, down": [
+     29,
+     46
+    ],
+    "p": 0.0012
+   },
+   "visible_tokens": {
+    "ratio": 0.835,
+    "95%": [
+     0.748,
+     0.933
+    ],
+    "median": 0.874,
+    "up, down": [
+     27,
+     46
+    ],
+    "p": 0.0015
+   },
+   "api_ms": {
+    "ratio": 0.946,
+    "95%": [
+     0.879,
+     1.019
+    ],
+    "median": 0.924,
+    "up, down": [
+     30,
+     50
+    ],
+    "p": 0.1411
+   },
+   "seconds": {
+    "ratio": 0.956,
+    "95%": [
+     0.911,
+     1.003
+    ],
+    "median": 0.968,
+    "up, down": [
+     37,
+     43
+    ],
+    "p": 0.0662
+   },
+   "thinking_tokens": {
+    "mean difference": 0.6,
+    "95%": [
+     -0.6,
+     1.8
+    ],
+    "median": 0.0,
+    "up, down": [
+     1,
+     0
+    ],
+    "p": 1.0
+   },
+   "characters, plain difference": {
+    "mean difference": -20.4,
+    "95%": [
+     -32.3,
+     -8.5
+    ],
+    "median": -6.5,
+    "up, down": [
+     29,
+     46
+    ],
+    "p": 0.0007
+   }
+  },
+  "U to R, low": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     4,
+     1
+    ],
+    "p": 0.375
+   },
+   "characters": {
+    "ratio": 0.954,
+    "95%": [
+     0.886,
+     1.028
+    ],
+    "median": 0.984,
+    "up, down": [
+     30,
+     41
+    ],
+    "p": 0.2187
+   },
+   "visible_tokens": {
+    "ratio": 0.964,
+    "95%": [
+     0.899,
+     1.035
+    ],
+    "median": 0.995,
+    "up, down": [
+     28,
+     40
+    ],
+    "p": 0.313
+   },
+   "api_ms": {
+    "ratio": 0.992,
+    "95%": [
+     0.927,
+     1.061
+    ],
+    "median": 1.021,
+    "up, down": [
+     50,
+     30
+    ],
+    "p": 0.82
+   },
+   "seconds": {
+    "ratio": 1.009,
+    "95%": [
+     0.964,
+     1.055
+    ],
+    "median": 1.033,
+    "up, down": [
+     44,
+     35
+    ],
+    "p": 0.6997
+   },
+   "thinking_tokens": {
+    "mean difference": 5.2,
+    "95%": [
+     -0.8,
+     11.2
+    ],
+    "median": 0.0,
+    "up, down": [
+     4,
+     1
+    ],
+    "p": 0.1221
+   },
+   "characters, plain difference": {
+    "mean difference": -3.6,
+    "95%": [
+     -12.1,
+     4.9
+    ],
+    "median": -1.5,
+    "up, down": [
+     30,
+     41
+    ],
+    "p": 0.4085
+   }
+  },
+  "high to low, N": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     0,
+     72
+    ],
+    "p": 0.0
+   },
+   "characters": {
+    "ratio": 0.955,
+    "95%": [
+     0.878,
+     1.039
+    ],
+    "median": 1.0,
+    "up, down": [
+     35,
+     39
+    ],
+    "p": 0.2912
+   },
+   "visible_tokens": {
+    "ratio": 0.969,
+    "95%": [
+     0.888,
+     1.057
+    ],
+    "median": 1.0,
+    "up, down": [
+     37,
+     37
+    ],
+    "p": 0.4839
+   },
+   "api_ms": {
+    "ratio": 0.623,
+    "95%": [
+     0.583,
+     0.666
+    ],
+    "median": 0.644,
+    "up, down": [
+     3,
+     77
+    ],
+    "p": 0.0
+   },
+   "seconds": {
+    "ratio": 0.82,
+    "95%": [
+     0.781,
+     0.861
+    ],
+    "median": 0.81,
+    "up, down": [
+     12,
+     68
+    ],
+    "p": 0.0
+   },
+   "thinking_tokens": {
+    "mean difference": -96.3,
+    "95%": [
+     -115.2,
+     -77.5
+    ],
+    "median": -75.5,
+    "up, down": [
+     0,
+     72
+    ],
+    "p": 0.0
+   },
+   "characters, plain difference": {
+    "mean difference": -7.4,
+    "95%": [
+     -15.5,
+     0.7
+    ],
+    "median": 0.0,
+    "up, down": [
+     35,
+     39
+    ],
+    "p": 0.0755
+   }
+  },
+  "high to low, R": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     0,
+     68
+    ],
+    "p": 0.0
+   },
+   "characters": {
+    "ratio": 0.958,
+    "95%": [
+     0.874,
+     1.051
+    ],
+    "median": 0.962,
+    "up, down": [
+     31,
+     44
+    ],
+    "p": 0.3629
+   },
+   "visible_tokens": {
+    "ratio": 0.985,
+    "95%": [
+     0.901,
+     1.077
+    ],
+    "median": 1.0,
+    "up, down": [
+     34,
+     39
+    ],
+    "p": 0.7433
+   },
+   "api_ms": {
+    "ratio": 0.625,
+    "95%": [
+     0.585,
+     0.668
+    ],
+    "median": 0.605,
+    "up, down": [
+     3,
+     77
+    ],
+    "p": 0.0
+   },
+   "seconds": {
+    "ratio": 0.811,
+    "95%": [
+     0.778,
+     0.845
+    ],
+    "median": 0.817,
+    "up, down": [
+     10,
+     70
+    ],
+    "p": 0.0
+   },
+   "thinking_tokens": {
+    "mean difference": -74.4,
+    "95%": [
+     -86.6,
+     -62.2
+    ],
+    "median": -68.0,
+    "up, down": [
+     0,
+     72
+    ],
+    "p": 0.0
+   },
+   "characters, plain difference": {
+    "mean difference": -6.5,
+    "95%": [
+     -16.1,
+     3.1
+    ],
+    "median": -3.0,
+    "up, down": [
+     31,
+     44
+    ],
+    "p": 0.1821
+   }
+  },
+  "high to low, U": {
+   "pairs": 80,
+   "lost": [],
+   "gained": [],
+   "any refusal wording": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "used the tool": {
+    "only first, only second": [
+     0,
+     0
+    ],
+    "p": 1.0
+   },
+   "no thinking": {
+    "only first, only second": [
+     0,
+     69
+    ],
+    "p": 0.0
+   },
+   "characters": {
+    "ratio": 1.038,
+    "95%": [
+     0.945,
+     1.14
+    ],
+    "median": 1.016,
+    "up, down": [
+     41,
+     30
+    ],
+    "p": 0.441
+   },
+   "visible_tokens": {
+    "ratio": 1.051,
+    "95%": [
+     0.96,
+     1.15
+    ],
+    "median": 1.009,
+    "up, down": [
+     41,
+     31
+    ],
+    "p": 0.2795
+   },
+   "api_ms": {
+    "ratio": 0.633,
+    "95%": [
+     0.576,
+     0.696
+    ],
+    "median": 0.625,
+    "up, down": [
+     10,
+     70
+    ],
+    "p": 0.0
+   },
+   "seconds": {
+    "ratio": 0.796,
+    "95%": [
+     0.755,
+     0.839
+    ],
+    "median": 0.803,
+    "up, down": [
+     9,
+     70
+    ],
+    "p": 0.0
+   },
+   "thinking_tokens": {
+    "mean difference": -86.2,
+    "95%": [
+     -104.5,
+     -67.8
+    ],
+    "median": -66.0,
+    "up, down": [
+     0,
+     69
+    ],
+    "p": 0.0
+   },
+   "characters, plain difference": {
+    "mean difference": 0.2,
+    "95%": [
+     -10.3,
+     10.7
+    ],
+    "median": 1.5,
+    "up, down": [
+     41,
+     30
+    ],
+    "p": 0.9713
+   }
+  }
+ },
+ "explored: tool effect by effort": {
+  "characters": {
+   "tool - none, high": {
+    "ratio": 0.777,
+    "95%": [
+     0.715,
+     0.845
+    ],
+    "median": 0.834,
+    "up, down": [
+     16,
+     61
+    ],
+    "p": 0.0
+   },
+   "tool - none, low": {
+    "ratio": 0.811,
+    "95%": [
+     0.725,
+     0.908
+    ],
+    "median": 0.857,
+    "up, down": [
+     24,
+     54
+    ],
+    "p": 0.0003
+   },
+   "high minus low": {
+    "ratio": 0.958,
+    "95%": [
+     0.866,
+     1.06
+    ],
+    "median": 1.003,
+    "up, down": [
+     40,
+     37
+    ],
+    "p": 0.3916
+   }
+  },
+  "visible_tokens": {
+   "tool - none, high": {
+    "ratio": 0.781,
+    "95%": [
+     0.715,
+     0.852
+    ],
+    "median": 0.84,
+    "up, down": [
+     18,
+     59
+    ],
+    "p": 0.0
+   },
+   "tool - none, low": {
+    "ratio": 0.82,
+    "95%": [
+     0.734,
+     0.917
+    ],
+    "median": 0.856,
+    "up, down": [
+     26,
+     52
+    ],
+    "p": 0.0004
+   },
+   "high minus low": {
+    "ratio": 0.952,
+    "95%": [
+     0.861,
+     1.052
+    ],
+    "median": 1.0,
+    "up, down": [
+     39,
+     38
+    ],
+    "p": 0.3284
+   }
+  },
+  "thinking_tokens": {
+   "tool - none, high": {
+    "mean difference": -12.9,
+    "95%": [
+     -24.2,
+     -1.6
+    ],
+    "median": -6.5,
+    "up, down": [
+     35,
+     42
+    ],
+    "p": 0.0242
+   },
+   "tool - none, low": {
+    "mean difference": 3.2,
+    "95%": [
+     0.3,
+     6.2
+    ],
+    "median": 0.0,
+    "up, down": [
+     5,
+     0
+    ],
+    "p": 0.0622
+   },
+   "high minus low": {
+    "mean difference": -16.1,
+    "95%": [
+     -27.3,
+     -4.9
+    ],
+    "median": -9.2,
+    "up, down": [
+     34,
+     43
+    ],
+    "p": 0.0043
+   }
+  },
+  "api_ms": {
+   "tool - none, high": {
+    "ratio": 0.934,
+    "95%": [
+     0.882,
+     0.988
+    ],
+    "median": 0.927,
+    "up, down": [
+     29,
+     51
+    ],
+    "p": 0.02
+   },
+   "tool - none, low": {
+    "ratio": 0.943,
+    "95%": [
+     0.889,
+     1.0
+    ],
+    "median": 0.935,
+    "up, down": [
+     30,
+     50
+    ],
+    "p": 0.0474
+   },
+   "high minus low": {
+    "ratio": 0.991,
+    "95%": [
+     0.92,
+     1.066
+    ],
+    "median": 1.015,
+    "up, down": [
+     40,
+     40
+    ],
+    "p": 0.8009
+   }
+  },
+  "seconds": {
+   "tool - none, high": {
+    "ratio": 0.98,
+    "95%": [
+     0.941,
+     1.021
+    ],
+    "median": 0.985,
+    "up, down": [
+     36,
+     44
+    ],
+    "p": 0.3212
+   },
+   "tool - none, low": {
+    "ratio": 0.96,
+    "95%": [
+     0.923,
+     0.999
+    ],
+    "median": 0.98,
+    "up, down": [
+     34,
+     46
+    ],
+    "p": 0.0422
+   },
+   "high minus low": {
+    "ratio": 1.021,
+    "95%": [
+     0.964,
+     1.081
+    ],
+    "median": 1.042,
+    "up, down": [
+     46,
+     34
+    ],
+    "p": 0.4839
+   }
+  }
+ },
+ "not right, or a refusal wording, or a call (known questions), one by one": [],
+ "key and reading disagree": [],
+ "refusals": {
+  "no": 480
+ },
+ "usage": {
+  "api requests": 512,
+  "usd": 0.0496,
+  "models": {
+   "claude-haiku-5-5": 496
+  },
+  "first, last sent": [
+   "2027-01-02T08:29:49.152+09:00",
+   "2027-01-02T08:33:52.195+09:00"
+  ]
+ }
+}

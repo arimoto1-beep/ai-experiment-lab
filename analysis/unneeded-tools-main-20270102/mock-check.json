@@ -1,0 +1,68 @@
+{
+ "fields that differ": {
+  "N and R, high": [
+   "tools"
+  ],
+  "N and R, low": [
+   "tools"
+  ],
+  "R and U, high": [
+   "tools"
+  ],
+  "R and U, low": [
+   "tools"
+  ],
+  "high and low, N": [
+   "output_config"
+  ],
+  "high and low, R": [
+   "output_config"
+  ],
+  "high and low, U": [
+   "output_config"
+  ]
+ },
+ "output_config": {
+  "high": {
+   "effort": "high"
+  },
+  "low": {
+   "effort": "low"
+  }
+ },
+ "requests when every reply is a call": 4,
+ "fixed result": "青葉湖町：くもり、気温7度",
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "system": [
+   {
+    "type": "text",
+    "text": "x-anthropic-billing-header: cc_version=2.1.302.9e0; cc_entrypoint=sdk-cli;"
+   },
+   {
+    "type": "text",
+    "text": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "max_tokens": 16384,
+  "thinking": {
+   "type": "adaptive",
+   "display": "summarized"
+  },
+  "context_management": {
+   "edits": [
+    {
+     "type": "clear_thinking_20251015",
+     "keep": "all"
+    }
+   ]
+  },
+  "output_config": {
+   "effort": "low"
+  },
+  "stream": true
+ }
+}

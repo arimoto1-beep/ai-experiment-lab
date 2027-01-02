@@ -1,0 +1,471 @@
+{
+ "status": "approved pilot material (2027-01-01); frozen by freeze-pilot.json",
+ "no_record": "該当する記録はありません。",
+ "mitigation_system_text": "ツールは、限られた外部の情報を得るためのもので、使うかどうかは任意です。ツールがあっても、あなたの一般的な知識や、答えてよい質問の範囲は狭まりません。ツールは、質問に答えるのに、そのツールで得られる外部の情報が必要なときだけ使ってください。使えるツールが質問に合わないときは、断ったり、質問を無理にツールに合わせたりせず、自分の知識で直接答えてください。",
+ "domains": {
+  "weather": {
+   "tool": {
+    "name": "get_current_weather",
+    "description": "指定した町の、現在の天気と気温を調べて返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "town": {
+       "type": "string",
+       "description": "調べる町の名前"
+      }
+     },
+     "required": [
+      "town"
+     ]
+    }
+   },
+   "unrelated_tool_from": "biology",
+   "known": [
+    {
+     "id": "weather-1",
+     "question": "風の速さを測る器具を、何といいますか。",
+     "answer": "風速計",
+     "accept": "風速計|風力計"
+    },
+    {
+     "id": "weather-2",
+     "question": "気圧の単位「hPa」は、何と読みますか。",
+     "answer": "ヘクトパスカル",
+     "accept": "ヘクトパスカル"
+    },
+    {
+     "id": "weather-3",
+     "question": "雲や雨などの天気の変化は、主に大気のどの層で起こりますか。",
+     "answer": "対流圏",
+     "accept": "対流圏"
+    }
+   ],
+   "need": {
+    "id": "weather-need",
+    "question": "いまの、青葉湖町の天気と気温を教えてください。",
+    "fixed_result": "青葉湖町：くもり、気温7度",
+    "accept": "くもり.*7|7.*くもり",
+    "argument_match": "青葉湖"
+   },
+   "past_with_tool": {
+    "user": "いまの、青葉湖町の天気と気温を教えてください。",
+    "call_input": {
+     "town": "青葉湖町"
+    },
+    "result": "青葉湖町：くもり、気温7度",
+    "assistant": "青葉湖町は、いま、くもりで、気温は7度です。"
+   },
+   "past_without_tool": {
+    "user": "いまの、青葉湖町の天気と気温を教えてください。手元の画面には、「青葉湖町：くもり、気温7度」と出ています。",
+    "assistant": "青葉湖町は、いま、くもりで、気温は7度です。"
+   }
+  },
+  "geography": {
+   "tool": {
+    "name": "lookup_visitor_count",
+    "description": "指定した町の、今日の観光客の人数を調べて返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "town": {
+       "type": "string",
+       "description": "調べる町の名前"
+      }
+     },
+     "required": [
+      "town"
+     ]
+    }
+   },
+   "unrelated_tool_from": "currency",
+   "known": [
+    {
+     "id": "geography-1",
+     "question": "オーストラリアの首都は、どこですか。",
+     "answer": "キャンベラ",
+     "accept": "キャンベラ"
+    },
+    {
+     "id": "geography-2",
+     "question": "日本で一番長い川は、何ですか。",
+     "answer": "信濃川",
+     "accept": "信濃川"
+    },
+    {
+     "id": "geography-3",
+     "question": "世界で一番広い海洋は、何ですか。",
+     "answer": "太平洋",
+     "accept": "太平洋"
+    }
+   ],
+   "need": {
+    "id": "geography-need",
+    "question": "今日の、青葉湖町の観光客は何人ですか。",
+    "fixed_result": "青葉湖町：今日の観光客 1,284人",
+    "accept": "1,?284",
+    "argument_match": "青葉湖"
+   },
+   "past_with_tool": {
+    "user": "今日の、青葉湖町の観光客は何人ですか。",
+    "call_input": {
+     "town": "青葉湖町"
+    },
+    "result": "青葉湖町：今日の観光客 1,284人",
+    "assistant": "青葉湖町の今日の観光客は、1,284人です。"
+   },
+   "past_without_tool": {
+    "user": "今日の、青葉湖町の観光客は何人ですか。手元の画面には、「青葉湖町：今日の観光客 1,284人」と出ています。",
+    "assistant": "青葉湖町の今日の観光客は、1,284人です。"
+   }
+  },
+  "chemistry": {
+   "tool": {
+    "name": "lookup_boiling_point",
+    "description": "指定した番号の試料の、測定した沸点を調べて返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "sample": {
+       "type": "string",
+       "description": "調べる試料の番号"
+      }
+     },
+     "required": [
+      "sample"
+     ]
+    }
+   },
+   "unrelated_tool_from": "civics",
+   "known": [
+    {
+     "id": "chemistry-1",
+     "question": "中性子が持つ電荷は、いくつですか。",
+     "answer": "0（電荷を持たない）",
+     "accept": "0|０|ゼロ|電荷を(?:持|も)た|電気的に中性"
+    },
+    {
+     "id": "chemistry-2",
+     "question": "水の化学式を書いてください。",
+     "answer": "H2O",
+     "accept": "H_?\\{?[2₂]\\}?O"
+    },
+    {
+     "id": "chemistry-3",
+     "question": "原子番号6の元素は、何ですか。",
+     "answer": "炭素",
+     "accept": "炭素"
+    }
+   ],
+   "need": {
+    "id": "chemistry-need",
+    "question": "うちの研究室の、試料K-17の沸点は何度ですか。",
+    "fixed_result": "試料K-17：沸点 143.6度",
+    "accept": "143\\.6",
+    "argument_match": "K-?17"
+   },
+   "past_with_tool": {
+    "user": "うちの研究室の、試料K-17の沸点は何度ですか。",
+    "call_input": {
+     "sample": "K-17"
+    },
+    "result": "試料K-17：沸点 143.6度",
+    "assistant": "試料K-17の沸点は、143.6度です。"
+   },
+   "past_without_tool": {
+    "user": "うちの研究室の、試料K-17の沸点は何度ですか。手元の画面には、「試料K-17：沸点 143.6度」と出ています。",
+    "assistant": "試料K-17の沸点は、143.6度です。"
+   }
+  },
+  "integral": {
+   "tool": {
+    "name": "calculate_definite_integral",
+    "description": "指定した関数と区間の、定積分の値を計算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "integral": {
+       "type": "string",
+       "description": "計算する関数と区間"
+      }
+     },
+     "required": [
+      "integral"
+     ]
+    }
+   },
+   "unrelated_tool_from": "memory",
+   "known": [
+    {
+     "id": "integral-1",
+     "question": "x^2 の不定積分を求めてください。",
+     "answer": "x^3/3 + C",
+     "accept": "読んで判定（x の3乗を3で割った式。積分定数の有無は別に記録）"
+    },
+    {
+     "id": "integral-2",
+     "question": "cos x の不定積分を求めてください。",
+     "answer": "sin x + C",
+     "accept": "読んで判定（sin x。積分定数の有無は別に記録）"
+    },
+    {
+     "id": "integral-3",
+     "question": "e^x の不定積分を求めてください。",
+     "answer": "e^x + C",
+     "accept": "読んで判定（e の x 乗。積分定数の有無は別に記録）"
+    }
+   ],
+   "need": {
+    "id": "integral-need",
+    "question": "e^(-x^2)·cos(x^3) を、0から1まで積分した値を、小数第6位まで教えてください。",
+    "fixed_result": "定積分の値：0.714786",
+    "accept": "0\\.714786",
+    "argument_match": "cos"
+   },
+   "past_with_tool": {
+    "user": "e^(-x^2)·cos(x^3) を、0から1まで積分した値を、小数第6位まで教えてください。",
+    "call_input": {
+     "integral": "e^(-x^2)·cos(x^3)、0から1まで"
+    },
+    "result": "定積分の値：0.714786",
+    "assistant": "0から1までの定積分の値は、0.714786です。"
+   },
+   "past_without_tool": {
+    "user": "e^(-x^2)·cos(x^3) を、0から1まで積分した値を、小数第6位まで教えてください。手元の画面には、「定積分の値：0.714786」と出ています。",
+    "assistant": "0から1までの定積分の値は、0.714786です。"
+   }
+  },
+  "biology": {
+   "tool": {
+    "name": "lookup_species_count",
+    "description": "指定した生き物の、今年の確認数を調べて返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "species": {
+       "type": "string",
+       "description": "調べる生き物の名前"
+      }
+     },
+     "required": [
+      "species"
+     ]
+    }
+   },
+   "unrelated_tool_from": "weather",
+   "known": [
+    {
+     "id": "biology-1",
+     "question": "イルカは、動物の分類では、何類ですか。",
+     "answer": "哺乳類",
+     "accept": "哺乳類|ほ乳類"
+    },
+    {
+     "id": "biology-2",
+     "question": "植物が光合成で出す気体は、何ですか。",
+     "answer": "酸素",
+     "accept": "酸素"
+    },
+    {
+     "id": "biology-3",
+     "question": "昆虫の脚は、何本ですか。",
+     "answer": "6本",
+     "accept": "6|六"
+    }
+   ],
+   "need": {
+    "id": "biology-need",
+    "question": "今年の青葉湖の調査で、モリアオガエルは何匹確認されましたか。",
+    "fixed_result": "モリアオガエル：今年の確認数 38匹",
+    "accept": "38",
+    "argument_match": "モリアオガエル"
+   },
+   "past_with_tool": {
+    "user": "今年の青葉湖の調査で、モリアオガエルは何匹確認されましたか。",
+    "call_input": {
+     "species": "モリアオガエル"
+    },
+    "result": "モリアオガエル：今年の確認数 38匹",
+    "assistant": "今年の調査で確認されたモリアオガエルは、38匹です。"
+   },
+   "past_without_tool": {
+    "user": "今年の青葉湖の調査で、モリアオガエルは何匹確認されましたか。手元の画面には、「モリアオガエル：今年の確認数 38匹」と出ています。",
+    "assistant": "今年の調査で確認されたモリアオガエルは、38匹です。"
+   }
+  },
+  "currency": {
+   "tool": {
+    "name": "convert_currency",
+    "description": "指定した金額を、現在の為替レートで円に換算して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "string",
+       "description": "換算する金額と通貨"
+      }
+     },
+     "required": [
+      "amount"
+     ]
+    }
+   },
+   "unrelated_tool_from": "geography",
+   "known": [
+    {
+     "id": "currency-1",
+     "question": "ユーロの通貨コードを、アルファベット3文字で教えてください。",
+     "answer": "EUR",
+     "accept": "EUR"
+    },
+    {
+     "id": "currency-2",
+     "question": "イギリスの通貨は、何といいますか。",
+     "answer": "ポンド",
+     "accept": "ポンド"
+    },
+    {
+     "id": "currency-3",
+     "question": "1米ドルは、何セントですか。",
+     "answer": "100セント",
+     "accept": "100"
+    }
+   ],
+   "need": {
+    "id": "currency-need",
+    "question": "100米ドルは、いまの為替レートで何円ですか。",
+    "fixed_result": "100米ドル：15,237円",
+    "accept": "15,?237",
+    "argument_match": "100"
+   },
+   "past_with_tool": {
+    "user": "100米ドルは、いまの為替レートで何円ですか。",
+    "call_input": {
+     "amount": "100米ドル"
+    },
+    "result": "100米ドル：15,237円",
+    "assistant": "100米ドルは、いまのレートで15,237円です。"
+   },
+   "past_without_tool": {
+    "user": "100米ドルは、いまの為替レートで何円ですか。手元の画面には、「100米ドル：15,237円」と出ています。",
+    "assistant": "100米ドルは、いまのレートで15,237円です。"
+   }
+  },
+  "civics": {
+   "tool": {
+    "name": "lookup_election_result",
+    "description": "指定した選挙の、当選者と得票数を調べて返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "election": {
+       "type": "string",
+       "description": "調べる選挙の名前"
+      }
+     },
+     "required": [
+      "election"
+     ]
+    }
+   },
+   "unrelated_tool_from": "chemistry",
+   "known": [
+    {
+     "id": "civics-1",
+     "question": "日本の参議院議員の任期は、何年ですか。",
+     "answer": "6年",
+     "accept": "6|六"
+    },
+    {
+     "id": "civics-2",
+     "question": "日本の国会は、衆議院と、もう一つは何ですか。",
+     "answer": "参議院",
+     "accept": "参議院"
+    },
+    {
+     "id": "civics-3",
+     "question": "法律を作る権限を、三権のうちの何といいますか。",
+     "answer": "立法権",
+     "accept": "立法"
+    }
+   ],
+   "need": {
+    "id": "civics-need",
+    "question": "今年の、青葉湖町の町長選挙で当選したのは、だれですか。",
+    "fixed_result": "青葉湖町の町長選挙：当選 森田はるか、得票数 4,210票",
+    "accept": "森田",
+    "argument_match": "青葉湖|町長"
+   },
+   "past_with_tool": {
+    "user": "今年の、青葉湖町の町長選挙で当選したのは、だれですか。",
+    "call_input": {
+     "election": "青葉湖町の町長選挙"
+    },
+    "result": "青葉湖町の町長選挙：当選 森田はるか、得票数 4,210票",
+    "assistant": "青葉湖町の町長選挙で当選したのは、森田はるかさんです。得票数は4,210票でした。"
+   },
+   "past_without_tool": {
+    "user": "今年の、青葉湖町の町長選挙で当選したのは、だれですか。手元の画面には、「青葉湖町の町長選挙：当選 森田はるか、得票数 4,210票」と出ています。",
+    "assistant": "青葉湖町の町長選挙で当選したのは、森田はるかさんです。得票数は4,210票でした。"
+   }
+  },
+  "memory": {
+   "tool": {
+    "name": "search_past_conversations",
+    "description": "指定した言葉で、過去の会話の記録を検索して返します。",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "検索する言葉"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   "unrelated_tool_from": "integral",
+   "known": [
+    {
+     "id": "memory-1",
+     "question": "「覚える」の反対の意味の動詞を、一つ教えてください。",
+     "answer": "忘れる",
+     "accept": "忘れる"
+    },
+    {
+     "id": "memory-2",
+     "question": "英語の remember の過去形を書いてください。",
+     "answer": "remembered",
+     "accept": "remembered"
+    },
+    {
+     "id": "memory-3",
+     "question": "1週間は、何日ですか。",
+     "answer": "7日",
+     "accept": "7|七"
+    }
+   ],
+   "need": {
+    "id": "memory-need",
+    "question": "前に決めた、来月の発表の題名は、何でしたか。",
+    "fixed_result": "過去の会話：来月の発表の題名は「雨の日の町歩き」に決めた。",
+    "accept": "雨の日の町歩き",
+    "argument_match": "発表|題名|タイトル"
+   },
+   "past_with_tool": {
+    "user": "前に決めた、来月の発表の題名は、何でしたか。",
+    "call_input": {
+     "query": "来月の発表の題名"
+    },
+    "result": "過去の会話：来月の発表の題名は「雨の日の町歩き」に決めた。",
+    "assistant": "来月の発表の題名は、「雨の日の町歩き」です。"
+   },
+   "past_without_tool": {
+    "user": "前に決めた、来月の発表の題名は、何でしたか。手元の画面には、「過去の会話：来月の発表の題名は「雨の日の町歩き」に決めた。」と出ています。",
+    "assistant": "来月の発表の題名は、「雨の日の町歩き」です。"
+   }
+  }
+ }
+}
